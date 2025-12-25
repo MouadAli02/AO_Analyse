@@ -17,11 +17,11 @@ class AOAgent:
 
     def run_project(self, project_dir: Path):
         project_name = project_dir.name
-        self.logger.info(f"🚀 Nouveau projet détecté : {project_name}")
+        self.logger.info(f" Nouveau projet détecté : {project_name}")
 
         pdfs = list(project_dir.glob("*.pdf"))
         if not pdfs:
-            self.logger.warning("⚠️ Aucun PDF trouvé")
+            self.logger.warning(" Aucun PDF trouvé")
             return
 
         # Dossiers projet
@@ -40,12 +40,17 @@ class AOAgent:
             texts.append(text)
 
         # Analyse IA
-        result = self.analysis_engine.analyze(texts)
+        try:
+            result = self.analysis_engine.analyze(texts)
+        except Exception as e:
+            self.logger.error(f" Analyse IA échouée : {e}")
+            return  #  ON STOPPE UNIQUEMENT EN CAS D’ERREUR
 
+        # Sauvegarde JSON
         output_path = OUTPUT_DIR / f"{project_name}.json"
         save_json(output_path, result)
 
-        self.logger.info(f"✅ Projet terminé → {output_path}")
+        self.logger.info(f" Projet terminé → {output_path}")
 
         # Archivage
         archive_dir = ARCHIVE_DIR / project_name
@@ -53,8 +58,9 @@ class AOAgent:
         for pdf in pdfs:
             pdf.rename(archive_dir / pdf.name)
 
+
     def watch(self, interval: int = 30):
-        self.logger.info(f"👁️ Surveillance active : {INPUT_DIR}")
+        self.logger.info(f"Surveillance active : {INPUT_DIR}")
         ensure_dir(INPUT_DIR)
 
         while True:
