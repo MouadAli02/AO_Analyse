@@ -105,7 +105,6 @@ Extrait les informations et génère le JSON suivant :
     "requise": null,
     "methodologie": {{ "documents_requis": [] }},
     "equipe_projet": {{
-<<<<<<< HEAD
       "profils_exiges": [
         {
           "profil": "null",
@@ -114,9 +113,6 @@ Extrait les informations et génère le JSON suivant :
           "experience": "null",
           "certifications_obligatoires": []
         }
-=======
-      "profils_exiges": [],
->>>>>>> d4c6939662c2ab08820a85692d8c0ae5e906de22
       "documents_equipe": []
     }}
   }},
@@ -131,7 +127,6 @@ Extrait les informations et génère le JSON suivant :
     "delai_validite_offres": null
   }},
   "criteres_jugement": {{
-<<<<<<< HEAD
     "evaluation_technique": {
     "requise": null,
     "note_max": null,
@@ -156,11 +151,6 @@ Extrait les informations et génère le JSON suivant :
     "note_max": null
   },
   
-=======
-    "type": null,
-    "criteres": []
-  }},
->>>>>>> d4c6939662c2ab08820a85692d8c0ae5e906de22
   "clauses_eliminatoires": []
 }}
 
