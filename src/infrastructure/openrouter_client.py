@@ -20,4 +20,11 @@ def create_client() -> tuple[OpenAI, str]:
             "X-Title": "AO-Agent",
         },
     )
+
+    # Vérification rapide de la clé API
+    try:
+        client.models.list()
+    except Exception as e:
+        raise RuntimeError(f"Clé API OpenRouter invalide : {e}")
+
     return client, model
