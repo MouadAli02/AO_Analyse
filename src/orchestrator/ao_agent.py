@@ -39,9 +39,12 @@ class AOAgent:
             save_text(txt_path, text)
             texts.append(text)
 
-        # Analyse IA
+
+        # Analyse IA avec logs détaillés
         try:
-            result = self.analysis_engine.analyze(texts)
+            self.logger.info(f"Début de l'analyse IA pour {project_name} (nombre de textes : {len(texts)})")
+            result = self.analysis_engine.analyze(texts, logger=self.logger)
+            self.logger.info(f"Analyse IA terminée pour {project_name}")
         except Exception as e:
             self.logger.error(f" Analyse IA échouée : {e}")
             return  #  ON STOPPE UNIQUEMENT EN CAS D’ERREUR
@@ -71,7 +74,10 @@ class AOAgent:
                 if project_dir.name in self.processed_projects:
                     continue
 
-                self.run_project(project_dir)
-                self.processed_projects.add(project_dir.name)
+                success = self.run_project(project_dir)
+                if success:
+                    self.processed_projects.add(project_dir.name)
+
+                
 
             time.sleep(interval)
