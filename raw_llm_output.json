@@ -1,0 +1,80 @@
+{
+  "informations_generales": {
+    "client": "CNSS",
+    "objet": "mise en place d’une plateforme DevSecOps, en lot unique",
+    "numero_ao": "158/2025",
+    "mode_passation": "appel d'offres ouvert international",
+    "secteur_activite": null,
+    "type_contrat": null,
+    "type_ao": "offres de prix",
+    "nature_prestation": null,
+    "duree_execution": null,
+    "date_publication": {
+      "date": null,
+      "heure": null
+    },
+    "date_limite_de_remise_des_plis": {
+      "date": null,
+      "heure": null
+    },
+    "date_ouverture_plis": {
+      "date": "2025-12-10",
+      "heure": "10:00:00"
+    },
+    "lieu_depot": "Portail des marchés publics (www.marchespublics.gov.ma)",
+    "budget_estimatif": "6600000.00 DHS TTC"
+  },
+  "garanties_financieres": {
+    "cautionnement_provisoire": {
+      "montant": "130000.00 DHS",
+      "mode": null
+    },
+    "cautionnement_definitif": {
+      "pourcentage": null
+    }
+  },
+  "visite_lieux": {
+    "obligatoire": null,
+    "date": null,
+    "lieu_rdv": null,
+    "sanction_non_participation": null
+  },
+  "enveloppe_1": {
+    "dossier_administratif": {
+      "documents_requis": []
+    },
+    "dossier_technique": {
+      "description": "QUALIFICATION - références et capacités générales",
+      "documents_requis": []
+    }
+  },
+  "enveloppe_2_offre_financiere": {
+    "documents": []
+  },
+  "enveloppe_3_offre_technique": {
+    "description": "PROPOSITION - méthodologie et équipe projet",
+    "requise": null,
+    "methodologie": {
+      "documents_requis": []
+    },
+    "equipe_projet": {
+      "profils_exiges": [],
+      "documents_equipe": []
+    }
+  },
+  "depot_physique_documents_techniques": {
+    "requis": null,
+    "date_limite_depot": null,
+    "lieu_depot": null,
+    "documents_concernes": null
+  },
+  "delais": {
+    "delai_execution": null,
+    "delai_validite_offres": null
+  },
+  "criteres_jugement": {
+    "type": null,
+    "criteres": []
+  },
+  "clauses_eliminatoires": []
+}

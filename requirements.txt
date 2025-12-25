@@ -1,0 +1,15 @@
+# --- Core ---
+python-dotenv>=1.0.0
+numpy>=1.24.0
+
+# --- OCR ---
+paddleocr>=2.7.0
+paddlepaddle>=2.6.0
+pdf2image>=1.17.0
+Pillow>=10.0.0
+
+# --- IA / OpenRouter ---
+openai>=1.12.0
+
+# --- Utils ---
+tqdm>=4.66.0
