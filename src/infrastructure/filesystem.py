@@ -25,3 +25,7 @@ def compute_file_hash(path):
         for chunk in iter(lambda: f.read(4096), b""):
             h.update(chunk)
     return h.hexdigest()
+
+def save_raw(path, content: str):
+    ensure_dir(path.parent)
+    path.write_text(content, encoding="utf-8")
