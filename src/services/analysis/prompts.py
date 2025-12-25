@@ -38,6 +38,8 @@ Réponds UNIQUEMENT en JSON valide.
 """
 
 USER_TEMPLATE = """
+À partir du texte suivant, extrais les informations demandées
+et retourne UNIQUEMENT un JSON STRICTEMENT VALIDE.
 Analyse les documents d'appel d'offres suivants :
 
 {text_content}

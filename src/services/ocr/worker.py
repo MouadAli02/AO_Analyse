@@ -1,6 +1,6 @@
 from pathlib import Path
 from src.infrastructure.filesystem import compute_file_hash
-from src.services.ocr.engine import ocr_engine
+from src.services.ocr.engine import OCREngine
 
 CACHE_DIR = Path(".ocr_cache")
 CACHE_DIR.mkdir(exist_ok=True)
@@ -18,8 +18,10 @@ def ocr_worker(pdf_path: str) -> str:
         return cache_file.read_text(encoding="utf-8")
 
     # 🐌 OCR réel (une seule fois)
-    text = ocr_engine.run(pdf)
+    engine = OCREngine()
+    text = engine.extract_text(str(pdf))
 
     # 💾 Cache
+    cache_file.parent.mkdir(parents=True, exist_ok=True)
     cache_file.write_text(text, encoding="utf-8")
     return text
