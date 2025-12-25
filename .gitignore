@@ -1,0 +1,12 @@
+data/input/
+data/ocr/
+data/output/
+data/archive/
+logs/
+
+.env
+__pycache__/
+
+# Ignore system files
+.DS_Store
+.venv/
