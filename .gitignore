@@ -4,8 +4,8 @@ data/input/
 data/ocr/
 data/output/
 data/archive/
-logs/
 
+logs/
 .env
 __pycache__/
 # Ignore cache and temporary files
