@@ -1,3 +1,5 @@
+# Ignore environment files
+.env
 data/input/
 data/ocr/
 data/output/
