@@ -9,7 +9,7 @@ logs/
 .env
 __pycache__/
 # Ignore cache and temporary files
-.ocr_cache/
+./ocr_cache/
 __pycache__/
 # Ignore system files
 .DS_Store
