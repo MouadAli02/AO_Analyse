@@ -12,3 +12,7 @@ __pycache__/
 # Ignore system files
 .DS_Store
 .venv/
+
+# Ignore cache and temporary files
+.ocr_cache/
+__pycache__/
