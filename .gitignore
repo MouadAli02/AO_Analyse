@@ -6,7 +6,12 @@ data/*/*
 __pycache__/
 # Ignore cache and temporary files
 /.ocr_cache
-/src/__pycache__/
+# Python caches
+**/__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+
 # Ignore system files
 .DS_Store
 .venv/

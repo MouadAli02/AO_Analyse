@@ -39,7 +39,6 @@ STRUCTURE DES ENVELOPPES :
 - Enveloppe 2 : Offre financière (PRIX)
 - Enveloppe 3 : Offre technique (MÉTHODOLOGIE + ÉQUIPE PROJET)
 
-Si une information apparaît à plusieurs endroits, extraire la version la plus explicite et la plus complète, sans déductions.
 Réponds UNIQUEMENT en JSON valide.
 """
 
@@ -90,7 +89,8 @@ USER_TEMPLATE = """
     }},
     "enveloppe_1": {{
       "dossier_administratif": {{
-        "documents_requis": []
+        "documents_requis": [],
+        "description": null
       }},
       "dossier_technique": {{
         "description": "QUALIFICATION - références et capacités générales",
@@ -98,13 +98,15 @@ USER_TEMPLATE = """
       }}
     }},
     "enveloppe_2_offre_financiere": {{
-      "documents": []
+      "documents": [],
+      "description": null
     }},
     "enveloppe_3_offre_technique": {{
       "description": "PROPOSITION - méthodologie et équipe projet",
       "requise": null,
       "methodologie": {{
-        "documents_requis": []
+        "documents_requis": [],
+        "description": null
       }},
       "equipe_projet": {{
         "profils_exiges": [
@@ -156,5 +158,4 @@ USER_TEMPLATE = """
     }},
     "clauses_eliminatoires": []
   }}
-}}
 """
