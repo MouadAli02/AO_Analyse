@@ -39,15 +39,7 @@ class AnalysisEngine:
                 if logger:
                     logger.info(f"[DEBUG] Réponse LLM brute : {raw}")
                 # Exporte la réponse brute dans un fichier pour debug
-                try:
-                    with open("debug_llm_raw.txt", "a", encoding="utf-8") as f:
-                        f.write("\n--- NOUVELLE REPONSE ---\n")
-                        f.write(raw)
-                        f.write("\n")
-                except Exception as file_err:
-                    if logger:
-                        logger.error(f"[DEBUG] Impossible d'écrire debug_llm_raw.txt : {file_err}")
-                cleaned = clean_json(raw)
+               
                 if logger:
                     logger.info(f"[DEBUG] Réponse LLM nettoyée : {cleaned}")
                 result = json.loads(cleaned)
