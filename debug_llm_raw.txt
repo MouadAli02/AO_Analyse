@@ -1,0 +1,222 @@
+
+--- NOUVELLE REPONSE ---
+{
+  "informations_generales": {
+    "client": "CNSS",
+    "objet": "mise en place d’une plateforme DevSecOps, en lot unique",
+    "numero_ao": "158/2025",
+    "mode_passation": "Appel d'offres ouvert international sur offres de prix",
+    "secteur_activite": null,
+    "type_contrat": null,
+    "type_ao": "international",
+    "nature_prestation": "mise en place d’une plateforme DevSecOps",
+    "duree_execution": null,
+    "date_publication": {
+      "date": null,
+      "heure": null
+    },
+    "date_limite_de_remise_des_plis": {
+      "date": null,
+      "heure": null
+    },
+    "date_ouverture_plis": {
+      "date": "2025-12-10",
+      "heure": "10:00:00"
+    },
+    "lieu_depot": "www.marchespublics.gov.ma",
+    "budget_estimatif": "6.600.000,00"
+  },
+  "garanties_financieres": {
+    "cautionnement_provisoire": {
+      "montant": "130.000,00",
+      "mode": null
+    },
+    "cautionnement_definitif": {
+      "pourcentage": null
+    }
+  },
+  "visite_lieux": {
+    "obligatoire": null,
+    "date": null,
+    "lieu_rdv": null,
+    "sanction_non_participation": null
+  },
+  "enveloppe_1": {
+    "dossier_administratif": {
+      "documents_requis": []
+    },
+    "dossier_technique": {
+      "description": "QUALIFICATION - références et capacités générales",
+      "documents_requis": []
+    }
+  },
+  "enveloppe_2_offre_financiere": {
+    "documents": []
+  },
+  "enveloppe_3_offre_technique": {
+    "description": "PROPOSITION - méthodologie et équipe projet",
+    "requise": null,
+    "methodologie": {
+      "documents_requis": []
+    },
+    "equipe_projet": {
+      "profils_exiges": [
+        {
+          "profil": null,
+          "nombre": null,
+          "formation": null,
+          "experience": null,
+          "certifications_obligatoires": []
+        }
+      ],
+      "documents_equipe": []
+    }
+  },
+  "depot_physique_documents_techniques": {
+    "requis": null,
+    "date_limite_depot": null,
+    "lieu_depot": null,
+    "documents_concernes": null
+  },
+  "delais": {
+    "delai_execution": null,
+    "delai_validite_offres": null
+  },
+  "criteres_jugement": {
+    "evaluation_technique": {
+      "requise": null,
+      "note_max": null,
+      "criteres": [
+        {
+          "intitule": null,
+          "description": null,
+          "note_max": null,
+          "sous_criteres": [
+            {
+              "intitule": null,
+              "note": null
+            }
+          ]
+        }
+      ]
+    },
+    "evaluation_financiere": {
+      "requise": null,
+      "mode_evaluation": null,
+      "formule": null,
+      "note_max": null
+    }
+  },
+  "clauses_eliminatoires": []
+}
+
+--- NOUVELLE REPONSE ---
+{
+  "informations_generales": {
+    "client": "Trésorerie Générale du Royaume",
+    "objet": "l’acquisition,l’installation et la mise en service d'équipements informatiques (matériels et logiciels) au profit de la Trésorerie Générale du Royaume, ainsi que les prestations de maintenance y afférente en lot unique",
+    "numero_ao": "79/2025/TGR",
+    "mode_passation": "Appel d'offres ouvert international sur offres de prix",
+    "secteur_activite": null,
+    "type_contrat": null,
+    "type_ao": "international sur offres de prix",
+    "nature_prestation": "acquisition, installation, mise en service, maintenance",
+    "duree_execution": null,
+    "date_publication": {
+      "date": null,
+      "heure": null
+    },
+    "date_limite_de_remise_des_plis": {
+      "date": null,
+      "heure": null
+    },
+    "date_ouverture_plis": {
+      "date": "2025-12-09",
+      "heure": "10:00:00"
+    },
+    "lieu_depot": "bureaux de la Division du Budget et de la Logistique de la Trésorerie Générale du Royaume, Sise à : Rue Al Andaloussia Hay Riad, Rabat",
+    "budget_estimatif": "3 408 143.04 DH TTC pour l’acquisition, l’installation et la mise en service d’équipements informatiques (matériels et logiciels) et 647 999,35 DH TTC pour la maintenance d’équipements informatiques (matériels et logiciels)"
+  },
+  "garanties_financieres": {
+    "cautionnement_provisoire": {
+      "montant": "60.000,00",
+      "mode": "dirhams"
+    },
+    "cautionnement_definitif": {
+      "pourcentage": null
+    }
+  },
+  "visite_lieux": {
+    "obligatoire": null,
+    "date": null,
+    "lieu_rdv": null,
+    "sanction_non_participation": null
+  },
+  "enveloppe_1": {
+    "dossier_administratif": {
+      "documents_requis": []
+    },
+    "dossier_technique": {
+      "description": "QUALIFICATION - références et capacités générales",
+      "documents_requis": []
+    }
+  },
+  "enveloppe_2_offre_financiere": {
+    "documents": []
+  },
+  "enveloppe_3_offre_technique": {
+    "description": "PROPOSITION - méthodologie et équipe projet",
+    "requise": null,
+    "methodologie": {
+      "documents_requis": []
+    },
+    "equipe_projet": {
+      "profils_exiges": [
+        {
+          "profil": null,
+          "nombre": null,
+          "formation": null,
+          "experience": null,
+          "certifications_obligatoires": []
+        }
+      ],
+      "documents_equipe": []
+    }
+  },
+  "depot_physique_documents_techniques": {
+    "requis": true,
+    "date_limite_depot": "2025-12-08",
+    "lieu_depot": "locaux de la Trésorerie Générale du Royaume : (Secrétariat de la Division du Budget et de la Logistique), Sise à : Rue Al Andaloussia, Hay Riad  Rabat",
+    "documents_concernes": "prospectus ou des notices ou documents techniques des prix et le tableau de conformité du prix n°1 du BPDE d’acquisition"
+  },
+  "delais": {
+    "delai_execution": null,
+    "delai_validite_offres": null
+  },
+  "criteres_jugement": {
+    "evaluation_technique": {
+      "requise": null,
+      "note_max": null,
+      "criteres": [
+        {
+          "intitule": null,
+          "description": null,
+          "note_max": null,
+          "sous_criteres": [
+            {
+              "intitule": null,
+              "note": null
+            }
+          ]
+        }
+      ]
+    },
+    "evaluation_financiere": {
+      "requise": null,
+      "mode_evaluation": null,
+      "formule": null,
+      "note_max": null
+    }
+  },
+  "clauses_eliminatoires": []
+}

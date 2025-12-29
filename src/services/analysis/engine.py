@@ -18,6 +18,8 @@ class AnalysisEngine:
 
         for attempt in range(1, self.max_retries + 1):
             try:
+                if logger:
+                    logger.info(f"[DEBUG] Appel LLM (tentative {attempt}) avec prompt SYSTEM et USER.")
                 response = self.client.chat.completions.create(
                     model=self.model,
                     messages=[
@@ -34,7 +36,20 @@ class AnalysisEngine:
                 )
 
                 raw = response.choices[0].message.content
+                if logger:
+                    logger.info(f"[DEBUG] Réponse LLM brute : {raw}")
+                # Exporte la réponse brute dans un fichier pour debug
+                try:
+                    with open("debug_llm_raw.txt", "a", encoding="utf-8") as f:
+                        f.write("\n--- NOUVELLE REPONSE ---\n")
+                        f.write(raw)
+                        f.write("\n")
+                except Exception as file_err:
+                    if logger:
+                        logger.error(f"[DEBUG] Impossible d'écrire debug_llm_raw.txt : {file_err}")
                 cleaned = clean_json(raw)
+                if logger:
+                    logger.info(f"[DEBUG] Réponse LLM nettoyée : {cleaned}")
                 result = json.loads(cleaned)
                 if logger:
                     logger.info("Analyse IA terminée avec succès.")
@@ -43,7 +58,29 @@ class AnalysisEngine:
             except json.JSONDecodeError as e:
                 last_error = e
                 if logger:
-                    logger.error(f"[ERROR] JSON invalide (tentative {attempt}/{self.max_retries})")
+                    logger.error(f"[ERROR] JSON invalide (tentative {attempt}/{self.max_retries}) : {raw}")
+                    logger.error(f"[DEBUG] Exception JSONDecodeError : {e}")
+                    logger.error(f"[DEBUG] Contenu nettoyé tenté : {cleaned}")
+                # Tentative de correction automatique du JSON partiel
+                try:
+                    fixed = cleaned
+                    if logger:
+                        logger.info(f"[DEBUG] Tentative de correction JSON : {fixed}")
+                    # Ajoute une accolade fermante si manquante
+                    if fixed.count('{') > fixed.count('}'):
+                        fixed = fixed + '}'
+                    # Ajoute un crochet fermant si c'est un tableau
+                    if fixed.count('[') > fixed.count(']'):
+                        fixed = fixed + ']'
+                    result = json.loads(fixed)
+                    if logger:
+                        logger.warning("Correction automatique du JSON partiel réussie.")
+                        logger.info(f"[DEBUG] JSON corrigé : {fixed}")
+                    return result
+                except Exception as e2:
+                    if logger:
+                        logger.error(f"[DEBUG] Correction échouée : {e2}")
+                        logger.error(f"[DEBUG] Contenu tenté : {fixed}")
 
         else:
             # ❌ Échec complet
