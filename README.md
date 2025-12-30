@@ -1,29 +1,22 @@
+
 # Agent OCR AI
 
-Agent OCR AI est une solution Python modulaire pour l’automatisation de l’analyse documentaire, combinant OCR (PaddleOCR/EasyOCR), analyse IA (LLM via OpenRouter ou Gemini), orchestration RabbitMQ, et intégration backend (NestJS).
+Agent OCR AI est une solution Python modulaire pour l’automatisation de l’analyse documentaire, combinant OCR (PaddleOCR/EasyOCR), analyse IA (LLM via OpenRouter ou Gemini), et orchestration RabbitMQ.
+
 
 ## Diagramme d’architecture technique
 
 ```
-┌────────────┐      ┌────────────┐      ┌──────────────┐      ┌────────────┐
-│ Utilisateur│─────▶│ Backend    │─────▶│ RabbitMQ     │─────▶│ Agent OCR  │
-│ (API/Front)│      │ (NestJS)   │      │ (ocr_jobs)   │      │ (Python)   │
-└────────────┘      └────────────┘      └──────────────┘      │            │
-                                                             │ OCR Engine  │
-                                                             │ (Paddle/    │
-                                                             │  EasyOCR)   │
-                                                             │ + Analyse   │
-                                                             │   IA (LLM)  │
-                                                             └─────┬───────┘
-                                                                   │
-                                                                   ▼
-                                                          ┌──────────────┐
-                                                          │ Backend      │
-                                                          │ (NestJS)     │
-                                                          │ (Résultat    │
-                                                          │  JSON via    │
-                                                          │  HTTP)       │
-                                                          └──────────────┘
+┌──────────────┐      ┌──────────────┐      ┌──────────────┐
+│ Producteur   │────▶│ RabbitMQ     │────▶│ Agent OCR AI │
+│ (script/API) │     │ (ocr_jobs)   │     │ (Python)     │
+└──────────────┘     └──────────────┘     │              │
+                 │ OCR Engine    │
+                 │ (Paddle/      │
+                 │  EasyOCR)     │
+                 │ + Analyse IA  │
+                 │   (LLM)       │
+                 └───────────────┘
 ```
 
 ## Fonctionnalités principales
@@ -102,6 +95,7 @@ logs/                       # Logs détaillés
 - Logs détaillés dans `logs/`
 - Réponses brutes LLM dans `debug_llm_raw.txt`
 - Si l’analyse IA échoue (ex : erreur "nom"), réduisez la taille du texte envoyé (chunking automatique recommandé)
+
 
 ## FAQ
 
