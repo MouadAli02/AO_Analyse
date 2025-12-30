@@ -89,8 +89,7 @@ USER_TEMPLATE = """
     }},
     "enveloppe_1": {{
       "dossier_administratif": {{
-        "documents_requis": [],
-        "description": null
+        "documents_requis": []
       }},
       "dossier_technique": {{
         "description": "QUALIFICATION - références et capacités générales",
@@ -99,14 +98,12 @@ USER_TEMPLATE = """
     }},
     "enveloppe_2_offre_financiere": {{
       "documents": [],
-      "description": null
-    }},
+      }},
     "enveloppe_3_offre_technique": {{
       "description": "PROPOSITION - méthodologie et équipe projet",
       "requise": null,
       "methodologie": {{
-        "documents_requis": [],
-        "description": null
+        "documents_requis": []
       }},
       "equipe_projet": {{
         "profils_exiges": [
@@ -157,5 +154,6 @@ USER_TEMPLATE = """
       }}
     }},
     "clauses_eliminatoires": []
-  }}
+    }}
+}}
 """

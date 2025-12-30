@@ -12,7 +12,16 @@ from src.infrastructure.logging import setup_logger
 class AOAgent:
     def __init__(self):
         self.logger = setup_logger("AOAgent")
-        self.analysis_engine = AnalysisEngine()
+        # Pour OpenRouter (LLM via OpenRouter)
+        # from src.services.analysis.engine import AnalysisEngine
+        # self.analysis_engine = AnalysisEngine()
+
+        # Pour Gemini (LLM via API Gemini directe)
+        # from src.services.analysis.engine2_1 import GeminiAnalysisEngine
+        # from src.services.analysis.prompts import USER_TEMPLATE
+        # self.analysis_engine = GeminiAnalysisEngine()
+
+        self.analysis_engine = AnalysisEngine()  # <-- Choisir le moteur ici
         self.processed_projects = set()
 
     def run_project(self, project_dir: Path):
@@ -43,7 +52,13 @@ class AOAgent:
         # Analyse IA avec logs détaillés
         try:
             self.logger.info(f"Début de l'analyse IA pour {project_name} (nombre de textes : {len(texts)})")
-            result = self.analysis_engine.analyze(texts, logger=self.logger)
+            # Pour OpenRouter :
+            # result = self.analysis_engine.analyze(texts, logger=self.logger)
+
+            # Pour Gemini :
+            # result = self.analysis_engine.analyze(texts, USER_TEMPLATE, logger=self.logger)
+
+            result = self.analysis_engine.analyze(texts, logger=self.logger)  # <-- Adapter selon le moteur
             self.logger.info(f"Analyse IA terminée pour {project_name}")
         except Exception as e:
             self.logger.error(f" Analyse IA échouée : {e}")

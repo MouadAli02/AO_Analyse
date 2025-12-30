@@ -1,3 +1,6 @@
+easyocr
+# Pour RabbitMQ
+pika
 # --- Core ---
 python-dotenv>=1.0.0
 numpy>=1.24.0

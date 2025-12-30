@@ -3,16 +3,19 @@
 data/*/*
 /logs
 .env
-__pycache__/
+*__pycache__/
 # Ignore cache and temporary files
-/.ocr_cache
+.ocr_cache
 # Python caches
 **/__pycache__/
 *.py[cod]
 *.pyo
 *.pyd
-
+*.pyc
+ocr/__pycache__/*
+analysis/__pycache__/*
+services/__pycache__/*
 # Ignore system files
 .DS_Store
 .venv/
-debug_llm_raw.txt
+*debug_llm_raw.txt

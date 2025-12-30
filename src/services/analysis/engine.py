@@ -10,6 +10,7 @@ class AnalysisEngine:
         self.client, self.model = create_client()
         self.max_retries = max_retries
 
+
     def analyze(self, texts: list[str], logger=None) -> dict:
         combined = "\n".join(texts)
 
@@ -20,15 +21,17 @@ class AnalysisEngine:
             try:
                 if logger:
                     logger.info(f"[DEBUG] Appel LLM (tentative {attempt}) avec prompt SYSTEM et USER.")
+                # Utilise json.dumps pour échapper correctement le texte dans le prompt
+                prompt = USER_TEMPLATE.format(
+                    text_content=json.dumps(combined)[1:-1]
+                )
                 response = self.client.chat.completions.create(
                     model=self.model,
                     messages=[
                         {"role": "system", "content": SYSTEM_PROMPT},
                         {
                             "role": "user",
-                            "content": USER_TEMPLATE.format(
-                                text_content=combined
-                            ),
+                            "content": prompt,
                         },
                     ],
                     temperature=0,

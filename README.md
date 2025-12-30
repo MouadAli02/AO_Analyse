@@ -1,63 +1,109 @@
+## Analyse IA : Gemini
+
+Vous pouvez utiliser l'analyse IA via l'API Gemini directement (Google AI) avec la classe `GeminiAnalysisEngine` :
+- La clé API Gemini doit être renseignée dans `.env` sous `GEMINI_API_KEY`.
+- Le moteur charge automatiquement la clé depuis l'environnement.
+- Exemple d'utilisation :
+```python
+from src.services.analysis.engine2_1 import GeminiAnalysisEngine
+engine = GeminiAnalysisEngine()
+result = engine.analyze([texte_ocr], user_prompt)
+```
+```
+Le prompt doit être adapté au format Gemini (voir USER_TEMPLATE).
+
+## FAQ
+
+**Q : Comment utiliser Gemini directement ?**
+A : Utilisez `GeminiAnalysisEngine` et renseignez la clé dans `.env`.
 # Agent OCR AI
 
-Agent OCR AI is a modular Python project designed for automated document analysis and OCR (Optical Character Recognition) workflows. It features a CLI interface, robust logging, and a flexible architecture for integrating various OCR and analysis engines.
+Agent OCR AI est un projet Python modulaire pour l’automatisation de l’analyse documentaire et l’OCR (Reconnaissance Optique de Caractères). Il intègre une interface CLI, un consumer RabbitMQ, une architecture flexible (PaddleOCR/EasyOCR), et l’analyse IA via LLM.
 
-## Features
-- **Automated OCR processing** for multi-page PDFs with cache
-- **Document analysis** and extraction using LLMs (OpenRouter)
-- **Configurable via settings and .env** (model, API key, paths)
-- **Modular architecture** for easy extension and maintenance
-- **Detailed logging and error handling** (debug, raw LLM output)
-- **Robust JSON post-processing** (auto-fix for partial/malformed JSON)
+## Fonctionnalités principales
+- **Traitement OCR automatisé** (PDF multi-pages, cache, choix du moteur)
+- **Analyse documentaire IA** (extraction structurée via LLM)
+- **Intégration RabbitMQ** (gestion asynchrone des jobs OCR)
+- **Architecture modulaire** (ajout facile de moteurs OCR/IA)
+- **Logs détaillés et gestion d’erreurs**
+- **Post-traitement JSON robuste** (auto-fix JSON partiel)
 
-## Project Structure
+## Structure du projet
 ```
-raw_llm_output.json         # Output from LLM analysis
-requirements.txt            # Python dependencies
-src/                        # Main source code
-  cli/                      # Command-line interface
-  config/                   # Configuration and settings
-  domain/                   # Core domain models and enums
-  infrastructure/           # Filesystem, logging, and external clients
-  orchestrator/             # Agent and workflow orchestration
-  services/                 # Document, OCR, and analysis services
-    analysis/               # Analysis engine and prompts
-    ocr/                    # OCR engine and worker
+requirements.txt            # Dépendances Python
+src/
+  cli/                      # Interface en ligne de commande
+  config/                   # Paramètres et configuration
+  domain/                   # Modèles et énumérations
+  infrastructure/           # Fichiers, logs, clients externes
+  orchestrator/             # Orchestration des agents
+  services/
+    analysis/               # Moteur d’analyse IA et prompts
+    ocr/                    # Moteurs OCR (PaddleOCR, EasyOCR) et worker
+data/
+  input/                    # Documents à traiter
+  output/                   # Résultats JSON
+  ocr/                      # Résultats OCR (TXT)
+  archive/                  # Archives
+.ocr_cache/                 # Cache OCR (pour accélérer les traitements)
+logs/                       # Logs détaillés
 ```
 
-
-## Getting Started & Recommendations
-
-### Prerequisites
+## Prérequis
 - Python 3.8+
-- Install dependencies:
-  ```bash
-  pip install -r requirements.txt
-  ```
+- RabbitMQ (pour la file ocr_jobs)
+- Installer les dépendances :
+```bash
+pip install -r requirements.txt
+```
 
-### Model Choice
-- For best results, use a reliable LLM for JSON (e.g. `openai/gpt-3.5-turbo`).
-- Free models (e.g. `nvidia/nemotron-3-nano-30b-a3b:free`) may return incomplete or malformed JSON.
+## Choix du moteur OCR
+Deux moteurs sont disponibles :
+- **PaddleOCR** (par défaut, précis, supporte le français)
+- **EasyOCR** (plus rapide, multi-langues)
 
-### Usage
-Run the main CLI in watch mode (processes documents every 30 seconds):
+Pour utiliser EasyOCR dans le workflow, modifiez l’appel à `ocr_worker` dans `src/services/ocr/worker.py` :
+```python
+from src.services.ocr.engine2_0 import EasyOCREngine
+engine = EasyOCREngine()
+# ...
+```
+Ou utilisez le paramètre `engine_type` si vous avez ajouté le switch dynamique.
+
+## Lancer le consumer RabbitMQ
+Depuis la racine du projet :
+```bash
+python src/services/ocr/consumer.py
+```
+Le consumer écoute la file ocr_jobs, traite chaque job (OCR + analyse IA), et envoie le résultat JSON au backend via HTTP.
+
+## Lancer le mode CLI (surveillance de dossiers)
 ```bash
 python -m src.cli.main --mode watch --interval 30
 ```
 
-### Debugging LLM Output
-- All raw LLM responses are saved in `debug_llm_raw.txt` for troubleshooting.
-- If analysis fails, check this file and logs for the exact model output.
+## Gestion du cache OCR
+Les résultats OCR sont stockés dans `.ocr_cache/`. Pour forcer un nouveau traitement, supprimez ce dossier :
+```powershell
+Remove-Item -Recurse -Force .ocr_cache
+```
 
-### Configuration
-Edit settings in `src/config/settings.py` to adjust paths, intervals, and other parameters.
+## Configuration
+Modifiez `src/config/settings.py` et `.env` pour les chemins, l’API key, le modèle LLM, etc.
+
+## Débogage et logs
+- Les réponses brutes du LLM sont dans `debug_llm_raw.txt`.
+- Les logs détaillés sont dans `logs/`.
+- Si l’analyse échoue, vérifiez le prompt, la taille du texte, et le modèle utilisé.
+
+## Conseils
+- Pour les gros documents, le texte est découpé en blocs pour éviter de dépasser la limite du LLM.
+- Si vous obtenez une erreur sur "nom" ou un JSON tronqué, réduisez la taille du texte envoyé ou découpez-le.
+
+## Contribution
+Pull requests bienvenues. Pour toute évolution majeure, ouvrez une issue pour discussion.
 
 
-## Data Folders
-- `data/input/` — Place input documents here (per project)
-- `data/output/` — Processed output files (JSON)
-- `data/ocr/` — OCR results (TXT per PDF)
-- `data/archive/` — Archived documents
 
 ## OCR Cache
 OCR results are cached in the `.ocr_cache/` folder. To force a new OCR extraction, delete this folder:
@@ -82,6 +128,3 @@ Logs are stored in the `logs/` directory and include debug, errors, and LLM raw 
 
 ## Contributing
 Pull requests are welcome. For major changes, please open an issue first to discuss what you would like to change.
-
-## License
-[MIT](LICENSE)
