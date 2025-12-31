@@ -28,7 +28,7 @@ class EasyOCREngine:
         full_text = []
 
         self.logger.info(f"Début EasyOCR sur {len(pages)} pages pour {pdf_path}")
-
+        nb_pages_traitees = 0
         for i, page in enumerate(pages, start=1):
             try:
                 img = np.array(page)
@@ -49,9 +49,11 @@ class EasyOCREngine:
 
                 page_text = "\n".join(page_text_parts)
                 full_text.append(page_text)
+                nb_pages_traitees += 1
                 self.logger.info(f"Fin EasyOCR page {i}/{len(pages)} — texte {len(page_text)} chars")
             except Exception as e:
                 self.logger.error(f"Erreur EasyOCR page {i}: {e}")
+        self.logger.info(f"Nombre total de pages traitées par EasyOCR pour {pdf_path} : {nb_pages_traitees}")
 
         return "\n\n".join(full_text)
 

@@ -14,7 +14,7 @@ class OCREngine:
         full_text = ""
 
         logger.info(f"Début OCR sur {len(pages)} pages pour le fichier : {pdf_path}")
-
+        nb_pages_traitees = 0
         for i, page in enumerate(pages, start=1):
             logger.info(f"OCR page {i}/{len(pages)}...")
             img = np.array(page)
@@ -27,6 +27,7 @@ class OCREngine:
                     for txt, score in zip(rec["rec_texts"], rec["rec_scores"]):
                         if score > 0.6:
                             page_text += txt + "\n"
+                nb_pages_traitees += 1
                 logger.info(f"Fin OCR page {i}/{len(pages)}. Longueur texte : {len(page_text)}")
             except Exception as e:
                 logger.error(f"Erreur OCR page {i}: {e}")
@@ -34,5 +35,6 @@ class OCREngine:
 
             full_text += f"\n--- PAGE {i} ---\n{page_text}"
 
+        logger.info(f"Nombre total de pages traitées par OCR pour {pdf_path} : {nb_pages_traitees}")
         logger.info("OCR terminé pour toutes les pages.")
         return full_text
