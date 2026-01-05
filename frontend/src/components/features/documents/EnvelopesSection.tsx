@@ -1,4 +1,4 @@
-import { useState, useRef } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { 
   ChevronDown, 
   ChevronRight, 
@@ -24,9 +24,11 @@ import {
 } from 'lucide-react';
 import JSZip from 'jszip';
 import { saveAs } from 'file-saver';
+import { api } from '../../../api/client';
 
 interface EnvelopesSectionProps {
   data: any;
+  aoId?: string;  // ID de l'appel d'offres pour les API
   onDataUpdate?: (newData: any) => void;
 }
 
@@ -52,7 +54,7 @@ interface DocumentRequisItem {
   type?: string;
 }
 
-export function EnvelopesSection({ data, onDataUpdate }: EnvelopesSectionProps) {
+export function EnvelopesSection({ data, aoId, onDataUpdate }: EnvelopesSectionProps) {
   const [expandedEnvelopes, setExpandedEnvelopes] = useState<Record<string, boolean>>({
     env1: true,
     env1_admin: true,
@@ -69,6 +71,7 @@ export function EnvelopesSection({ data, onDataUpdate }: EnvelopesSectionProps) 
   const [activeUploadDoc, setActiveUploadDoc] = useState<string | null>(null);
   const [dragOver, setDragOver] = useState<string | null>(null);
   const [isExporting, setIsExporting] = useState<string | null>(null);
+  const [isUploading, setIsUploading] = useState<string | null>(null);
   
   // États pour l'édition et l'ajout de documents
   const [editingDoc, setEditingDoc] = useState<{ envelopeId: string; index: number } | null>(null);
@@ -78,6 +81,50 @@ export function EnvelopesSection({ data, onDataUpdate }: EnvelopesSectionProps) 
   
   // État local pour les données modifiées
   const [localData, setLocalData] = useState<any>(data);
+
+  // Charger les fichiers uploadés depuis le backend
+  useEffect(() => {
+    if (aoId) {
+      loadUploadedFiles();
+    }
+  }, [aoId]);
+
+  const loadUploadedFiles = async () => {
+    if (!aoId) return;
+    
+    try {
+      const { data: result, error } = await api.documents.getUploadedFiles(aoId);
+      if (error) {
+        console.error('Erreur chargement fichiers:', error);
+        return;
+      }
+      
+      if (result?.files) {
+        // Organiser les fichiers par document
+        const newDocuments: Record<string, DocumentState> = {};
+        
+        for (const file of result.files) {
+          const key = `${file.sectionId}_${file.documentIndex || 0}`;
+          if (!newDocuments[key]) {
+            newDocuments[key] = { checked: false, files: [] };
+          }
+          newDocuments[key].files.push({
+            id: file.id,
+            name: file.name,
+            size: file.size,
+            type: file.type,
+            url: file.url,
+            uploadedAt: new Date(file.uploadedAt)
+          });
+          newDocuments[key].checked = true;
+        }
+        
+        setDocuments(prev => ({ ...prev, ...newDocuments }));
+      }
+    } catch (err) {
+      console.error('Erreur chargement fichiers:', err);
+    }
+  };
 
   // Sync localData when data prop changes
   if (data !== localData && !editingDoc && !addingToSection) {
@@ -141,7 +188,7 @@ export function EnvelopesSection({ data, onDataUpdate }: EnvelopesSectionProps) 
   };
 
   // Ajouter un nouveau document
-  const handleAddDocument = (sectionId: string) => {
+  const handleAddDocument = async (sectionId: string) => {
     if (!addForm.nom.trim()) return;
     
     const currentDocs = getDocumentsFromSection(sectionId);
@@ -149,8 +196,25 @@ export function EnvelopesSection({ data, onDataUpdate }: EnvelopesSectionProps) 
       nom: addForm.nom.trim(),
       description: addForm.description?.trim() || undefined,
       obligatoire: addForm.obligatoire ?? true,
-      observations: addForm.observations?.trim() || undefined,
     };
+    
+    // Sauvegarder dans le backend si aoId est disponible
+    if (aoId) {
+      const { data, error } = await api.documents.addDocumentRequis(
+        aoId,
+        sectionId,
+        {
+          document: newDoc.nom,
+          exigence: newDoc.description,
+          eliminatoire: newDoc.obligatoire ?? true
+        }
+      );
+      
+      if (error) {
+        alert(`Erreur lors de l'ajout: ${error.message}`);
+        return;
+      }
+    }
     
     updateDocumentsInSection(sectionId, [...currentDocs, newDoc]);
     setAddForm({ nom: '', obligatoire: true });
@@ -165,29 +229,53 @@ export function EnvelopesSection({ data, onDataUpdate }: EnvelopesSectionProps) 
     if (typeof doc === 'string') {
       setEditForm({ nom: doc, obligatoire: true });
     } else {
+      // Support des deux formats : ancien (description/obligatoire) et nouveau (exigence/eliminatoire)
+      const docName = (doc as any).document || (doc as any).nom || '';
+      const docExigence = (doc as any).exigence || (doc as any).description || '';
+      const docEliminatoire = (doc as any).eliminatoire ?? (doc as any).obligatoire ?? true;
+      
       setEditForm({
-        nom: doc.nom || '',
-        description: doc.description || '',
-        obligatoire: doc.obligatoire ?? true,
-        observations: doc.observations || '',
+        nom: docName,
+        description: docExigence,
+        obligatoire: docEliminatoire,
       });
     }
     setEditingDoc({ envelopeId: sectionId, index });
   };
 
   // Sauvegarder les modifications d'un document
-  const handleSaveEdit = () => {
+  const handleSaveEdit = async () => {
     if (!editingDoc || !editForm.nom.trim()) return;
     
     const currentDocs = getDocumentsFromSection(editingDoc.envelopeId);
     const updatedDocs = [...currentDocs];
     
-    updatedDocs[editingDoc.index] = {
+    const updatedDoc = {
       nom: editForm.nom.trim(),
       description: editForm.description?.trim() || undefined,
       obligatoire: editForm.obligatoire ?? true,
-      observations: editForm.observations?.trim() || undefined,
     };
+    
+    updatedDocs[editingDoc.index] = updatedDoc;
+    
+    // Sauvegarder dans le backend si aoId est disponible
+    if (aoId) {
+      const { data, error } = await api.documents.updateDocumentRequis(
+        aoId,
+        editingDoc.envelopeId,
+        editingDoc.index,
+        {
+          document: updatedDoc.nom,
+          exigence: updatedDoc.description,
+          eliminatoire: updatedDoc.obligatoire ?? true
+        }
+      );
+      
+      if (error) {
+        alert(`Erreur lors de la modification: ${error.message}`);
+        return;
+      }
+    }
     
     updateDocumentsInSection(editingDoc.envelopeId, updatedDocs);
     setEditingDoc(null);
@@ -195,8 +283,18 @@ export function EnvelopesSection({ data, onDataUpdate }: EnvelopesSectionProps) 
   };
 
   // Supprimer un document
-  const handleDeleteDocument = (sectionId: string, index: number) => {
+  const handleDeleteDocument = async (sectionId: string, index: number) => {
     if (!confirm('Êtes-vous sûr de vouloir supprimer ce document requis ?')) return;
+    
+    // Supprimer dans le backend si aoId est disponible
+    if (aoId) {
+      const { error } = await api.documents.deleteDocumentRequis(aoId, sectionId, index);
+      
+      if (error) {
+        alert(`Erreur lors de la suppression: ${error.message}`);
+        return;
+      }
+    }
     
     const currentDocs = getDocumentsFromSection(sectionId);
     const updatedDocs = currentDocs.filter((_, i) => i !== index);
@@ -227,23 +325,85 @@ export function EnvelopesSection({ data, onDataUpdate }: EnvelopesSectionProps) 
     fileInputRef.current?.click();
   };
 
-  const processFiles = (files: FileList, docKey: string) => {
-    const newFiles: DocumentFile[] = Array.from(files).map(file => ({
-      id: Math.random().toString(36).substr(2, 9),
-      name: file.name,
-      size: file.size,
-      type: file.type,
-      url: URL.createObjectURL(file),
-      uploadedAt: new Date()
-    }));
+  // Extraire enveloppe et section depuis docKey (format: sectionId_docIndex)
+  const parseDocKey = (docKey: string) => {
+    const parts = docKey.split('_');
+    const docIndex = parseInt(parts.pop() || '0', 10);
+    const sectionId = parts.join('_');
+    
+    // Déterminer l'enveloppe
+    let enveloppe = 'env1';
+    if (sectionId.startsWith('env2')) enveloppe = 'env2';
+    else if (sectionId.startsWith('env3')) enveloppe = 'env3';
+    
+    return { enveloppe, sectionId, docIndex };
+  };
 
-    setDocuments(prev => ({
-      ...prev,
-      [docKey]: {
-        checked: true,
-        files: [...(prev[docKey]?.files || []), ...newFiles]
+  const processFiles = async (files: FileList, docKey: string) => {
+    // Mode avec backend (si aoId présent)
+    if (aoId) {
+      const { enveloppe, sectionId, docIndex } = parseDocKey(docKey);
+      setIsUploading(docKey);
+      
+      for (const file of Array.from(files)) {
+        try {
+          const { data: result, error } = await api.documents.uploadFile(
+            aoId,
+            file,
+            enveloppe,
+            sectionId,
+            docIndex
+          );
+          
+          if (error) {
+            console.error('Erreur upload:', error);
+            alert(`Erreur: ${error.message}`);
+            continue;
+          }
+          
+          if (result) {
+            const newFile: DocumentFile = {
+              id: result.id,
+              name: result.name,
+              size: result.size,
+              type: result.type,
+              url: result.url,
+              uploadedAt: new Date(result.uploadedAt)
+            };
+            
+            setDocuments(prev => ({
+              ...prev,
+              [docKey]: {
+                checked: true,
+                files: [...(prev[docKey]?.files || []), newFile]
+              }
+            }));
+          }
+        } catch (err) {
+          console.error('Erreur upload:', err);
+        }
       }
-    }));
+      
+      setIsUploading(null);
+    } else {
+      // Mode local (sans backend)
+      const newFiles: DocumentFile[] = Array.from(files).map(file => ({
+        id: Math.random().toString(36).substr(2, 9),
+        name: file.name,
+        size: file.size,
+        type: file.type,
+        url: URL.createObjectURL(file),
+        uploadedAt: new Date()
+      }));
+
+      setDocuments(prev => ({
+        ...prev,
+        [docKey]: {
+          checked: true,
+          files: [...(prev[docKey]?.files || []), ...newFiles]
+        }
+      }));
+    }
   };
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -272,7 +432,24 @@ export function EnvelopesSection({ data, onDataUpdate }: EnvelopesSectionProps) 
     setDragOver(null);
   };
 
-  const handleRemoveFile = (docKey: string, fileId: string) => {
+  const handleRemoveFile = async (docKey: string, fileId: string) => {
+    // Supprimer du backend si aoId présent
+    if (aoId) {
+      const { sectionId, docIndex } = parseDocKey(docKey);
+      try {
+        const { error } = await api.documents.deleteFile(aoId, fileId, sectionId, docIndex);
+        if (error) {
+          console.error('Erreur suppression:', error);
+          alert(`Erreur: ${error.message}`);
+          return;
+        }
+      } catch (err) {
+        console.error('Erreur suppression:', err);
+        return;
+      }
+    }
+    
+    // Supprimer de l'état local
     setDocuments(prev => ({
       ...prev,
       [docKey]: {
@@ -389,23 +566,13 @@ export function EnvelopesSection({ data, onDataUpdate }: EnvelopesSectionProps) 
               />
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">Description</label>
-              <input
-                type="text"
+              <label className="block text-sm font-medium text-gray-700 mb-1">Exigence</label>
+              <textarea
                 value={editForm.description || ''}
                 onChange={(e) => setEditForm({ ...editForm, description: e.target.value })}
                 className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
-                placeholder="Description optionnelle"
-              />
-            </div>
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">Observations</label>
-              <input
-                type="text"
-                value={editForm.observations || ''}
-                onChange={(e) => setEditForm({ ...editForm, observations: e.target.value })}
-                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
-                placeholder="Observations optionnelles"
+                placeholder="Exigence optionnelle"
+                rows={2}
               />
             </div>
             <div className="flex items-center gap-2">
@@ -675,23 +842,13 @@ export function EnvelopesSection({ data, onDataUpdate }: EnvelopesSectionProps) 
                       />
                     </div>
                     <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-1">Description</label>
-                      <input
-                        type="text"
+                      <label className="block text-sm font-medium text-gray-700 mb-1">Exigence</label>
+                      <textarea
                         value={addForm.description || ''}
                         onChange={(e) => setAddForm({ ...addForm, description: e.target.value })}
                         className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-green-500"
-                        placeholder="Description optionnelle"
-                      />
-                    </div>
-                    <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-1">Observations</label>
-                      <input
-                        type="text"
-                        value={addForm.observations || ''}
-                        onChange={(e) => setAddForm({ ...addForm, observations: e.target.value })}
-                        className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-green-500"
-                        placeholder="Observations optionnelles"
+                        placeholder="Exigence optionnelle"
+                        rows={2}
                       />
                     </div>
                     <div className="flex items-center gap-2">
@@ -1199,7 +1356,18 @@ export function EnvelopesSection({ data, onDataUpdate }: EnvelopesSectionProps) 
       {renderEnvelope3Section()}
 
       {/* File Preview Modal */}
-      {previewFile && (
+      {previewFile && (() => {
+        // Construire l'URL de preview (ajouter ?preview=true pour affichage inline)
+        const getPreviewDisplayUrl = () => {
+          if (aoId && previewFile.id) {
+            return api.documents.getPreviewUrl(aoId, previewFile.id);
+          }
+          // Pour les fichiers locaux (blob URL), utiliser directement l'URL
+          return previewFile.url;
+        };
+        const previewDisplayUrl = getPreviewDisplayUrl();
+        
+        return (
         <div className="fixed inset-0 bg-black/70 flex items-center justify-center z-50 p-4 animate-fadeIn">
           <div className="bg-white rounded-xl max-w-4xl w-full max-h-[90vh] overflow-hidden shadow-2xl">
             <div className="flex items-center justify-between px-5 py-4 border-b border-gray-200 bg-gray-50">
@@ -1230,13 +1398,13 @@ export function EnvelopesSection({ data, onDataUpdate }: EnvelopesSectionProps) 
             <div className="p-4 bg-gray-100 overflow-auto max-h-[70vh]">
               {previewFile.type.includes('image') ? (
                 <img
-                  src={previewFile.url}
+                  src={previewDisplayUrl}
                   alt={previewFile.name}
                   className="max-w-full h-auto mx-auto rounded-lg shadow-lg"
                 />
               ) : previewFile.type.includes('pdf') ? (
                 <iframe
-                  src={previewFile.url}
+                  src={previewDisplayUrl}
                   className="w-full h-[60vh] rounded-lg bg-white"
                   title={previewFile.name}
                 />
@@ -1257,7 +1425,8 @@ export function EnvelopesSection({ data, onDataUpdate }: EnvelopesSectionProps) 
             </div>
           </div>
         </div>
-      )}
+        );
+      })()}
     </div>
   );
 }

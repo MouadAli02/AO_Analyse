@@ -163,6 +163,9 @@ app.include_router(ao.router, prefix=settings.api_v1_prefix)
 app.include_router(health.router)
 # API Frontend compatible (prefix /api)
 app.include_router(appels_offres.router, prefix="/api")
+# API Documents pour gestion des enveloppes
+from app.api.v1 import documents
+app.include_router(documents.router, prefix="/api")
 
 
 # Health endpoint pour le frontend sous /api/health

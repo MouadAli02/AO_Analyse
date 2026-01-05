@@ -162,7 +162,110 @@ export const api = {
 
   // Documents
   documents: {
-    // Met à jour les documents d'une enveloppe
+    // Upload un fichier pour un document requis
+    async uploadFile(
+      appelOffreId: string,
+      file: File,
+      enveloppe: string,
+      sectionId: string,
+      documentIndex: number
+    ): Promise<ApiResponse<any>> {
+      const formData = new FormData();
+      formData.append('file', file);
+      formData.append('enveloppe', enveloppe);
+      formData.append('section_id', sectionId);
+      formData.append('document_index', documentIndex.toString());
+
+      try {
+        const response = await fetch(`${API_BASE_URL}/documents/${appelOffreId}/upload`, {
+          method: 'POST',
+          body: formData,
+          // Note: Ne pas définir Content-Type, le navigateur le fait automatiquement pour FormData
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+          return {
+            data: null,
+            error: data.error || { code: 'UPLOAD_ERROR', message: 'Erreur upload' }
+          };
+        }
+
+        return data;
+      } catch (error) {
+        console.error('Upload failed:', error);
+        return {
+          data: null,
+          error: { code: 'NETWORK_ERROR', message: 'Erreur de connexion' }
+        };
+      }
+    },
+
+    // Récupère l'URL d'un fichier (téléchargement)
+    getFileUrl(appelOffreId: string, fileId: string): string {
+      return `${API_BASE_URL}/documents/${appelOffreId}/file/${fileId}`;
+    },
+
+    // Récupère l'URL de prévisualisation d'un fichier
+    getPreviewUrl(appelOffreId: string, fileId: string): string {
+      return `${API_BASE_URL}/documents/${appelOffreId}/file/${fileId}?preview=true`;
+    },
+
+    // Supprime un fichier uploadé
+    async deleteFile(
+      appelOffreId: string,
+      fileId: string,
+      sectionId: string,
+      documentIndex: number
+    ): Promise<ApiResponse<any>> {
+      return apiRequest(`/documents/${appelOffreId}/file/${fileId}?section_id=${sectionId}&document_index=${documentIndex}`, {
+        method: 'DELETE',
+      });
+    },
+
+    // Récupère tous les fichiers uploadés pour un AO
+    async getUploadedFiles(appelOffreId: string): Promise<ApiResponse<any>> {
+      return apiRequest(`/documents/${appelOffreId}/uploaded`);
+    },
+
+    // Ajoute un document requis à une section
+    async addDocumentRequis(
+      appelOffreId: string,
+      sectionId: string,
+      document: { document: string; exigence?: string; eliminatoire?: boolean; reference?: string }
+    ): Promise<ApiResponse<any>> {
+      return apiRequest(`/documents/${appelOffreId}/enveloppe/${sectionId}`, {
+        method: 'POST',
+        body: JSON.stringify(document),
+      });
+    },
+
+    // Met à jour un document requis
+    async updateDocumentRequis(
+      appelOffreId: string,
+      sectionId: string,
+      index: number,
+      document: { document: string; exigence?: string; eliminatoire?: boolean; reference?: string }
+    ): Promise<ApiResponse<any>> {
+      return apiRequest(`/documents/${appelOffreId}/enveloppe/${sectionId}/${index}`, {
+        method: 'PUT',
+        body: JSON.stringify(document),
+      });
+    },
+
+    // Supprime un document requis
+    async deleteDocumentRequis(
+      appelOffreId: string,
+      sectionId: string,
+      index: number
+    ): Promise<ApiResponse<any>> {
+      return apiRequest(`/documents/${appelOffreId}/enveloppe/${sectionId}/${index}`, {
+        method: 'DELETE',
+      });
+    },
+
+    // Met à jour les documents d'une enveloppe (legacy)
     async updateEnveloppe(appelOffreId: string, enveloppeIndex: number, documents: any[]): Promise<ApiResponse<AppelOffre>> {
       return apiRequest(`/documents/${appelOffreId}/enveloppe`, {
         method: 'PUT',
@@ -170,7 +273,7 @@ export const api = {
       });
     },
 
-    // Ajoute un document à une enveloppe
+    // Ajoute un document à une enveloppe (legacy)
     async addDocument(appelOffreId: string, enveloppeIndex: number, document: any): Promise<ApiResponse<AppelOffre>> {
       return apiRequest(`/documents/${appelOffreId}/enveloppe/${enveloppeIndex}`, {
         method: 'POST',
@@ -178,7 +281,7 @@ export const api = {
       });
     },
 
-    // Supprime un document
+    // Supprime un document (legacy)
     async deleteDocument(appelOffreId: string, enveloppeIndex: number, documentId: string): Promise<ApiResponse<AppelOffre>> {
       return apiRequest(`/documents/${appelOffreId}/enveloppe/${enveloppeIndex}/${documentId}`, {
         method: 'DELETE',

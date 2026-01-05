@@ -131,7 +131,7 @@ export function TenderDetailView() {
   const renderActiveSection = () => {
     switch (activeTab) {
       case 'envelopes':
-        return <EnvelopesSection data={tenderData} onDataUpdate={handleDataUpdate} />;
+        return <EnvelopesSection data={tenderData} aoId={ao?.id} onDataUpdate={handleDataUpdate} />;
       case 'team':
         return <TeamSection data={tenderData} />;
       case 'financial':
@@ -143,7 +143,7 @@ export function TenderDetailView() {
       case 'contact':
         return <ContactSection data={tenderData} />;
       default:
-        return <EnvelopesSection data={tenderData} onDataUpdate={handleDataUpdate} />;
+        return <EnvelopesSection data={tenderData} aoId={ao?.id} onDataUpdate={handleDataUpdate} />;
     }
   };
 
