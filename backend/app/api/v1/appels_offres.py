@@ -1,0 +1,523 @@
+"""Endpoints API compatibles avec le frontend pour les Appels d'Offres."""
+import logging
+from typing import List, Optional, Any
+from datetime import datetime
+from fastapi import APIRouter, Depends, HTTPException, UploadFile, File, status, Query
+from sqlalchemy.ext.asyncio import AsyncSession
+from sqlalchemy import select, delete
+from pydantic import BaseModel, Field
+from enum import Enum
+
+from app.database import get_db
+from app.models import AppelOffre
+from app.services.ao_service import AOService
+from app.services.upload_service import UploadService
+from app.config import settings
+
+logger = logging.getLogger(__name__)
+
+router = APIRouter(prefix="/appels-offres", tags=["Appels d'Offres Frontend"])
+
+
+# === Schémas pour le frontend ===
+
+class FrontendStatus(str, Enum):
+    """Statuts utilisés par le frontend."""
+    BROUILLON = "brouillon"
+    EN_PREPARATION = "en_preparation"
+    SOUMIS = "soumis"
+    EN_EVALUATION = "en_evaluation"
+    GAGNE = "gagne"
+    PERDU = "perdu"
+    ABANDONNE = "abandonne"
+
+
+class AppelOffreFrontend(BaseModel):
+    """Schéma compatible avec le frontend."""
+    id: str
+    title: str = ""
+    client: Optional[str] = None
+    numero_ao: Optional[str] = None  # snake_case pour compatibilité
+    numeroAo: Optional[str] = None  # camelCase alias
+    dateLimiteDepot: Optional[str] = None
+    date_limite_depot: Optional[str] = None  # alias
+    budget: Optional[str] = None
+    status: str = "brouillon"
+    jsonData: Optional[Any] = None
+    json_data: Optional[Any] = None  # alias
+    notes: str = ""
+    createdAt: str
+    created_at: Optional[str] = None  # alias
+    updatedAt: str
+    updated_at: Optional[str] = None  # alias
+
+    model_config = {"from_attributes": True}
+
+
+class AppelOffreCreateFrontend(BaseModel):
+    """Schéma de création depuis le frontend."""
+    title: Optional[str] = None
+    client: Optional[str] = None
+    numero_ao: Optional[str] = None
+    date_limite_depot: Optional[str] = None
+    budget: Optional[str] = None
+    status: Optional[str] = "brouillon"
+    json_data: Optional[Any] = None
+    jsonData: Optional[Any] = None
+    notes: Optional[str] = ""
+
+
+class AppelOffreUpdateFrontend(BaseModel):
+    """Schéma de mise à jour depuis le frontend."""
+    title: Optional[str] = None
+    client: Optional[str] = None
+    numero_ao: Optional[str] = None
+    date_limite_depot: Optional[str] = None
+    budget: Optional[str] = None
+    status: Optional[str] = None
+    json_data: Optional[Any] = None
+    jsonData: Optional[Any] = None
+    notes: Optional[str] = None
+
+
+class StatusUpdate(BaseModel):
+    """Schéma pour mise à jour du statut."""
+    status: str
+
+
+class ApiResponse(BaseModel):
+    """Réponse API standardisée."""
+    data: Optional[Any] = None
+    error: Optional[dict] = None
+
+
+# === Helpers ===
+
+def map_status_backend_to_frontend(backend_status: str) -> str:
+    """Mappe les statuts backend vers frontend."""
+    mapping = {
+        "uploaded": "brouillon",
+        "processing": "en_preparation",
+        "completed": "gagne",
+        "failed": "perdu",
+        "timeout": "abandonne",
+    }
+    return mapping.get(backend_status, backend_status)
+
+
+def map_status_frontend_to_backend(frontend_status: str) -> str:
+    """Mappe les statuts frontend vers backend."""
+    mapping = {
+        "brouillon": "uploaded",
+        "en_preparation": "processing",
+        "soumis": "processing",
+        "en_evaluation": "processing",
+        "gagne": "completed",
+        "perdu": "failed",
+        "abandonne": "timeout",
+    }
+    return mapping.get(frontend_status, frontend_status)
+
+
+def ao_to_frontend(ao: AppelOffre) -> dict:
+    """Convertit un AppelOffre en format frontend."""
+    # Extraire les données du JSON si disponible
+    json_data = None
+    title = ""
+    client = None
+    date_limite = None
+    budget = None
+    
+    if hasattr(ao, 'extraction') and ao.extraction and ao.extraction.raw_json:
+        json_data = ao.extraction.raw_json
+        info = json_data.get('informations_generales', {}) if json_data else {}
+        title = info.get('objet', '') or f"AO-{ao.id[:8]}"
+        client = info.get('client')
+        date_limite = info.get('date_limite_depot')
+        budget_info = info.get('budget_estimatif', {})
+        budget = budget_info.get('acquisition') if isinstance(budget_info, dict) else None
+    
+    if hasattr(ao, 'donnees_metier') and ao.donnees_metier:
+        dm = ao.donnees_metier
+        if hasattr(dm, 'json_data') and dm.json_data:
+            json_data = dm.json_data
+            info = json_data.get('informations_generales', {}) if json_data else {}
+            title = title or info.get('objet', '') or f"AO-{ao.id[:8]}"
+            client = client or info.get('client')
+            date_limite = date_limite or info.get('date_limite_depot')
+    
+    # Fallback pour le titre
+    if not title:
+        title = ao.ao_number or f"AO-{ao.id[:8]}"
+    
+    created_at = ao.created_at.isoformat() if ao.created_at else datetime.utcnow().isoformat()
+    updated_at = ao.updated_at.isoformat() if ao.updated_at else created_at
+    
+    return {
+        "id": ao.id,
+        "title": title,
+        "client": client,
+        "numero_ao": ao.ao_number,
+        "numeroAo": ao.ao_number,
+        "dateLimiteDepot": date_limite,
+        "date_limite_depot": date_limite,
+        "budget": budget,
+        "status": map_status_backend_to_frontend(ao.status),
+        "jsonData": json_data,
+        "json_data": json_data,
+        "notes": ao.error_message or "",
+        "createdAt": created_at,
+        "created_at": created_at,
+        "updatedAt": updated_at,
+        "updated_at": updated_at,
+    }
+
+
+# === Endpoints ===
+
+@router.get("", response_model=ApiResponse)
+async def list_appels_offres(
+    status: Optional[str] = Query(None, description="Filtrer par statut"),
+    db: AsyncSession = Depends(get_db)
+):
+    """Liste tous les appels d'offres au format frontend."""
+    try:
+        # Construire la requête
+        from sqlalchemy.orm import selectinload
+        stmt = select(AppelOffre).options(
+            selectinload(AppelOffre.extraction),
+            selectinload(AppelOffre.donnees_metier)
+        ).order_by(AppelOffre.created_at.desc())
+        
+        if status:
+            backend_status = map_status_frontend_to_backend(status)
+            stmt = stmt.where(AppelOffre.status == backend_status)
+        
+        result = await db.execute(stmt)
+        aos = result.scalars().all()
+        
+        # Convertir au format frontend
+        data = [ao_to_frontend(ao) for ao in aos]
+        
+        return {"data": data, "error": None}
+    except Exception as e:
+        logger.error(f"Erreur lors de la liste des AOs: {e}")
+        return {"data": None, "error": {"code": "SERVER_ERROR", "message": str(e)}}
+
+
+@router.get("/{ao_id}", response_model=ApiResponse)
+async def get_appel_offre(
+    ao_id: str,
+    db: AsyncSession = Depends(get_db)
+):
+    """Récupère un appel d'offre par ID."""
+    try:
+        from sqlalchemy.orm import selectinload
+        stmt = select(AppelOffre).where(AppelOffre.id == ao_id).options(
+            selectinload(AppelOffre.extraction),
+            selectinload(AppelOffre.donnees_metier)
+        )
+        result = await db.execute(stmt)
+        ao = result.scalar_one_or_none()
+        
+        if not ao:
+            return {"data": None, "error": {"code": "NOT_FOUND", "message": "Appel d'offre non trouvé"}}
+        
+        return {"data": ao_to_frontend(ao), "error": None}
+    except Exception as e:
+        logger.error(f"Erreur lors de la récupération de l'AO {ao_id}: {e}")
+        return {"data": None, "error": {"code": "SERVER_ERROR", "message": str(e)}}
+
+
+@router.get("/numero/{numero_ao}", response_model=ApiResponse)
+async def get_appel_offre_by_numero(
+    numero_ao: str,
+    db: AsyncSession = Depends(get_db)
+):
+    """Récupère un appel d'offre par son numéro."""
+    try:
+        from sqlalchemy.orm import selectinload
+        stmt = select(AppelOffre).where(AppelOffre.ao_number == numero_ao).options(
+            selectinload(AppelOffre.extraction),
+            selectinload(AppelOffre.donnees_metier)
+        )
+        result = await db.execute(stmt)
+        ao = result.scalar_one_or_none()
+        
+        # Si pas trouvé par numéro, essayer par ID
+        if not ao:
+            stmt = select(AppelOffre).where(AppelOffre.id == numero_ao).options(
+                selectinload(AppelOffre.extraction),
+                selectinload(AppelOffre.donnees_metier)
+            )
+            result = await db.execute(stmt)
+            ao = result.scalar_one_or_none()
+        
+        if not ao:
+            return {"data": None, "error": {"code": "NOT_FOUND", "message": "Appel d'offre non trouvé"}}
+        
+        return {"data": ao_to_frontend(ao), "error": None}
+    except Exception as e:
+        logger.error(f"Erreur lors de la récupération de l'AO numero {numero_ao}: {e}")
+        return {"data": None, "error": {"code": "SERVER_ERROR", "message": str(e)}}
+
+
+@router.post("", response_model=ApiResponse, status_code=status.HTTP_201_CREATED)
+async def create_appel_offre(
+    ao_data: AppelOffreCreateFrontend,
+    db: AsyncSession = Depends(get_db)
+):
+    """Crée un nouvel appel d'offre depuis le frontend."""
+    try:
+        from uuid import uuid4
+        
+        ao_id = str(uuid4())
+        input_path = str((settings.input_dir / f"ao_{ao_id}").resolve())
+        
+        # Créer le dossier
+        from pathlib import Path
+        Path(input_path).mkdir(parents=True, exist_ok=True)
+        
+        # Créer l'AO
+        ao = AppelOffre(
+            id=ao_id,
+            ao_number=ao_data.numero_ao,
+            status=map_status_frontend_to_backend(ao_data.status or "brouillon"),
+            input_path=input_path,
+        )
+        
+        db.add(ao)
+        
+        # Créer les données métier si json_data fourni
+        json_data = ao_data.json_data or ao_data.jsonData
+        if json_data:
+            from app.models import DonneesMetier
+            dm = DonneesMetier(
+                id=str(uuid4()),
+                appel_offre_id=ao_id,
+                json_data=json_data,
+            )
+            db.add(dm)
+        
+        await db.commit()
+        await db.refresh(ao)
+        
+        # Recharger avec les relations
+        from sqlalchemy.orm import selectinload
+        stmt = select(AppelOffre).where(AppelOffre.id == ao_id).options(
+            selectinload(AppelOffre.extraction),
+            selectinload(AppelOffre.donnees_metier)
+        )
+        result = await db.execute(stmt)
+        ao = result.scalar_one()
+        
+        logger.info(f"AO créé depuis frontend: {ao.id}")
+        return {"data": ao_to_frontend(ao), "error": None}
+    except Exception as e:
+        logger.error(f"Erreur lors de la création de l'AO: {e}")
+        await db.rollback()
+        return {"data": None, "error": {"code": "SERVER_ERROR", "message": str(e)}}
+
+
+@router.put("/{ao_id}", response_model=ApiResponse)
+async def update_appel_offre(
+    ao_id: str,
+    ao_data: AppelOffreUpdateFrontend,
+    db: AsyncSession = Depends(get_db)
+):
+    """Met à jour un appel d'offre."""
+    try:
+        from sqlalchemy.orm import selectinload
+        stmt = select(AppelOffre).where(AppelOffre.id == ao_id).options(
+            selectinload(AppelOffre.extraction),
+            selectinload(AppelOffre.donnees_metier)
+        )
+        result = await db.execute(stmt)
+        ao = result.scalar_one_or_none()
+        
+        if not ao:
+            return {"data": None, "error": {"code": "NOT_FOUND", "message": "Appel d'offre non trouvé"}}
+        
+        # Mettre à jour les champs
+        if ao_data.numero_ao is not None:
+            ao.ao_number = ao_data.numero_ao
+        if ao_data.status is not None:
+            ao.status = map_status_frontend_to_backend(ao_data.status)
+        if ao_data.notes is not None:
+            ao.error_message = ao_data.notes
+        
+        # Mettre à jour json_data
+        json_data = ao_data.json_data or ao_data.jsonData
+        if json_data is not None:
+            from uuid import uuid4
+            from app.models import DonneesMetier
+            
+            if ao.donnees_metier:
+                ao.donnees_metier.json_data = json_data
+            else:
+                dm = DonneesMetier(
+                    id=str(uuid4()),
+                    appel_offre_id=ao_id,
+                    json_data=json_data,
+                )
+                db.add(dm)
+        
+        ao.updated_at = datetime.utcnow()
+        await db.commit()
+        await db.refresh(ao)
+        
+        # Recharger avec relations
+        stmt = select(AppelOffre).where(AppelOffre.id == ao_id).options(
+            selectinload(AppelOffre.extraction),
+            selectinload(AppelOffre.donnees_metier)
+        )
+        result = await db.execute(stmt)
+        ao = result.scalar_one()
+        
+        logger.info(f"AO mis à jour: {ao.id}")
+        return {"data": ao_to_frontend(ao), "error": None}
+    except Exception as e:
+        logger.error(f"Erreur lors de la mise à jour de l'AO {ao_id}: {e}")
+        await db.rollback()
+        return {"data": None, "error": {"code": "SERVER_ERROR", "message": str(e)}}
+
+
+@router.patch("/{ao_id}/status", response_model=ApiResponse)
+async def update_status(
+    ao_id: str,
+    status_data: StatusUpdate,
+    db: AsyncSession = Depends(get_db)
+):
+    """Met à jour uniquement le statut d'un appel d'offre."""
+    try:
+        from sqlalchemy.orm import selectinload
+        stmt = select(AppelOffre).where(AppelOffre.id == ao_id).options(
+            selectinload(AppelOffre.extraction),
+            selectinload(AppelOffre.donnees_metier)
+        )
+        result = await db.execute(stmt)
+        ao = result.scalar_one_or_none()
+        
+        if not ao:
+            return {"data": None, "error": {"code": "NOT_FOUND", "message": "Appel d'offre non trouvé"}}
+        
+        ao.status = map_status_frontend_to_backend(status_data.status)
+        ao.updated_at = datetime.utcnow()
+        
+        await db.commit()
+        await db.refresh(ao)
+        
+        logger.info(f"Statut AO mis à jour: {ao.id} -> {status_data.status}")
+        return {"data": ao_to_frontend(ao), "error": None}
+    except Exception as e:
+        logger.error(f"Erreur lors de la mise à jour du statut de l'AO {ao_id}: {e}")
+        await db.rollback()
+        return {"data": None, "error": {"code": "SERVER_ERROR", "message": str(e)}}
+
+
+@router.delete("/{ao_id}", response_model=ApiResponse)
+async def delete_appel_offre(
+    ao_id: str,
+    db: AsyncSession = Depends(get_db)
+):
+    """Supprime un appel d'offre."""
+    try:
+        stmt = select(AppelOffre).where(AppelOffre.id == ao_id)
+        result = await db.execute(stmt)
+        ao = result.scalar_one_or_none()
+        
+        if not ao:
+            return {"data": None, "error": {"code": "NOT_FOUND", "message": "Appel d'offre non trouvé"}}
+        
+        # Supprimer le dossier input si existe
+        from pathlib import Path
+        import shutil
+        if ao.input_path:
+            input_dir = Path(ao.input_path)
+            if input_dir.exists():
+                shutil.rmtree(input_dir, ignore_errors=True)
+        
+        await db.delete(ao)
+        await db.commit()
+        
+        logger.info(f"AO supprimé: {ao_id}")
+        return {"data": {"id": ao_id}, "error": None}
+    except Exception as e:
+        logger.error(f"Erreur lors de la suppression de l'AO {ao_id}: {e}")
+        await db.rollback()
+        return {"data": None, "error": {"code": "SERVER_ERROR", "message": str(e)}}
+
+
+# === Upload endpoint ===
+
+@router.post("/upload", response_model=ApiResponse, status_code=status.HTTP_201_CREATED)
+async def upload_pdfs(
+    files: List[UploadFile] = File(...),
+    db: AsyncSession = Depends(get_db)
+):
+    """Upload de fichiers PDF et création d'un AO."""
+    try:
+        from uuid import uuid4
+        from pathlib import Path
+        
+        # Valider les fichiers
+        for file in files:
+            if not file.filename.lower().endswith('.pdf'):
+                return {"data": None, "error": {"code": "INVALID_FILE", "message": f"Le fichier {file.filename} n'est pas un PDF"}}
+        
+        ao_id = str(uuid4())
+        input_path = (settings.input_dir / f"ao_{ao_id}").resolve()
+        input_path.mkdir(parents=True, exist_ok=True)
+        
+        # Sauvegarder les fichiers
+        saved_files = []
+        total_size = 0
+        for file in files:
+            file_path = input_path / file.filename
+            content = await file.read()
+            total_size += len(content)
+            
+            with open(file_path, "wb") as f:
+                f.write(content)
+            saved_files.append(file.filename)
+        
+        # Créer l'AO
+        ao = AppelOffre(
+            id=ao_id,
+            status="uploaded",
+            input_path=str(input_path),
+            total_documents=len(files),
+            total_size_bytes=total_size,
+        )
+        
+        db.add(ao)
+        await db.commit()
+        await db.refresh(ao)
+        
+        logger.info(f"Upload réussi: AO {ao_id}, {len(files)} fichiers, {total_size} bytes")
+        
+        return {
+            "data": {
+                "id": ao_id,
+                "files": saved_files,
+                "total_size": total_size,
+                "status": "uploaded"
+            },
+            "error": None
+        }
+    except Exception as e:
+        logger.error(f"Erreur lors de l'upload: {e}")
+        return {"data": None, "error": {"code": "UPLOAD_ERROR", "message": str(e)}}
+
+
+# === Health endpoint pour le frontend ===
+
+@router.get("/health", include_in_schema=False)
+async def frontend_health():
+    """Health check pour le frontend."""
+    return {
+        "status": "healthy",
+        "timestamp": datetime.utcnow().isoformat(),
+        "version": settings.app_version,
+    }
+

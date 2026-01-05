@@ -1,0 +1,245 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --primary-50: #f0f4ff;
+    --primary-100: #e0e9ff;
+    --primary-500: #3b5bdb;
+    --primary-600: #364fc7;
+    --primary-700: #2f44ad;
+    --secondary-500: #0ea5e9;
+    --success-500: #10b981;
+    --warning-500: #f59e0b;
+    --danger-500: #ef4444;
+  }
+
+  html {
+    font-family: 'Inter', system-ui, sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply antialiased text-gray-800;
+    background: #f8fafc;
+    min-height: 100vh;
+  }
+}
+
+@layer components {
+  /* Professional Card Styles */
+  .pro-card {
+    @apply bg-white rounded-xl border border-gray-200 shadow-sm;
+  }
+
+  .pro-card-elevated {
+    @apply bg-white rounded-xl shadow-lg border border-gray-100;
+  }
+
+  /* Header Gradient */
+  .header-gradient {
+    background: linear-gradient(135deg, #1e3a5f 0%, #2d5a87 50%, #1e3a5f 100%);
+  }
+
+  /* Buttons */
+  .btn-pro-primary {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-blue-600 text-white font-medium rounded-lg shadow-sm hover:bg-blue-700 active:bg-blue-800 transition-all duration-150 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-pro-secondary {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-white text-gray-700 font-medium rounded-lg border border-gray-300 shadow-sm hover:bg-gray-50 active:bg-gray-100 transition-all duration-150;
+  }
+
+  .btn-pro-success {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-emerald-600 text-white font-medium rounded-lg shadow-sm hover:bg-emerald-700 active:bg-emerald-800 transition-all duration-150;
+  }
+
+  .btn-pro-danger {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-red-600 text-white font-medium rounded-lg shadow-sm hover:bg-red-700 active:bg-red-800 transition-all duration-150;
+  }
+
+  .btn-pro-ghost {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2 text-gray-600 font-medium rounded-lg hover:bg-gray-100 active:bg-gray-200 transition-all duration-150;
+  }
+
+  /* Stats Cards */
+  .stat-card-pro {
+    @apply bg-white rounded-xl border border-gray-200 p-5 shadow-sm hover:shadow-md transition-shadow duration-200;
+  }
+
+  /* Badge Styles */
+  .badge-pro {
+    @apply inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-semibold;
+  }
+
+  .badge-success { @apply bg-emerald-50 text-emerald-700 border border-emerald-200; }
+  .badge-warning { @apply bg-amber-50 text-amber-700 border border-amber-200; }
+  .badge-danger { @apply bg-red-50 text-red-700 border border-red-200; }
+  .badge-info { @apply bg-blue-50 text-blue-700 border border-blue-200; }
+  .badge-neutral { @apply bg-gray-100 text-gray-700 border border-gray-200; }
+
+  /* Table Styles */
+  .table-pro {
+    @apply w-full;
+  }
+
+  .table-pro thead {
+    @apply bg-gray-50 border-b border-gray-200;
+  }
+
+  .table-pro th {
+    @apply px-4 py-3 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider;
+  }
+
+  .table-pro td {
+    @apply px-4 py-4 text-sm text-gray-700 border-b border-gray-100;
+  }
+
+  .table-pro tbody tr:hover {
+    @apply bg-blue-50/50;
+  }
+
+  /* Accordion/Collapsible Styles */
+  .accordion-header {
+    @apply flex items-center justify-between w-full px-5 py-4 text-left font-semibold text-gray-800 bg-gray-50 hover:bg-gray-100 transition-colors duration-150 cursor-pointer rounded-t-lg border border-gray-200;
+  }
+
+  .accordion-header-open {
+    @apply rounded-b-none border-b-0;
+  }
+
+  .accordion-content {
+    @apply border border-t-0 border-gray-200 rounded-b-lg bg-white overflow-hidden;
+  }
+
+  /* Document Item */
+  .document-item {
+    @apply flex items-start gap-4 p-4 bg-white border border-gray-200 rounded-lg hover:border-blue-300 hover:shadow-sm transition-all duration-150;
+  }
+
+  .document-item-checked {
+    @apply bg-emerald-50 border-emerald-300;
+  }
+
+  /* Checkbox Custom */
+  .checkbox-pro {
+    @apply w-5 h-5 rounded border-2 border-gray-300 text-blue-600 focus:ring-blue-500 focus:ring-offset-0 cursor-pointer transition-colors;
+  }
+
+  .checkbox-pro:checked {
+    @apply bg-emerald-500 border-emerald-500;
+  }
+
+  /* Input File */
+  .file-upload-zone {
+    @apply relative flex flex-col items-center justify-center p-6 border-2 border-dashed border-gray-300 rounded-lg bg-gray-50 hover:bg-gray-100 hover:border-blue-400 transition-all duration-200 cursor-pointer;
+  }
+
+  .file-upload-zone-active {
+    @apply border-blue-500 bg-blue-50;
+  }
+
+  /* Navigation Tabs Pro */
+  .nav-tab-pro {
+    @apply flex items-center gap-2 px-4 py-2.5 text-sm font-medium text-gray-600 border-b-2 border-transparent hover:text-blue-600 hover:border-blue-300 transition-all duration-150;
+  }
+
+  .nav-tab-pro-active {
+    @apply text-blue-600 border-blue-600 bg-blue-50/50;
+  }
+
+  /* Progress indicator */
+  .progress-ring {
+    @apply relative w-12 h-12;
+  }
+
+  .progress-ring-circle {
+    transition: stroke-dashoffset 0.35s;
+    transform: rotate(-90deg);
+    transform-origin: 50% 50%;
+  }
+
+  /* Section Headers */
+  .section-header {
+    @apply flex items-center gap-3 mb-6;
+  }
+
+  .section-icon {
+    @apply w-10 h-10 rounded-lg bg-blue-100 flex items-center justify-center text-blue-600;
+  }
+
+  /* File preview */
+  .file-preview {
+    @apply flex items-center gap-3 p-3 bg-gray-50 rounded-lg border border-gray-200;
+  }
+
+  /* Kanban Pro */
+  .kanban-column-pro {
+    @apply bg-gray-100 rounded-lg min-h-[500px];
+  }
+
+  .kanban-card-pro {
+    @apply bg-white rounded-lg border border-gray-200 p-4 shadow-sm hover:shadow-md cursor-grab active:cursor-grabbing transition-shadow duration-150;
+  }
+}
+
+@layer utilities {
+  .text-gradient-pro {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-blue-600 to-indigo-600;
+  }
+
+  .animate-fade-in,
+  .animate-fadeIn {
+    animation: fadeIn 0.3s ease-out;
+  }
+
+  .animate-slide-down {
+    animation: slideDown 0.3s ease-out;
+  }
+
+  .animate-slide-up {
+    animation: slideUp 0.2s ease-out;
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideDown {
+  from { opacity: 0; max-height: 0; }
+  to { opacity: 1; max-height: 2000px; }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-gray-100;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-gray-300 rounded-full hover:bg-gray-400;
+}
+
+/* Selection style */
+::selection {
+  @apply bg-blue-100 text-blue-900;
+}
+
+/* Print styles */
+@media print {
+  .no-print { display: none !important; }
+}

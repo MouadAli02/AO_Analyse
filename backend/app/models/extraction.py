@@ -165,6 +165,11 @@ class DonneesMetier(Base):
         JSONB, nullable=True
     )
     
+    # JSON complet des données (pour compatibilité frontend)
+    json_data: Mapped[Optional[Dict[str, Any]]] = mapped_column(
+        JSONB, nullable=True
+    )
+    
     # Métadonnées
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now()

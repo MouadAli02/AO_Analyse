@@ -1,0 +1,270 @@
+{
+  "informations_generales": {
+    "client": "Caisse Nationale de Sécurité Sociale (CNSS)",
+    "objet": "L'acquisition d'une solution de virtualisation des postes de travail, en lot unique",
+    "numero_ao": "18/2025",
+    "type_ao": "Appel d'offres ouvert international",
+    "mode_passation": "Offre de prix",
+    "date_limite_depot": "14 Novembre 2025 à 10h",
+    "date_ouverture_plis": "14 Novembre 2025 à 10h",
+    "lieu_depot": "Portail des marchés publics (www.marchespublics.gov.ma)",
+    "budget_estimatif": {
+      "acquisition": "3 120 000.00 DHS TTC",
+      "maintenance_annuelle": "528 000.00 DHS TTC"
+    },
+    "lots": {
+      "nombre": 1,
+      "description": "Lot unique pour l'acquisition d'une solution de virtualisation des postes de travail"
+    }
+  },
+  "garanties_financieres": {
+    "cautionnement_provisoire": {
+      "montant": "62.000,00 DHS",
+      "mode": "Via le portail des marchés publics (électronique)"
+    },
+    "cautionnement_definitif": {
+      "pourcentage": "3%",
+      "montant": "3% du montant total du marché"
+    }
+  },
+  "visite_lieux": {
+    "obligatoire": null,
+    "date": null,
+    "lieu_rdv": null,
+    "contact": null,
+    "sanction_non_participation": null
+  },
+  "enveloppe_1": {
+    "dossier_administratif": {
+      "documents_requis": [
+        {
+          "nom": "Pièces justifiant des pouvoirs conférés à la personne agissant au nom du concurrent",
+          "type": "Administrative",
+          "obligatoire": true,
+          "observations": "Ex: procuration légalisée, extrait des statuts, etc."
+        },
+        {
+          "nom": "Déclaration sur l'honneur",
+          "type": "Administrative",
+          "obligatoire": true,
+          "observations": "Conformément à l'article 29 du décret n° 2-22-431"
+        },
+        {
+          "nom": "Cautionnement provisoire ou attestation de caution personnelle",
+          "type": "Administrative",
+          "obligatoire": true,
+          "observations": "Signée électroniquement conformément à l'arrêté n° 1692-23"
+        },
+        {
+          "nom": "Convention constitutive du groupement (en cas de groupement)",
+          "type": "Administrative",
+          "obligatoire": false,
+          "observations": "Copie certifiée conforme"
+        }
+      ],
+      "nombre_exemplaires": null,
+      "support_numerique": true
+    },
+    "dossier_technique": {
+      "description": "Documents prouvant la QUALIFICATION et les CAPACITÉS GÉNÉRALES de l'entreprise",
+      "documents_requis": [
+        {
+          "nom": "Note indiquant les moyens humains et techniques",
+          "description": "Avec mention des prestations exécutées (depuis 2021, montant ≥ 1.500.000 DHS)",
+          "obligatoire": true,
+          "observations": "Doit inclure nature, montant et année de réalisation"
+        },
+        {
+          "nom": "Attestations dans le domaine similaire",
+          "description": "Délivrées par maîtres d'ouvrage publics/privés ou hommes de l'art",
+          "obligatoire": true,
+          "observations": "Préciser nature des prestations, montant, année, nom et qualité du signataire"
+        }
+      ],
+      "nombre_exemplaires": null,
+      "support_numerique": true
+    }
+  },
+  "enveloppe_2_offre_financiere": {
+    "documents": [
+      "Acte d'engagement",
+      "Bordereau des prix détail estimatif",
+      "Bordereau des prix global et décomposition de maintenance"
+    ],
+    "nombre_exemplaires": null,
+    "monnaie": "Dirham (DHS)",
+    "prix_type": "Prix fermes et non révisables",
+    "tva": {
+      "applicable": true,
+      "taux": null
+    }
+  },
+  "enveloppe_3_offre_technique": {
+    "description": "PROPOSITION MÉTHODOLOGIQUE pour CE marché + ÉQUIPE PROJET affectée",
+    "requise": true,
+    "documents_requis": [
+      {
+        "nom": "Démarche méthodologique globale",
+        "description": "Méthodologie générale détaillée pour la réalisation de la prestation",
+        "obligatoire": true,
+        "observations": null
+      },
+      {
+        "nom": "Liste de l'équipe d'intervention",
+        "description": "Équipe spécifiquement affectée au projet avec CV, diplômes et certificats",
+        "obligatoire": true,
+        "observations": "Voir profils exigés ci-dessous"
+      },
+      {
+        "nom": "Planning d'exécution détaillé",
+        "description": "Planning détaillé des prestations",
+        "obligatoire": true,
+        "observations": null
+      }
+    ],
+    "equipe_projet": {
+      "description": "Équipe spécifiquement affectée à CE projet",
+      "profils_exiges": [
+        {
+          "role": "Chef de projet",
+          "nombre": 1,
+          "diplome_requis": "Bac+5 ans minimum",
+          "experience_globale": "5 ans et plus dans le domaine SI",
+          "experience_specifique": null,
+          "certifications_requises": [],
+          "observations": null
+        },
+        {
+          "role": "Ingénieurs",
+          "nombre": 2,
+          "diplome_requis": "Bac+5 ans minimum",
+          "experience_globale": "5 ans et plus dans le domaine SI",
+          "experience_specifique": "Dont un certifié sur la solution proposée",
+          "certifications_requises": [
+            "Certification sur la solution proposée"
+          ],
+          "observations": null
+        },
+        {
+          "role": "Techniciens spécialisés",
+          "nombre": 2,
+          "diplome_requis": "Bac+2 ans minimum",
+          "experience_globale": "2 ans et plus dans le domaine objet de l'appel d'offre",
+          "experience_specifique": null,
+          "certifications_requises": [],
+          "observations": null
+        }
+      ],
+      "documents_equipe": [
+        {
+          "nom": "CV, diplômes et certificats des intervenants",
+          "format": "Cachetés et signés par le soumissionnaire",
+          "obligatoire": true
+        }
+      ]
+    },
+    "nombre_exemplaires": null,
+    "support_numerique": true
+  },
+  "elements_physiques": {
+    "echantillons": {
+      "requis": null,
+      "description": null,
+      "quantite": null,
+      "date_limite_depot": null,
+      "lieu_depot": null
+    },
+    "prototypes": {
+      "requis": null,
+      "specifications": null
+    },
+    "prospectus": {
+      "requis": null,
+      "description": null
+    }
+  },
+  "depot_physique_documents_techniques": {
+    "requis": true,
+    "description": "Les documents techniques doivent être déposés dans un pli distinct",
+    "date_limite_depot": "Jour ouvrable précédant la date d'ouverture des plis",
+    "lieu_depot": "Direction des Achats et Logistique / la Division Achats, Bd Mohammed V Casa (RD. Point Shell), Sidi Belyout-Casablanca, 4éme étage",
+    "documents_concernes": [
+      "Annexe D remplie par le concurrent"
+    ],
+    "accuse_reception": "Contre délivrance par le client d'un accusé de réception",
+    "observations": "Les types et marques de matériels deviennent contractuels au stade de l'évaluation"
+  },
+  "delais": {
+    "delai_execution": "12 mois",
+    "delai_validite_offres": "60 jours à compter de la date d'ouverture des plis",
+    "delai_notification_resultat": null
+  },
+  "modalites_depot": {
+    "depot_electronique": {
+      "obligatoire": true,
+      "plateforme": "Portail des marchés publics",
+      "url": "www.marchespublics.gov.ma"
+    },
+    "signature_electronique": {
+      "requise": true,
+      "type_certificat": "Certificat de signature électronique conforme aux textes en vigueur"
+    }
+  },
+  "criteres_jugement": {
+    "type": "Évaluation technique puis financière",
+    "criteres": [
+      {
+        "nom": "Évaluation des documents techniques",
+        "ponderation": "100%",
+        "sous_criteres": [
+          {
+            "nom": "Démarche méthodologique globale",
+            "ponderation": "20%"
+          },
+          {
+            "nom": "Liste de l'équipe d'intervention",
+            "ponderation": "60%"
+          },
+          {
+            "nom": "Planning détaillé",
+            "ponderation": "20%"
+          }
+        ]
+      },
+      {
+        "nom": "Évaluation des offres financières",
+        "ponderation": "100%",
+        "sous_criteres": null
+      }
+    ]
+  },
+  "clauses_eliminatoires": [
+    "Offre ne répondant pas à l'ensemble des fonctionnalités exigées dans l'Annexe D",
+    "Note technique inférieure à 70/100",
+    "Manquement aux exigences de l'équipe projet",
+    "Absence de documents requis dans les enveloppes"
+  ],
+  "reclamations": {
+    "delai_reclamation": null,
+    "instance": null,
+    "modalites": null
+  },
+  "informations_complementaires": {
+    "contact_informations": {
+      "nom": "Direction des Achats et Logistique",
+      "telephone": null,
+      "email": "reclamation.pdcp@cnss.ma",
+      "horaires": null
+    },
+    "retrait_dossier": {
+      "gratuit": true,
+      "lieu": "Portail des marchés publics",
+      "montant": null
+    },
+    "seance_ouverture": {
+      "publique": true,
+      "lieu": "Salle des réunions, Direction des Achats et Logistique, CNSS, Sidi Belyout Casablanca"
+    },
+    "observations": "Les concurrents doivent déposer leurs dossiers électroniquement via le portail des marchés publics"
+  }
+}

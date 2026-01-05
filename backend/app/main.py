@@ -22,7 +22,7 @@ from app.core.exceptions import (
 )
 
 # Import des routers API
-from app.api.v1 import ao, health
+from app.api.v1 import ao, health, appels_offres
 
 # Import du service Watchdog
 from app.services.watchdog_service import WatchdogService
@@ -161,6 +161,20 @@ async def json_parsing_handler(request: Request, exc: JSONParsingException):
 # Inclure les routers
 app.include_router(ao.router, prefix=settings.api_v1_prefix)
 app.include_router(health.router)
+# API Frontend compatible (prefix /api)
+app.include_router(appels_offres.router, prefix="/api")
+
+
+# Health endpoint pour le frontend sous /api/health
+@app.get("/api/health")
+async def api_health():
+    """Health check pour le frontend."""
+    from datetime import datetime
+    return {
+        "status": "healthy",
+        "timestamp": datetime.utcnow().isoformat(),
+        "version": settings.app_version,
+    }
 
 
 # Root endpoint
