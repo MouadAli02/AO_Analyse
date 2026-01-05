@@ -77,6 +77,7 @@ SCHÉMA JSON À PRODUIRE
     "type_contrat": null,
     "secteur_activite": null,
     "duree_execution": null,
+    budget_previsionnel: null,
     "dates": {{
       "publication": {{ "date": null, "heure": null }},
       "remise_plis": {{ "date": null, "heure": null }},

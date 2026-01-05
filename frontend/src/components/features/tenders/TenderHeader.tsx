@@ -14,13 +14,14 @@ const PREPARATION_DEADLINES = [
 
 export function TenderHeader({ data }: TenderHeaderProps) {
   const info = data?.informations_generales;
-  const garanties = data?.garanties_financieres;
+  const garanties = data?.conditions_financieres;
 
   // Parse deadline date with multiple formats support
   const parseDeadlineDate = (): Date | null => {
-    if (!info?.date_limite_depot) return null;
+    const dateStr = info?.dates?.remise_plis?.date || info?.dates?.ouverture_plis?.date;
+    if (!dateStr) return null;
     try {
-      const dateStr = info.date_limite_depot.toLowerCase();
+      const dateStrLower = dateStr.toLowerCase();
       
       // French months mapping (with accented and non-accented versions)
       const frenchMonths: Record<string, number> = {
@@ -30,7 +31,7 @@ export function TenderHeader({ data }: TenderHeaderProps) {
       };
       
       // Format "14 Novembre 2025" or "23 Décembre 2025 à 10 heures"
-      const frenchMatch = dateStr.match(/(\d{1,2})\s+([a-zéèêëàâäùûüôöîïç]+)\s+(\d{4})/i);
+      const frenchMatch = dateStrLower.match(/(\d{1,2})\s+([a-zéèêëàâäùûüôöîïç]+)\s+(\d{4})/i);
       if (frenchMatch) {
         const day = parseInt(frenchMatch[1]);
         const monthStr = frenchMatch[2].toLowerCase();
@@ -42,9 +43,16 @@ export function TenderHeader({ data }: TenderHeaderProps) {
       }
       
       // Format DD/MM/YYYY
-      const dateMatch = dateStr.match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+      const dateMatch = dateStrLower.match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/);
       if (dateMatch) {
         const [, day, month, year] = dateMatch;
+        return new Date(parseInt(year), parseInt(month) - 1, parseInt(day));
+      }
+      
+      // Format YYYY-MM-DD (ISO)
+      const isoMatch = dateStr.match(/^(\d{4})-(\d{2})-(\d{2})/);
+      if (isoMatch) {
+        const [, year, month, day] = isoMatch;
         return new Date(parseInt(year), parseInt(month) - 1, parseInt(day));
       }
       
@@ -157,7 +165,7 @@ export function TenderHeader({ data }: TenderHeaderProps) {
               <Calendar className="h-4 w-4 text-red-500" />
               <span className="text-xs text-gray-500 uppercase tracking-wide">Date limite</span>
             </div>
-            <p className="font-semibold text-gray-900">{info?.date_limite_depot || '-'}</p>
+            <p className="font-semibold text-gray-900">{info?.dates?.remise_plis?.date || info?.dates?.ouverture_plis?.date || '-'}</p>
           </div>
 
           <div className="p-4 bg-gray-50 rounded-lg border border-gray-100">
@@ -174,9 +182,7 @@ export function TenderHeader({ data }: TenderHeaderProps) {
               <span className="text-xs text-gray-500 uppercase tracking-wide">Budget</span>
             </div>
             <p className="font-semibold text-gray-900 text-sm">
-              {typeof info?.budget_estimatif === 'string' 
-                ? info.budget_estimatif 
-                : info?.budget_estimatif?.acquisition || info?.budget_estimatif?.montant || '-'}
+              {info?.budget_previsionnel || '-'}
             </p>
           </div>
 

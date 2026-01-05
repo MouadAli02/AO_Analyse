@@ -85,8 +85,8 @@ export function EnvelopesSection({ data, onDataUpdate }: EnvelopesSectionProps) 
   }
 
   const env1 = localData?.enveloppe_1;
-  const env2 = localData?.enveloppe_2_offre_financiere;
-  const env3 = localData?.enveloppe_3_offre_technique;
+  const env2 = localData?.enveloppe_2;
+  const env3 = localData?.enveloppe_3;
 
   const toggleEnvelope = (key: string) => {
     setExpandedEnvelopes(prev => ({ ...prev, [key]: !prev[key] }));
@@ -98,10 +98,10 @@ export function EnvelopesSection({ data, onDataUpdate }: EnvelopesSectionProps) 
   const getDocumentsPath = (sectionId: string): string[] => {
     const paths: Record<string, string[]> = {
       'env1_admin': ['enveloppe_1', 'dossier_administratif', 'documents_requis'],
-      'env1_tech': ['enveloppe_1', 'dossier_technique', 'documents_requis'],
-      'env2': ['enveloppe_2_offre_financiere', 'documents'],
-      'env3_methodo': ['enveloppe_3_offre_technique', 'methodologie', 'documents_requis'],
-      'env3_equipe': ['enveloppe_3_offre_technique', 'equipe_projet', 'documents_equipe'],
+      'env1_tech': ['enveloppe_1', 'dossier_technique_qualification_env1', 'documents_requis'],
+      'env2': ['enveloppe_2', 'offre_financiere', 'documents_requis'],
+      'env3_methodo': ['enveloppe_3', 'offre_technique', 'documents_requis'],
+      'env3_equipe': ['enveloppe_3', 'equipe_projet', 'documents_equipe'],
     };
     return paths[sectionId] || [];
   };
@@ -358,10 +358,12 @@ export function EnvelopesSection({ data, onDataUpdate }: EnvelopesSectionProps) 
     const isEditing = editingDoc?.envelopeId === envelopeId && editingDoc?.index === index;
 
     // Handle both string and object document formats
-    const docName = typeof doc === 'string' ? doc : doc.nom;
-    const docDescription = typeof doc === 'string' ? null : doc.description;
-    const docObligatoire = typeof doc === 'string' ? true : doc.obligatoire;
+    // JSON uses "document" field, frontend uses "nom"
+    const docName = typeof doc === 'string' ? doc : (doc.document || doc.nom);
+    const docDescription = typeof doc === 'string' ? null : (doc.exigence || doc.description);
+    const docObligatoire = typeof doc === 'string' ? true : (doc.eliminatoire === true);
     const docObservations = typeof doc === 'string' ? null : doc.observations;
+    const docReference = typeof doc === 'string' ? null : doc.reference;
 
     const colorClasses: Record<string, string> = {
       blue: 'border-blue-300 bg-blue-50',
@@ -477,7 +479,7 @@ export function EnvelopesSection({ data, onDataUpdate }: EnvelopesSectionProps) 
                         {docObligatoire && (
                           <span className="inline-flex items-center gap-1 px-2 py-0.5 bg-red-100 text-red-700 text-xs font-semibold rounded-full">
                             <AlertCircle className="h-3 w-3" />
-                            Obligatoire
+                            Éliminatoire
                           </span>
                         )}
                         {!docObligatoire && (
@@ -496,6 +498,11 @@ export function EnvelopesSection({ data, onDataUpdate }: EnvelopesSectionProps) 
                       )}
                       {docObservations && (
                         <p className="text-xs text-gray-500 mt-1 italic">{docObservations}</p>
+                      )}
+                      {docReference && (
+                        <p className="text-xs text-gray-500 mt-1">
+                          <span className="font-medium">Référence:</span> {docReference}
+                        </p>
                       )}
                     </div>
                     
@@ -738,7 +745,7 @@ export function EnvelopesSection({ data, onDataUpdate }: EnvelopesSectionProps) 
   const renderEnvelope1Section = () => {
     const isExpanded = expandedEnvelopes['env1'];
     const adminDocs = env1?.dossier_administratif?.documents_requis || [];
-    const techDocs = env1?.dossier_technique?.documents_requis || [];
+    const techDocs = env1?.dossier_technique_qualification_env1?.documents_requis || [];
     const adminStats = getCompletionStats('env1_admin', adminDocs);
     const techStats = getCompletionStats('env1_tech', techDocs);
     const totalDocs = adminDocs.length + techDocs.length;
@@ -824,7 +831,7 @@ export function EnvelopesSection({ data, onDataUpdate }: EnvelopesSectionProps) 
               'Dossier Technique',
               'purple',
               techDocs,
-              env1?.dossier_technique?.description
+              env1?.dossier_technique_qualification_env1?.description
             )}
           </div>
         )}
@@ -834,7 +841,7 @@ export function EnvelopesSection({ data, onDataUpdate }: EnvelopesSectionProps) 
 
   const renderEnvelope3Section = () => {
     const isExpanded = expandedEnvelopes['env3'];
-    const methodoDocs = env3?.methodologie?.documents_requis || [];
+    const methodoDocs = env3?.offre_technique?.documents_requis || [];
     const equipeDocs = env3?.equipe_projet?.documents_equipe || [];
     const methodoStats = getCompletionStats('env3_methodo', methodoDocs);
     const equipeStats = getCompletionStats('env3_equipe', equipeDocs);
@@ -1185,7 +1192,7 @@ export function EnvelopesSection({ data, onDataUpdate }: EnvelopesSectionProps) 
         'Enveloppe 2 - Offre Financière',
         'Documents de l\'offre financière',
         'emerald',
-        env2?.documents
+        env2?.offre_financiere?.documents_requis
       )}
 
       {/* Enveloppe 3 - Offre Technique & Équipe Projet */}

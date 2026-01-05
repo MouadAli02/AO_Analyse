@@ -5,7 +5,9 @@ interface FinancialSectionProps {
 }
 
 export function FinancialSection({ data }: FinancialSectionProps) {
-  const garanties = data.garanties_financieres;
+  const conditions = data.conditions_financieres;
+  const cautionnementProvisoire = conditions?.cautionnement_provisoire;
+  const cautionnementDefinitif = conditions?.cautionnement_definitif;
   const budget = data.informations_generales?.budget_estimatif;
 
   // Handle budget as string or object
@@ -60,6 +62,52 @@ export function FinancialSection({ data }: FinancialSectionProps) {
 
   return (
     <div className="space-y-8">
+      {/* Cautionnements */}
+      {conditions && (
+        <div className="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+          <div className="bg-gradient-to-r from-blue-600 to-indigo-600 px-6 py-4">
+            <div className="flex items-center gap-3">
+              <div className="p-2 bg-white/20 rounded-lg">
+                <Shield className="h-5 w-5 text-white" />
+              </div>
+              <div>
+                <h3 className="text-lg font-bold text-white">Garanties Financières</h3>
+              </div>
+            </div>
+          </div>
+          
+          <div className="p-6 space-y-4">
+            {cautionnementProvisoire?.exige && (
+              <div className="p-5 bg-blue-50 rounded-xl border border-blue-100">
+                <div className="flex items-center gap-2 mb-2">
+                  <Shield className="h-5 w-5 text-blue-600" />
+                  <h4 className="font-medium text-gray-700">Cautionnement Provisoire</h4>
+                </div>
+                {cautionnementProvisoire.montant && (
+                  <p className="text-2xl font-bold text-blue-700">
+                    {cautionnementProvisoire.montant.toLocaleString('fr-MA')} DH
+                  </p>
+                )}
+              </div>
+            )}
+            
+            {cautionnementDefinitif?.exige && (
+              <div className="p-5 bg-indigo-50 rounded-xl border border-indigo-100">
+                <div className="flex items-center gap-2 mb-2">
+                  <Shield className="h-5 w-5 text-indigo-600" />
+                  <h4 className="font-medium text-gray-700">Cautionnement Définitif</h4>
+                </div>
+                {cautionnementDefinitif.pourcentage && (
+                  <p className="text-2xl font-bold text-indigo-700">
+                    {cautionnementDefinitif.pourcentage}%
+                  </p>
+                )}
+              </div>
+            )}
+          </div>
+        </div>
+      )}
+      
       {/* Budget */}
       {budget && (
         <div className="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
@@ -102,11 +150,11 @@ export function FinancialSection({ data }: FinancialSectionProps) {
                 <h4 className="font-semibold text-gray-800">Cautionnement Provisoire</h4>
               </div>
               <p className="text-2xl font-bold text-amber-600 mb-2">
-                {garanties?.cautionnement_provisoire?.montant || 'Non spécifié'}
+                {cautionnementProvisoire?.montant ? `${cautionnementProvisoire.montant.toLocaleString('fr-MA')} DH` : 'Non spécifié'}
               </p>
-              {garanties?.cautionnement_provisoire?.mode && (
+              {cautionnementProvisoire?.exige !== undefined && (
                 <p className="text-sm text-gray-600">
-                  <span className="font-medium">Mode:</span> {garanties.cautionnement_provisoire.mode}
+                  <span className="font-medium">Requis:</span> {cautionnementProvisoire.exige ? 'Oui' : 'Non'}
                 </p>
               )}
             </div>
@@ -118,7 +166,7 @@ export function FinancialSection({ data }: FinancialSectionProps) {
                 <h4 className="font-semibold text-gray-800">Cautionnement Définitif</h4>
               </div>
               <p className="text-2xl font-bold text-blue-600">
-                {garanties?.cautionnement_definitif?.pourcentage || 'Non spécifié'}
+                {cautionnementDefinitif?.pourcentage ? `${cautionnementDefinitif.pourcentage}%` : 'Non spécifié'}
               </p>
             </div>
           </div>

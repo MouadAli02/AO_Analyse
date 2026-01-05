@@ -16,7 +16,7 @@ export function DeadlinesSection({ data }: DeadlinesSectionProps) {
   const delais = data?.delais;
   const info = data?.informations_generales;
   const visite = data?.visite_lieux;
-  const depot = data?.depot_physique_documents_techniques;
+  const depot = data?.depot_physique_documents_demandes;
 
   // Fonction pour parser la date limite de dépôt
   const parseDeadlineDate = (dateStr: string | null): Date | null => {
@@ -103,7 +103,14 @@ export function DeadlinesSection({ data }: DeadlinesSectionProps) {
     }
   };
 
-  const deadlineDate = parseDeadlineDate(info?.date_limite_depot);
+  const deadlineDate = parseDeadlineDate(info?.dates?.remise_plis?.date);
+
+  // Helper pour formater date + heure
+  const formatDateTime = (date: string | null, heure: string | null) => {
+    if (!date) return null;
+    if (heure) return `${date} à ${heure}`;
+    return date;
+  };
 
   return (
     <div className="space-y-6">
@@ -120,29 +127,45 @@ export function DeadlinesSection({ data }: DeadlinesSectionProps) {
         
         <div className="p-6 space-y-4">
           {/* Date limite de dépôt */}
-          <div className="p-4 bg-red-50 rounded-lg border-l-4 border-red-500">
-            <div className="flex items-start gap-3">
-              <Calendar className="h-5 w-5 text-red-600 mt-0.5" />
-              <div>
-                <h4 className="font-semibold text-gray-800">Date limite de dépôt</h4>
-                <p className="text-xl font-bold text-red-600 mt-1">{info?.date_limite_depot || 'Non spécifiée'}</p>
-                {info?.lieu_depot && (
-                  <p className="text-sm text-gray-600 mt-1 flex items-center gap-1">
-                    <MapPin className="h-3 w-3" /> {info.lieu_depot}
+          {info?.dates?.remise_plis?.date && (
+            <div className="p-4 bg-red-50 rounded-lg border-l-4 border-red-500">
+              <div className="flex items-start gap-3">
+                <Calendar className="h-5 w-5 text-red-600 mt-0.5" />
+                <div>
+                  <h4 className="font-semibold text-gray-800">Date limite de remise des plis</h4>
+                  <p className="text-xl font-bold text-red-600 mt-1">
+                    {formatDateTime(info.dates.remise_plis.date, info.dates.remise_plis.heure) || info.dates.remise_plis.date}
                   </p>
-                )}
+                </div>
               </div>
             </div>
-          </div>
+          )}
+
+          {/* Date de publication */}
+          {info?.dates?.publication?.date && (
+            <div className="p-4 bg-blue-50 rounded-lg border-l-4 border-blue-500">
+              <div className="flex items-start gap-3">
+                <Calendar className="h-5 w-5 text-blue-600 mt-0.5" />
+                <div>
+                  <h4 className="font-semibold text-gray-800">Date de publication</h4>
+                  <p className="text-xl font-bold text-blue-600 mt-1">
+                    {formatDateTime(info.dates.publication.date, info.dates.publication.heure) || info.dates.publication.date}
+                  </p>
+                </div>
+              </div>
+            </div>
+          )}
 
           {/* Date d'ouverture des plis */}
-          {info?.date_ouverture_plis && (
+          {info?.dates?.ouverture_plis?.date && (
             <div className="p-4 bg-amber-50 rounded-lg border-l-4 border-amber-500">
               <div className="flex items-start gap-3">
                 <CalendarClock className="h-5 w-5 text-amber-600 mt-0.5" />
                 <div>
                   <h4 className="font-semibold text-gray-800">Ouverture des plis</h4>
-                  <p className="text-xl font-bold text-amber-600 mt-1">{info.date_ouverture_plis}</p>
+                  <p className="text-xl font-bold text-amber-600 mt-1">
+                    {formatDateTime(info.dates.ouverture_plis.date, info.dates.ouverture_plis.heure) || info.dates.ouverture_plis.date}
+                  </p>
                 </div>
               </div>
             </div>
@@ -181,8 +204,15 @@ export function DeadlinesSection({ data }: DeadlinesSectionProps) {
                   {depot.lieu_depot && (
                     <p className="text-sm text-gray-600 mt-1">{depot.lieu_depot}</p>
                   )}
-                  {depot.documents_concernes && (
-                    <p className="text-xs text-gray-500 mt-2">Documents: {depot.documents_concernes}</p>
+                  {depot.documents_concernes && Array.isArray(depot.documents_concernes) && depot.documents_concernes.length > 0 && (
+                    <div className="mt-2 space-y-1">
+                      <p className="text-xs font-medium text-gray-600">Documents concernés:</p>
+                      {depot.documents_concernes.map((doc: any, index: number) => (
+                        <div key={index} className="text-xs text-gray-500 ml-2">
+                          • {typeof doc === 'string' ? doc : (doc.nom || doc.document || 'Document')}
+                        </div>
+                      ))}
+                    </div>
                   )}
                 </div>
               </div>

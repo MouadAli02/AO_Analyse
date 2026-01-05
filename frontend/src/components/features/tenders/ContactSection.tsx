@@ -7,6 +7,7 @@ interface ContactSectionProps {
 export function ContactSection({ data }: ContactSectionProps) {
   const info = data.informations_generales;
   const visite = data.visite_lieux;
+  const depot = data.depot_physique_documents_demandes;
 
   return (
     <div className="space-y-6">
@@ -36,7 +37,7 @@ export function ContactSection({ data }: ContactSectionProps) {
                 <MapPin className="h-4 w-4 text-indigo-600" />
                 <span className="text-xs text-gray-500 uppercase tracking-wide">Lieu de dépôt</span>
               </div>
-              <p className="font-semibold text-gray-800">{info?.lieu_depot || 'Non spécifié'}</p>
+              <p className="font-semibold text-gray-800">{depot?.lieu_depot || 'Non spécifié'}</p>
             </div>
           </div>
         </div>

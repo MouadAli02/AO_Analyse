@@ -1,21 +1,87 @@
-# Ignore environment files
-.env
-data/*/*
-/logs
-.env
-*__pycache__/
-# Ignore cache and temporary files
-.ocr_cache
-# Python caches
-**/__pycache__/
+# ===========================
+# Python
+# ===========================
+__pycache__/
 *.py[cod]
+*$py.class
+*.so
+.Python
 *.pyo
 *.pyd
 *.pyc
-ocr/__pycache__/*
-analysis/__pycache__/*
-services/__pycache__/*
-# Ignore system files
-.DS_Store
+
+# Virtual environments
 .venv/
+venv/
+env/
+ENV/
+
+# ===========================
+# Environment & Config
+# ===========================
+.env
+.env.local
+.env.production
+*.env
+
+# ===========================
+# Data & Outputs (OCR/AI)
+# ===========================
+data/input/*
+data/output/*
+data/ocr/*
+data/archive/*
+data/temp/*
+!data/input/.gitkeep
+!data/output/.gitkeep
+!data/ocr/.gitkeep
+!data/archive/.gitkeep
+!data/temp/.gitkeep
+
+# Backend input/output
+backend/input/*
+backend/output/*
+!backend/input/.gitkeep
+!backend/output/.gitkeep
+
+# ===========================
+# Logs & Debug
+# ===========================
+logs/
+*.log
+debug_*.txt
 *debug_llm_raw.txt
+
+# ===========================
+# Cache
+# ===========================
+.ocr_cache/
+.pytest_cache/
+.coverage
+
+# ===========================
+# IDEs
+# ===========================
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# ===========================
+# OS
+# ===========================
+.DS_Store
+Thumbs.db
+
+# ===========================
+# Documentation (optionnel)
+# ===========================
+# Si vous ne voulez pas versionner les docs générés
+# ANALYSE_MAPPING_JSON_FRONTEND.md
+# FLUX_DONNEES.md

@@ -1,4 +1,4 @@
-import { Target, X, AlertTriangle, Scale, CheckCircle, XCircle } from 'lucide-react';
+import { Target, X, AlertTriangle, Scale, CheckCircle, XCircle, CreditCard } from 'lucide-react';
 
 interface CriteriaSectionProps {
   data: any;
@@ -6,6 +6,8 @@ interface CriteriaSectionProps {
 
 export function CriteriaSection({ data }: CriteriaSectionProps) {
   const criteres = data?.criteres_jugement;
+  const evalTechnique = criteres?.evaluation_technique;
+  const evalFinanciere = criteres?.evaluation_financiere;
   const clausesEliminatoires = data?.clauses_eliminatoires || [];
 
   return (
@@ -22,21 +24,28 @@ export function CriteriaSection({ data }: CriteriaSectionProps) {
         </div>
         
         <div className="p-6">
-          {criteres?.type && (
-            <div className="mb-4">
-              <span className="inline-flex items-center gap-2 px-3 py-1.5 bg-emerald-100 text-emerald-800 text-sm font-semibold rounded-lg">
-                <Target className="h-4 w-4" />
-                {criteres.type}
-              </span>
+          {evalTechnique && (
+            <div className="mb-6">
+              <div className="flex items-center justify-between mb-4">
+                <div className="flex items-center gap-2">
+                  <CheckCircle className="h-5 w-5 text-emerald-600" />
+                  <h4 className="font-semibold text-gray-800">Évaluation Technique</h4>
+                </div>
+                {evalTechnique.note_max && (
+                  <span className="px-3 py-1 bg-emerald-100 text-emerald-800 font-bold rounded-lg">
+                    Note max: {evalTechnique.note_max}
+                  </span>
+                )}
+              </div>
             </div>
           )}
 
-          {criteres?.criteres?.length > 0 ? (
+          {evalTechnique?.criteres?.length > 0 ? (
             <div className="space-y-3">
-              {criteres.criteres.map((critere: any, index: number) => {
+              {evalTechnique.criteres.map((critere: any, index: number) => {
                 // Handle both string and object formats
-                const critereNom = typeof critere === 'string' ? critere : critere.nom;
-                const criterePonderation = typeof critere === 'string' ? null : critere.ponderation;
+                const critereNom = typeof critere === 'string' ? critere : (critere.intitule || critere.nom);
+                const criterePonderation = typeof critere === 'string' ? null : (critere.note_max || critere.ponderation);
                 const sousCriteres = typeof critere === 'string' ? null : critere.sous_criteres;
 
                 return (
@@ -68,7 +77,19 @@ export function CriteriaSection({ data }: CriteriaSectionProps) {
               })}
             </div>
           ) : (
-            <p className="text-gray-500 text-center py-4">Aucun critère de jugement spécifié</p>
+            <p className="text-gray-500 text-center py-4">Aucun critère de jugement technique défini</p>
+          )}
+          
+          {evalFinanciere && (
+            <div className="mt-6 p-4 bg-blue-50 rounded-lg border border-blue-100">
+              <div className="flex items-center gap-2 mb-2">
+                <CreditCard className="h-5 w-5 text-blue-600" />
+                <h4 className="font-semibold text-gray-800">Évaluation Financière</h4>
+              </div>
+              {evalFinanciere.mode_evaluation && (
+                <p className="text-sm text-gray-700">{evalFinanciere.mode_evaluation}</p>
+              )}
+            </div>
           )}
         </div>
       </div>
