@@ -160,6 +160,11 @@ export const api = {
       const response = await apiRequest<AppelOffre>(`/appels-offres/numero/${encodeURIComponent(numeroAo)}`);
       return response.data !== null;
     },
+
+    // Récupère les documents originaux (PDFs uploadés)
+    async getOriginalDocuments(aoId: string): Promise<ApiResponse<Array<{ name: string; size: number; url: string }>>> {
+      return apiRequest(`/appels-offres/${aoId}/original-documents`);
+    },
   },
 
   // Documents

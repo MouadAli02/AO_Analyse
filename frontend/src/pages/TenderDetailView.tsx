@@ -5,6 +5,7 @@ import { api, AppelOffre } from '../api/client';
 import { TenderHeader } from '../components/features/tenders/TenderHeader';
 import { NavigationTabs } from '../components/features/tenders/NavigationTabs';
 import { EnvelopesSection } from '../components/features/documents/EnvelopesSection';
+import { OriginalDocumentsSection } from '../components/features/documents/OriginalDocumentsSection';
 import { TeamSection } from '../components/features/tenders/TeamSection';
 import { FinancialSection } from '../components/features/documents/FinancialSection';
 import { DeadlinesSection } from '../components/features/tenders/DeadlinesSection';
@@ -132,6 +133,8 @@ export function TenderDetailView() {
     switch (activeTab) {
       case 'envelopes':
         return <EnvelopesSection data={tenderData} aoId={ao?.id} onDataUpdate={handleDataUpdate} />;
+      case 'documents':
+        return ao?.id ? <OriginalDocumentsSection aoId={ao.id} /> : null;
       case 'team':
         return <TeamSection data={tenderData} />;
       case 'financial':

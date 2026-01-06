@@ -1,4 +1,4 @@
-import { FileText, CreditCard, Users, Clock, AlertTriangle, Phone } from 'lucide-react';
+import { FileText, CreditCard, Users, Clock, AlertTriangle, Phone, FolderOpen } from 'lucide-react';
 
 interface NavigationTabsProps {
   activeTab: string;
@@ -7,6 +7,7 @@ interface NavigationTabsProps {
 
 const tabs = [
   { id: 'envelopes', label: 'Enveloppes', icon: FileText },
+  { id: 'documents', label: 'Documents', icon: FolderOpen },
   { id: 'team', label: 'Équipe Projet', icon: Users },
   { id: 'financial', label: 'Financier', icon: CreditCard },
   { id: 'deadlines', label: 'Délais', icon: Clock },

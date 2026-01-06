@@ -458,6 +458,58 @@ async def delete_appel_offre(
         return {"data": None, "error": {"code": "SERVER_ERROR", "message": str(e)}}
 
 
+@router.get("/{ao_id}/original-documents", response_model=ApiResponse)
+async def get_original_documents(
+    ao_id: str,
+    db: AsyncSession = Depends(get_db)
+):
+    """Récupère la liste des documents PDF originaux uploadés lors de la création de l'AO."""
+    try:
+        from pathlib import Path
+        import os
+        
+        stmt = select(AppelOffre).where(AppelOffre.id == ao_id)
+        result = await db.execute(stmt)
+        ao = result.scalar_one_or_none()
+        
+        if not ao:
+            return {"data": None, "error": {"code": "NOT_FOUND", "message": "Appel d'offre non trouvé"}}
+        
+        if not ao.input_path:
+            return {"data": [], "error": None}
+        
+        input_dir = Path(ao.input_path)
+        
+        # Vérifier d'abord dans input_path
+        if not input_dir.exists() or not list(input_dir.glob("*.pdf")):
+            # Si vide ou inexistant, chercher dans archive
+            # Remplacer data/input par data/archive
+            archive_path = Path(str(input_dir).replace("/input/", "/archive/").replace("\\input\\", "\\archive\\"))
+            if archive_path.exists():
+                input_dir = archive_path
+                logger.info(f"Documents trouvés dans archive: {archive_path}")
+            else:
+                return {"data": [], "error": None}
+        
+        documents = []
+        for file_path in input_dir.glob("*.pdf"):
+            if file_path.is_file():
+                file_size = file_path.stat().st_size
+                # Construire l'URL pour accéder au fichier
+                file_url = f"/api/appels-offres/{ao_id}/original-documents/{file_path.name}"
+                documents.append({
+                    "name": file_path.name,
+                    "size": file_size,
+                    "url": file_url
+                })
+        
+        logger.info(f"Documents originaux récupérés pour AO {ao_id}: {len(documents)} fichiers")
+        return {"data": documents, "error": None}
+    except Exception as e:
+        logger.error(f"Erreur lors de la récupération des documents originaux de l'AO {ao_id}: {e}")
+        return {"data": None, "error": {"code": "SERVER_ERROR", "message": str(e)}}
+
+
 # === Upload endpoint ===
 
 @router.post("/upload", response_model=ApiResponse, status_code=status.HTTP_201_CREATED)
@@ -534,6 +586,54 @@ async def upload_pdfs(
     except Exception as e:
         logger.error(f"Erreur lors de l'upload: {e}")
         return {"data": None, "error": {"code": "UPLOAD_ERROR", "message": str(e)}}
+
+
+@router.get("/{ao_id}/original-documents/{filename}")
+async def download_original_document(
+    ao_id: str,
+    filename: str,
+    db: AsyncSession = Depends(get_db)
+):
+    """Télécharge ou prévisualise un document PDF original."""
+    try:
+        from pathlib import Path
+        from fastapi.responses import FileResponse
+        
+        stmt = select(AppelOffre).where(AppelOffre.id == ao_id)
+        result = await db.execute(stmt)
+        ao = result.scalar_one_or_none()
+        
+        if not ao or not ao.input_path:
+            raise HTTPException(status_code=404, detail="Appel d'offre non trouvé")
+        
+        file_path = Path(ao.input_path) / filename
+        
+        # Si le fichier n'existe pas dans input, chercher dans archive
+        if not file_path.exists():
+            archive_path = Path(str(Path(ao.input_path)).replace("/input/", "/archive/").replace("\\input\\", "\\archive\\"))
+            file_path = archive_path / filename
+            logger.info(f"Fichier recherché dans archive: {file_path}")
+        
+        if not file_path.exists() or not file_path.is_file():
+            raise HTTPException(status_code=404, detail="Fichier non trouvé")
+        
+        # Vérifier que le fichier est bien dans un dossier autorisé (sécurité)
+        file_str = str(file_path.resolve())
+        if not (file_str.startswith(str(Path(ao.input_path).resolve())) or 
+                "/archive/" in file_str or "\\archive\\" in file_str):
+            raise HTTPException(status_code=403, detail="Accès interdit")
+        
+        return FileResponse(
+            path=str(file_path),
+            filename=filename,
+            media_type="application/pdf",
+            headers={"Content-Disposition": f"inline; filename={filename}"}
+        )
+    except HTTPException:
+        raise
+    except Exception as e:
+        logger.error(f"Erreur lors du téléchargement du fichier {filename} de l'AO {ao_id}: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
 
 
 # === Health endpoint pour le frontend ===
