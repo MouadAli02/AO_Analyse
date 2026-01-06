@@ -103,7 +103,7 @@ export function DeadlinesSection({ data }: DeadlinesSectionProps) {
     }
   };
 
-  const deadlineDate = parseDeadlineDate(info?.dates?.remise_plis?.date);
+  const deadlineDate = parseDeadlineDate(info?.dates?.ouverture_plis?.date);
 
   // Helper pour formater date + heure
   const formatDateTime = (date: string | null, heure: string | null) => {
@@ -127,14 +127,14 @@ export function DeadlinesSection({ data }: DeadlinesSectionProps) {
         
         <div className="p-6 space-y-4">
           {/* Date limite de dépôt */}
-          {info?.dates?.remise_plis?.date && (
+          {info?.dates?.ouverture_plis?.date && (
             <div className="p-4 bg-red-50 rounded-lg border-l-4 border-red-500">
               <div className="flex items-start gap-3">
                 <Calendar className="h-5 w-5 text-red-600 mt-0.5" />
                 <div>
                   <h4 className="font-semibold text-gray-800">Date limite de remise des plis</h4>
                   <p className="text-xl font-bold text-red-600 mt-1">
-                    {formatDateTime(info.dates.remise_plis.date, info.dates.remise_plis.heure) || info.dates.remise_plis.date}
+                    {formatDateTime(info.dates.ouverture_plis.date, info.dates.ouverture_plis.heure) || info.dates.ouverture_plis.date}
                   </p>
                 </div>
               </div>

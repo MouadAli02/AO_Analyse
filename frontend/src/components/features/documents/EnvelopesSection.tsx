@@ -192,10 +192,11 @@ export function EnvelopesSection({ data, aoId, onDataUpdate }: EnvelopesSectionP
     if (!addForm.nom.trim()) return;
     
     const currentDocs = getDocumentsFromSection(sectionId);
-    const newDoc: DocumentRequisItem = {
-      nom: addForm.nom.trim(),
-      description: addForm.description?.trim() || undefined,
-      obligatoire: addForm.obligatoire ?? true,
+    // Convertir au format JSON (document/exigence/eliminatoire) pour la cohérence
+    const newDoc = {
+      document: addForm.nom.trim(),
+      exigence: addForm.description?.trim() || undefined,
+      eliminatoire: addForm.obligatoire ?? true,
     };
     
     // Sauvegarder dans le backend si aoId est disponible
@@ -204,9 +205,9 @@ export function EnvelopesSection({ data, aoId, onDataUpdate }: EnvelopesSectionP
         aoId,
         sectionId,
         {
-          document: newDoc.nom,
-          exigence: newDoc.description,
-          eliminatoire: newDoc.obligatoire ?? true
+          document: newDoc.document,
+          exigence: newDoc.exigence,
+          eliminatoire: newDoc.eliminatoire
         }
       );
       
@@ -250,10 +251,15 @@ export function EnvelopesSection({ data, aoId, onDataUpdate }: EnvelopesSectionP
     const currentDocs = getDocumentsFromSection(editingDoc.envelopeId);
     const updatedDocs = [...currentDocs];
     
+    // Convertir au format JSON (document/exigence/eliminatoire) pour la cohérence
     const updatedDoc = {
-      nom: editForm.nom.trim(),
-      description: editForm.description?.trim() || undefined,
-      obligatoire: editForm.obligatoire ?? true,
+      document: editForm.nom.trim(),
+      exigence: editForm.description?.trim() || undefined,
+      eliminatoire: editForm.obligatoire ?? true,
+      // Préserver les champs existants
+      reference: typeof updatedDocs[editingDoc.index] !== 'string' 
+        ? (updatedDocs[editingDoc.index] as any).reference 
+        : undefined
     };
     
     updatedDocs[editingDoc.index] = updatedDoc;
@@ -265,9 +271,9 @@ export function EnvelopesSection({ data, aoId, onDataUpdate }: EnvelopesSectionP
         editingDoc.envelopeId,
         editingDoc.index,
         {
-          document: updatedDoc.nom,
-          exigence: updatedDoc.description,
-          eliminatoire: updatedDoc.obligatoire ?? true
+          document: updatedDoc.document,
+          exigence: updatedDoc.exigence,
+          eliminatoire: updatedDoc.eliminatoire
         }
       );
       

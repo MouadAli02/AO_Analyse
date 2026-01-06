@@ -80,7 +80,6 @@ SCHÉMA JSON À PRODUIRE
     budget_previsionnel: null,
     "dates": {{
       "publication": {{ "date": null, "heure": null }},
-      "remise_plis": {{ "date": null, "heure": null }},
       "ouverture_plis": {{ "date": null, "heure": null }}
     }}
   }},

@@ -18,7 +18,7 @@ export function TenderHeader({ data }: TenderHeaderProps) {
 
   // Parse deadline date with multiple formats support
   const parseDeadlineDate = (): Date | null => {
-    const dateStr = info?.dates?.remise_plis?.date || info?.dates?.ouverture_plis?.date;
+    const dateStr = info?.dates?.ouverture_plis?.date;
     if (!dateStr) return null;
     try {
       const dateStrLower = dateStr.toLowerCase();
@@ -165,7 +165,7 @@ export function TenderHeader({ data }: TenderHeaderProps) {
               <Calendar className="h-4 w-4 text-red-500" />
               <span className="text-xs text-gray-500 uppercase tracking-wide">Date limite</span>
             </div>
-            <p className="font-semibold text-gray-900">{info?.dates?.remise_plis?.date || info?.dates?.ouverture_plis?.date || '-'}</p>
+            <p className="font-semibold text-gray-900">{info?.dates?.ouverture_plis?.date || '-'}</p>
           </div>
 
           <div className="p-4 bg-gray-50 rounded-lg border border-gray-100">

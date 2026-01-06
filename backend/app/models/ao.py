@@ -29,8 +29,15 @@ class AppelOffre(Base):
     ao_number: Mapped[Optional[str]] = mapped_column(
         String(100), unique=True, index=True, nullable=True
     )
+    
+    # Statut technique (traitement OCR)
     status: Mapped[str] = mapped_column(
         String(50), default="uploaded", index=True
+    )
+    
+    # Statut métier (cycle de vie commercial)
+    business_status: Mapped[str] = mapped_column(
+        String(50), default="brouillon", index=True
     )
     
     # Métadonnées upload

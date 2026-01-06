@@ -94,29 +94,13 @@ class ApiResponse(BaseModel):
 # === Helpers ===
 
 def map_status_backend_to_frontend(backend_status: str) -> str:
-    """Mappe les statuts backend vers frontend."""
-    mapping = {
-        "uploaded": "brouillon",
-        "processing": "en_preparation",
-        "completed": "gagne",
-        "failed": "perdu",
-        "timeout": "abandonne",
-    }
-    return mapping.get(backend_status, backend_status)
+    """Mappe les statuts backend vers frontend (DEPRECATED - utiliser business_status directement)."""
+    return backend_status
 
 
 def map_status_frontend_to_backend(frontend_status: str) -> str:
-    """Mappe les statuts frontend vers backend."""
-    mapping = {
-        "brouillon": "uploaded",
-        "en_preparation": "processing",
-        "soumis": "processing",
-        "en_evaluation": "processing",
-        "gagne": "completed",
-        "perdu": "failed",
-        "abandonne": "timeout",
-    }
-    return mapping.get(frontend_status, frontend_status)
+    """Mappe les statuts frontend vers backend (DEPRECATED - utiliser business_status directement)."""
+    return frontend_status
 
 
 def ao_to_frontend(ao: AppelOffre) -> dict:
@@ -153,6 +137,9 @@ def ao_to_frontend(ao: AppelOffre) -> dict:
     created_at = ao.created_at.isoformat() if ao.created_at else datetime.utcnow().isoformat()
     updated_at = ao.updated_at.isoformat() if ao.updated_at else created_at
     
+    # Utiliser business_status si disponible, sinon fallback sur status
+    business_status = getattr(ao, 'business_status', None) or ao.status
+    
     return {
         "id": ao.id,
         "title": title,
@@ -162,7 +149,8 @@ def ao_to_frontend(ao: AppelOffre) -> dict:
         "dateLimiteDepot": date_limite,
         "date_limite_depot": date_limite,
         "budget": budget,
-        "status": map_status_backend_to_frontend(ao.status),
+        "status": business_status,
+        "processing_status": ao.status,
         "jsonData": json_data,
         "json_data": json_data,
         "notes": ao.error_message or "",
@@ -190,8 +178,7 @@ async def list_appels_offres(
         ).order_by(AppelOffre.created_at.desc())
         
         if status:
-            backend_status = map_status_frontend_to_backend(status)
-            stmt = stmt.where(AppelOffre.status == backend_status)
+            stmt = stmt.where(AppelOffre.business_status == status)
         
         result = await db.execute(stmt)
         aos = result.scalars().all()
@@ -282,7 +269,8 @@ async def create_appel_offre(
         ao = AppelOffre(
             id=ao_id,
             ao_number=ao_data.numero_ao,
-            status=map_status_frontend_to_backend(ao_data.status or "brouillon"),
+            status="uploaded",
+            business_status=ao_data.status or "brouillon",
             input_path=input_path,
         )
         
@@ -388,7 +376,7 @@ async def update_status(
     status_data: StatusUpdate,
     db: AsyncSession = Depends(get_db)
 ):
-    """Met à jour uniquement le statut d'un appel d'offre."""
+    """Met à jour uniquement le statut métier d'un appel d'offre."""
     try:
         from sqlalchemy.orm import selectinload
         stmt = select(AppelOffre).where(AppelOffre.id == ao_id).options(
@@ -401,13 +389,14 @@ async def update_status(
         if not ao:
             return {"data": None, "error": {"code": "NOT_FOUND", "message": "Appel d'offre non trouvé"}}
         
-        ao.status = map_status_frontend_to_backend(status_data.status)
+        # Mettre à jour le statut métier (business_status) et non le statut technique (status)
+        ao.business_status = status_data.status
         ao.updated_at = datetime.utcnow()
         
         await db.commit()
         await db.refresh(ao)
         
-        logger.info(f"Statut AO mis à jour: {ao.id} -> {status_data.status}")
+        logger.info(f"Statut métier AO mis à jour: {ao.id} -> {status_data.status}")
         return {"data": ao_to_frontend(ao), "error": None}
     except Exception as e:
         logger.error(f"Erreur lors de la mise à jour du statut de l'AO {ao_id}: {e}")
