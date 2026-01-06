@@ -1,7 +1,9 @@
-import { Calendar, Clock, AlertTriangle, MapPin, Timer, CalendarClock, FileCheck, Eye, FolderCheck, FileText, Calculator, BookOpen } from 'lucide-react';
+import { Calendar, Clock, AlertTriangle, Timer, CalendarClock, FileCheck, Eye, FolderCheck, FileText, Calculator, BookOpen } from 'lucide-react';
 
 interface DeadlinesSectionProps {
   data: any;
+  publicationDate?: string | null;
+  publicationHeure?: string | null;
 }
 
 // Délais de préparation par type de document (en jours avant la deadline)
@@ -12,11 +14,16 @@ const PREPARATION_DEADLINES = {
   prospectus: { days: 3, label: 'Prospectus', icon: BookOpen, color: 'amber' },
 };
 
-export function DeadlinesSection({ data }: DeadlinesSectionProps) {
+export function DeadlinesSection({ data, publicationDate, publicationHeure }: DeadlinesSectionProps) {
   const delais = data?.delais;
   const info = data?.informations_generales;
   const visite = data?.visite_lieux;
   const depot = data?.depot_physique_documents_demandes;
+
+  // Debug: vérifier les données reçues
+  console.log('DeadlinesSection - publicationDate:', publicationDate);
+  console.log('DeadlinesSection - info?.dates:', info?.dates);
+  console.log('DeadlinesSection - data:', data);
 
   // Fonction pour parser la date limite de dépôt
   const parseDeadlineDate = (dateStr: string | null): Date | null => {
@@ -106,7 +113,7 @@ export function DeadlinesSection({ data }: DeadlinesSectionProps) {
   const deadlineDate = parseDeadlineDate(info?.dates?.ouverture_plis?.date);
 
   // Helper pour formater date + heure
-  const formatDateTime = (date: string | null, heure: string | null) => {
+  const formatDateTime = (date: string | null | undefined, heure: string | null | undefined) => {
     if (!date) return null;
     if (heure) return `${date} à ${heure}`;
     return date;
@@ -126,6 +133,14 @@ export function DeadlinesSection({ data }: DeadlinesSectionProps) {
         </div>
         
         <div className="p-6 space-y-4">
+          {/* Message si aucune date */}
+          {!info?.dates?.ouverture_plis?.date && !publicationDate && !visite?.obligatoire && (
+            <div className="text-center py-8 text-gray-500">
+              <Calendar className="h-12 w-12 mx-auto mb-3 opacity-50" />
+              <p>Aucune date importante disponible</p>
+            </div>
+          )}
+
           {/* Date limite de dépôt */}
           {info?.dates?.ouverture_plis?.date && (
             <div className="p-4 bg-red-50 rounded-lg border-l-4 border-red-500">
@@ -136,35 +151,23 @@ export function DeadlinesSection({ data }: DeadlinesSectionProps) {
                   <p className="text-xl font-bold text-red-600 mt-1">
                     {formatDateTime(info.dates.ouverture_plis.date, info.dates.ouverture_plis.heure) || info.dates.ouverture_plis.date}
                   </p>
-                </div>
-              </div>
-            </div>
-          )}
-
-          {/* Date de publication */}
-          {info?.dates?.publication?.date && (
-            <div className="p-4 bg-blue-50 rounded-lg border-l-4 border-blue-500">
-              <div className="flex items-start gap-3">
-                <Calendar className="h-5 w-5 text-blue-600 mt-0.5" />
-                <div>
-                  <h4 className="font-semibold text-gray-800">Date de publication</h4>
-                  <p className="text-xl font-bold text-blue-600 mt-1">
-                    {formatDateTime(info.dates.publication.date, info.dates.publication.heure) || info.dates.publication.date}
+                  <p className="text-xs text-gray-600 mt-2 italic">
+                    NB : Cette date correspond également à la date d'ouverture des plis
                   </p>
                 </div>
               </div>
             </div>
           )}
 
-          {/* Date d'ouverture des plis */}
-          {info?.dates?.ouverture_plis?.date && (
-            <div className="p-4 bg-amber-50 rounded-lg border-l-4 border-amber-500">
+          {/* Date de publication */}
+          {publicationDate && (
+            <div className="p-4 bg-blue-50 rounded-lg border-l-4 border-blue-500">
               <div className="flex items-start gap-3">
-                <CalendarClock className="h-5 w-5 text-amber-600 mt-0.5" />
+                <Calendar className="h-5 w-5 text-blue-600 mt-0.5" />
                 <div>
-                  <h4 className="font-semibold text-gray-800">Ouverture des plis</h4>
-                  <p className="text-xl font-bold text-amber-600 mt-1">
-                    {formatDateTime(info.dates.ouverture_plis.date, info.dates.ouverture_plis.heure) || info.dates.ouverture_plis.date}
+                  <h4 className="font-semibold text-gray-800">Date de publication</h4>
+                  <p className="text-xl font-bold text-blue-600 mt-1">
+                    {formatDateTime(publicationDate, publicationHeure) || publicationDate}
                   </p>
                 </div>
               </div>

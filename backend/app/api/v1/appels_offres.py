@@ -2,7 +2,7 @@
 import logging
 from typing import List, Optional, Any
 from datetime import datetime
-from fastapi import APIRouter, Depends, HTTPException, UploadFile, File, status, Query
+from fastapi import APIRouter, Depends, HTTPException, UploadFile, File, Form, status, Query
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import select, delete
 from pydantic import BaseModel, Field
@@ -140,6 +140,25 @@ def ao_to_frontend(ao: AppelOffre) -> dict:
     # Utiliser business_status si disponible, sinon fallback sur status
     business_status = getattr(ao, 'business_status', None) or ao.status
     
+    # Lire la date de publication depuis metadata.json si présent
+    publication_date = None
+    publication_heure = None
+    try:
+        from pathlib import Path
+        import json as json_module
+        metadata_path = Path(ao.input_path) / "metadata.json"
+        logger.info(f"Tentative de lecture metadata.json: {metadata_path}")
+        if metadata_path.exists():
+            with open(metadata_path, "r", encoding="utf-8") as f:
+                metadata = json_module.load(f)
+                publication_date = metadata.get("publication_date")
+                publication_heure = metadata.get("publication_heure")
+                logger.info(f"Date de publication lue: {publication_date} {publication_heure}")
+        else:
+            logger.warning(f"metadata.json introuvable: {metadata_path}")
+    except Exception as e:
+        logger.error(f"Erreur lecture metadata.json: {e}")
+    
     return {
         "id": ao.id,
         "title": title,
@@ -158,6 +177,8 @@ def ao_to_frontend(ao: AppelOffre) -> dict:
         "created_at": created_at,
         "updatedAt": updated_at,
         "updated_at": updated_at,
+        "publication_date": publication_date,
+        "publication_heure": publication_heure,
     }
 
 
@@ -442,9 +463,12 @@ async def delete_appel_offre(
 @router.post("/upload", response_model=ApiResponse, status_code=status.HTTP_201_CREATED)
 async def upload_pdfs(
     files: List[UploadFile] = File(...),
+    publication_date: Optional[str] = Form(None),
+    publication_heure: Optional[str] = Form(None),
     db: AsyncSession = Depends(get_db)
 ):
     """Upload de fichiers PDF et création d'un AO."""
+    logger.info(f"Upload reçu - publication_date: {publication_date}, publication_heure: {publication_heure}")
     try:
         from uuid import uuid4
         from pathlib import Path
@@ -474,6 +498,7 @@ async def upload_pdfs(
         ao = AppelOffre(
             id=ao_id,
             status="uploaded",
+            business_status="brouillon",
             input_path=str(input_path),
             total_documents=len(files),
             total_size_bytes=total_size,
@@ -483,14 +508,26 @@ async def upload_pdfs(
         await db.commit()
         await db.refresh(ao)
         
-        logger.info(f"Upload réussi: AO {ao_id}, {len(files)} fichiers, {total_size} bytes")
+        # Sauvegarder la date de publication dans un fichier metadata
+        if publication_date:
+            metadata_path = input_path / "metadata.json"
+            import json
+            metadata = {
+                "publication_date": publication_date,
+                "publication_heure": publication_heure
+            }
+            with open(metadata_path, "w", encoding="utf-8") as f:
+                json.dump(metadata, f, ensure_ascii=False, indent=2)
+        
+        logger.info(f"Upload réussi: AO {ao_id}, {len(files)} fichiers, {total_size} bytes, publication: {publication_date}")
         
         return {
             "data": {
                 "id": ao_id,
                 "files": saved_files,
                 "total_size": total_size,
-                "status": "uploaded"
+                "status": "uploaded",
+                "publication_date": publication_date
             },
             "error": None
         }

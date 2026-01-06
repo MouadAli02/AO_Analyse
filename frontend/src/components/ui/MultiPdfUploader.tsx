@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { Loader2 } from "lucide-react";
+import { Loader2, Calendar } from "lucide-react";
 
 interface MultiPdfUploaderProps {
   onUpload?: (files: File[]) => void;
@@ -14,6 +14,8 @@ export default function MultiPdfUploader({ onUpload, onProcessingChange }: Multi
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState(false);
   const [statusMessage, setStatusMessage] = useState<string>("");
+  const [publicationDate, setPublicationDate] = useState<string>("");
+  const [publicationHeure, setPublicationHeure] = useState<string>("");
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.target.files) {
@@ -35,13 +37,13 @@ export default function MultiPdfUploader({ onUpload, onProcessingChange }: Multi
         
         if (result.data) {
           const ao = result.data;
-          const status = ao.status;
+          const processingStatus = ao.processing_status || ao.status;
           
-          if (status === 'brouillon' || status === 'uploaded') {
+          if (processingStatus === 'uploaded') {
             setStatusMessage("Upload des fichiers...");
-          } else if (status === 'en_preparation' || status === 'processing') {
+          } else if (processingStatus === 'processing') {
             setStatusMessage("Analyse en cours...");
-          } else if (status === 'gagne' || status === 'completed') {
+          } else if (processingStatus === 'completed') {
             setStatusMessage("Parsing terminé avec succès !");
             setProcessing(false);
             setSuccess(true);
@@ -49,7 +51,7 @@ export default function MultiPdfUploader({ onUpload, onProcessingChange }: Multi
             // Appeler onUpload maintenant que le parsing est terminé
             if (onUpload) onUpload([]);
             setTimeout(() => window.location.reload(), 3000);
-          } else if (status === 'perdu' || status === 'failed') {
+          } else if (processingStatus === 'failed' || processingStatus === 'timeout') {
             setProcessing(false);
             if (onProcessingChange) onProcessingChange(false);
             setError("Erreur lors du traitement des documents.");
@@ -71,6 +73,10 @@ export default function MultiPdfUploader({ onUpload, onProcessingChange }: Multi
       setError("Veuillez sélectionner au moins un PDF.");
       return;
     }
+    if (!publicationDate) {
+      setError("Veuillez saisir la date de publication.");
+      return;
+    }
     setUploading(true);
     setError(null);
     setSuccess(false);
@@ -80,6 +86,11 @@ export default function MultiPdfUploader({ onUpload, onProcessingChange }: Multi
     selectedFiles.forEach((file) => {
       formData.append("files", file);
     });
+    // Ajouter la date de publication
+    formData.append("publication_date", publicationDate);
+    if (publicationHeure) {
+      formData.append("publication_heure", publicationHeure);
+    }
     
     try {
       const response = await fetch("/api/appels-offres/upload", {
@@ -167,9 +178,39 @@ export default function MultiPdfUploader({ onUpload, onProcessingChange }: Multi
             onChange={handleFileChange}
             className="mb-4 w-full px-3 py-2 border border-indigo-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
           />
+          
+          {/* Date de publication */}
+          <div className="mb-4 p-4 bg-blue-50 border border-blue-200 rounded-lg">
+            <label className="block mb-2 font-semibold text-blue-900 flex items-center gap-2">
+              <Calendar className="h-4 w-4" />
+              Date de publication *
+            </label>
+            <div className="grid grid-cols-2 gap-3">
+              <div>
+                <label className="block text-xs text-blue-700 mb-1">Date</label>
+                <input
+                  type="date"
+                  value={publicationDate}
+                  onChange={(e) => setPublicationDate(e.target.value)}
+                  className="w-full px-3 py-2 border border-blue-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white"
+                  required
+                />
+              </div>
+              <div>
+                <label className="block text-xs text-blue-700 mb-1">Heure (optionnel)</label>
+                <input
+                  type="time"
+                  value={publicationHeure}
+                  onChange={(e) => setPublicationHeure(e.target.value)}
+                  className="w-full px-3 py-2 border border-blue-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white"
+                />
+              </div>
+            </div>
+          </div>
+          
           <button
             onClick={handleUpload}
-            disabled={uploading || selectedFiles.length === 0}
+            disabled={uploading || selectedFiles.length === 0 || !publicationDate}
             className="w-full px-6 py-3 bg-gradient-to-r from-indigo-600 to-purple-600 text-white font-semibold rounded-lg hover:from-indigo-700 hover:to-purple-700 disabled:opacity-50 disabled:cursor-not-allowed transition-all shadow-md hover:shadow-lg flex items-center justify-center gap-2"
           >
             {uploading ? (

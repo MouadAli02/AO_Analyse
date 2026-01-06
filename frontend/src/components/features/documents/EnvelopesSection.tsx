@@ -71,7 +71,6 @@ export function EnvelopesSection({ data, aoId, onDataUpdate }: EnvelopesSectionP
   const [activeUploadDoc, setActiveUploadDoc] = useState<string | null>(null);
   const [dragOver, setDragOver] = useState<string | null>(null);
   const [isExporting, setIsExporting] = useState<string | null>(null);
-  const [isUploading, setIsUploading] = useState<string | null>(null);
   
   // États pour l'édition et l'ajout de documents
   const [editingDoc, setEditingDoc] = useState<{ envelopeId: string; index: number } | null>(null);
@@ -201,7 +200,7 @@ export function EnvelopesSection({ data, aoId, onDataUpdate }: EnvelopesSectionP
     
     // Sauvegarder dans le backend si aoId est disponible
     if (aoId) {
-      const { data, error } = await api.documents.addDocumentRequis(
+      const { error } = await api.documents.addDocumentRequis(
         aoId,
         sectionId,
         {
@@ -266,7 +265,7 @@ export function EnvelopesSection({ data, aoId, onDataUpdate }: EnvelopesSectionP
     
     // Sauvegarder dans le backend si aoId est disponible
     if (aoId) {
-      const { data, error } = await api.documents.updateDocumentRequis(
+      const { error } = await api.documents.updateDocumentRequis(
         aoId,
         editingDoc.envelopeId,
         editingDoc.index,
@@ -349,7 +348,6 @@ export function EnvelopesSection({ data, aoId, onDataUpdate }: EnvelopesSectionP
     // Mode avec backend (si aoId présent)
     if (aoId) {
       const { enveloppe, sectionId, docIndex } = parseDocKey(docKey);
-      setIsUploading(docKey);
       
       for (const file of Array.from(files)) {
         try {
@@ -390,7 +388,6 @@ export function EnvelopesSection({ data, aoId, onDataUpdate }: EnvelopesSectionP
         }
       }
       
-      setIsUploading(null);
     } else {
       // Mode local (sans backend)
       const newFiles: DocumentFile[] = Array.from(files).map(file => ({

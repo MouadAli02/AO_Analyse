@@ -1,4 +1,4 @@
-import { Target, X, AlertTriangle, Scale, CheckCircle, XCircle, CreditCard } from 'lucide-react';
+import { X, AlertTriangle, Scale, CheckCircle, XCircle, CreditCard } from 'lucide-react';
 
 interface CriteriaSectionProps {
   data: any;

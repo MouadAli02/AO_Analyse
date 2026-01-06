@@ -19,6 +19,8 @@ export interface AppelOffre {
   notes: string;
   createdAt: string;
   updatedAt: string;
+  publication_date?: string | null;
+  publication_heure?: string | null;
   // Aliases pour compatibilité avec l'ancien format (optionnel, à supprimer si non utilisés)
   numero_ao?: string | null;
   date_limite_depot?: string | null;

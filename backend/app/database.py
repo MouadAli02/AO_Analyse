@@ -17,7 +17,7 @@ Base = declarative_base()
 # Engine async
 engine = create_async_engine(
     settings.database_url,
-    echo=settings.is_development,
+    echo=False,  # Désactivé pour éviter trop de logs SQL
     pool_size=settings.database_pool_size,
     max_overflow=settings.database_max_overflow,
     pool_pre_ping=True,  # Vérifie la connexion avant utilisation
