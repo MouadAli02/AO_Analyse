@@ -400,25 +400,36 @@ async def update_document_requis(
                 }
             current = current[key]
         
-        doc_list = current.get(path[-1], [])
+        # Initialiser la liste si elle n'existe pas
+        if path[-1] not in current:
+            current[path[-1]] = []
         
-        if index < 0 or index >= len(doc_list):
+        doc_list = current[path[-1]]
+        
+        if index < 0 or index > len(doc_list):
             return {
                 "data": None,
                 "error": {"code": "INDEX_OUT_OF_RANGE", "message": f"Index {index} invalide"}
             }
         
-        # Mettre à jour le document
-        doc_list[index] = {
+        # Mettre à jour ou ajouter le document
+        new_doc = {
             "document": document.document,
             "exigence": document.exigence,
             "eliminatoire": document.eliminatoire,
             "reference": document.reference
         }
         
-        await _save_json_data(db, ao_id, json_data)
+        if index == len(doc_list):
+            # Ajouter un nouveau document à la fin
+            doc_list.append(new_doc)
+            logger.info(f"Document requis ajouté: index {index} dans {section_id}")
+        else:
+            # Mettre à jour le document existant
+            doc_list[index] = new_doc
+            logger.info(f"Document requis mis à jour: index {index} dans {section_id}")
         
-        logger.info(f"Document requis mis à jour: index {index} dans {section_id}")
+        await _save_json_data(db, ao_id, json_data)
         
         return {
             "data": {"document": doc_list[index], "index": index},
@@ -467,7 +478,14 @@ async def delete_document_requis(
                 }
             current = current[key]
         
-        doc_list = current.get(path[-1], [])
+        # Vérifier que la liste existe
+        if path[-1] not in current:
+            return {
+                "data": None,
+                "error": {"code": "PATH_NOT_FOUND", "message": f"Liste de documents non trouvée"}
+            }
+        
+        doc_list = current[path[-1]]
         
         if index < 0 or index >= len(doc_list):
             return {

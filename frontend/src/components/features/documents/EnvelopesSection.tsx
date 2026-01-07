@@ -80,55 +80,97 @@ export function EnvelopesSection({ data, aoId, onDataUpdate }: EnvelopesSectionP
   
   // État local pour les données modifiées
   const [localData, setLocalData] = useState<any>(data);
+  const [documentsLoaded, setDocumentsLoaded] = useState(false);
 
-  // Charger les fichiers uploadés depuis le backend
+  // Charger les documents une seule fois au montage
   useEffect(() => {
-    if (aoId) {
-      loadUploadedFiles();
+    if (aoId && localData && !documentsLoaded) {
+      loadDocumentsState();
+      setDocumentsLoaded(true);
     }
-  }, [aoId]);
+  }, [aoId, localData, documentsLoaded]);
 
-  const loadUploadedFiles = async () => {
-    if (!aoId) return;
+  // Synchroniser localData avec data prop (mais pas au premier chargement)
+  useEffect(() => {
+    if (data && !editingDoc && !addingToSection) {
+      setLocalData(data);
+    }
+  }, [data, editingDoc, addingToSection]);
+
+  const loadDocumentsState = async () => {
+    console.log('🔄 loadDocumentsState called ONCE', { aoId, hasLocalData: !!localData });
     
-    try {
-      const { data: result, error } = await api.documents.getUploadedFiles(aoId);
-      if (error) {
-        console.error('Erreur chargement fichiers:', error);
-        return;
-      }
-      
-      if (result?.files) {
-        // Organiser les fichiers par document
-        const newDocuments: Record<string, DocumentState> = {};
+    const sections = [
+      { id: 'env1_admin', enveloppe: 'enveloppe_1', section: 'dossier_administratif', listName: 'documents_requis' },
+      { id: 'env1_tech', enveloppe: 'enveloppe_1', section: 'dossier_technique_qualification_env1', listName: 'documents_requis' },
+      { id: 'env2', enveloppe: 'enveloppe_2', section: 'offre_financiere', listName: 'documents_requis' },
+      { id: 'env3_methodo', enveloppe: 'enveloppe_3', section: 'offre_technique', listName: 'documents_requis' },
+      { id: 'env3_equipe', enveloppe: 'enveloppe_3', section: 'equipe_projet', listName: 'documents_equipe' },
+    ];
+
+    const newDocuments: Record<string, DocumentState> = {};
+
+    // 1. Charger les états "completed" depuis le JSON
+    sections.forEach(({ id, enveloppe, section, listName }) => {
+      const enveloppeData = localData?.[enveloppe];
+      const sectionData = enveloppeData?.[section];
+      const docsRequisList = sectionData?.[listName] || [];
+
+      docsRequisList.forEach((doc: any, index: number) => {
+        const key = `${id}_${index}`;
+        const isCompleted = doc.completed === true;
         
-        for (const file of result.files) {
-          const key = `${file.sectionId}_${file.documentIndex || 0}`;
-          if (!newDocuments[key]) {
-            newDocuments[key] = { checked: false, files: [] };
-          }
-          newDocuments[key].files.push({
-            id: file.id,
-            name: file.name,
-            size: file.size,
-            type: file.type,
-            url: file.url,
-            uploadedAt: new Date(file.uploadedAt)
-          });
-          newDocuments[key].checked = true;
+        if (isCompleted) {
+          console.log(`✅ Document ${key} marked as CHECKED`);
         }
         
-        setDocuments(prev => ({ ...prev, ...newDocuments }));
-      }
-    } catch (err) {
-      console.error('Erreur chargement fichiers:', err);
-    }
-  };
+        newDocuments[key] = {
+          checked: isCompleted,
+          files: []
+        };
+      });
+    });
 
-  // Sync localData when data prop changes
-  if (data !== localData && !editingDoc && !addingToSection) {
-    setLocalData(data);
-  }
+    // 2. Charger les fichiers uploadés depuis le backend
+    if (aoId) {
+      try {
+        const { data: result, error } = await api.documents.getUploadedFiles(aoId);
+        if (error) {
+          console.error('Erreur chargement fichiers:', error);
+        } else if (result?.files) {
+          for (const file of result.files) {
+            // Mapper le nom de section backend vers l'ID frontend
+            const frontendSectionId = mapSectionNameToId(file.sectionId);
+            const key = `${frontendSectionId}_${file.documentIndex || 0}`;
+            
+            console.log(`📄 Loading file: ${file.name} for key: ${key} (backend: ${file.sectionId})`);
+            
+            if (!newDocuments[key]) {
+              newDocuments[key] = { checked: true, files: [] };
+            }
+            newDocuments[key].files.push({
+              id: file.id,
+              name: file.name,
+              size: file.size,
+              type: file.type,
+              url: file.url,
+              uploadedAt: new Date(file.uploadedAt)
+            });
+            // Si des fichiers sont présents, marquer comme coché
+            newDocuments[key].checked = true;
+          }
+        }
+      } catch (err) {
+        console.error('Erreur chargement fichiers:', err);
+      }
+    }
+
+    // Compter les documents cochés
+    const checkedCount = Object.values(newDocuments).filter(d => d.checked).length;
+    console.log(`📦 Final state: ${checkedCount} documents checked out of ${Object.keys(newDocuments).length}`);
+    
+    setDocuments(newDocuments);
+  };
 
   const env1 = localData?.enveloppe_1;
   const env2 = localData?.enveloppe_2;
@@ -314,15 +356,121 @@ export function EnvelopesSection({ data, aoId, onDataUpdate }: EnvelopesSectionP
     });
   };
 
-  const handleCheckDocument = (docKey: string) => {
+  // Extraire enveloppe et section depuis docKey (format: sectionId_docIndex)
+  const parseDocKey = (docKey: string) => {
+    const parts = docKey.split('_');
+    const docIndex = parseInt(parts.pop() || '0', 10);
+    const sectionId = parts.join('_');
+    
+    // Mapper sectionId vers le nom dans le JSON
+    // Format frontend: env1_admin -> Format JSON: enveloppe_1.dossier_administratif
+    let enveloppeNum = '1';
+    let sectionName = '';
+    
+    if (sectionId.startsWith('env1_admin')) {
+      enveloppeNum = '1';
+      sectionName = 'dossier_administratif';
+    } else if (sectionId.startsWith('env1_tech')) {
+      enveloppeNum = '1';
+      sectionName = 'dossier_technique_qualification_env1';
+    } else if (sectionId.startsWith('env2')) {
+      enveloppeNum = '2';
+      sectionName = 'offre_financiere';
+    } else if (sectionId.startsWith('env3_methodo')) {
+      enveloppeNum = '3';
+      sectionName = 'offre_technique';
+    } else if (sectionId.startsWith('env3_equipe')) {
+      enveloppeNum = '3';
+      sectionName = 'equipe_projet';
+    } else {
+      enveloppeNum = '1';
+      sectionName = sectionId;
+    }
+    
+    return { enveloppeNum, sectionName, docIndex };
+  };
+
+  // Mapper le nom de section backend vers l'ID frontend
+  const mapSectionNameToId = (sectionName: string): string => {
+    const mapping: Record<string, string> = {
+      'dossier_administratif': 'env1_admin',
+      'dossier_technique_qualification_env1': 'env1_tech',
+      'offre_financiere': 'env2',
+      'offre_technique': 'env3_methodo',
+      'equipe_projet': 'env3_equipe',
+    };
+    return mapping[sectionName] || sectionName;
+  };
+
+  const handleCheckDocument = async (docKey: string) => {
+    const newCheckedState = !documents[docKey]?.checked;
+    
+    // Mettre à jour l'état local immédiatement
     setDocuments(prev => ({
       ...prev,
       [docKey]: {
         ...prev[docKey],
-        checked: !prev[docKey]?.checked,
+        checked: newCheckedState,
         files: prev[docKey]?.files || []
       }
     }));
+
+    // Sauvegarder dans le backend si aoId est disponible
+    if (aoId) {
+      try {
+        const { enveloppeNum, sectionName, docIndex } = parseDocKey(docKey);
+        
+        // Déterminer le nom de la liste de documents selon la section
+        const listName = sectionName === 'equipe_projet' ? 'documents_equipe' : 'documents_requis';
+        
+        // Construire le chemin vers le champ "completed" dans le JSON
+        // Format: enveloppe_1.dossier_administratif.documents_requis.0.completed
+        const path = `enveloppe_${enveloppeNum}.${sectionName}.${listName}.${docIndex}.completed`;
+        
+        const { error } = await api.appelsOffres.updateJsonData(aoId, path, newCheckedState);
+        
+        if (error) {
+          console.error('Erreur sauvegarde état document:', error);
+          // Rollback en cas d'erreur
+          setDocuments(prev => ({
+            ...prev,
+            [docKey]: {
+              ...prev[docKey],
+              checked: !newCheckedState,
+              files: prev[docKey]?.files || []
+            }
+          }));
+        } else {
+          // Mettre à jour localData avec la nouvelle valeur
+          setLocalData((prevData: any) => {
+            if (!prevData) return prevData;
+            
+            const newData = JSON.parse(JSON.stringify(prevData)); // Deep clone
+            const enveloppeKey = `enveloppe_${enveloppeNum}`;
+            
+            if (!newData[enveloppeKey]) return prevData;
+            if (!newData[enveloppeKey][sectionName]) return prevData;
+            if (!newData[enveloppeKey][sectionName][listName]) return prevData;
+            if (!newData[enveloppeKey][sectionName][listName][docIndex]) return prevData;
+            
+            newData[enveloppeKey][sectionName][listName][docIndex].completed = newCheckedState;
+            
+            return newData;
+          });
+        }
+      } catch (err) {
+        console.error('Erreur lors de la sauvegarde:', err);
+        // Rollback
+        setDocuments(prev => ({
+          ...prev,
+          [docKey]: {
+            ...prev[docKey],
+            checked: !newCheckedState,
+            files: prev[docKey]?.files || []
+          }
+        }));
+      }
+    }
   };
 
   const handleUploadClick = (docKey: string) => {
@@ -330,32 +478,18 @@ export function EnvelopesSection({ data, aoId, onDataUpdate }: EnvelopesSectionP
     fileInputRef.current?.click();
   };
 
-  // Extraire enveloppe et section depuis docKey (format: sectionId_docIndex)
-  const parseDocKey = (docKey: string) => {
-    const parts = docKey.split('_');
-    const docIndex = parseInt(parts.pop() || '0', 10);
-    const sectionId = parts.join('_');
-    
-    // Déterminer l'enveloppe
-    let enveloppe = 'env1';
-    if (sectionId.startsWith('env2')) enveloppe = 'env2';
-    else if (sectionId.startsWith('env3')) enveloppe = 'env3';
-    
-    return { enveloppe, sectionId, docIndex };
-  };
-
   const processFiles = async (files: FileList, docKey: string) => {
     // Mode avec backend (si aoId présent)
     if (aoId) {
-      const { enveloppe, sectionId, docIndex } = parseDocKey(docKey);
+      const { enveloppeNum, sectionName, docIndex } = parseDocKey(docKey);
       
       for (const file of Array.from(files)) {
         try {
           const { data: result, error } = await api.documents.uploadFile(
             aoId,
             file,
-            enveloppe,
-            sectionId,
+            `enveloppe_${enveloppeNum}`,
+            sectionName,
             docIndex
           );
           
@@ -438,9 +572,9 @@ export function EnvelopesSection({ data, aoId, onDataUpdate }: EnvelopesSectionP
   const handleRemoveFile = async (docKey: string, fileId: string) => {
     // Supprimer du backend si aoId présent
     if (aoId) {
-      const { sectionId, docIndex } = parseDocKey(docKey);
+      const { sectionName, docIndex } = parseDocKey(docKey);
       try {
-        const { error } = await api.documents.deleteFile(aoId, fileId, sectionId, docIndex);
+        const { error } = await api.documents.deleteFile(aoId, fileId, sectionName, docIndex);
         if (error) {
           console.error('Erreur suppression:', error);
           alert(`Erreur: ${error.message}`);
@@ -902,6 +1036,92 @@ export function EnvelopesSection({ data, aoId, onDataUpdate }: EnvelopesSectionP
     );
   };
 
+  const renderEnvelope2Section = () => {
+    const isExpanded = expandedEnvelopes['env2'];
+    const docs = env2?.offre_financiere?.documents_requis || [];
+    const stats = getCompletionStats('env2', docs);
+    const totalPercentage = docs.length > 0 ? Math.round((stats.checked / docs.length) * 100) : 0;
+
+    return (
+      <div className="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+        <div
+          className="w-full bg-gradient-to-r from-emerald-600 to-emerald-700 px-5 py-4 flex items-center justify-between transition-all hover:opacity-95 cursor-pointer"
+        >
+          <div className="flex items-center gap-4" onClick={() => toggleEnvelope('env2')}>
+            <div className="p-2.5 bg-emerald-500/20 backdrop-blur-sm rounded-lg">
+              <Package className="h-5 w-5 text-white" />
+            </div>
+            <div className="text-left">
+              <h3 className="text-lg font-bold text-white">Enveloppe 2</h3>
+              <p className="text-sm text-white/80">Offre Financière</p>
+            </div>
+          </div>
+
+          <div className="flex items-center gap-4">
+            <div className="flex items-center gap-3 bg-white/10 backdrop-blur-sm rounded-lg px-3 py-2">
+              <div className="text-right">
+                <p className="text-sm font-bold text-white">{stats.checked}/{docs.length}</p>
+                <p className="text-xs text-white/70">documents</p>
+              </div>
+              <div className="relative w-10 h-10">
+                <svg className="w-10 h-10 transform -rotate-90">
+                  <circle cx="20" cy="20" r="16" fill="none" stroke="rgba(255,255,255,0.2)" strokeWidth="3" />
+                  <circle
+                    cx="20" cy="20" r="16" fill="none"
+                    stroke={totalPercentage === 100 ? '#10b981' : '#ffffff'}
+                    strokeWidth="3"
+                    strokeDasharray={`${totalPercentage} 100`}
+                    strokeLinecap="round"
+                    className="transition-all duration-500"
+                  />
+                </svg>
+                <span className="absolute inset-0 flex items-center justify-center text-xs font-bold text-white">
+                  {totalPercentage}%
+                </span>
+              </div>
+            </div>
+
+            <button
+              onClick={(e) => {
+                e.stopPropagation();
+                exportEnvelopeToZip('Enveloppe_2_Offre_Financiere', ['env2']);
+              }}
+              disabled={isExporting === 'Enveloppe_2_Offre_Financiere'}
+              className="flex items-center gap-1.5 px-3 py-1.5 bg-white/20 hover:bg-white/30 rounded-lg text-white text-sm font-medium transition-colors disabled:opacity-50"
+              title="Exporter en ZIP"
+            >
+              {isExporting === 'Enveloppe_2_Offre_Financiere' ? (
+                <Loader2 className="h-4 w-4 animate-spin" />
+              ) : (
+                <Archive className="h-4 w-4" />
+              )}
+              ZIP
+            </button>
+
+            <div className="p-1.5 bg-white/10 rounded-lg" onClick={() => toggleEnvelope('env2')}>
+              {isExpanded ? (
+                <ChevronDown className="h-5 w-5 text-white" />
+              ) : (
+                <ChevronRight className="h-5 w-5 text-white" />
+              )}
+            </div>
+          </div>
+        </div>
+
+        {isExpanded && (
+          <div className="p-5 space-y-4 animate-fadeIn">
+            {renderSubSection(
+              'env2',
+              'Documents de l\'offre financière',
+              'emerald',
+              docs
+            )}
+          </div>
+        )}
+      </div>
+    );
+  };
+
   const renderEnvelope1Section = () => {
     const isExpanded = expandedEnvelopes['env1'];
     const adminDocs = env1?.dossier_administratif?.documents_requis || [];
@@ -1100,236 +1320,6 @@ export function EnvelopesSection({ data, aoId, onDataUpdate }: EnvelopesSectionP
     );
   };
 
-  const renderEnvelopeSection = (
-    id: string,
-    title: string,
-    subtitle: string,
-    color: string,
-    docs: any[],
-    description?: string
-  ) => {
-    const isExpanded = expandedEnvelopes[id];
-    const stats = getCompletionStats(id, docs || []);
-
-    const colorConfig: Record<string, { gradient: string; icon: string; progressBg: string; progressFill: string }> = {
-      blue: { 
-        gradient: 'from-blue-600 to-blue-700', 
-        icon: 'bg-blue-500/20', 
-        progressBg: 'bg-blue-100',
-        progressFill: 'bg-blue-600'
-      },
-      purple: { 
-        gradient: 'from-purple-600 to-purple-700', 
-        icon: 'bg-purple-500/20',
-        progressBg: 'bg-purple-100',
-        progressFill: 'bg-purple-600'
-      },
-      emerald: { 
-        gradient: 'from-emerald-600 to-emerald-700', 
-        icon: 'bg-emerald-500/20',
-        progressBg: 'bg-emerald-100',
-        progressFill: 'bg-emerald-600'
-      },
-      amber: { 
-        gradient: 'from-amber-500 to-orange-500', 
-        icon: 'bg-amber-500/20',
-        progressBg: 'bg-amber-100',
-        progressFill: 'bg-amber-500'
-      },
-      orange: { 
-        gradient: 'from-orange-500 to-red-500', 
-        icon: 'bg-orange-500/20',
-        progressBg: 'bg-orange-100',
-        progressFill: 'bg-orange-500'
-      }
-    };
-
-    const config = colorConfig[color] || colorConfig.blue;
-
-    return (
-      <div className="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
-        {/* Header avec bouton collapse */}
-        <div
-          className={`w-full bg-gradient-to-r ${config.gradient} px-5 py-4 flex items-center justify-between transition-all hover:opacity-95 cursor-pointer`}
-        >
-          <div className="flex items-center gap-4" onClick={() => toggleEnvelope(id)}>
-            <div className={`p-2.5 ${config.icon} backdrop-blur-sm rounded-lg`}>
-              <Package className="h-5 w-5 text-white" />
-            </div>
-            <div className="text-left">
-              <h3 className="text-lg font-bold text-white">{title}</h3>
-              <p className="text-sm text-white/80">{subtitle}</p>
-            </div>
-          </div>
-
-          <div className="flex items-center gap-4"  onClick={() => toggleEnvelope(id)}>
-            {/* Stats de complétion */}
-            <div className="flex items-center gap-3 bg-white/10 backdrop-blur-sm rounded-lg px-3 py-2">
-              <div className="text-right">
-                <p className="text-sm font-bold text-white">{stats.checked}/{stats.total}</p>
-                <p className="text-xs text-white/70">documents</p>
-              </div>
-              <div className="relative w-10 h-10">
-                <svg className="w-10 h-10 transform -rotate-90">
-                  <circle
-                    cx="20"
-                    cy="20"
-                    r="16"
-                    fill="none"
-                    stroke="rgba(255,255,255,0.2)"
-                    strokeWidth="3"
-                  />
-                  <circle
-                    cx="20"
-                    cy="20"
-                    r="16"
-                    fill="none"
-                    stroke={stats.percentage === 100 ? '#10b981' : '#ffffff'}
-                    strokeWidth="3"
-                    strokeDasharray={`${stats.percentage} 100`}
-                    strokeLinecap="round"
-                    className="transition-all duration-500"
-                  />
-                </svg>
-                <span className="absolute inset-0 flex items-center justify-center text-xs font-bold text-white">
-                  {stats.percentage}%
-                </span>
-              </div>
-            </div>
-
-            {/* Bouton Export ZIP */}
-            <button
-              onClick={(e) => {
-                e.stopPropagation();
-                exportEnvelopeToZip(title.replace(/[^a-zA-Z0-9]/g, '_'), [id]);
-              }}
-              disabled={isExporting === title.replace(/[^a-zA-Z0-9]/g, '_')}
-              className="flex items-center gap-1.5 px-3 py-1.5 bg-white/20 hover:bg-white/30 rounded-lg text-white text-sm font-medium transition-colors disabled:opacity-50"
-              title="Exporter en ZIP"
-            >
-              {isExporting === title.replace(/[^a-zA-Z0-9]/g, '_') ? (
-                <Loader2 className="h-4 w-4 animate-spin" />
-              ) : (
-                <Archive className="h-4 w-4" />
-              )}
-              ZIP
-            </button>
-
-            {/* Chevron */}
-            <div className="p-1.5 bg-white/10 rounded-lg">
-              {isExpanded ? (
-                <ChevronDown className="h-5 w-5 text-white" />
-              ) : (
-                <ChevronRight className="h-5 w-5 text-white" />
-              )}
-            </div>
-          </div>
-        </div>
-
-        {/* Contenu collapsible */}
-        {isExpanded && (
-          <div className="p-5 animate-fadeIn">
-            {description && (
-              <div className="mb-4 p-3 bg-gray-50 rounded-lg border border-gray-200">
-                <p className="text-sm text-gray-600">{description}</p>
-              </div>
-            )}
-            
-            <div className="space-y-3">
-              {docs?.map((doc, idx) => renderDocumentItem(doc, id, idx, color))}
-              {(!docs || docs.length === 0) && (
-                <div className="text-center py-8">
-                  <FileText className="h-12 w-12 text-gray-300 mx-auto mb-2" />
-                  <p className="text-gray-500">Aucun document requis</p>
-                </div>
-              )}
-              
-              {/* Formulaire d'ajout */}
-              {addingToSection === id && (
-                <div className="rounded-lg border-2 border-dashed border-green-400 bg-green-50 p-4">
-                  <h5 className="font-semibold text-green-800 mb-3 flex items-center gap-2">
-                    <Plus className="h-4 w-4" />
-                    Ajouter un document requis
-                  </h5>
-                  <div className="space-y-3">
-                    <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-1">Nom du document *</label>
-                      <input
-                        type="text"
-                        value={addForm.nom}
-                        onChange={(e) => setAddForm({ ...addForm, nom: e.target.value })}
-                        className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-green-500"
-                        placeholder="Ex: Bordereau des prix"
-                        autoFocus
-                      />
-                    </div>
-                    <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-1">Description</label>
-                      <input
-                        type="text"
-                        value={addForm.description || ''}
-                        onChange={(e) => setAddForm({ ...addForm, description: e.target.value })}
-                        className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-green-500"
-                        placeholder="Description optionnelle"
-                      />
-                    </div>
-                    <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-1">Observations</label>
-                      <input
-                        type="text"
-                        value={addForm.observations || ''}
-                        onChange={(e) => setAddForm({ ...addForm, observations: e.target.value })}
-                        className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-green-500"
-                        placeholder="Observations optionnelles"
-                      />
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <input
-                        type="checkbox"
-                        id={`add-obligatoire-${id}`}
-                        checked={addForm.obligatoire ?? true}
-                        onChange={(e) => setAddForm({ ...addForm, obligatoire: e.target.checked })}
-                        className="w-4 h-4 text-green-600 border-gray-300 rounded focus:ring-green-500"
-                      />
-                      <label htmlFor={`add-obligatoire-${id}`} className="text-sm text-gray-700">Document obligatoire</label>
-                    </div>
-                    <div className="flex items-center gap-2 pt-2">
-                      <button
-                        onClick={() => handleAddDocument(id)}
-                        disabled={!addForm.nom.trim()}
-                        className="inline-flex items-center gap-1.5 px-4 py-2 bg-green-600 text-white font-medium rounded-lg hover:bg-green-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
-                      >
-                        <Plus className="h-4 w-4" />
-                        Ajouter
-                      </button>
-                      <button
-                        onClick={() => { setAddingToSection(null); setAddForm({ nom: '', obligatoire: true }); }}
-                        className="inline-flex items-center gap-1.5 px-4 py-2 bg-gray-100 text-gray-700 font-medium rounded-lg hover:bg-gray-200 transition-colors"
-                      >
-                        <XCircle className="h-4 w-4" />
-                        Annuler
-                      </button>
-                    </div>
-                  </div>
-                </div>
-              )}
-              
-              {/* Bouton ajouter */}
-              {addingToSection !== id && (
-                <button
-                  onClick={() => setAddingToSection(id)}
-                  className="w-full py-3 border-2 border-dashed border-gray-300 rounded-lg text-gray-500 hover:border-green-400 hover:text-green-600 hover:bg-green-50 transition-all flex items-center justify-center gap-2"
-                >
-                  <Plus className="h-5 w-5" />
-                  Ajouter un document
-                </button>
-              )}
-            </div>
-          </div>
-        )}
-      </div>
-    );
-  };
 
   return (
     <div className="space-y-4">
@@ -1347,13 +1337,7 @@ export function EnvelopesSection({ data, aoId, onDataUpdate }: EnvelopesSectionP
       {renderEnvelope1Section()}
 
       {/* Enveloppe 2 - Offre Financière */}
-      {renderEnvelopeSection(
-        'env2',
-        'Enveloppe 2 - Offre Financière',
-        'Documents de l\'offre financière',
-        'emerald',
-        env2?.offre_financiere?.documents_requis
-      )}
+      {renderEnvelope2Section()}
 
       {/* Enveloppe 3 - Offre Technique & Équipe Projet */}
       {renderEnvelope3Section()}

@@ -726,9 +726,15 @@ async def update_json_data(
             # Vérifier si c'est un index de liste (nombre)
             if part.isdigit():
                 idx = int(part)
+                if not isinstance(current, list):
+                    raise ValueError(f"Tentative d'accéder à l'index {idx} sur un non-liste: {type(current)}")
+                if idx >= len(current):
+                    raise ValueError(f"Index {idx} hors limite (longueur: {len(current)})")
                 current = current[idx]
             else:
                 # C'est une clé de dictionnaire
+                if not isinstance(current, dict):
+                    raise ValueError(f"Tentative d'accéder à la clé '{part}' sur un non-dictionnaire: {type(current)}")
                 if part not in current:
                     current[part] = {}
                 current = current[part]
@@ -736,8 +742,15 @@ async def update_json_data(
         # Mettre à jour la valeur finale
         last_part = path_parts[-1]
         if last_part.isdigit():
-            current[int(last_part)] = update.value
+            idx = int(last_part)
+            if not isinstance(current, list):
+                raise ValueError(f"Tentative d'assigner à l'index {idx} sur un non-liste: {type(current)}")
+            if idx >= len(current):
+                raise ValueError(f"Index {idx} hors limite (longueur: {len(current)})")
+            current[idx] = update.value
         else:
+            if not isinstance(current, dict):
+                raise ValueError(f"Tentative d'assigner à la clé '{last_part}' sur un non-dictionnaire: {type(current)}")
             current[last_part] = update.value
         
         from sqlalchemy import update as sql_update
