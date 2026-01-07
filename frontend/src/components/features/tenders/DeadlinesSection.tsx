@@ -1,9 +1,13 @@
-import { Calendar, Clock, AlertTriangle, Timer, CalendarClock, FileCheck, Eye, FolderCheck, FileText, Calculator, BookOpen } from 'lucide-react';
+import { Calendar, Clock, AlertTriangle, Timer, CalendarClock, FileCheck, Eye, FolderCheck, FileText, Calculator, BookOpen, Pencil, Check, X } from 'lucide-react';
+import { useState } from 'react';
+import { api } from '../../../api/client';
 
 interface DeadlinesSectionProps {
   data: any;
   publicationDate?: string | null;
   publicationHeure?: string | null;
+  aoId?: string;
+  onDataUpdate?: (newData: any) => void;
 }
 
 // Délais de préparation par type de document (en jours avant la deadline)
@@ -14,16 +18,97 @@ const PREPARATION_DEADLINES = {
   prospectus: { days: 3, label: 'Prospectus', icon: BookOpen, color: 'amber' },
 };
 
-export function DeadlinesSection({ data, publicationDate, publicationHeure }: DeadlinesSectionProps) {
+export function DeadlinesSection({ data, publicationDate, publicationHeure, aoId, onDataUpdate }: DeadlinesSectionProps) {
   const delais = data?.delais;
   const info = data?.informations_generales;
   const visite = data?.visite_lieux;
   const depot = data?.depot_physique_documents_demandes;
 
+  // États pour l'édition de la date d'ouverture des plis
+  const [isEditingDate, setIsEditingDate] = useState(false);
+  const [editDate, setEditDate] = useState('');
+  const [editHeure, setEditHeure] = useState('');
+  const [isSaving, setIsSaving] = useState(false);
+
   // Debug: vérifier les données reçues
   console.log('DeadlinesSection - publicationDate:', publicationDate);
   console.log('DeadlinesSection - info?.dates:', info?.dates);
   console.log('DeadlinesSection - data:', data);
+
+  // Handlers pour l'édition
+  const handleEditClick = () => {
+    // Convertir la date actuelle en format pour input date (YYYY-MM-DD)
+    const currentDate = info?.dates?.ouverture_plis?.date || '';
+    const currentHeure = info?.dates?.ouverture_plis?.heure || '';
+    
+    // Essayer de parser la date si elle est au format français
+    let formattedDate = '';
+    if (currentDate) {
+      // Si c'est déjà au format YYYY-MM-DD
+      if (/^\d{4}-\d{2}-\d{2}/.test(currentDate)) {
+        formattedDate = currentDate.split('T')[0];
+      }
+    }
+    
+    setEditDate(formattedDate);
+    setEditHeure(currentHeure.replace('h', ':').replace('H', ':') || '10:00');
+    setIsEditingDate(true);
+  };
+
+  const handleSaveDate = async () => {
+    if (!aoId || !editDate) return;
+    
+    setIsSaving(true);
+    try {
+      // Formater l'heure
+      const heureFormatted = editHeure || '10:00:00';
+      const heureFinal = heureFormatted.includes(':') ? heureFormatted : `${heureFormatted}:00`;
+      
+      // Mettre à jour la date
+      await api.appelsOffres.updateJsonData(
+        aoId,
+        'informations_generales.dates.ouverture_plis.date',
+        editDate
+      );
+      
+      // Mettre à jour l'heure
+      await api.appelsOffres.updateJsonData(
+        aoId,
+        'informations_generales.dates.ouverture_plis.heure',
+        heureFinal
+      );
+      
+      // Notifier le parent pour rafraîchir les données
+      if (onDataUpdate) {
+        onDataUpdate({
+          ...data,
+          informations_generales: {
+            ...data.informations_generales,
+            dates: {
+              ...data.informations_generales?.dates,
+              ouverture_plis: {
+                ...data.informations_generales?.dates?.ouverture_plis,
+                date: editDate,
+                heure: heureFinal
+              }
+            }
+          }
+        });
+      }
+      
+      setIsEditingDate(false);
+    } catch (error) {
+      console.error('Erreur lors de la sauvegarde:', error);
+    } finally {
+      setIsSaving(false);
+    }
+  };
+
+  const handleCancelEdit = () => {
+    setIsEditingDate(false);
+    setEditDate('');
+    setEditHeure('');
+  };
 
   // Fonction pour parser la date limite de dépôt
   const parseDeadlineDate = (dateStr: string | null): Date | null => {
@@ -142,19 +227,102 @@ export function DeadlinesSection({ data, publicationDate, publicationHeure }: De
           )}
 
           {/* Date limite de dépôt */}
-          {info?.dates?.ouverture_plis?.date && (
+          {info?.dates?.ouverture_plis?.date && !isEditingDate && (
             <div className="p-4 bg-red-50 rounded-lg border-l-4 border-red-500">
-              <div className="flex items-start gap-3">
-                <Calendar className="h-5 w-5 text-red-600 mt-0.5" />
-                <div>
-                  <h4 className="font-semibold text-gray-800">Date limite de remise des plis</h4>
-                  <p className="text-xl font-bold text-red-600 mt-1">
-                    {formatDateTime(info.dates.ouverture_plis.date, info.dates.ouverture_plis.heure) || info.dates.ouverture_plis.date}
-                  </p>
-                  <p className="text-xs text-gray-600 mt-2 italic">
-                    NB : Cette date correspond également à la date d'ouverture des plis
-                  </p>
+              <div className="flex items-start justify-between">
+                <div className="flex items-start gap-3">
+                  <Calendar className="h-5 w-5 text-red-600 mt-0.5" />
+                  <div>
+                    <h4 className="font-semibold text-gray-800">Date limite de remise des plis</h4>
+                    <p className="text-xl font-bold text-red-600 mt-1">
+                      {formatDateTime(info.dates.ouverture_plis.date, info.dates.ouverture_plis.heure) || info.dates.ouverture_plis.date}
+                    </p>
+                    <p className="text-xs text-gray-600 mt-2 italic">
+                      NB : Cette date correspond également à la date d'ouverture des plis
+                    </p>
+                  </div>
                 </div>
+                {aoId && (
+                  <button
+                    onClick={handleEditClick}
+                    className="p-2 text-gray-500 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition-colors"
+                    title="Modifier la date"
+                  >
+                    <Pencil className="h-4 w-4" />
+                  </button>
+                )}
+              </div>
+            </div>
+          )}
+
+          {/* Formulaire d'édition de la date */}
+          {isEditingDate && (
+            <div className="p-4 bg-blue-50 rounded-lg border-l-4 border-blue-500">
+              <div className="flex items-start gap-3">
+                <Calendar className="h-5 w-5 text-blue-600 mt-0.5" />
+                <div className="flex-1">
+                  <h4 className="font-semibold text-gray-800 mb-3">Modifier la date d'ouverture des plis</h4>
+                  <div className="flex flex-wrap gap-3 items-end">
+                    <div>
+                      <label className="block text-sm font-medium text-gray-700 mb-1">Date</label>
+                      <input
+                        type="date"
+                        value={editDate}
+                        onChange={(e) => setEditDate(e.target.value)}
+                        className="px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-sm font-medium text-gray-700 mb-1">Heure</label>
+                      <input
+                        type="time"
+                        value={editHeure}
+                        onChange={(e) => setEditHeure(e.target.value)}
+                        className="px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                      />
+                    </div>
+                    <div className="flex gap-2">
+                      <button
+                        onClick={handleSaveDate}
+                        disabled={isSaving || !editDate}
+                        className="flex items-center gap-1 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+                      >
+                        <Check className="h-4 w-4" />
+                        {isSaving ? 'Enregistrement...' : 'Enregistrer'}
+                      </button>
+                      <button
+                        onClick={handleCancelEdit}
+                        disabled={isSaving}
+                        className="flex items-center gap-1 px-4 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 transition-colors"
+                      >
+                        <X className="h-4 w-4" />
+                        Annuler
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* Afficher un bouton pour ajouter la date si elle n'existe pas */}
+          {!info?.dates?.ouverture_plis?.date && aoId && !isEditingDate && (
+            <div className="p-4 bg-gray-50 rounded-lg border-l-4 border-gray-300">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-3">
+                  <Calendar className="h-5 w-5 text-gray-400" />
+                  <div>
+                    <h4 className="font-medium text-gray-600">Date limite de remise des plis</h4>
+                    <p className="text-sm text-gray-500">Non définie</p>
+                  </div>
+                </div>
+                <button
+                  onClick={handleEditClick}
+                  className="flex items-center gap-2 px-3 py-2 text-blue-600 hover:bg-blue-50 rounded-lg transition-colors"
+                >
+                  <Pencil className="h-4 w-4" />
+                  Définir
+                </button>
               </div>
             </div>
           )}

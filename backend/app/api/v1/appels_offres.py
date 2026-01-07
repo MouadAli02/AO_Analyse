@@ -147,15 +147,17 @@ def ao_to_frontend(ao: AppelOffre) -> dict:
         from pathlib import Path
         import json as json_module
         metadata_path = Path(ao.input_path) / "metadata.json"
-        logger.info(f"Tentative de lecture metadata.json: {metadata_path}")
+        
+        # Si metadata.json n'existe pas dans input, chercher dans archive
+        if not metadata_path.exists():
+            archive_path = Path(str(ao.input_path).replace("/input/", "/archive/").replace("\\input\\", "\\archive\\"))
+            metadata_path = archive_path / "metadata.json"
+        
         if metadata_path.exists():
             with open(metadata_path, "r", encoding="utf-8") as f:
                 metadata = json_module.load(f)
                 publication_date = metadata.get("publication_date")
                 publication_heure = metadata.get("publication_heure")
-                logger.info(f"Date de publication lue: {publication_date} {publication_heure}")
-        else:
-            logger.warning(f"metadata.json introuvable: {metadata_path}")
     except Exception as e:
         logger.error(f"Erreur lecture metadata.json: {e}")
     
@@ -647,3 +649,63 @@ async def frontend_health():
         "version": settings.app_version,
     }
 
+
+# === Update JSON data endpoint ===
+
+class JsonDataUpdate(BaseModel):
+    """Schéma pour mise à jour partielle des données JSON."""
+    path: str  # Chemin dans le JSON (ex: "informations_generales.dates.ouverture_plis.date")
+    value: Any  # Nouvelle valeur
+
+
+@router.patch("/{ao_id}/json-data", response_model=ApiResponse)
+async def update_json_data(
+    ao_id: str,
+    update: JsonDataUpdate,
+    db: AsyncSession = Depends(get_db)
+):
+    """Met à jour une valeur dans les données JSON extraites."""
+    try:
+        stmt = select(AppelOffre).where(AppelOffre.id == ao_id)
+        result = await db.execute(stmt)
+        ao = result.scalar_one_or_none()
+        
+        if not ao:
+            return {"data": None, "error": {"code": "NOT_FOUND", "message": "Appel d'offre non trouvé"}}
+        
+        if not ao.extraction or not ao.extraction.raw_json:
+            return {"data": None, "error": {"code": "NO_DATA", "message": "Pas de données JSON pour cet appel d'offre"}}
+        
+        # Récupérer le JSON actuel
+        json_data = ao.extraction.raw_json.copy()
+        
+        # Naviguer vers le chemin et mettre à jour la valeur
+        path_parts = update.path.split(".")
+        current = json_data
+        
+        # Naviguer jusqu'à l'avant-dernier élément
+        for part in path_parts[:-1]:
+            if part not in current:
+                current[part] = {}
+            current = current[part]
+        
+        # Mettre à jour la valeur finale
+        current[path_parts[-1]] = update.value
+        
+        # Sauvegarder les modifications
+        ao.extraction.raw_json = json_data
+        ao.updated_at = datetime.utcnow()
+        
+        await db.commit()
+        await db.refresh(ao)
+        
+        logger.info(f"JSON data updated for AO {ao_id}: {update.path} = {update.value}")
+        
+        return {
+            "data": ao_to_frontend(ao),
+            "error": None
+        }
+    except Exception as e:
+        logger.error(f"Erreur lors de la mise à jour du JSON pour AO {ao_id}: {e}")
+        await db.rollback()
+        return {"data": None, "error": {"code": "SERVER_ERROR", "message": str(e)}}

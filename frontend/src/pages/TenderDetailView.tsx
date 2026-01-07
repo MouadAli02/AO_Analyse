@@ -138,9 +138,9 @@ export function TenderDetailView() {
       case 'team':
         return <TeamSection data={tenderData} />;
       case 'financial':
-        return <FinancialSection data={tenderData} />;
+        return <FinancialSection data={tenderData} aoId={ao?.id} onDataUpdate={handleDataUpdate} />;
       case 'deadlines':
-        return <DeadlinesSection data={tenderData} publicationDate={ao?.publication_date} publicationHeure={ao?.publication_heure} />;
+        return <DeadlinesSection data={tenderData} publicationDate={ao?.publication_date} publicationHeure={ao?.publication_heure} aoId={ao?.id} onDataUpdate={handleDataUpdate} />;
       case 'criteria':
         return <CriteriaSection data={tenderData} />;
       case 'contact':

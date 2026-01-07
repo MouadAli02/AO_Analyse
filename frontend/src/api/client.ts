@@ -165,6 +165,18 @@ export const api = {
     async getOriginalDocuments(aoId: string): Promise<ApiResponse<Array<{ name: string; size: number; url: string }>>> {
       return apiRequest(`/appels-offres/${aoId}/original-documents`);
     },
+
+    // Met à jour une valeur dans les données JSON extraites
+    async updateJsonData(aoId: string, path: string, value: any): Promise<ApiResponse<AppelOffre>> {
+      const response = await apiRequest<AppelOffre>(`/appels-offres/${aoId}/json-data`, {
+        method: 'PATCH',
+        body: JSON.stringify({ path, value }),
+      });
+      if (response.data) {
+        response.data = normalizeAppelOffre(response.data);
+      }
+      return response;
+    },
   },
 
   // Documents
