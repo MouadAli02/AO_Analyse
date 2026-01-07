@@ -1,199 +1,338 @@
-# Backend FastAPI - Système de Gestion d'Appels d'Offres
+# Backend API - Système de Gestion d'Appels d'Offres
 
-## Architecture
+## 📋 Vue d'ensemble
 
-Ce backend s'intègre avec le watcher OCR-IA existant via le filesystem sans aucune modification du watcher.
+Backend FastAPI pour la gestion des appels d'offres avec extraction automatique de données via OCR et IA. Le système permet l'upload de documents PDF, leur traitement automatique, et la gestion complète du cycle de vie d'un appel d'offres.
+
+## 🏗️ Architecture
+
+### Composants principaux
 
 ```
-┌─────────────┐         ┌──────────────┐         ┌─────────────┐
-│   Client    │────────▶│ FastAPI API  │────────▶│ PostgreSQL  │
-│  Frontend   │         │   Backend    │         │   Database  │
-└─────────────┘         └──────────────┘         └─────────────┘
+┌──────────────┐         ┌──────────────┐         ┌─────────────┐
+│   Frontend   │────────▶│ FastAPI API  │────────▶│ PostgreSQL  │
+│   React/TS   │         │   Backend    │         │   Database  │
+└──────────────┘         └──────────────┘         └─────────────┘
                                │
                                ▼
                         ┌─────────────────┐
                         │   Filesystem    │
-                        │   input/  ←─────┼───┐
-                        │   output/ ──────┼───┤
-                        └─────────────────┘   │
-                               ▲              │
-                               │              │
-                        ┌──────────────┐      │
-                        │   Watchdog   │      │
-                        │   Detector   │      │
-                        └──────────────┘      │
-                                              │
-                        ┌─────────────────────┘
-                        │
-                        ▼
-                  ┌──────────────┐
-                  │ Watcher OCR  │
-                  │ (BLACK BOX)  │
-                  │ NON MODIFIE  │
-                  └──────────────┘
+                        │   data/         │
+                        │   ├── input/    │
+                        │   ├── output/   │
+                        │   ├── ocr/      │
+                        │   └── archive/  │
+                        └─────────────────┘
 ```
 
-## Flux de données
+### Flux de données
 
-1. **Upload** (Client → Backend):
-   - POST /api/v1/ao avec fichiers PDF
-   - Backend crée `input/ao_{ID}/` et copie les fichiers
-   - Statut: `uploaded` → `processing`
+1. **Upload de documents**
+   - Client upload des PDFs via `POST /api/appels-offres/upload`
+   - Backend stocke dans `data/input/ao_{UUID}/`
+   - Enregistrement créé en base avec statut `uploaded`
 
-2. **Traitement** (Watcher autonome):
-   - Watcher détecte `input/ao_{ID}/`
-   - Traite les documents (OCR + IA)
-   - Génère `output/ao_{ID}.json`
+2. **Traitement OCR/IA** (Agent externe)
+   - Agent watcher détecte les nouveaux dossiers
+   - Extraction OCR et analyse IA
+   - Résultat JSON dans `data/ocr/ao_{UUID}/extraction.json`
 
-3. **Détection** (Watchdog → Backend):
-   - Watchdog détecte création `output/ao_{ID}.json`
-   - Trigger parsing automatique
+3. **Parsing et validation**
+   - Backend parse le JSON d'extraction
+   - Validation avec schémas Pydantic
+   - Stockage des données structurées en base
 
-4. **Validation** (Backend):
-   - Parse et valide le JSON
-   - Extrait données structurées
-   - Persiste dans PostgreSQL
-   - Statut: `completed` ou `failed`
+4. **Consultation et édition**
+   - Frontend affiche les données extraites
+   - Modification inline des champs (date, budget, etc.)
+   - Sauvegarde via `PATCH /api/appels-offres/{id}/json-data`
 
-## Structure du projet
+## 📁 Structure du projet
 
 ```
 backend/
-├── alembic/              # Migrations DB
 ├── app/
-│   ├── __init__.py
-│   ├── main.py          # Point d'entrée FastAPI
-│   ├── config.py        # Configuration
-│   ├── database.py      # Connexion PostgreSQL
+│   ├── main.py              # Point d'entrée FastAPI
+│   ├── config.py            # Configuration
+│   ├── database.py          # Connexion PostgreSQL
 │   │
-│   ├── api/             # Endpoints REST
-│   │   ├── __init__.py
-│   │   ├── v1/
-│   │   │   ├── __init__.py
-│   │   │   ├── ao.py           # Endpoints AO
-│   │   │   ├── documents.py    # Endpoints documents
-│   │   │   ├── extraction.py   # Endpoints données extraites
-│   │   │   └── health.py       # Health checks
-│   │   └── dependencies.py     # Dependencies injection
+│   ├── api/v1/              # Endpoints REST
+│   │   ├── appels_offres.py # Gestion des AO
+│   │   └── documents.py     # Gestion des documents
 │   │
-│   ├── models/          # Modèles SQLAlchemy
-│   │   ├── __init__.py
+│   ├── models/              # Modèles SQLAlchemy
+│   │   ├── ao.py            # AppelOffre
+│   │   ├── extraction.py    # ExtractionOCR
+│   │   └── metier.py        # DonneesMetier
+│   │
+│   ├── schemas/             # Schémas Pydantic
 │   │   ├── ao.py
-│   │   ├── document.py
 │   │   ├── extraction.py
-│   │   └── audit.py
+│   │   └── metier.py
 │   │
-│   ├── schemas/         # Schémas Pydantic
-│   │   ├── __init__.py
-│   │   ├── ao.py
-│   │   ├── document.py
-│   │   ├── extraction.py    # Schéma OCR validé
-│   │   └── metier.py        # Données métier
-│   │
-│   ├── services/        # Logique métier
-│   │   ├── __init__.py
-│   │   ├── ao_service.py
-│   │   ├── upload_service.py
-│   │   ├── parser_service.py
-│   │   ├── validation_service.py
-│   │   └── watchdog_service.py
-│   │
-│   ├── core/            # Utilitaires core
-│   │   ├── __init__.py
-│   │   ├── logging.py
-│   │   ├── security.py
-│   │   └── exceptions.py
-│   │
-│   └── utils/           # Helpers
-│       ├── __init__.py
-│       ├── filesystem.py
-│       └── validators.py
+│   └── services/            # Logique métier
+│       ├── ao_service.py
+│       ├── parser_service.py
+│       └── upload_service.py
 │
-├── tests/
-│   ├── __init__.py
-│   ├── conftest.py
-│   ├── test_api/
-│   ├── test_services/
-│   └── test_integration/
-│
-├── .env.example
-├── alembic.ini
-├── pyproject.toml
-└── README.md
+├── alembic/                 # Migrations DB
+├── tests/                   # Tests
+├── requirements.txt
+└── .env
 ```
 
-## Installation
+## 🚀 Installation rapide
 
 ### 1. Prérequis
-- Python 3.11+
-- PostgreSQL 16
-- Système de fichiers accessible (input/ et output/)
 
-### 2. Installation dépendances
+- Python 3.11+
+- PostgreSQL 14+
+- pip ou poetry
+
+### 2. Installation
 
 ```bash
+# Cloner le projet
 cd backend
+
+# Créer un environnement virtuel
+python -m venv venv
+source venv/bin/activate  # Linux/Mac
+# ou
+venv\Scripts\activate     # Windows
+
+# Installer les dépendances
 pip install -r requirements.txt
 ```
 
 ### 3. Configuration
 
-```bash
-cp .env.example .env
-# Éditer .env avec vos configurations
+Créer un fichier `.env` à la racine du dossier `backend/` :
+
+```env
+# Application
+APP_NAME=AO Backend
+APP_VERSION=1.0.0
+ENVIRONMENT=development
+
+# Database
+DATABASE_URL=postgresql+asyncpg://postgres:postgres@localhost:5432/ao_db
+
+# Filesystem
+INPUT_DIR=../data/input
+OUTPUT_DIR=../data/output
+OCR_DIR=../data/ocr
+ARCHIVE_DIR=../data/archive
+
+# CORS
+CORS_ORIGINS=["http://localhost:5173","http://localhost:3000"]
+
+# Upload limits
+MAX_FILE_SIZE=52428800  # 50MB
+MAX_FILES_PER_UPLOAD=10
 ```
 
 ### 4. Base de données
 
 ```bash
 # Créer la base de données
-createdb ao_system
+createdb ao_db
 
-# Exécuter migrations
+# Exécuter les migrations
 alembic upgrade head
 ```
 
 ### 5. Démarrage
 
 ```bash
-# Mode développement
-uvicorn app.main:app --reload --port 8000
+# Mode développement avec hot-reload
+uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
 
 # Mode production
-gunicorn app.main:app -w 4 -k uvicorn.workers.UvicornWorker
+gunicorn app.main:app -w 4 -k uvicorn.workers.UvicornWorker --bind 0.0.0.0:8000
 ```
 
-## API Endpoints
+Le backend sera accessible sur `http://localhost:8000`
+- Documentation API: `http://localhost:8000/docs`
+- API alternative: `http://localhost:8000/redoc`
+
+## 📡 API Endpoints
 
 ### Appels d'Offres
 
-- `POST /api/v1/ao` - Créer un AO et uploader documents
-- `GET /api/v1/ao/{ao_id}` - Récupérer un AO
-- `GET /api/v1/ao` - Lister les AOs (avec filtres)
-- `GET /api/v1/ao/{ao_id}/status` - Statut d'un AO
+#### Upload de documents
+```http
+POST /api/appels-offres/upload
+Content-Type: multipart/form-data
+
+files: [file1.pdf, file2.pdf, ...]
+publication_date: "2026-01-27" (optional)
+publication_heure: "10:00" (optional)
+```
+
+#### Lister les AO
+```http
+GET /api/appels-offres
+Response: {
+  "data": [
+    {
+      "id": "uuid",
+      "title": "...",
+      "client": "...",
+      "date_limite_depot": "2026-01-27",
+      "status": "brouillon",
+      "json_data": {...}
+    }
+  ]
+}
+```
+
+#### Récupérer un AO par ID
+```http
+GET /api/appels-offres/{ao_id}
+```
+
+#### Récupérer un AO par numéro
+```http
+GET /api/appels-offres/numero/{numero_ao}
+```
+
+#### Mettre à jour un AO
+```http
+PUT /api/appels-offres/{ao_id}
+Body: {
+  "status": "en_preparation",
+  "json_data": {...}
+}
+```
+
+#### Mettre à jour une valeur JSON spécifique
+```http
+PATCH /api/appels-offres/{ao_id}/json-data
+Body: {
+  "path": "informations_generales.dates.ouverture_plis.date",
+  "value": "2026-01-27"
+}
+```
+
+Exemples de `path` modifiables :
+- `informations_generales.dates.ouverture_plis.date`
+- `informations_generales.dates.ouverture_plis.heure`
+- `informations_generales.budget_previsionnel`
+- `conditions_financieres.cautionnement_provisoire.montant`
+- `conditions_financieres.cautionnement_provisoire.exige`
+
+#### Mettre à jour le statut
+```http
+PATCH /api/appels-offres/{ao_id}/status
+Body: {
+  "status": "en_preparation"
+}
+```
+
+#### Supprimer un AO
+```http
+DELETE /api/appels-offres/{ao_id}
+```
+
+#### Récupérer les documents originaux
+```http
+GET /api/appels-offres/{ao_id}/original-documents
+Response: {
+  "data": [
+    {
+      "name": "document.pdf",
+      "size": 1234567,
+      "url": "/api/appels-offres/{ao_id}/original-documents/document.pdf"
+    }
+  ]
+}
+```
 
 ### Documents
 
-- `POST /api/v1/ao/{ao_id}/documents` - Ajouter des documents
-- `GET /api/v1/ao/{ao_id}/documents` - Lister documents d'un AO
+#### Upload de fichier pour document requis
+```http
+POST /api/documents/{ao_id}/upload
+Content-Type: multipart/form-data
 
-### Données extraites
+file: document.pdf
+enveloppe: "administrative"
+section_id: "section_1"
+document_index: 0
+```
 
-- `GET /api/v1/ao/{ao_id}/extraction` - JSON OCR brut validé
-- `GET /api/v1/ao/{ao_id}/metier` - Données métier structurées
+#### Supprimer un fichier
+```http
+DELETE /api/documents/{ao_id}/file
+Body: {
+  "enveloppe": "administrative",
+  "section_id": "section_1",
+  "document_index": 0
+}
+```
 
-### Audit
+### Health Check
 
-- `GET /api/v1/ao/{ao_id}/logs` - Logs audit d'un AO
-- `GET /api/v1/audit` - Logs globaux
+```http
+GET /health
+Response: {
+  "status": "healthy",
+  "timestamp": "2026-01-07T10:00:00"
+}
+```
 
-### Health
+## 🗄️ Modèles de données
 
-- `GET /health` - État global du système
-- `GET /health/db` - État PostgreSQL
-- `GET /health/filesystem` - État filesystem (input/output)
+### AppelOffre
 
-## Variables d'environnement
+```python
+{
+  "id": str,                    # UUID
+  "ao_number": str,             # Numéro AO unique
+  "status": str,                # processing status
+  "business_status": str,       # business status (brouillon, en_preparation, etc.)
+  "input_path": str,            # Chemin vers input/
+  "total_documents": int,
+  "total_size_bytes": int,
+  "error_message": str,
+  "created_at": datetime,
+  "updated_at": datetime
+}
+```
+
+### ExtractionOCR
+
+```python
+{
+  "id": int,
+  "appel_offre_id": str,        # FK vers AppelOffre
+  "raw_json": dict,             # JSON brut extrait
+  "validation_errors": dict,
+  "processed_at": datetime
+}
+```
+
+### Statuts disponibles
+
+**Processing Status** (technique):
+- `uploaded` - Documents uploadés
+- `processing` - En cours de traitement OCR
+- `completed` - Traitement terminé
+- `failed` - Erreur de traitement
+
+**Business Status** (métier):
+- `brouillon` - Dossier en préparation
+- `en_preparation` - Documents en cours de constitution
+- `soumis` - Dossier soumis
+- `en_evaluation` - En cours d'évaluation
+- `gagne` - Appel d'offre gagné
+- `perdu` - Appel d'offre perdu
+- `abandonne` - Abandon
+
+## 🔧 Configuration avancée
+
+### Variables d'environnement complètes
 
 ```env
 # Application
@@ -202,116 +341,160 @@ APP_VERSION=1.0.0
 ENVIRONMENT=production
 
 # API
-API_V1_PREFIX=/api/v1
-CORS_ORIGINS=["http://localhost:3000"]
+API_V1_PREFIX=/api
+CORS_ORIGINS=["http://localhost:5173"]
 
 # Database
-DATABASE_URL=postgresql+asyncpg://user:pass@localhost:5432/ao_system
+DATABASE_URL=postgresql+asyncpg://user:pass@localhost:5432/ao_db
 
 # Filesystem
 INPUT_DIR=../data/input
 OUTPUT_DIR=../data/output
+OCR_DIR=../data/ocr
 ARCHIVE_DIR=../data/archive
 
 # Upload
 MAX_FILE_SIZE=52428800  # 50MB
-MAX_FILES_PER_AO=10
+MAX_FILES_PER_UPLOAD=10
 ALLOWED_EXTENSIONS=[".pdf"]
-
-# Watchdog
-WATCHDOG_ENABLED=true
-FILE_STABILITY_DELAY=2  # secondes
-PARSING_TIMEOUT=300  # 5 minutes
-MAX_PROCESSING_TIME=600  # 10 minutes
 
 # Logging
 LOG_LEVEL=INFO
 LOG_FORMAT=json
-
-# Security
-RATE_LIMIT_PER_MINUTE=100
 ```
 
-## Gestion des erreurs
-
-### Codes de statut
-
-- `uploaded` - Documents uploadés, en attente traitement watcher
-- `processing` - Watcher en cours de traitement
-- `completed` - Traitement réussi, données en DB
-- `failed` - Erreur validation ou parsing
-- `timeout` - Dépassement délai (10 min)
-
-### Types d'erreurs
-
-1. **Erreurs upload** (400, 413, 409)
-2. **Erreurs validation JSON** (status: failed)
-3. **Timeout watcher** (status: timeout)
-4. **Erreurs DB** (rollback + retry)
-
-## Monitoring
-
-### Logs structurés
-
-Tous les logs sont en JSON avec:
-- `timestamp` (ISO 8601)
-- `level` (DEBUG, INFO, WARNING, ERROR)
-- `ao_id`
-- `action`
-- `duration_ms`
-- `error_type` (si applicable)
-
-### Métriques
-
-- Nombre AO/heure
-- Durée moyenne traitement
-- Taux succès/échec
-- Latence détection résultats
-
-## Tests
+## 🧪 Tests
 
 ```bash
-# Tests unitaires
-pytest tests/test_services/
-
-# Tests intégration
-pytest tests/test_integration/
-
-# Tests API
-pytest tests/test_api/
+# Tous les tests
+pytest
 
 # Avec coverage
 pytest --cov=app --cov-report=html
+
+# Tests spécifiques
+pytest tests/test_api/
+pytest tests/test_services/
 ```
 
-## Déploiement
+## 📊 Structure JSON d'extraction
+
+Les données extraites suivent ce schéma :
+
+```json
+{
+  "informations_generales": {
+    "objet": "string",
+    "client": "string",
+    "budget_previsionnel": "string",
+    "dates": {
+      "ouverture_plis": {
+        "date": "YYYY-MM-DD",
+        "heure": "HH:MM:SS"
+      }
+    }
+  },
+  "conditions_financieres": {
+    "cautionnement_provisoire": {
+      "exige": boolean,
+      "montant": number
+    },
+    "cautionnement_definitif": {
+      "exige": boolean,
+      "pourcentage": number
+    }
+  },
+  "documents_requis": {
+    "enveloppes": [
+      {
+        "nom": "Administrative",
+        "sections": [
+          {
+            "titre": "string",
+            "documents": [
+              {
+                "nom": "string",
+                "obligatoire": boolean,
+                "uploaded": boolean,
+                "file_path": "string"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
+```
+
+## 🔐 Sécurité
+
+- **Validation stricte** des fichiers (MIME type, taille, extension)
+- **CORS** configuré pour le frontend
+- **Validation Pydantic** sur tous les inputs API
+- **Transactions DB** atomiques avec rollback
+- **Logs structurés** pour audit
+
+## 🐛 Debugging
+
+### Logs
+
+```bash
+# Voir les logs en temps réel
+tail -f logs/app.log
+
+# Logs de l'application
+cat logs/app.log | grep ERROR
+
+# Logs PostgreSQL
+tail -f /var/log/postgresql/postgresql-14-main.log
+```
+
+### Vérifications santé
+
+```bash
+# Health check
+curl http://localhost:8000/health
+
+# Documentation API
+curl http://localhost:8000/docs
+```
+
+## 📦 Déploiement
 
 ### Docker
+
+```bash
+# Build
+docker build -t ao-backend .
+
+# Run
+docker run -p 8000:8000 \
+  -e DATABASE_URL=postgresql+asyncpg://... \
+  ao-backend
+```
+
+### Docker Compose
 
 ```bash
 docker-compose up -d
 ```
 
-### Systemd (Linux)
+## 🤝 Contribution
 
-```bash
-sudo systemctl enable ao-backend
-sudo systemctl start ao-backend
-```
+1. Créer une branche feature
+2. Faire les modifications
+3. Ajouter des tests
+4. Créer une Pull Request
 
-## Sécurité
+## 📞 Support
 
-- Validation stricte fichiers (MIME type, taille, extension)
-- CORS configuré
-- Rate limiting (100 req/min)
-- Validation Pydantic sur tous les inputs
-- Transactions DB avec rollback
-- Logs audit complets
+Pour tout problème :
+1. Vérifier les logs (`logs/app.log`)
+2. Consulter la documentation API (`/docs`)
+3. Vérifier la connexion DB et filesystem
+4. Vérifier les variables d'environnement
 
-## Support
+## 📄 Licence
 
-Pour tout problème:
-1. Vérifier logs: `tail -f logs/app.log`
-2. Vérifier santé: `curl http://localhost:8000/health`
-3. Vérifier filesystem: `ls -la data/input data/output`
-4. Vérifier DB: logs PostgreSQL
+MIT

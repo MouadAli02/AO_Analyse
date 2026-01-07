@@ -5,6 +5,7 @@ from datetime import datetime
 from fastapi import APIRouter, Depends, HTTPException, UploadFile, File, Form, status, Query
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import select, delete
+from sqlalchemy.orm.attributes import flag_modified
 from pydantic import BaseModel, Field
 from enum import Enum
 
@@ -110,6 +111,8 @@ def ao_to_frontend(ao: AppelOffre) -> dict:
     title = ""
     client = None
     date_limite = None
+    date_ouverture_plis = None
+    heure_ouverture_plis = None
     budget = None
     
     if hasattr(ao, 'extraction') and ao.extraction and ao.extraction.raw_json:
@@ -118,6 +121,13 @@ def ao_to_frontend(ao: AppelOffre) -> dict:
         title = info.get('objet', '') or f"AO-{ao.id[:8]}"
         client = info.get('client')
         date_limite = info.get('date_limite_depot')
+        # Récupérer la date d'ouverture des plis
+        dates_info = info.get('dates', {})
+        if dates_info:
+            ouverture_plis = dates_info.get('ouverture_plis', {})
+            if ouverture_plis:
+                date_ouverture_plis = ouverture_plis.get('date')
+                heure_ouverture_plis = ouverture_plis.get('heure')
         budget_info = info.get('budget_estimatif', {})
         budget = budget_info.get('acquisition') if isinstance(budget_info, dict) else None
     
@@ -129,6 +139,17 @@ def ao_to_frontend(ao: AppelOffre) -> dict:
             title = title or info.get('objet', '') or f"AO-{ao.id[:8]}"
             client = client or info.get('client')
             date_limite = date_limite or info.get('date_limite_depot')
+            # Récupérer la date d'ouverture des plis si pas déjà récupérée
+            if not date_ouverture_plis:
+                dates_info = info.get('dates', {})
+                if dates_info:
+                    ouverture_plis = dates_info.get('ouverture_plis', {})
+                    if ouverture_plis:
+                        date_ouverture_plis = ouverture_plis.get('date')
+                        heure_ouverture_plis = ouverture_plis.get('heure')
+    
+    # Utiliser date_ouverture_plis comme date_limite si disponible
+    effective_date_limite = date_ouverture_plis or date_limite
     
     # Fallback pour le titre
     if not title:
@@ -167,8 +188,10 @@ def ao_to_frontend(ao: AppelOffre) -> dict:
         "client": client,
         "numero_ao": ao.ao_number,
         "numeroAo": ao.ao_number,
-        "dateLimiteDepot": date_limite,
-        "date_limite_depot": date_limite,
+        "dateLimiteDepot": effective_date_limite,
+        "date_limite_depot": effective_date_limite,
+        "date_ouverture_plis": date_ouverture_plis,
+        "heure_ouverture_plis": heure_ouverture_plis,
         "budget": budget,
         "status": business_status,
         "processing_status": ao.status,
@@ -666,18 +689,33 @@ async def update_json_data(
 ):
     """Met à jour une valeur dans les données JSON extraites."""
     try:
-        stmt = select(AppelOffre).where(AppelOffre.id == ao_id)
+        from sqlalchemy.orm import selectinload
+        stmt = select(AppelOffre).where(AppelOffre.id == ao_id).options(
+            selectinload(AppelOffre.extraction),
+            selectinload(AppelOffre.donnees_metier)
+        )
         result = await db.execute(stmt)
         ao = result.scalar_one_or_none()
         
         if not ao:
             return {"data": None, "error": {"code": "NOT_FOUND", "message": "Appel d'offre non trouvé"}}
-        
-        if not ao.extraction or not ao.extraction.raw_json:
+
+        dm = getattr(ao, "donnees_metier", None)
+        has_dm_json = bool(dm and getattr(dm, "json_data", None))
+        has_extraction_json = bool(ao.extraction and ao.extraction.raw_json)
+
+        if not has_dm_json and not has_extraction_json:
             return {"data": None, "error": {"code": "NO_DATA", "message": "Pas de données JSON pour cet appel d'offre"}}
-        
-        # Récupérer le JSON actuel
-        json_data = ao.extraction.raw_json.copy()
+
+        # Source de vérité pour le frontend: DonneesMetier.json_data quand disponible.
+        # Sinon fallback sur ExtractionOCR.raw_json.
+        import copy
+        if has_dm_json:
+            json_data = copy.deepcopy(dm.json_data)
+        elif has_extraction_json:
+            json_data = copy.deepcopy(ao.extraction.raw_json)
+        else:
+            json_data = {}
         
         # Naviguer vers le chemin et mettre à jour la valeur
         path_parts = update.path.split(".")
@@ -685,19 +723,53 @@ async def update_json_data(
         
         # Naviguer jusqu'à l'avant-dernier élément
         for part in path_parts[:-1]:
-            if part not in current:
-                current[part] = {}
-            current = current[part]
+            # Vérifier si c'est un index de liste (nombre)
+            if part.isdigit():
+                idx = int(part)
+                current = current[idx]
+            else:
+                # C'est une clé de dictionnaire
+                if part not in current:
+                    current[part] = {}
+                current = current[part]
         
         # Mettre à jour la valeur finale
-        current[path_parts[-1]] = update.value
+        last_part = path_parts[-1]
+        if last_part.isdigit():
+            current[int(last_part)] = update.value
+        else:
+            current[last_part] = update.value
         
-        # Sauvegarder les modifications
-        ao.extraction.raw_json = json_data
+        from sqlalchemy import update as sql_update
+        from app.models.extraction import ExtractionOCR, DonneesMetier
+
+        # Sauvegarder les modifications - update SQL direct pour éviter les soucis de tracking JSONB
+        if ao.extraction:
+            logger.info(f"Updating raw_json for extraction {ao.extraction.id}")
+            stmt = sql_update(ExtractionOCR).where(
+                ExtractionOCR.appel_offre_id == ao_id
+            ).values(raw_json=json_data)
+            await db.execute(stmt)
+
+        if dm:
+            logger.info(f"Updating json_data for donnees_metier {dm.id}")
+            stmt = sql_update(DonneesMetier).where(
+                DonneesMetier.appel_offre_id == ao_id
+            ).values(json_data=json_data)
+            await db.execute(stmt)
+        
         ao.updated_at = datetime.utcnow()
         
         await db.commit()
-        await db.refresh(ao)
+        
+        # Recharger l'AO avec les données fraîches
+        from sqlalchemy.orm import selectinload
+        stmt = select(AppelOffre).where(AppelOffre.id == ao_id).options(
+            selectinload(AppelOffre.extraction),
+            selectinload(AppelOffre.donnees_metier)
+        )
+        result = await db.execute(stmt)
+        ao = result.scalar_one()
         
         logger.info(f"JSON data updated for AO {ao_id}: {update.path} = {update.value}")
         

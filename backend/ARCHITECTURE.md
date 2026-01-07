@@ -1,545 +1,494 @@
-# Architecture Technique Backend - Système AO
+# Architecture Backend - Système AO
 
 ## 📐 Vue d'ensemble
 
-Ce backend FastAPI s'intègre avec le watcher OCR-IA existant via le **filesystem** comme bus de communication. Aucune modification du watcher n'est nécessaire.
+Backend FastAPI moderne et scalable pour la gestion d'appels d'offres avec extraction automatique de données. L'architecture suit les principes de Clean Architecture et Domain-Driven Design.
 
 ## 🏗️ Architecture en couches
 
-### 1. **Couche API (FastAPI)**
-- **Endpoints REST** pour upload, consultation, statut
-- **Validation stricte** avec Pydantic v2
-- **Rate limiting** (100 req/min)
-- **CORS** configuré
-- **Exception handlers** centralisés
-- **Documentation** auto-générée (Swagger/ReDoc)
-
-### 2. **Couche Services (Business Logic)**
-
-#### **AOService**
-- Gestion CRUD des Appels d'Offres
-- Mises à jour statut avec transitions validées
-- Calcul métriques (durée traitement, etc.)
-- Audit logging automatique
-
-#### **UploadService**
-- Validation fichiers (taille, type MIME, extension)
-- Calcul checksum SHA256 (détection doublons)
-- Détection automatique type document (RC, CPS, Avis)
-- Sauvegarde organisée dans input/
-
-#### **WatchdogService** 🔔
-- **Détection temps réel** avec Watchdog (inotify)
-- **Fallback polling** (Windows/NFS)
-- **Stabilisation fichier** (évite race conditions)
-- **Callback asynchrone** vers ParserService
-
-#### **ParserService** 📖
-- **Lecture JSON** avec retry et backoff exponentiel
-- **Validation stricte** avec schéma Pydantic
-- **Extraction données métier** structurées
-- **Gestion erreurs** avec mode dégradé
-- **Transaction DB** atomique avec rollback
-
-### 3. **Couche Données (PostgreSQL)**
-
-#### **Modèles SQLAlchemy 2.0 (Async)**
-
-**AppelOffre** (table centrale)
-- Métadonnées upload (qui, quand, IP)
-- Chemins filesystem (input/output)
-- Statuts et transitions
-- Métriques de traitement
-- Relations: documents, extraction, données métier, logs
-
-**Document**
-- Informations fichier (nom, taille, MIME)
-- Checksum unique (SHA256)
-- Classification automatique
-- Relation many-to-one vers AO
-
-**ExtractionOCR**
-- JSON brut (JSONB) validé
-- Erreurs de validation (JSONB)
-- Métadonnées extraction (version OCR, modèle LLM)
-- Relation one-to-one vers AO
-
-**DonneesMetier**
-- Champs structurés (client, dates, montants)
-- JSONB pour structures complexes (enveloppes, documents requis)
-- Index optimisés (date_remise_plis, client)
-- Relation one-to-one vers AO
-
-**AuditLog**
-- Historique complet des actions
-- Contexte utilisateur (IP, user agent)
-- Erreurs et stack traces
-- Métriques de durée
+```
+┌────────────────────────────────────────────────────────────┐
+│                      API Layer (FastAPI)                    │
+│  ┌──────────┐  ┌───────────┐  ┌──────────┐  ┌──────────┐ │
+│  │Appels    │  │Documents  │  │Health    │  │  Other   │ │
+│  │d'Offres  │  │           │  │Check     │  │Endpoints │ │
+│  └──────────┘  └───────────┘  └──────────┘  └──────────┘ │
+└──────────────────────┬──────────────────────────────────────┘
+                       │
+┌──────────────────────▼──────────────────────────────────────┐
+│                   Service Layer                             │
+│  ┌──────────┐  ┌───────────┐  ┌──────────┐  ┌──────────┐ │
+│  │AO        │  │Upload     │  │Parser    │  │Validation│ │
+│  │Service   │  │Service    │  │Service   │  │Service   │ │
+│  └──────────┘  └───────────┘  └──────────┘  └──────────┘ │
+└──────────────────────┬──────────────────────────────────────┘
+                       │
+┌──────────────────────▼──────────────────────────────────────┐
+│                 Data Access Layer                           │
+│  ┌──────────┐  ┌───────────┐  ┌──────────┐                │
+│  │SQLAlchemy│  │PostgreSQL │  │Filesystem│                │
+│  │Models    │  │Database   │  │Storage   │                │
+│  └──────────┘  └───────────┘  └──────────┘                │
+└─────────────────────────────────────────────────────────────┘
+```
 
 ## 🔄 Flux de données détaillé
 
-### Phase 1: Upload (Client → Backend)
+### 1. Upload de documents
 
 ```
-1. POST /api/v1/ao + files[]
-   ↓
-2. UploadService.validate_file()
-   - Vérifier extension (.pdf)
-   - Vérifier taille (< 50MB)
-   ↓
-3. AOService.create_ao()
-   - Créer enregistrement DB (status: uploaded)
-   - Générer UUID
-   ↓
-4. Créer dossier: input/ao_<UUID>/
-   ↓
-5. Pour chaque fichier:
-   - Sauvegarder dans input/ao_<UUID>/
-   - Calculer SHA256
-   - Valider MIME type (magic)
-   - Détecter type document
-   - Créer enregistrement Document
-   ↓
-6. Mettre à jour AO:
-   - status → "processing"
-   - total_documents, total_size_bytes
-   ↓
-7. AuditLog: "ao.created", "documents.uploaded"
-   ↓
-8. Réponse 201 Created + ao object
+Client (Frontend)
+    │
+    │ POST /api/appels-offres/upload
+    │ - files: [PDF1, PDF2, ...]
+    │ - publication_date (optional)
+    │ - publication_heure (optional)
+    ▼
+API Router (appels_offres.py)
+    │
+    │ Validation des fichiers
+    │ - Extension (.pdf)
+    │ - Taille (< 50MB)
+    │ - Nombre (< 10)
+    ▼
+UploadService
+    │
+    │ Génération UUID pour AO
+    │ Création dossier: data/input/ao_{UUID}/
+    │ Copie des fichiers
+    ▼
+AOService.create()
+    │
+    │ INSERT dans PostgreSQL
+    │ - status: "uploaded"
+    │ - business_status: "brouillon"
+    │ - input_path
+    │ - total_documents
+    │ - total_size_bytes
+    ▼
+Database (AppelOffre)
+    │
+    │ COMMIT transaction
+    ▼
+Response au client
+    {
+      "id": "uuid",
+      "status": "uploaded",
+      ...
+    }
 ```
 
-### Phase 2: Traitement (Watcher autonome)
+### 2. Traitement OCR/IA (Agent externe)
 
 ```
-⏰ Watcher détecte input/ao_<UUID>/
-   ↓
-📄 Extraction OCR (PaddleOCR/EasyOCR)
-   ↓
-🤖 Analyse IA (LLM via OpenRouter/Gemini)
-   ↓
-💾 Génération: output/ao_<UUID>.json
-   ↓
-⏱️ Durée: 30 secondes à 5 minutes
+Agent Watcher (externe)
+    │
+    │ Détection nouveau dossier
+    │ data/input/ao_{UUID}/
+    ▼
+Traitement OCR
+    │
+    │ Extraction texte
+    │ Analyse structure
+    │ Classification documents
+    ▼
+Traitement IA (LLM)
+    │
+    │ Extraction données métier
+    │ Validation cohérence
+    │ Structuration JSON
+    ▼
+Sauvegarde résultat
+    data/ocr/ao_{UUID}/extraction.json
 ```
 
-**Note:** Le backend ne communique PAS avec le watcher. Communication uniquement via filesystem.
-
-### Phase 3: Détection (Watchdog → Backend)
+### 3. Parsing et validation
 
 ```
-📂 Watchdog surveille: output/
-   ↓
-🔔 Event: FileCreatedEvent("ao_<UUID>.json")
-   ↓
-⏳ Attente stabilisation (2 secondes)
-   - Vérifier taille fichier stable
-   - Vérifier pas en cours d'écriture
-   ↓
-✅ Fichier stable détecté
-   ↓
-🚀 Trigger: ParserService.parse_and_validate_json()
+ParserService.parse_ao()
+    │
+    │ Lecture extraction.json
+    ▼
+Validation Pydantic
+    │
+    │ ExtractionOCRSchema
+    │ - Vérification structure
+    │ - Validation types
+    │ - Contraintes métier
+    ▼
+ExtractionOCR (DB)
+    │
+    │ INSERT/UPDATE
+    │ - raw_json (JSONB)
+    │ - validation_errors
+    │ - processed_at
+    ▼
+AppelOffre.status
+    │
+    │ UPDATE status
+    │ - "processing" → "completed"
+    ▼
+COMMIT transaction
 ```
 
-### Phase 4: Parsing & Validation (Backend)
+### 4. Édition inline
 
 ```
-1. Extraire ao_id depuis filename
-   ao_<UUID>.json → UUID
-   ↓
-2. Lire JSON (avec retry 3x)
-   - Encoding UTF-8
-   - Try/except JSONDecodeError
-   ↓
-3. Validation Pydantic stricte
-   - ExtractionOCRSchema
-   - 181 lignes de schéma
-   - Validation champs obligatoires, types, formats
-   ↓
-4. ✅ SI VALIDE:
-   - Sauvegarder ExtractionOCR (JSON brut)
-   - Extraire données métier
-   - Créer DonneesMetier (champs structurés)
-   - Status → "completed"
-   - AuditLog: "json.parsed"
-   
-   ⚠️ SI INVALIDE (validation errors):
-   - Sauvegarder ExtractionOCR avec validation_errors
-   - Status → "completed" (mode dégradé)
-   - Log warnings
-   
-   ❌ SI ERREUR PARSING:
-   - Rollback transaction
-   - Status → "failed"
-   - Sauvegarder error_message, error_type
-   - AuditLog: "json.parsing_failed"
-   ↓
-5. Commit transaction
+Frontend
+    │
+    │ PATCH /api/appels-offres/{id}/json-data
+    │ {
+    │   "path": "informations_generales.dates.ouverture_plis.date",
+    │   "value": "2026-01-27"
+    │ }
+    ▼
+API Router
+    │
+    │ Récupération AO
+    │ Validation path et value
+    ▼
+Mise à jour JSON
+    │
+    │ Navigation dans le JSON
+    │ path = "informations_generales.dates.ouverture_plis.date"
+    │ Mise à jour de la valeur
+    ▼
+ExtractionOCR.raw_json
+    │
+    │ UPDATE JSONB column
+    │ UPDATE AppelOffre.updated_at
+    ▼
+COMMIT et response
 ```
 
-### Phase 5: Consultation (Client ← Backend)
+## 🗃️ Modèles de données
 
-```
-GET /api/v1/ao/{id}
-→ Détails AO complet
+### AppelOffre (Table principale)
 
-GET /api/v1/ao/{id}/status  
-→ Statut + métriques traitement
-
-GET /api/v1/ao/{id}/extraction
-→ JSON OCR brut + validation errors
-
-GET /api/v1/ao/{id}/metier
-→ Données métier structurées
-
-GET /api/v1/ao
-→ Liste paginée avec filtres
-```
-
-## 🔒 Gestion des erreurs
-
-### Niveaux de robustesse
-
-#### 1. **Validation upload**
-- Extension fichier → 400 Bad Request
-- Taille fichier → 413 Request Entity Too Large
-- Type MIME → 400 Bad Request
-- Nombre fichiers → 400 Bad Request
-
-#### 2. **Race conditions filesystem**
-- Attente stabilisation fichier (2s)
-- Vérification taille stable (2 checks consécutifs)
-- Retry lecture JSON (3 tentatives, backoff exponentiel)
-
-#### 3. **Validation JSON**
-- Erreurs Pydantic → Mode dégradé (sauvegarde avec warnings)
-- JSON invalide → Retry avec backoff
-- JSON corrompu → Status "failed" + log détaillé
-
-#### 4. **Base de données**
-- Transaction atomique → Rollback automatique
-- Retry avec backoff (3 tentatives)
-- Timeout queries (30s)
-- Pool connexions (20 connexions, max overflow 10)
-
-#### 5. **Timeouts**
-- Traitement max: 10 minutes
-- Parsing timeout: 5 minutes
-- DB query timeout: 30 secondes
-- HTTP client timeout: 10 secondes
-
-## 📊 Schéma de données (PostgreSQL)
-
-### Relations
-
-```
-AppelOffre (1)
-  ├─ (n) Document
-  ├─ (1) ExtractionOCR
-  ├─ (1) DonneesMetier
-  └─ (n) AuditLog
+```python
+class AppelOffre(Base):
+    __tablename__ = "appels_offres"
+    
+    # Identifiants
+    id: str                      # UUID primary key
+    ao_number: str               # Numéro AO unique (auto-généré)
+    
+    # Statuts
+    status: str                  # Technical status (uploaded, processing, completed, failed)
+    business_status: str         # Business status (brouillon, en_preparation, soumis, etc.)
+    
+    # Filesystem
+    input_path: str              # Chemin vers data/input/ao_{UUID}/
+    
+    # Métadonnées
+    total_documents: int
+    total_size_bytes: int
+    error_message: str | None
+    
+    # Timestamps
+    created_at: datetime
+    updated_at: datetime
+    
+    # Relations
+    extraction: ExtractionOCR    # One-to-One
+    donnees_metier: DonneesMetier # One-to-One
 ```
 
-### Index stratégiques
+### ExtractionOCR (Données extraites)
 
-```sql
--- Recherche rapide par statut
-CREATE INDEX idx_ao_status ON appel_offres(status);
-
--- Tri chronologique
-CREATE INDEX idx_ao_created ON appel_offres(created_at DESC);
-
--- Recherche par numéro AO
-CREATE INDEX idx_ao_number ON appel_offres(ao_number);
-
--- Documents par AO
-CREATE INDEX idx_doc_ao ON documents(appel_offre_id);
-
--- Checksum unique (dédoublonnage)
-CREATE UNIQUE INDEX idx_doc_checksum ON documents(checksum_sha256);
-
--- Audit trail
-CREATE INDEX idx_audit_ao_action ON audit_logs(appel_offre_id, action);
-CREATE INDEX idx_audit_created ON audit_logs(created_at DESC);
-
--- Recherche métier
-CREATE INDEX idx_metier_date_remise ON donnees_metier(date_remise_plis);
-CREATE INDEX idx_metier_client ON donnees_metier(client);
+```python
+class ExtractionOCR(Base):
+    __tablename__ = "extractions_ocr"
+    
+    id: int                      # Auto-increment
+    appel_offre_id: str         # FK vers AppelOffre
+    
+    # Données JSON
+    raw_json: dict              # JSONB - Données complètes extraites
+    validation_errors: dict     # JSONB - Erreurs de validation
+    
+    # Métadonnées
+    ocr_version: str | None
+    llm_model: str | None
+    confidence_score: float | None
+    
+    # Timestamps
+    processed_at: datetime
+    
+    # Relations
+    appel_offre: AppelOffre
 ```
 
-### Types JSONB
+### DonneesMetier (Données structurées)
 
-**ExtractionOCR.raw_json** (stockage complet):
+```python
+class DonneesMetier(Base):
+    __tablename__ = "donnees_metier"
+    
+    id: int
+    appel_offre_id: str
+    
+    # Champs structurés (indexés)
+    client: str | None
+    objet: str | None
+    date_publication: date | None
+    date_remise_plis: date | None
+    date_ouverture_plis: date | None
+    
+    # Budget
+    budget_acquisition: str | None
+    budget_maintenance: str | None
+    
+    # Cautionnements
+    cautionnement_provisoire: float | None
+    cautionnement_definitif_pct: float | None
+    
+    # Données complexes (JSONB)
+    json_data: dict             # Structure complète
+    
+    # Timestamps
+    created_at: datetime
+    updated_at: datetime
+    
+    # Relations
+    appel_offre: AppelOffre
+```
+
+## 🔌 API Endpoints
+
+### Structure des endpoints
+
+```
+/api/
+  ├── appels-offres/
+  │   ├── GET    /                  # Liste tous les AO
+  │   ├── POST   /upload             # Upload documents
+  │   ├── GET    /{ao_id}            # Récupère un AO
+  │   ├── GET    /numero/{numero}    # Récupère par numéro
+  │   ├── PUT    /{ao_id}            # Mise à jour complète
+  │   ├── PATCH  /{ao_id}/json-data  # Mise à jour partielle JSON
+  │   ├── PATCH  /{ao_id}/status     # Mise à jour statut
+  │   ├── DELETE /{ao_id}            # Suppression
+  │   └── GET    /{ao_id}/original-documents/
+  │
+  ├── documents/
+  │   ├── POST   /{ao_id}/upload     # Upload document requis
+  │   └── DELETE /{ao_id}/file       # Suppression document
+  │
+  └── health                         # Health check
+```
+
+### Format de réponse standard
+
 ```json
 {
-  "informations_generales": {...},
-  "conditions_financieres": {...},
-  "visite_lieux": {...},
-  "enveloppe_1": {...},
-  "enveloppe_2": {...},
-  "enveloppe_3": {...},
-  "delais": {...},
-  "criteres_jugement": {...},
-  "clauses_eliminatoires": [...]
+  "data": {
+    // ... données demandées
+  },
+  "error": null
 }
 ```
 
-**DonneesMetier.enveloppes** (structure complexe):
+En cas d'erreur:
+
 ```json
 {
-  "enveloppe_1": {
-    "dossier_administratif": {
-      "documents_requis": [...]
-    },
-    "dossier_technique_qualification_env1": {
-      "documents_requis": [...]
-    }
+  "data": null,
+  "error": {
+    "code": "ERROR_CODE",
+    "message": "Description de l'erreur"
   }
 }
 ```
 
-## 🎯 Patterns de conception
-
-### 1. **Repository Pattern**
-- Services agissent comme repositories
-- Séparation logique métier / accès données
-- Testabilité (mocking facile)
-
-### 2. **Dependency Injection**
-- `Depends(get_db)` pour sessions DB
-- Configuration via Settings singleton
-- Services injectables
-
-### 3. **Observer Pattern**
-- Watchdog observe filesystem
-- Callbacks asynchrones
-- Découplage watcher ↔ backend
-
-### 4. **Strategy Pattern**
-- Watchdog vs Polling (fallback)
-- PaddleOCR vs EasyOCR
-- OpenRouter vs Gemini
-
-### 5. **Circuit Breaker**
-- Retry avec backoff exponentiel
-- Max attempts configurables
-- Timeout protections
-
-## 🚀 Performance
-
-### Optimisations
-
-1. **DB Connection Pooling**
-   - Pool size: 20
-   - Max overflow: 10
-   - Pre-ping enabled
-
-2. **Async partout**
-   - AsyncSession SQLAlchemy
-   - Async file I/O (aiofiles)
-   - Async HTTP client (httpx)
-
-3. **Index DB**
-   - Index sur colonnes fréquemment requêtées
-   - Index composés pour requêtes complexes
-
-4. **JSONB**
-   - Stockage efficace données semi-structurées
-   - Requêtes SQL sur champs JSON
-   - Index GIN possibles
-
-5. **Rate Limiting**
-   - Protection DoS
-   - 100 req/min par IP
-
-### Métriques cibles
-
-- Upload 10MB: < 2s
-- Détection fichier: < 5s après écriture
-- Parsing JSON: < 1s
-- Insertion DB: < 500ms
-- Réponse API: < 200ms (hors upload)
-
 ## 🔐 Sécurité
 
-1. **Validation stricte fichiers**
-   - Magic bytes (libmagic)
-   - Extension whitelist
-   - Taille max enforced
-
-2. **SQL Injection**
-   - SQLAlchemy ORM (prepared statements)
-   - Pas de raw SQL
-
-3. **Path Traversal**
-   - Validation chemins
-   - Sandboxing dans input/output/
-
-4. **CORS**
-   - Origins whitelist configurable
-
-5. **Rate Limiting**
-   - Par IP
-   - Configurable
-
-6. **Logs audit**
-   - Traçabilité complète
-   - IP, user agent enregistrés
-
-## 📈 Monitoring
-
-### Logs structurés (structlog)
-
-```json
-{
-  "timestamp": "2026-01-02T10:30:45.123Z",
-  "level": "INFO",
-  "logger": "app.services.parser_service",
-  "ao_id": "123e4567-...",
-  "action": "json.parsed",
-  "duration_ms": 450,
-  "details": {...}
-}
-```
-
-### Health Checks
-
-- `/health` - Global
-- `/health/db` - PostgreSQL
-- `/health/filesystem` - input/output access
-- `/health/watchdog` - Service actif
-
-### Métriques (optionnel)
-
-- Prometheus endpoint: `:9090/metrics`
-- Grafana dashboards
-- Alerting sur timeouts/failures
-
-## 🧪 Tests
-
-### Structure
-
-```
-tests/
-├── test_api/
-│   ├── test_ao_endpoints.py
-│   ├── test_health_endpoints.py
-│   └── test_upload.py
-├── test_services/
-│   ├── test_ao_service.py
-│   ├── test_upload_service.py
-│   ├── test_parser_service.py
-│   └── test_watchdog_service.py
-├── test_integration/
-│   ├── test_full_cycle.py
-│   └── test_watchdog_integration.py
-└── conftest.py
-```
-
-### Fixtures
+### Validation des fichiers
 
 ```python
-@pytest.fixture
-async def db_session():
-    """Session DB test."""
-    ...
+# Taille maximum
+MAX_FILE_SIZE = 50 * 1024 * 1024  # 50MB
 
-@pytest.fixture
-def mock_json_file(tmp_path):
-    """Fichier JSON mock."""
-    ...
+# Extensions autorisées
+ALLOWED_EXTENSIONS = [".pdf"]
 
-@pytest.fixture
-async def uploaded_ao(db_session):
-    """AO avec documents."""
-    ...
+# Validation MIME type
+import magic
+mime = magic.from_buffer(file_content, mime=True)
+assert mime == "application/pdf"
 ```
 
-## 📦 Déploiement
+### Validation des données
 
-### Docker Compose
-
+```python
+# Tous les inputs API validés par Pydantic
+class JsonDataUpdate(BaseModel):
+    path: str  # Ex: "informations_generales.dates.ouverture_plis.date"
+    value: Any
+    
+    @validator('path')
+    def validate_path(cls, v):
+        # Empêcher l'injection
+        if '..' in v or '/' in v:
+            raise ValueError("Invalid path")
+        return v
 ```
-backend (FastAPI) ──┐
-                    ├─── ao_network
-postgres (DB)    ───┤
-                    │
-adminer (UI)     ───┘
 
-Volumes:
-- postgres_data (persistent)
-- ../data (partagé avec watcher)
-- ./logs (persistent)
+### CORS
+
+```python
+# Origine autorisées (frontend)
+CORS_ORIGINS = [
+    "http://localhost:5173",
+    "http://localhost:3000",
+    "https://app.example.com"
+]
 ```
 
-### Variables d'environnement
+## 📊 Base de données
 
-Toutes configurables via `.env`:
-- `DATABASE_URL`
-- `INPUT_DIR`, `OUTPUT_DIR`
-- `WATCHDOG_ENABLED`
-- `MAX_FILE_SIZE`, `MAX_FILES_PER_AO`
-- `LOG_LEVEL`, `LOG_FORMAT`
+### PostgreSQL avec JSONB
 
-### Migrations DB
+Utilisation extensive de JSONB pour flexibilité:
+
+```sql
+-- Index GIN pour recherche rapide dans JSONB
+CREATE INDEX idx_extraction_raw_json ON extractions_ocr USING GIN (raw_json);
+
+-- Exemple de requête JSONB
+SELECT * FROM extractions_ocr
+WHERE raw_json @> '{"informations_generales": {"client": "ONCF"}}';
+
+-- Extraction de valeur JSON
+SELECT raw_json->'informations_generales'->>'client' as client
+FROM extractions_ocr;
+```
+
+### Migrations Alembic
 
 ```bash
-# Générer migration
+# Créer une migration
 alembic revision --autogenerate -m "Description"
 
-# Appliquer
+# Appliquer les migrations
 alembic upgrade head
 
 # Rollback
 alembic downgrade -1
 ```
 
-## 🎓 Principes respectés
+## 🧪 Testing
 
-✅ **SOLID**
-- Single Responsibility (un service = une responsabilité)
-- Open/Closed (extensible via héritage)
-- Liskov Substitution (interfaces cohérentes)
-- Interface Segregation (APIs ciblées)
-- Dependency Inversion (injection de dépendances)
-
-✅ **DRY** - Pas de code dupliqué
-
-✅ **KISS** - Simple et compréhensible
-
-✅ **YAGNI** - Fonctionnalités nécessaires uniquement
-
-✅ **Separation of Concerns** - Couches découplées
-
-✅ **Fail Fast** - Validation early, erreurs explicites
-
-✅ **Defensive Programming** - Validation à tous les niveaux
-
-## 🔗 Intégration avec watcher
-
-### Communication unidirectionnelle
+### Structure des tests
 
 ```
-Backend → Filesystem (input/) → Watcher
-                                   ↓
-Backend ← Filesystem (output/) ← Watcher
+tests/
+├── conftest.py              # Fixtures pytest
+├── test_api/
+│   ├── test_ao_endpoints.py
+│   └── test_documents.py
+├── test_services/
+│   ├── test_ao_service.py
+│   ├── test_parser_service.py
+│   └── test_upload_service.py
+└── test_integration/
+    └── test_full_flow.py
 ```
 
-### Contraintes respectées
+### Fixtures pytest
 
-- ❌ Aucune modification watcher
-- ❌ Aucune API exposée par watcher
-- ❌ Aucun messaging (RabbitMQ, Kafka)
-- ❌ Aucun cache (Redis)
-- ✅ Communication filesystem uniquement
-- ✅ Détection automatique temps réel
-- ✅ Gestion robuste des erreurs
+```python
+@pytest.fixture
+async def db_session():
+    """Session DB pour tests."""
+    async with async_session() as session:
+        yield session
+        await session.rollback()
 
-### Points de contact
+@pytest.fixture
+async def test_ao(db_session):
+    """AO de test."""
+    ao = AppelOffre(
+        id=str(uuid4()),
+        status="uploaded",
+        business_status="brouillon"
+    )
+    db_session.add(ao)
+    await db_session.commit()
+    return ao
+```
 
-1. **Backend écrit → input/**
-2. **Watcher lit → input/**
-3. **Watcher écrit → output/**
-4. **Backend lit → output/**
+## 🚀 Performance
 
-**C'est tout !** Simple, robuste, sans dépendances externes.
+### Optimisations appliquées
+
+1. **Requêtes DB optimisées**
+   - Eager loading avec `selectinload()`
+   - Index sur colonnes fréquemment recherchées
+   - Connection pooling
+
+2. **Caching**
+   - Pas de cache applicatif (données temps réel)
+   - Cache navigateur via headers HTTP
+
+3. **Async partout**
+   - FastAPI async
+   - SQLAlchemy async
+   - I/O filesystem async
+
+## 📈 Monitoring
+
+### Logging structuré
+
+```python
+import logging
+import json
+
+logger.info(
+    "AO created",
+    extra={
+        "ao_id": ao.id,
+        "action": "create",
+        "duration_ms": 123,
+        "user_ip": request.client.host
+    }
+)
+```
+
+### Health checks
+
+```python
+@router.get("/health")
+async def health_check():
+    return {
+        "status": "healthy",
+        "timestamp": datetime.utcnow().isoformat(),
+        "version": settings.app_version,
+        "database": await check_db_connection(),
+        "filesystem": await check_filesystem()
+    }
+```
+
+## 🔄 Évolutions futures
+
+1. **Authentification**
+   - JWT tokens
+   - OAuth2 / OIDC
+   - Gestion des rôles
+
+2. **WebSockets**
+   - Notifications temps réel
+   - Progression traitement OCR
+
+3. **Cache Redis**
+   - Cache résultats recherche
+   - Session utilisateur
+
+4. **Elasticsearch**
+   - Recherche full-text
+   - Agrégations complexes
+
+5. **Message Queue**
+   - RabbitMQ / Kafka
+   - Traitement asynchrone
+   - Retry automatique
