@@ -43,39 +43,41 @@ Agent OCR AI est une plateforme complète pour l'automatisation de l'analyse doc
 ## 📁 Structure du projet
 
 ```
-agent-ocr-ai/
-├── backend/                    # API FastAPI
-│   ├── app/
-│   │   ├── api/                # Routes API
-│   │   ├── core/               # Configuration
-│   │   ├── models/             # Modèles de base de données
-│   │   ├── schemas/            # Schémas Pydantic
-│   │   └── services/           # Services métier
-│   ├── alembic/                # Migrations base de données
-│   ├── requirements.txt        # Dépendances Python backend
-│   ├── Dockerfile              # Containerisation backend
-│   └── README.md               # Documentation backend
-├── frontend/                   # Application React
-│   ├── src/
-│   │   ├── components/         # Composants UI
-│   │   └── pages/              # Pages de l'application
-│   ├── public/                 # Assets statiques
-│   ├── package.json            # Dépendances Node.js
-│   ├── Dockerfile              # Containerisation frontend
-│   └── README.md               # Documentation frontend
-├── src/                        # Agent OCR Python
-│   ├── cli/                    # Interface en ligne de commande
-│   ├── config/                 # Paramètres et configuration
-│   ├── domain/                 # Modèles et énumérations
-│   ├── infrastructure/         # Fichiers, logs, clients externes
-│   ├── orchestrator/           # Orchestration des agents
-│   └── services/
-│       ├── analysis/           # Moteur d'analyse IA et prompts
-│       └── ocr/                # Moteurs OCR et worker
-├── data/                       # Données du système
-│   ├── input/                  # Documents à traiter
-│   ├── output/                 # Résultats JSON
-│   ├── ocr/                    # Résultats OCR (TXT)
+# Agent OCR AI
+
+## Présentation
+
+Agent OCR AI est une solution d'automatisation pour la gestion et l'analyse des appels d'offres (AO) via OCR et intelligence artificielle.
+
+## Fonctionnalités principales
+
+- Extraction OCR des documents AO
+- Analyse IA des contenus
+- Kanban interactif pour le suivi des AO (drag & drop, statut, badge AO)
+- Authentification sécurisée (Google OAuth2, JWT)
+- Gestion des utilisateurs et rôles
+- Configuration flexible via .env
+
+## Installation rapide
+
+1. Cloner le dépôt
+2. Installer les dépendances backend : `pip install -r backend/requirements.txt`
+3. Installer les dépendances frontend : `npm install` dans le dossier frontend
+4. Configurer le fichier `.env` (voir `.env.example`)
+5. Lancer le backend : `uvicorn backend.app.main:app --reload`
+6. Lancer le frontend : `npm run dev` dans le dossier frontend
+
+## Configuration
+
+Utilisez le fichier `.env.example` pour configurer les variables d'environnement nécessaires (API keys, base de données, OAuth2, etc).
+
+## Documentation
+
+Consultez `documentation.md` pour plus de détails techniques et d'architecture.
+
+## Licence
+
+MIT
 │   └── archive/                # Archives traitées
 ├── logs/                       # Logs détaillés
 ├── requirements.txt            # Dépendances Python agent

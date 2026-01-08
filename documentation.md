@@ -1,3 +1,61 @@
+# Documentation technique Agent OCR AI
+
+## Architecture
+### Backend
+
+- FastAPI
+- PostgreSQL
+- Alembic
+- Authentification OAuth2/JWT (Google)
+- Logging avancé
+- Watchdog fichiers
+### Frontend
+
+- React + TypeScript
+- Tailwind CSS
+- Kanban interactif (drag & drop, statut, badge AO)
+## Quickstart
+
+1. Installer les dépendances backend : `pip install -r backend/requirements.txt`
+2. Installer les dépendances frontend : `npm install` dans le dossier frontend
+3. Configurer le fichier `.env` (voir `.env.example`)
+4. Lancer le backend : `uvicorn backend.app.main:app --reload`
+5. Lancer le frontend : `npm run dev` dans le dossier frontend
+## Configuration .env
+
+Exemple de variables :
+
+SECRET_KEY=...
+DATABASE_URL=...
+GOOGLE_CLIENT_ID=...
+GOOGLE_CLIENT_SECRET=...
+GOOGLE_REDIRECT_URI=...
+VITE_API_URL=...
+OPENROUTER_API_KEY=...
+GEMINI_API_KEY=...
+OCR_ENGINE=...
+WATCHDOG_ENABLED=...
+FILE_STABILITY_DELAY=...
+MAX_FILE_SIZE=...
+ALLOWED_EXTENSIONS=...
+ALLOWED_MIME_TYPES=...
+ENABLE_METRICS=...
+METRICS_PORT=...
+## Fonctionnalités avancées
+
+- Drag & drop Kanban
+- Statut AO
+- Badge AO
+- Logging avancé
+- Watchdog fichiers
+- Authentification Google OAuth2
+## Déploiement
+
+Utilisez Docker et docker-compose pour déployer l'application en production.
+
+## Contact
+
+Contactez l'équipe pour toute question technique.
 
 # Documentation Agent OCR AI
 
@@ -7,22 +65,22 @@ Agent OCR AI est une solution Python modulaire pour l'automatisation de l'analys
 
 ## Diagramme d'architecture technique
 
-```
-┌──────────────┐      ┌──────────────┐      ┌──────────────┐      ┌──────────────┐
-│   Frontend   │────▶│ FastAPI API  │────▶│ PostgreSQL   │      │   Agent OCR  │
-│ React/TS     │     │   Backend    │     │   Database   │◀─────│ Python       │
-└──────────────┘     └──────────────┘     └──────────────┘      │              │
-                 │                        ▲                     │ OCR Engine   │
-                 ▼                        │                     │ (Paddle/     │
-          ┌──────────────┐      ┌─────────┴─────────────────────┴ EasyOCR)     │
-          │  Filesystem  │      │   Watchdog Service            │ + Analyse IA │
-          │  data/       │      │   (Backend)                   │   (LLM)      │
-          │  ├── input/  │◀─────│                               │              │
-          │  ├── output/ │      └───────────────────────────────┘              │
-          │  ├── ocr/    │                                                     │
-          │  └── archive/│                                                     │
-          └──────────────┘                                                     │
-                                                                              └──────────────┘
+
+```mermaid
+flowchart LR
+    FE["Frontend\nReact/TS"] --> API["FastAPI API\nBackend"]
+    API --> DB["PostgreSQL\nDatabase"]
+    API --> AGENT["Agent OCR\nPython"]
+    AGENT --> OCR["OCR Engine\n(PaddleOCR/EasyOCR)"]
+    AGENT --> LLM["Analyse IA\n(LLM)"]
+    API --> WATCHDOG["Watchdog Service\n(Backend)"]
+    FS["Filesystem\ndata/"]
+    FS -->|input/| API
+    FS -->|output/| API
+    FS -->|ocr/| API
+    FS -->|archive/| API
+    WATCHDOG --> FS
+    DB <-- API
 ```
 
 ## Fonctionnalités principales
