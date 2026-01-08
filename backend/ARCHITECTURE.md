@@ -488,7 +488,7 @@ async def health_check():
    - Recherche full-text
    - Agrégations complexes
 
-5. **Message Queue**
-   - RabbitMQ / Kafka
-   - Traitement asynchrone
-   - Retry automatique
+5. **Surveillance Filesystem**
+   - Watchdog Service
+   - Détection temps réel des fichiers JSON
+   - Parsing automatique en base de données

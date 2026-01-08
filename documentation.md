@@ -2,30 +2,35 @@
 # Documentation Agent OCR AI
 
 ## Présentation
-Agent OCR AI est une solution Python modulaire pour l’automatisation de l’analyse documentaire, combinant OCR (PaddleOCR/EasyOCR), analyse IA (LLM via OpenRouter ou Gemini), et orchestration RabbitMQ.
+Agent OCR AI est une solution Python modulaire pour l'automatisation de l'analyse documentaire, combinant OCR (PaddleOCR/EasyOCR), analyse IA (LLM via OpenRouter ou Gemini), et surveillance temps réel du filesystem.
 
 
-## Diagramme d’architecture technique
+## Diagramme d'architecture technique
 
 ```
-┌──────────────┐      ┌──────────────┐      ┌──────────────┐
-│ Producteur   │────▶│ RabbitMQ     │────▶│ Agent OCR AI │
-│ (script/API) │     │ (ocr_jobs)   │     │ (Python)     │
-└──────────────┘     └──────────────┘     │              │
-                             │ OCR Engine    │
-                             │ (Paddle/      │
-                             │  EasyOCR)     │
-                             │ + Analyse IA  │
-                             │   (LLM)       │
-                             └───────────────┘
+┌──────────────┐      ┌──────────────┐      ┌──────────────┐      ┌──────────────┐
+│   Frontend   │────▶│ FastAPI API  │────▶│ PostgreSQL   │      │   Agent OCR  │
+│ React/TS     │     │   Backend    │     │   Database   │◀─────│ Python       │
+└──────────────┘     └──────────────┘     └──────────────┘      │              │
+                 │                        ▲                     │ OCR Engine   │
+                 ▼                        │                     │ (Paddle/     │
+          ┌──────────────┐      ┌─────────┴─────────────────────┴ EasyOCR)     │
+          │  Filesystem  │      │   Watchdog Service            │ + Analyse IA │
+          │  data/       │      │   (Backend)                   │   (LLM)      │
+          │  ├── input/  │◀─────│                               │              │
+          │  ├── output/ │      └───────────────────────────────┘              │
+          │  ├── ocr/    │                                                     │
+          │  └── archive/│                                                     │
+          └──────────────┘                                                     │
+                                                                              └──────────────┘
 ```
 
 ## Fonctionnalités principales
 - Traitement OCR automatisé (PDF multi-pages, cache, choix du moteur)
 - Analyse documentaire IA (extraction structurée via LLM)
-- Intégration RabbitMQ (gestion asynchrone des jobs OCR)
+- Surveillance temps réel du filesystem (pas de files d'attente)
 - Architecture modulaire (ajout facile de moteurs OCR/IA)
-- Logs détaillés et gestion d’erreurs
+- Logs détaillés et gestion d'erreurs
 - Post-traitement JSON robuste (auto-fix JSON partiel)
 
 ## Structure du projet
@@ -55,12 +60,7 @@ logs/                       # Logs détaillés
      ```bash
      pip install -r requirements.txt
      ```
-2. Lancer RabbitMQ (service ou Docker)
-3. Lancer le consumer OCR :
-     ```bash
-     python src/services/ocr/consumer.py
-     ```
-4. (Optionnel) Lancer le CLI en mode surveillance :
+2. Lancer l'agent OCR en mode surveillance :
      ```bash
      python -m src.cli.main --mode watch --interval 30
      ```
@@ -112,7 +112,7 @@ A : Créer un fichier dans `src/services/ocr/`, implémenter une classe avec `ex
 A : Dans `logs/` et `debug_llm_raw.txt`.
 
 **Q : Comment publier un job OCR ?**
-A : Publier un message JSON dans la file RabbitMQ `ocr_jobs` avec au moins `pdfPath` et `ocrJobId`.
+A : Placer les PDFs dans `data/input/ao_{uuid}/`. L'agent détecte automatiquement.
 
 **Q : Comment changer le moteur OCR ou IA ?**
-A : Modifier l’import et l’instanciation dans `worker.py` ou `ao_agent.py` (voir commentaires dans le code).
+A : Modifier l'import et l'instanciation dans `src/orchestrator/ao_agent.py`.

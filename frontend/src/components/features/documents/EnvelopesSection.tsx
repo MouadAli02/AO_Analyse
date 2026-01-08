@@ -98,7 +98,6 @@ export function EnvelopesSection({ data, aoId, onDataUpdate }: EnvelopesSectionP
   }, [data, editingDoc, addingToSection]);
 
   const loadDocumentsState = async () => {
-    console.log('🔄 loadDocumentsState called ONCE', { aoId, hasLocalData: !!localData });
     
     const sections = [
       { id: 'env1_admin', enveloppe: 'enveloppe_1', section: 'dossier_administratif', listName: 'documents_requis' },
@@ -140,13 +139,18 @@ export function EnvelopesSection({ data, aoId, onDataUpdate }: EnvelopesSectionP
         } else if (result?.files) {
           for (const file of result.files) {
             // Mapper le nom de section backend vers l'ID frontend
-            const frontendSectionId = mapSectionNameToId(file.sectionId);
+            // file.sectionId peut être soit au format frontend (env1_admin) soit backend (dossier_administratif)
+            let frontendSectionId = file.sectionId;
+            
+            // Si c'est au format backend (pas de "env" au début), le mapper
+            if (!frontendSectionId.startsWith('env')) {
+              frontendSectionId = mapSectionNameToId(file.sectionId);
+            }
+            
             const key = `${frontendSectionId}_${file.documentIndex || 0}`;
             
-            console.log(`📄 Loading file: ${file.name} for key: ${key} (backend: ${file.sectionId})`);
-            
             if (!newDocuments[key]) {
-              newDocuments[key] = { checked: true, files: [] };
+              newDocuments[key] = { checked: false, files: [] };
             }
             newDocuments[key].files.push({
               id: file.id,
@@ -156,8 +160,7 @@ export function EnvelopesSection({ data, aoId, onDataUpdate }: EnvelopesSectionP
               url: file.url,
               uploadedAt: new Date(file.uploadedAt)
             });
-            // Si des fichiers sont présents, marquer comme coché
-            newDocuments[key].checked = true;
+            // Ne pas forcer checked=true, garder l'état du JSON (completed)
           }
         }
       } catch (err) {
@@ -165,10 +168,6 @@ export function EnvelopesSection({ data, aoId, onDataUpdate }: EnvelopesSectionP
       }
     }
 
-    // Compter les documents cochés
-    const checkedCount = Object.values(newDocuments).filter(d => d.checked).length;
-    console.log(`📦 Final state: ${checkedCount} documents checked out of ${Object.keys(newDocuments).length}`);
-    
     setDocuments(newDocuments);
   };
 
@@ -387,7 +386,7 @@ export function EnvelopesSection({ data, aoId, onDataUpdate }: EnvelopesSectionP
       sectionName = sectionId;
     }
     
-    return { enveloppeNum, sectionName, docIndex };
+    return { enveloppeNum, sectionName, docIndex, sectionId };
   };
 
   // Mapper le nom de section backend vers l'ID frontend
@@ -481,7 +480,7 @@ export function EnvelopesSection({ data, aoId, onDataUpdate }: EnvelopesSectionP
   const processFiles = async (files: FileList, docKey: string) => {
     // Mode avec backend (si aoId présent)
     if (aoId) {
-      const { enveloppeNum, sectionName, docIndex } = parseDocKey(docKey);
+      const { enveloppeNum, docIndex, sectionId } = parseDocKey(docKey);
       
       for (const file of Array.from(files)) {
         try {
@@ -489,7 +488,7 @@ export function EnvelopesSection({ data, aoId, onDataUpdate }: EnvelopesSectionP
             aoId,
             file,
             `enveloppe_${enveloppeNum}`,
-            sectionName,
+            sectionId,  // Utiliser sectionId au format frontend (env1_admin) au lieu de sectionName
             docIndex
           );
           
@@ -509,10 +508,11 @@ export function EnvelopesSection({ data, aoId, onDataUpdate }: EnvelopesSectionP
               uploadedAt: new Date(result.uploadedAt)
             };
             
+            // Ajouter le fichier sans forcer checked=true (l'utilisateur doit cocher manuellement)
             setDocuments(prev => ({
               ...prev,
               [docKey]: {
-                checked: true,
+                checked: prev[docKey]?.checked || false,
                 files: [...(prev[docKey]?.files || []), newFile]
               }
             }));
@@ -536,7 +536,7 @@ export function EnvelopesSection({ data, aoId, onDataUpdate }: EnvelopesSectionP
       setDocuments(prev => ({
         ...prev,
         [docKey]: {
-          checked: true,
+          checked: prev[docKey]?.checked || false,
           files: [...(prev[docKey]?.files || []), ...newFiles]
         }
       }));
@@ -570,9 +570,10 @@ export function EnvelopesSection({ data, aoId, onDataUpdate }: EnvelopesSectionP
   };
 
   const handleRemoveFile = async (docKey: string, fileId: string) => {
+    const { enveloppeNum, sectionName, docIndex } = parseDocKey(docKey);
+    
     // Supprimer du backend si aoId présent
     if (aoId) {
-      const { sectionName, docIndex } = parseDocKey(docKey);
       try {
         const { error } = await api.documents.deleteFile(aoId, fileId, sectionName, docIndex);
         if (error) {
@@ -587,13 +588,27 @@ export function EnvelopesSection({ data, aoId, onDataUpdate }: EnvelopesSectionP
     }
     
     // Supprimer de l'état local
-    setDocuments(prev => ({
-      ...prev,
-      [docKey]: {
-        ...prev[docKey],
-        files: prev[docKey]?.files.filter(f => f.id !== fileId) || []
-      }
-    }));
+    setDocuments(prev => {
+      const updatedFiles = prev[docKey]?.files.filter(f => f.id !== fileId) || [];
+      const shouldBeChecked = updatedFiles.length > 0 ? prev[docKey]?.checked : false;
+      
+      return {
+        ...prev,
+        [docKey]: {
+          checked: shouldBeChecked,
+          files: updatedFiles
+        }
+      };
+    });
+    
+    // Si plus de fichiers, décocher aussi dans le backend
+    const remainingFiles = (documents[docKey]?.files.filter(f => f.id !== fileId) || []);
+    if (aoId && remainingFiles.length === 0 && documents[docKey]?.checked) {
+      // Si le document était coché et qu'il n'y a plus de fichiers, le décocher
+      const listName = sectionName === 'equipe_projet' ? 'documents_equipe' : 'documents_requis';
+      const path = `enveloppe_${enveloppeNum}.${sectionName}.${listName}.${docIndex}.completed`;
+      await api.appelsOffres.updateJsonData(aoId, path, false);
+    }
   };
 
   const formatFileSize = (bytes: number) => {
@@ -613,9 +628,9 @@ export function EnvelopesSection({ data, aoId, onDataUpdate }: EnvelopesSectionP
     const allFiles: DocumentFile[] = [];
     envelopeIds.forEach(id => {
       Object.keys(documents).forEach(key => {
-        if (key.startsWith(id)) {
+        if (key.startsWith(id + '_')) {
           const docState = documents[key];
-          if (docState?.files) {
+          if (docState?.files && docState.files.length > 0) {
             allFiles.push(...docState.files);
           }
         }

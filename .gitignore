@@ -32,11 +32,12 @@ data/output/*
 data/ocr/*
 data/archive/*
 data/temp/*
+data/upload/*
 !data/input/.gitkeep
 !data/output/.gitkeep
 !data/ocr/.gitkeep
 !data/archive/.gitkeep
-!data/temp/.gitkeep
+!data/temp/.gitkeep$
 
 # Backend input/output
 backend/input/*

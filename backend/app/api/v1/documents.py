@@ -13,6 +13,7 @@ from pydantic import BaseModel
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import select
 from sqlalchemy.orm import selectinload
+from sqlalchemy.orm.attributes import flag_modified
 
 from app.database import get_db
 from app.models import AppelOffre, ExtractionOCR, DonneesMetier
@@ -59,7 +60,7 @@ class ApiResponse(BaseModel):
 
 def get_upload_path(ao_id: str, enveloppe: str, section_id: str) -> Path:
     """Retourne le chemin d'upload pour un document."""
-    base_path = settings.input_dir / f"ao_{ao_id}" / "uploads" / enveloppe / section_id
+    base_path = settings.upload_dir / f"ao_{ao_id}" / enveloppe / section_id
     base_path.mkdir(parents=True, exist_ok=True)
     return base_path
 
@@ -216,7 +217,7 @@ async def get_document_file(
     """
     try:
         # Chercher le fichier dans tous les dossiers d'upload
-        base_path = settings.input_dir / f"ao_{ao_id}" / "uploads"
+        base_path = settings.upload_dir / f"ao_{ao_id}"
         
         if not base_path.exists():
             raise HTTPException(status_code=404, detail="Fichier non trouvé")
@@ -265,7 +266,7 @@ async def delete_document_file(
     """Supprime un fichier document."""
     try:
         # Chercher et supprimer le fichier
-        base_path = settings.input_dir / f"ao_{ao_id}" / "uploads"
+        base_path = settings.upload_dir / f"ao_{ao_id}"
         
         file_deleted = False
         for file_path in base_path.rglob(f"{file_id}.*"):
@@ -523,34 +524,63 @@ async def get_uploaded_documents(
 ):
     """Récupère la liste de tous les documents uploadés pour un AO."""
     try:
-        base_path = settings.input_dir / f"ao_{ao_id}" / "uploads"
+        # Récupérer les métadonnées depuis le JSON
+        ao, json_data = await _get_ao_with_json(db, ao_id)
         
-        if not base_path.exists():
-            return {"data": {"files": []}, "error": None}
+        if not ao:
+            return {
+                "data": None,
+                "error": {"code": "NOT_FOUND", "message": "Appel d'offres non trouvé"}
+            }
         
         files = []
-        for file_path in base_path.rglob("*"):
-            if file_path.is_file():
-                # Extraire les infos du chemin
-                relative = file_path.relative_to(base_path)
-                parts = relative.parts
-                
-                if len(parts) >= 3:
-                    enveloppe = parts[0]
-                    section_id = parts[1]
-                    filename = parts[2]
-                    file_id = file_path.stem
-                    
-                    files.append({
-                        "id": file_id,
-                        "name": filename,
-                        "size": file_path.stat().st_size,
-                        "type": get_mime_type(filename),
-                        "url": f"/api/documents/{ao_id}/file/{file_id}",
-                        "enveloppe": enveloppe,
-                        "sectionId": section_id,
-                        "uploadedAt": datetime.fromtimestamp(file_path.stat().st_mtime).isoformat()
-                    })
+        
+        # Lire depuis _uploaded_files si disponible
+        if json_data and "_uploaded_files" in json_data:
+            for key, file_list in json_data["_uploaded_files"].items():
+                for file_data in file_list:
+                    # Vérifier que le fichier existe toujours sur disque
+                    file_path = Path(file_data.get("storagePath", ""))
+                    if file_path.exists():
+                        files.append({
+                            "id": file_data.get("id"),
+                            "name": file_data.get("name"),
+                            "size": file_data.get("size"),
+                            "type": file_data.get("type"),
+                            "url": file_data.get("url"),
+                            "enveloppe": file_data.get("enveloppe"),
+                            "sectionId": file_data.get("sectionId"),
+                            "documentIndex": file_data.get("documentIndex", 0),
+                            "uploadedAt": file_data.get("uploadedAt")
+                        })
+        else:
+            # Fallback: scanner le filesystem (pour les anciens fichiers)
+            base_path = settings.upload_dir / f"ao_{ao_id}"
+            
+            if base_path.exists():
+                for file_path in base_path.rglob("*"):
+                    if file_path.is_file():
+                        # Extraire les infos du chemin
+                        relative = file_path.relative_to(base_path)
+                        parts = relative.parts
+                        
+                        if len(parts) >= 3:
+                            enveloppe = parts[0]
+                            section_id = parts[1]
+                            filename = file_path.name
+                            file_id = file_path.stem
+                            
+                            files.append({
+                                "id": file_id,
+                                "name": filename,
+                                "size": file_path.stat().st_size,
+                                "type": get_mime_type(filename),
+                                "url": f"/api/documents/{ao_id}/file/{file_id}",
+                                "enveloppe": enveloppe,
+                                "sectionId": section_id,
+                                "documentIndex": 0,  # Par défaut 0 si pas de métadonnées
+                                "uploadedAt": datetime.fromtimestamp(file_path.stat().st_mtime).isoformat()
+                            })
         
         return {"data": {"files": files}, "error": None}
         
@@ -612,10 +642,15 @@ async def _save_json_data(db: AsyncSession, ao_id: str, json_data: dict):
     if ao:
         if ao.extraction:
             ao.extraction.raw_json = json_data
+            # Forcer SQLAlchemy à détecter le changement sur le JSON
+            flag_modified(ao.extraction, "raw_json")
         if ao.donnees_metier:
             ao.donnees_metier.json_data = json_data
+            # Forcer SQLAlchemy à détecter le changement sur le JSON
+            flag_modified(ao.donnees_metier, "json_data")
         
         await db.commit()
+        await db.refresh(ao)
 
 
 async def _update_document_metadata(
