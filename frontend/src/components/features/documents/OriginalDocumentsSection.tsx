@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { FileText, Download, Eye, Loader2, File, FileType } from 'lucide-react';
+import { FileText, Download, Eye, Loader2, File, FileType, X } from 'lucide-react';
 import { api } from '../../../api/client';
 
 interface OriginalDocumentsSectionProps {
@@ -157,8 +157,9 @@ export function OriginalDocumentsSection({ aoId }: OriginalDocumentsSectionProps
                 <button
                   onClick={() => setPreviewFile(null)}
                   className="p-2 text-gray-400 hover:text-gray-600 hover:bg-gray-200 rounded-lg transition-colors"
+                  title="Fermer"
                 >
-                  <Eye className="h-5 w-5" />
+                  <X className="h-5 w-5" />
                 </button>
               </div>
             </div>

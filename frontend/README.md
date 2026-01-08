@@ -1,6 +1,6 @@
-# Frontend - Tender Tracking System
+# Frontend - AOO Gouvernance
 
-Ce projet est l'interface utilisateur (frontend) pour le système de suivi des appels d'offres (Tender Tracking System), construit avec React, Vite, TypeScript et Tailwind CSS. Il s'intègre avec le backend Agent OCR AI pour l'analyse documentaire automatisée.
+Ce projet est l'interface utilisateur (frontend) pour le système de suivi des appels d'offres (AOO Gouvernance), construit avec React, Vite, TypeScript et Tailwind CSS. Il s'intègre avec le backend Agent OCR AI pour l'analyse documentaire automatisée.
 
 ## Fonctionnalités
 
