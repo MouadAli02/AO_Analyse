@@ -1046,8 +1046,17 @@ export function EnvelopesSection({ data, aoId, onDataUpdate }: EnvelopesSectionP
       <div className="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
         <div
           className="w-full bg-gradient-to-r from-emerald-600 to-emerald-700 px-5 py-4 flex items-center justify-between transition-all hover:opacity-95 cursor-pointer"
+          role="button"
+          tabIndex={0}
+          onClick={() => toggleEnvelope('env2')}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              toggleEnvelope('env2');
+            }
+          }}
         >
-          <div className="flex items-center gap-4" onClick={() => toggleEnvelope('env2')}>
+          <div className="flex items-center gap-4">
             <div className="p-2.5 bg-emerald-500/20 backdrop-blur-sm rounded-lg">
               <Package className="h-5 w-5 text-white" />
             </div>
@@ -1098,7 +1107,13 @@ export function EnvelopesSection({ data, aoId, onDataUpdate }: EnvelopesSectionP
               ZIP
             </button>
 
-            <div className="p-1.5 bg-white/10 rounded-lg" onClick={() => toggleEnvelope('env2')}>
+            <div
+              className="p-1.5 bg-white/10 rounded-lg"
+              onClick={(e) => {
+                e.stopPropagation();
+                toggleEnvelope('env2');
+              }}
+            >
               {isExpanded ? (
                 <ChevronDown className="h-5 w-5 text-white" />
               ) : (
@@ -1136,8 +1151,17 @@ export function EnvelopesSection({ data, aoId, onDataUpdate }: EnvelopesSectionP
       <div className="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
         <div
           className="w-full bg-gradient-to-r from-blue-600 to-indigo-600 px-5 py-4 flex items-center justify-between transition-all hover:opacity-95 cursor-pointer"
+          role="button"
+          tabIndex={0}
+          onClick={() => toggleEnvelope('env1')}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              toggleEnvelope('env1');
+            }
+          }}
         >
-          <div className="flex items-center gap-4" onClick={() => toggleEnvelope('env1')}>
+          <div className="flex items-center gap-4">
             <div className="p-2.5 bg-blue-500/20 backdrop-blur-sm rounded-lg">
               <Package className="h-5 w-5 text-white" />
             </div>
@@ -1188,7 +1212,13 @@ export function EnvelopesSection({ data, aoId, onDataUpdate }: EnvelopesSectionP
               ZIP
             </button>
 
-            <div className="p-1.5 bg-white/10 rounded-lg" onClick={() => toggleEnvelope('env1')}>
+            <div
+              className="p-1.5 bg-white/10 rounded-lg"
+              onClick={(e) => {
+                e.stopPropagation();
+                toggleEnvelope('env1');
+              }}
+            >
               {isExpanded ? (
                 <ChevronDown className="h-5 w-5 text-white" />
               ) : (
@@ -1233,8 +1263,17 @@ export function EnvelopesSection({ data, aoId, onDataUpdate }: EnvelopesSectionP
       <div className="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
         <div
           className="w-full bg-gradient-to-r from-amber-500 to-orange-500 px-5 py-4 flex items-center justify-between transition-all hover:opacity-95 cursor-pointer"
+          role="button"
+          tabIndex={0}
+          onClick={() => toggleEnvelope('env3')}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              toggleEnvelope('env3');
+            }
+          }}
         >
-          <div className="flex items-center gap-4" onClick={() => toggleEnvelope('env3')}>
+          <div className="flex items-center gap-4">
             <div className="p-2.5 bg-amber-500/20 backdrop-blur-sm rounded-lg">
               <Package className="h-5 w-5 text-white" />
             </div>
@@ -1245,7 +1284,7 @@ export function EnvelopesSection({ data, aoId, onDataUpdate }: EnvelopesSectionP
           </div>
 
           <div className="flex items-center gap-4">
-            <div className="flex items-center gap-3 bg-white/10 backdrop-blur-sm rounded-lg px-3 py-2" onClick={() => toggleEnvelope('env3')}>
+            <div className="flex items-center gap-3 bg-white/10 backdrop-blur-sm rounded-lg px-3 py-2">
               <div className="text-right">
                 <p className="text-sm font-bold text-white">{totalChecked}/{totalDocs}</p>
                 <p className="text-xs text-white/70">documents</p>
@@ -1285,7 +1324,13 @@ export function EnvelopesSection({ data, aoId, onDataUpdate }: EnvelopesSectionP
               ZIP
             </button>
 
-            <div className="p-1.5 bg-white/10 rounded-lg" onClick={() => toggleEnvelope('env3')}>
+            <div
+              className="p-1.5 bg-white/10 rounded-lg"
+              onClick={(e) => {
+                e.stopPropagation();
+                toggleEnvelope('env3');
+              }}
+            >
               {isExpanded ? (
                 <ChevronDown className="h-5 w-5 text-white" />
               ) : (
