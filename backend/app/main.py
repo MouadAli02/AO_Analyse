@@ -22,7 +22,7 @@ from app.core.exceptions import (
 )
 
 # Import des routers API
-from app.api.v1 import ao, health, appels_offres
+from app.api.v1 import ao, health, appels_offres, auth
 
 # Import du service Watchdog
 from app.services.watchdog_service import WatchdogService
@@ -161,6 +161,7 @@ async def json_parsing_handler(request: Request, exc: JSONParsingException):
 # Inclure les routers
 app.include_router(ao.router, prefix=settings.api_v1_prefix)
 app.include_router(health.router)
+app.include_router(auth.router, prefix=settings.api_v1_prefix)
 # API Frontend compatible (prefix /api)
 app.include_router(appels_offres.router, prefix="/api")
 # API Documents pour gestion des enveloppes

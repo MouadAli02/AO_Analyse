@@ -3,6 +3,7 @@ from app.models.ao import AppelOffre
 from app.models.document import Document
 from app.models.extraction import ExtractionOCR, DonneesMetier
 from app.models.audit import AuditLog
+from app.models.user import User
 
 __all__ = [
     "AppelOffre",
@@ -10,4 +11,5 @@ __all__ = [
     "ExtractionOCR",
     "DonneesMetier",
     "AuditLog",
+    "User",
 ]

@@ -1,10 +1,19 @@
 """Service de gestion des uploads de fichiers."""
 import hashlib
 import logging
+import mimetypes
 import shutil
 from pathlib import Path
 from typing import List, Optional
-import magic
+
+# Essayer d'importer magic, sinon utiliser mimetypes comme fallback
+try:
+    import magic
+    USE_MAGIC = True
+except ImportError:
+    USE_MAGIC = False
+    logging.warning("python-magic non disponible, utilisation de mimetypes comme fallback")
+
 from fastapi import UploadFile
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -68,7 +77,27 @@ class UploadService:
             FileTypeException: Si type MIME non autorisé
         """
         try:
-            mime = magic.from_file(str(file_path), mime=True)
+            # Utiliser magic si disponible, sinon mimetypes
+            if USE_MAGIC:
+                mime = magic.from_file(str(file_path), mime=True)
+            else:
+                # Fallback: détecter le MIME à partir de l'extension
+                mime, _ = mimetypes.guess_type(str(file_path))
+                if not mime:
+                    # Si mimetypes ne peut pas deviner, utiliser un défaut basé sur l'extension
+                    ext = file_path.suffix.lower()
+                    mime_map = {
+                        '.pdf': 'application/pdf',
+                        '.jpg': 'image/jpeg',
+                        '.jpeg': 'image/jpeg',
+                        '.png': 'image/png',
+                        '.gif': 'image/gif',
+                        '.doc': 'application/msword',
+                        '.docx': 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+                        '.xls': 'application/vnd.ms-excel',
+                        '.xlsx': 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+                    }
+                    mime = mime_map.get(ext, 'application/octet-stream')
             
             if mime not in settings.allowed_mime_types:
                 raise FileTypeException(
@@ -77,6 +106,8 @@ class UploadService:
                 )
             
             return mime
+        except FileTypeException:
+            raise
         except Exception as e:
             logger.error(f"Error detecting MIME type: {e}")
             # Fallback: assumer PDF si extension correcte

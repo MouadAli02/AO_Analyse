@@ -1,7 +1,7 @@
 """add_business_status_field
 
 Revision ID: 4f8380cfae67
-Revises: 70d6ce52f223
+Revises: 
 Create Date: 2026-01-06 12:13:45.783460
 
 """
@@ -11,7 +11,7 @@ import sqlalchemy as sa
 
 # revision identifiers
 revision = '4f8380cfae67'
-down_revision = '70d6ce52f223'
+down_revision = None
 branch_labels = None
 depends_on = None
 

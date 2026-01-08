@@ -94,6 +94,11 @@ class Settings(BaseSettings):
     rate_limit_per_minute: int = 100
     enable_antivirus_scan: bool = False
     
+    # Google OAuth2
+    google_client_id: str = ""
+    google_client_secret: str = ""
+    google_redirect_uri: str = "http://localhost:8000/api/v1/auth/google/callback"
+    
     # Monitoring
     enable_metrics: bool = True
     metrics_port: int = 9090

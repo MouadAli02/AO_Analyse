@@ -1,0 +1,153 @@
+"""Endpoints pour l'authentification Google OAuth2."""
+import logging
+from datetime import datetime
+from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi.responses import RedirectResponse
+from sqlalchemy.ext.asyncio import AsyncSession
+from sqlalchemy import select
+
+from app.database import get_db
+from app.models.user import User
+from app.schemas.auth import TokenResponse, UserResponse
+from app.services.google_oauth_service import google_oauth_service
+from app.services.jwt_service import jwt_service
+from app.core.dependencies import get_current_user
+
+logger = logging.getLogger(__name__)
+
+router = APIRouter(prefix="/auth", tags=["Authentication"])
+
+
+@router.get("/google/login")
+async def google_login():
+    """
+    Redirige l'utilisateur vers Google pour l'authentification OAuth2.
+    
+    Returns:
+        RedirectResponse vers Google OAuth2
+    """
+    authorization_url = google_oauth_service.get_authorization_url()
+    return RedirectResponse(url=authorization_url)
+
+
+@router.get("/google/callback")
+async def google_callback(
+    code: str,
+    db: AsyncSession = Depends(get_db)
+):
+    """
+    Callback appelé par Google après l'authentification.
+    Échange le code contre un access token, récupère les infos utilisateur,
+    crée ou met à jour l'utilisateur dans la DB, et redirige vers le frontend avec le JWT.
+    
+    Args:
+        code: Code d'autorisation fourni par Google
+        db: Session de base de données
+        
+    Returns:
+        RedirectResponse vers le frontend avec le token et user en query params
+        
+    Raises:
+        HTTPException: En cas d'erreur lors de l'authentification
+    """
+    try:
+        # Échanger le code contre un access token
+        token_data = await google_oauth_service.exchange_code_for_token(code)
+        access_token = token_data.get("access_token")
+
+        if not access_token:
+            # Rediriger vers le frontend avec erreur
+            return RedirectResponse(url="http://localhost:3000/login?error=no_token")
+
+        # Récupérer les infos utilisateur depuis Google
+        user_info = await google_oauth_service.get_user_info(access_token)
+        
+        google_id = user_info.get("id")
+        email = user_info.get("email")
+        name = user_info.get("name")
+        picture = user_info.get("picture")
+
+        if not google_id or not email:
+            return RedirectResponse(url="http://localhost:3000/login?error=incomplete_info")
+
+        # Vérifier si l'utilisateur existe déjà
+        result = await db.execute(
+            select(User).where(User.google_id == google_id)
+        )
+        user = result.scalar_one_or_none()
+
+        if user:
+            # Mettre à jour les informations de l'utilisateur
+            user.name = name
+            user.picture = picture
+            user.last_login = datetime.utcnow()
+        else:
+            # Créer un nouvel utilisateur
+            user = User(
+                google_id=google_id,
+                email=email,
+                name=name,
+                picture=picture,
+                role="user",
+                is_active=True,
+                last_login=datetime.utcnow()
+            )
+            db.add(user)
+
+        await db.commit()
+        await db.refresh(user)
+
+        # Générer le JWT
+        jwt_token = jwt_service.create_access_token(
+            user_id=str(user.id),
+            email=user.email
+        )
+
+        # Rediriger vers le frontend avec le token en query param
+        import json
+        import urllib.parse
+        
+        user_data = {
+            "id": str(user.id),
+            "email": user.email,
+            "name": user.name,
+            "picture": user.picture or "",
+            "role": user.role
+        }
+        user_json = urllib.parse.quote(json.dumps(user_data))
+        
+        redirect_url = f"http://localhost:3000/login?token={jwt_token}&user={user_json}"
+        logger.info(f"Redirecting to: {redirect_url}")
+        
+        return RedirectResponse(url=redirect_url)
+
+    except HTTPException:
+        return RedirectResponse(url="http://localhost:3000/login?error=auth_failed")
+    except Exception as e:
+        logger.error(f"Erreur lors de l'authentification Google: {str(e)}")
+        return RedirectResponse(url="http://localhost:3000/login?error=server_error")
+
+
+@router.get("/me", response_model=UserResponse)
+async def get_current_user_info(
+    current_user: User = Depends(get_current_user)
+):
+    """
+    Récupère les informations de l'utilisateur connecté.
+    
+    Args:
+        current_user: Utilisateur connecté (injecté par la dépendance)
+        
+    Returns:
+        UserResponse contenant les infos de l'utilisateur
+    """
+    return UserResponse(
+        id=str(current_user.id),
+        email=current_user.email,
+        name=current_user.name,
+        picture=current_user.picture,
+        role=current_user.role,
+        is_active=current_user.is_active,
+        created_at=current_user.created_at,
+        last_login=current_user.last_login
+    )
