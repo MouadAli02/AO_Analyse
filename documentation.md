@@ -68,19 +68,14 @@ Agent OCR AI est une solution Python modulaire pour l'automatisation de l'analys
 
 ```mermaid
 flowchart LR
-    FE["Frontend\nReact/TS"] --> API["FastAPI API\nBackend"]
-    API --> DB["PostgreSQL\nDatabase"]
-    API --> AGENT["Agent OCR\nPython"]
-    AGENT --> OCR["OCR Engine\n(PaddleOCR/EasyOCR)"]
-    AGENT --> LLM["Analyse IA\n(LLM)"]
-    API --> WATCHDOG["Watchdog Service\n(Backend)"]
-    FS["Filesystem\ndata/"]
-    FS -->|input/| API
-    FS -->|output/| API
-    FS -->|ocr/| API
-    FS -->|archive/| API
+    FE[Frontend\nReact/TS] --> API[FastAPI API\nBackend]
+    API --> DB[PostgreSQL\nDatabase]
+    API --> AGENT[Agent OCR\nPython]
+    AGENT --> OCR[OCR Engine\n(PaddleOCR/EasyOCR)]
+    AGENT --> LLM[Analyse IA\n(LLM)]
+    API --> WATCHDOG[Watchdog Service\n(Backend)]
+    FS[Filesystem\ndata/] --> API
     WATCHDOG --> FS
-    DB <-- API
 ```
 
 ## Fonctionnalités principales
