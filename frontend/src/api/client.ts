@@ -1,9 +1,19 @@
 /**
  * Client API pour communiquer avec le backend
- * Remplace Supabase - toute la logique DB est maintenant côté backend
+ * Gère toutes les opérations métier (appels d'offres, documents, etc.)
  */
 
-const API_BASE_URL = import.meta.env.VITE_API_URL || '/api';
+
+import { apiRequest } from '../utils/api';
+import type { ApiResponse } from '../utils/api';
+
+// Définir l'URL de base de l'API une seule fois
+// Corrige le doublon /api si présent
+let envApiUrl = import.meta.env.VITE_API_URL || '/api';
+if (envApiUrl.endsWith('/api')) {
+  envApiUrl = envApiUrl.replace(/\/api$/, '');
+}
+export const API_BASE_URL = envApiUrl;
 
 // Types
 export type Status = 'brouillon' | 'en_preparation' | 'soumis' | 'en_evaluation' | 'gagne' | 'perdu' | 'abandonne';
@@ -27,44 +37,6 @@ export interface AppelOffre {
   json_data?: any;
   created_at?: string;
   updated_at?: string;
-}
-
-interface ApiResponse<T> {
-  data: T | null;
-  error: { code: string; message: string } | null;
-}
-
-// Helper pour les requêtes
-async function apiRequest<T>(
-  endpoint: string, 
-  options: RequestInit = {}
-): Promise<ApiResponse<T>> {
-  try {
-    const response = await fetch(`${API_BASE_URL}${endpoint}`, {
-      ...options,
-      headers: {
-        'Content-Type': 'application/json',
-        ...options.headers,
-      },
-    });
-
-    const data = await response.json();
-    
-    if (!response.ok) {
-      return { 
-        data: null, 
-        error: data.error || { code: 'API_ERROR', message: 'Erreur API' } 
-      };
-    }
-
-    return data;
-  } catch (error) {
-    console.error('API request failed:', error);
-    return { 
-      data: null, 
-      error: { code: 'NETWORK_ERROR', message: 'Erreur de connexion au serveur' } 
-    };
-  }
 }
 
 // Normaliser les données (camelCase <-> snake_case)
@@ -196,7 +168,7 @@ export const api = {
       formData.append('document_index', documentIndex.toString());
 
       try {
-        const response = await fetch(`${API_BASE_URL}/documents/${appelOffreId}/upload`, {
+        const response = await fetch(`${API_BASE_URL}/api/documents/${appelOffreId}/upload`, {
           method: 'POST',
           body: formData,
           // Note: Ne pas définir Content-Type, le navigateur le fait automatiquement pour FormData
@@ -223,12 +195,12 @@ export const api = {
 
     // Récupère l'URL d'un fichier (téléchargement)
     getFileUrl(appelOffreId: string, fileId: string): string {
-      return `${API_BASE_URL}/documents/${appelOffreId}/file/${fileId}`;
+      return `${API_BASE_URL}/api/documents/${appelOffreId}/file/${fileId}`;
     },
 
     // Récupère l'URL de prévisualisation d'un fichier
     getPreviewUrl(appelOffreId: string, fileId: string): string {
-      return `${API_BASE_URL}/documents/${appelOffreId}/file/${fileId}?preview=true`;
+      return `${API_BASE_URL}/api/documents/${appelOffreId}/file/${fileId}?preview=true`;
     },
 
     // Supprime un fichier uploadé

@@ -1,10 +1,19 @@
-import React from 'react';
-
+import React, { useState } from 'react';
+import { useAuth } from '../contexts/AuthContext';
+import { LogOut, User } from 'lucide-react';
 
 const Navbar: React.FC = () => {
+  const { user, logout } = useAuth();
+  const [showDropdown, setShowDropdown] = useState(false);
+
+  const handleLogout = () => {
+    logout();
+    window.location.href = '/login';
+  };
+
   return (
     <nav className="bg-gradient-to-r from-blue-900 via-blue-800 to-blue-700 text-white px-0 py-3 shadow-lg w-full border-b border-blue-800">
-      <div className="flex items-center justify-start pl-8 pr-4">
+      <div className="flex items-center justify-between pl-8 pr-4">
         <div className="flex items-center gap-4">
           {/* Logo dossier */}
           <div className="w-11 h-11 rounded-full bg-white flex items-center justify-center shadow-md">
@@ -18,7 +27,41 @@ const Navbar: React.FC = () => {
             AOO Gouvernance
           </span>
         </div>
-        {/* Espace pour d'autres éléments à droite si besoin */}
+
+        {/* Profil utilisateur */}
+        {user && (
+          <div className="relative">
+            <button
+              onClick={() => setShowDropdown(!showDropdown)}
+              className="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-white/10 transition-colors"
+            >
+              <div className="w-9 h-9 rounded-full bg-white/20 flex items-center justify-center">
+                <User className="h-5 w-5" />
+              </div>
+              <div className="text-left hidden md:block">
+                <p className="text-sm font-medium">{user.name}</p>
+                <p className="text-xs text-white/70">{user.email}</p>
+              </div>
+            </button>
+
+            {/* Dropdown menu */}
+            {showDropdown && (
+              <div className="absolute right-0 mt-2 w-56 bg-white rounded-lg shadow-xl py-2 z-50">
+                <div className="px-4 py-3 border-b border-gray-200">
+                  <p className="text-sm font-medium text-gray-900">{user.name}</p>
+                  <p className="text-xs text-gray-500 truncate">{user.email}</p>
+                </div>
+                <button
+                  onClick={handleLogout}
+                  className="w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 flex items-center gap-2"
+                >
+                  <LogOut className="h-4 w-4" />
+                  Se déconnecter
+                </button>
+              </div>
+            )}
+          </div>
+        )}
       </div>
     </nav>
   );
