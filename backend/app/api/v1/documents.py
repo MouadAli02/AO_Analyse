@@ -601,6 +601,13 @@ def _get_json_path(section_id: str) -> list:
         'env2': ['enveloppe_2', 'offre_financiere', 'documents_requis'],
         'env3_methodo': ['enveloppe_3', 'offre_technique', 'documents_requis'],
         'env3_equipe': ['enveloppe_3', 'equipe_projet', 'documents_equipe'],
+        # Support des noms de sections backend directement
+        'dossier_administratif': ['enveloppe_1', 'dossier_administratif', 'documents_requis'],
+        'dossier_technique_qualification_env1': ['enveloppe_1', 'dossier_technique_qualification_env1', 'documents_requis'],
+        'documentation_technique_depot_physique': ['documentation_technique_depot_physique', 'documents_concernes'],
+        'offre_financiere': ['enveloppe_2', 'offre_financiere', 'documents_requis'],
+        'offre_technique': ['enveloppe_3', 'offre_technique', 'documents_requis'],
+        'equipe_projet': ['enveloppe_3', 'equipe_projet', 'documents_equipe'],
     }
     return paths.get(section_id, [])
 

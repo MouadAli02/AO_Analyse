@@ -253,9 +253,10 @@ export function EnvelopesSection({ data, aoId, onDataUpdate }: EnvelopesSectionP
     
     // Sauvegarder dans le backend si aoId est disponible
     if (aoId) {
+      const backendSectionName = mapSectionIdToBackendName(sectionId);
       const { error } = await api.documents.addDocumentRequis(
         aoId,
-        sectionId,
+        backendSectionName,
         {
           document: newDoc.document,
           exigence: newDoc.exigence,
@@ -318,9 +319,10 @@ export function EnvelopesSection({ data, aoId, onDataUpdate }: EnvelopesSectionP
     
     // Sauvegarder dans le backend si aoId est disponible
     if (aoId) {
+      const backendSectionName = mapSectionIdToBackendName(editingDoc.envelopeId);
       const { error } = await api.documents.updateDocumentRequis(
         aoId,
-        editingDoc.envelopeId,
+        backendSectionName,
         editingDoc.index,
         {
           document: updatedDoc.document,
@@ -346,7 +348,8 @@ export function EnvelopesSection({ data, aoId, onDataUpdate }: EnvelopesSectionP
     
     // Supprimer dans le backend si aoId est disponible
     if (aoId) {
-      const { error } = await api.documents.deleteDocumentRequis(aoId, sectionId, index);
+      const backendSectionName = mapSectionIdToBackendName(sectionId);
+      const { error } = await api.documents.deleteDocumentRequis(aoId, backendSectionName, index);
       
       if (error) {
         alert(`Erreur lors de la suppression: ${error.message}`);
@@ -415,6 +418,19 @@ export function EnvelopesSection({ data, aoId, onDataUpdate }: EnvelopesSectionP
       'equipe_projet': 'env3_equipe',
     };
     return mapping[sectionName] || sectionName;
+  };
+
+  // Mapper l'ID frontend vers le nom de section backend
+  const mapSectionIdToBackendName = (sectionId: string): string => {
+    const mapping: Record<string, string> = {
+      'env1_admin': 'dossier_administratif',
+      'env1_tech': 'dossier_technique_qualification_env1',
+      'env1_depot_physique': 'documentation_technique_depot_physique',
+      'env2': 'offre_financiere',
+      'env3_methodo': 'offre_technique',
+      'env3_equipe': 'equipe_projet',
+    };
+    return mapping[sectionId] || sectionId;
   };
 
   const handleCheckDocument = async (docKey: string) => {
