@@ -7,7 +7,7 @@ interface ContactSectionProps {
 export function ContactSection({ data }: ContactSectionProps) {
   const info = data.informations_generales;
   const visite = data.visite_lieux;
-  const depot = data.depot_physique_documents_demandes;
+  const depot = data.documentation_technique_depot_physique;
 
   return (
     <div className="space-y-6">

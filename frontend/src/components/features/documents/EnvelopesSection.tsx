@@ -21,6 +21,7 @@ import {
   Edit3,
   Save,
   XCircle
+  ,MapPin, Calendar
 } from 'lucide-react';
 import JSZip from 'jszip';
 import { saveAs } from 'file-saver';
@@ -59,6 +60,7 @@ export function EnvelopesSection({ data, aoId, onDataUpdate }: EnvelopesSectionP
     env1: true,
     env1_admin: true,
     env1_tech: false,
+    env1_depot_physique: false,
     env2: false,
     env3: false,
     env3_methodo: true,
@@ -102,6 +104,7 @@ export function EnvelopesSection({ data, aoId, onDataUpdate }: EnvelopesSectionP
     const sections = [
       { id: 'env1_admin', enveloppe: 'enveloppe_1', section: 'dossier_administratif', listName: 'documents_requis' },
       { id: 'env1_tech', enveloppe: 'enveloppe_1', section: 'dossier_technique_qualification_env1', listName: 'documents_requis' },
+      { id: 'env1_depot_physique', enveloppe: 'documentation_technique_depot_physique', section: 'root', listName: 'documents_concernes' },
       { id: 'env2', enveloppe: 'enveloppe_2', section: 'offre_financiere', listName: 'documents_requis' },
       { id: 'env3_methodo', enveloppe: 'enveloppe_3', section: 'offre_technique', listName: 'documents_requis' },
       { id: 'env3_equipe', enveloppe: 'enveloppe_3', section: 'equipe_projet', listName: 'documents_equipe' },
@@ -111,9 +114,17 @@ export function EnvelopesSection({ data, aoId, onDataUpdate }: EnvelopesSectionP
 
     // 1. Charger les états "completed" depuis le JSON
     sections.forEach(({ id, enveloppe, section, listName }) => {
-      const enveloppeData = localData?.[enveloppe];
-      const sectionData = enveloppeData?.[section];
-      const docsRequisList = sectionData?.[listName] || [];
+      let docsRequisList: any[] = [];
+      
+      // Cas spécial pour documentation_technique_depot_physique
+      if (enveloppe === 'documentation_technique_depot_physique') {
+        const depotData = localData?.documentation_technique_depot_physique;
+        docsRequisList = depotData?.[listName] || [];
+      } else {
+        const enveloppeData = localData?.[enveloppe];
+        const sectionData = enveloppeData?.[section];
+        docsRequisList = sectionData?.[listName] || [];
+      }
 
       docsRequisList.forEach((doc: any, index: number) => {
         const key = `${id}_${index}`;
@@ -186,6 +197,7 @@ export function EnvelopesSection({ data, aoId, onDataUpdate }: EnvelopesSectionP
     const paths: Record<string, string[]> = {
       'env1_admin': ['enveloppe_1', 'dossier_administratif', 'documents_requis'],
       'env1_tech': ['enveloppe_1', 'dossier_technique_qualification_env1', 'documents_requis'],
+      'env1_depot_physique': ['documentation_technique_depot_physique', 'documents_concernes'],
       'env2': ['enveloppe_2', 'offre_financiere', 'documents_requis'],
       'env3_methodo': ['enveloppe_3', 'offre_technique', 'documents_requis'],
       'env3_equipe': ['enveloppe_3', 'equipe_projet', 'documents_equipe'],
@@ -372,6 +384,9 @@ export function EnvelopesSection({ data, aoId, onDataUpdate }: EnvelopesSectionP
     } else if (sectionId.startsWith('env1_tech')) {
       enveloppeNum = '1';
       sectionName = 'dossier_technique_qualification_env1';
+    } else if (sectionId.startsWith('env1_depot_physique')) {
+      enveloppeNum = 'depot_physique';
+      sectionName = 'documentation_technique_depot_physique';
     } else if (sectionId.startsWith('env2')) {
       enveloppeNum = '2';
       sectionName = 'offre_financiere';
@@ -394,6 +409,7 @@ export function EnvelopesSection({ data, aoId, onDataUpdate }: EnvelopesSectionP
     const mapping: Record<string, string> = {
       'dossier_administratif': 'env1_admin',
       'dossier_technique_qualification_env1': 'env1_tech',
+      'documentation_technique_depot_physique': 'env1_depot_physique',
       'offre_financiere': 'env2',
       'offre_technique': 'env3_methodo',
       'equipe_projet': 'env3_equipe',
@@ -419,12 +435,18 @@ export function EnvelopesSection({ data, aoId, onDataUpdate }: EnvelopesSectionP
       try {
         const { enveloppeNum, sectionName, docIndex } = parseDocKey(docKey);
         
-        // Déterminer le nom de la liste de documents selon la section
-        const listName = sectionName === 'equipe_projet' ? 'documents_equipe' : 'documents_requis';
-        
         // Construire le chemin vers le champ "completed" dans le JSON
-        // Format: enveloppe_1.dossier_administratif.documents_requis.0.completed
-        const path = `enveloppe_${enveloppeNum}.${sectionName}.${listName}.${docIndex}.completed`;
+        let path: string;
+        
+        if (enveloppeNum === 'depot_physique') {
+          // Cas spécial pour documentation_technique_depot_physique
+          path = `documentation_technique_depot_physique.documents_concernes.${docIndex}.completed`;
+        } else {
+          // Déterminer le nom de la liste de documents selon la section
+          const listName = sectionName === 'equipe_projet' ? 'documents_equipe' : 'documents_requis';
+          // Format: enveloppe_1.dossier_administratif.documents_requis.0.completed
+          path = `enveloppe_${enveloppeNum}.${sectionName}.${listName}.${docIndex}.completed`;
+        }
         
         const { error } = await api.appelsOffres.updateJsonData(aoId, path, newCheckedState);
         
@@ -445,14 +467,24 @@ export function EnvelopesSection({ data, aoId, onDataUpdate }: EnvelopesSectionP
             if (!prevData) return prevData;
             
             const newData = JSON.parse(JSON.stringify(prevData)); // Deep clone
-            const enveloppeKey = `enveloppe_${enveloppeNum}`;
             
-            if (!newData[enveloppeKey]) return prevData;
-            if (!newData[enveloppeKey][sectionName]) return prevData;
-            if (!newData[enveloppeKey][sectionName][listName]) return prevData;
-            if (!newData[enveloppeKey][sectionName][listName][docIndex]) return prevData;
-            
-            newData[enveloppeKey][sectionName][listName][docIndex].completed = newCheckedState;
+            if (enveloppeNum === 'depot_physique') {
+              // Cas spécial pour depot_physique
+              if (!newData.documentation_technique_depot_physique?.documents_concernes) return prevData;
+              if (!newData.documentation_technique_depot_physique.documents_concernes[docIndex]) return prevData;
+              
+              newData.documentation_technique_depot_physique.documents_concernes[docIndex].completed = newCheckedState;
+            } else {
+              const enveloppeKey = `enveloppe_${enveloppeNum}`;
+              const listName = sectionName === 'equipe_projet' ? 'documents_equipe' : 'documents_requis';
+              
+              if (!newData[enveloppeKey]) return prevData;
+              if (!newData[enveloppeKey][sectionName]) return prevData;
+              if (!newData[enveloppeKey][sectionName][listName]) return prevData;
+              if (!newData[enveloppeKey][sectionName][listName][docIndex]) return prevData;
+              
+              newData[enveloppeKey][sectionName][listName][docIndex].completed = newCheckedState;
+            }
             
             return newData;
           });
@@ -698,6 +730,7 @@ export function EnvelopesSection({ data, aoId, onDataUpdate }: EnvelopesSectionP
     const colorClasses: Record<string, string> = {
       blue: 'border-blue-300 bg-blue-50',
       purple: 'border-purple-300 bg-purple-50',
+      indigo: 'border-indigo-300 bg-indigo-50',
       emerald: 'border-emerald-300 bg-emerald-50',
       amber: 'border-amber-300 bg-amber-50',
       orange: 'border-orange-300 bg-orange-50'
@@ -902,6 +935,38 @@ export function EnvelopesSection({ data, aoId, onDataUpdate }: EnvelopesSectionP
     );
   };
 
+  const renderDescription = (description?: string) => {
+    if (!description) return null;
+    // Expected format: "Lieu de dépôt : ... - Date limite : ..." or just one of them
+    const match = description.match(/Lieu de dépôt\s*:\s*(.*?)\s*(?:-\s*Date limite\s*:\s*(.*))?$/);
+    const place = match ? match[1].trim() : description;
+    const date = match && match[2] ? match[2].trim() : null;
+
+    return (
+      <div className="mb-3 p-3 bg-gray-50 rounded border border-gray-200">
+        <div className="flex flex-col gap-3">
+          <div className="flex items-start gap-3">
+            <MapPin className="h-4 w-4 text-blue-600 mt-0.5" />
+            <div>
+              <div className="text-xs text-gray-500">Lieu de dépôt</div>
+              <div className="text-sm font-semibold text-blue-800 break-words">{place}</div>
+            </div>
+          </div>
+
+          {date && (
+            <div className="flex items-start gap-3">
+              <Calendar className="h-4 w-4 text-yellow-600 mt-0.5" />
+              <div>
+                <div className="text-xs text-gray-500">Date limite</div>
+                <div className="text-sm font-semibold text-yellow-800">{date}</div>
+              </div>
+            </div>
+          )}
+        </div>
+      </div>
+    );
+  };
+
   const renderSubSection = (
     id: string,
     title: string,
@@ -915,6 +980,7 @@ export function EnvelopesSection({ data, aoId, onDataUpdate }: EnvelopesSectionP
     const colorConfig: Record<string, { bg: string; border: string; text: string; icon: string }> = {
       blue: { bg: 'bg-blue-50', border: 'border-blue-200', text: 'text-blue-700', icon: 'text-blue-600' },
       purple: { bg: 'bg-purple-50', border: 'border-purple-200', text: 'text-purple-700', icon: 'text-purple-600' },
+      indigo: { bg: 'bg-indigo-50', border: 'border-indigo-200', text: 'text-indigo-700', icon: 'text-indigo-600' },
       amber: { bg: 'bg-amber-50', border: 'border-amber-200', text: 'text-amber-700', icon: 'text-amber-600' },
       orange: { bg: 'bg-orange-50', border: 'border-orange-200', text: 'text-orange-700', icon: 'text-orange-600' },
     };
@@ -948,13 +1014,14 @@ export function EnvelopesSection({ data, aoId, onDataUpdate }: EnvelopesSectionP
           </div>
         </div>
 
+        {description && (
+          <div className="px-4 py-3">
+            {renderDescription(description)}
+          </div>
+        )}
+
         {isExpanded && (
           <div className="p-4 bg-white border-t ${config.border}">
-            {description && (
-              <div className="mb-3 p-2 bg-gray-50 rounded border border-gray-200">
-                <p className="text-sm text-gray-600">{description}</p>
-              </div>
-            )}
             
             <div className="space-y-3">
               {docs?.map((doc, idx) => renderDocumentItem(doc, id, idx, color))}
@@ -1137,10 +1204,18 @@ export function EnvelopesSection({ data, aoId, onDataUpdate }: EnvelopesSectionP
     const isExpanded = expandedEnvelopes['env1'];
     const adminDocs = env1?.dossier_administratif?.documents_requis || [];
     const techDocs = env1?.dossier_technique_qualification_env1?.documents_requis || [];
+    const depotPhysiqueDocs = localData?.documentation_technique_depot_physique?.requis 
+      ? (localData?.documentation_technique_depot_physique?.documents_concernes || [])
+      : [];
+    
     const adminStats = getCompletionStats('env1_admin', adminDocs);
     const techStats = getCompletionStats('env1_tech', techDocs);
-    const totalDocs = adminDocs.length + techDocs.length;
-    const totalChecked = adminStats.checked + techStats.checked;
+    const depotPhysiqueStats = depotPhysiqueDocs.length > 0 
+      ? getCompletionStats('env1_depot_physique', depotPhysiqueDocs)
+      : { checked: 0, total: 0 };
+    
+    const totalDocs = adminDocs.length + techDocs.length + depotPhysiqueDocs.length;
+    const totalChecked = adminStats.checked + techStats.checked + depotPhysiqueStats.checked;
     const totalPercentage = totalDocs > 0 ? Math.round((totalChecked / totalDocs) * 100) : 0;
 
     return (
@@ -1194,7 +1269,11 @@ export function EnvelopesSection({ data, aoId, onDataUpdate }: EnvelopesSectionP
             <button
               onClick={(e) => {
                 e.stopPropagation();
-                exportEnvelopeToZip('Enveloppe_1_Administratif_Technique', ['env1_admin', 'env1_tech']);
+                const sections = ['env1_admin', 'env1_tech'];
+                if (localData?.documentation_technique_depot_physique?.requis) {
+                  sections.push('env1_depot_physique');
+                }
+                exportEnvelopeToZip('Enveloppe_1_Administratif_Technique', sections);
               }}
               disabled={isExporting === 'Enveloppe_1_Administratif_Technique'}
               className="flex items-center gap-1.5 px-3 py-1.5 bg-white/20 hover:bg-white/30 rounded-lg text-white text-sm font-medium transition-colors disabled:opacity-50"
@@ -1238,6 +1317,15 @@ export function EnvelopesSection({ data, aoId, onDataUpdate }: EnvelopesSectionP
               'purple',
               techDocs,
               env1?.dossier_technique_qualification_env1?.description
+            )}
+            {localData?.documentation_technique_depot_physique?.requis && renderSubSection(
+              'env1_depot_physique',
+              'Documentation technique - Dépôt physique',
+              'indigo',
+              localData?.documentation_technique_depot_physique?.documents_concernes || [],
+              localData?.documentation_technique_depot_physique?.lieu_depot
+                ? `Lieu de dépôt : ${localData?.documentation_technique_depot_physique?.lieu_depot}${localData?.documentation_technique_depot_physique?.date_limite_depot ? ` - Date limite : ${localData?.documentation_technique_depot_physique?.date_limite_depot}` : ''}`
+                : undefined
             )}
           </div>
         )}

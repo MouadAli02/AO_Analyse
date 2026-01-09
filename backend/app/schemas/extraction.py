@@ -142,7 +142,15 @@ class DepotPhysique(BaseModel):
 class Delais(BaseModel):
     """Délais."""
     delai_execution: Optional[str] = None
-    delai_validite_offres: Optional[str] = None
+    delai_validite_offres: Optional[str | int] = None
+    
+    @field_validator("delai_execution", "delai_validite_offres", mode="before")
+    @classmethod
+    def convert_delai_to_string(cls, v):
+        """Convert int to string if needed."""
+        if v is not None and isinstance(v, int):
+            return str(v)
+        return v
 
 
 class CritereJugement(BaseModel):
@@ -182,7 +190,7 @@ class ExtractionOCRSchema(BaseModel):
     enveloppe_1: Optional[Enveloppe1] = None
     enveloppe_2: Optional[Enveloppe2] = None
     enveloppe_3: Optional[Enveloppe3] = None
-    depot_physique_documents_demandes: Optional[DepotPhysique] = None
+    documentation_technique_depot_physique: Optional[DepotPhysique] = None
     delais: Optional[Delais] = None
     criteres_jugement: Optional[CriteresJugement] = None
     clauses_eliminatoires: List[str] = Field(default_factory=list)

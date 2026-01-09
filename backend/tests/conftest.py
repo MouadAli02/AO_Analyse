@@ -165,7 +165,7 @@ def sample_json_ocr():
                 "documents_equipe": []
             }
         },
-        "depot_physique_documents_demandes": {
+        "documentation_technique_depot_physique": {
             "requis": False,
             "documents_concernes": [],
             "lieu_depot": None,

@@ -148,7 +148,7 @@ SCHÉMA JSON À PRODUIRE
     }}
   }},
 
-  "depot_physique_documents_demandes": {{
+  "documentation_technique_depot_physique": {{
     "requis": null,
     "documents_concernes": [
       {{ "nom": null, "exigence": null, "reference": null }}

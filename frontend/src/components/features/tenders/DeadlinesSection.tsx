@@ -22,7 +22,7 @@ export function DeadlinesSection({ data, publicationDate, publicationHeure, aoId
   const delais = data?.delais;
   const info = data?.informations_generales;
   const visite = data?.visite_lieux;
-  const depot = data?.depot_physique_documents_demandes;
+  const depot = data?.documentation_technique_depot_physique;
 
   // États pour l'édition de la date d'ouverture des plis
   const [isEditingDate, setIsEditingDate] = useState(false);
@@ -371,10 +371,12 @@ export function DeadlinesSection({ data, publicationDate, publicationHeure, aoId
                 <FileCheck className="h-5 w-5 text-yellow-600 mt-0.5" />
                 <div>
                   <h4 className="font-semibold text-gray-800">Dépôt physique documents techniques</h4>
-                  <p className="text-lg font-bold text-yellow-600 mt-1">{depot.date_limite_depot || 'Date non spécifiée'}</p>
-                  {depot.lieu_depot && (
-                    <p className="text-sm text-gray-600 mt-1">{depot.lieu_depot}</p>
-                  )}
+                  <div className="flex flex-col gap-1 mt-2">
+                    <span className="text-base font-bold text-yellow-700 bg-yellow-100 px-2 py-1 rounded">📅 Date limite : {depot.date_limite_depot || 'Date non spécifiée'}</span>
+                    {depot.lieu_depot && (
+                      <span className="text-base font-bold text-blue-700 bg-blue-100 px-2 py-1 rounded">📍 Lieu de dépôt : {depot.lieu_depot}</span>
+                    )}
+                  </div>
                   {depot.documents_concernes && Array.isArray(depot.documents_concernes) && depot.documents_concernes.length > 0 && (
                     <div className="mt-2 space-y-1">
                       <p className="text-xs font-medium text-gray-600">Documents concernés:</p>
