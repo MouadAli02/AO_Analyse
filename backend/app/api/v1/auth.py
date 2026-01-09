@@ -1,7 +1,7 @@
 """Endpoints pour l'authentification Google OAuth2."""
 import logging
 from datetime import datetime
-from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi import APIRouter, Depends, HTTPException, status, Response
 from fastapi.responses import RedirectResponse
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import select
@@ -10,7 +10,7 @@ from app.database import get_db
 from app.models.user import User
 from app.schemas.auth import TokenResponse, UserResponse
 from app.services.google_oauth_service import google_oauth_service
-from app.services.jwt_service import jwt_service
+from app.services.token_service import TokenService
 from app.core.dependencies import get_current_user
 
 logger = logging.getLogger(__name__)
@@ -33,15 +33,17 @@ async def google_login():
 @router.get("/google/callback")
 async def google_callback(
     code: str,
+    response: Response,
     db: AsyncSession = Depends(get_db)
 ):
     """
     Callback appelé par Google après l'authentification.
     Échange le code contre un access token, récupère les infos utilisateur,
-    crée ou met à jour l'utilisateur dans la DB, et redirige vers le frontend avec le JWT.
+    crée ou met à jour l'utilisateur dans la DB, génère access + refresh tokens.
     
     Args:
         code: Code d'autorisation fourni par Google
+        response: Response object pour définir les cookies
         db: Session de base de données
         
     Returns:
@@ -122,13 +124,28 @@ async def google_callback(
         if not user.is_approved:
             return RedirectResponse(url=f"{settings.frontend_url}/login?status=pending")
 
-        # Générer le JWT
-        jwt_token = jwt_service.create_access_token(
+        # Générer access token (15min) et refresh token (7j)
+        access_token = TokenService.create_access_token(
             user_id=str(user.id),
-            email=user.email
+            email=user.email,
+            role=user.role
+        )
+        refresh_token = await TokenService.create_refresh_token(
+            user_id=str(user.id),
+            db=db
+        )
+        
+        # Définir refresh token comme HTTP-Only cookie (sécurité XSS)
+        response.set_cookie(
+            key="refresh_token",
+            value=refresh_token,
+            httponly=True,
+            secure=settings.environment == "production",  # HTTPS seulement en prod
+            samesite="lax",
+            max_age=settings.refresh_token_expire_days * 24 * 60 * 60  # 7 jours en secondes
         )
 
-        # Rediriger vers le frontend avec le token en query param
+        # Rediriger vers le frontend avec l'access token en query param
         import json
         import urllib.parse
         
@@ -141,7 +158,7 @@ async def google_callback(
         }
         user_json = urllib.parse.quote(json.dumps(user_data))
         
-        redirect_url = f"http://localhost:3000/login?token={jwt_token}&user={user_json}"
+        redirect_url = f"{settings.frontend_url}/login?token={access_token}&user={user_json}"
         logger.info(f"Redirecting to: {redirect_url}")
         
         return RedirectResponse(url=redirect_url)

@@ -30,13 +30,19 @@ class UserResponse(UserBase):
 
 
 class TokenResponse(BaseModel):
-    """Schéma de réponse pour l'authentification."""
+    """
+    Schéma de réponse pour l'authentification.
+    
+    Contient access token (JWT court 15min) et refresh token (longue durée 7j).
+    Le refresh token sera défini comme HTTP-Only cookie.
+    """
     access_token: str
     token_type: str = "bearer"
     user: UserResponse
 
 
 class TokenData(BaseModel):
-    """Schéma pour les données du token."""
+    """Schéma pour les données décodées du token."""
     user_id: Optional[str] = None
     email: Optional[str] = None
+    role: Optional[str] = None

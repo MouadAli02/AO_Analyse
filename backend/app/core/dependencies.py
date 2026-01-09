@@ -4,11 +4,10 @@ from fastapi import Depends, HTTPException, status
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import select
-import jwt
 
 from app.database import get_db
 from app.models.user import User
-from app.services.jwt_service import jwt_service
+from app.services.token_service import TokenService
 
 # Schéma de sécurité Bearer Token
 security = HTTPBearer()
@@ -39,21 +38,15 @@ async def get_current_user(
         headers={"WWW-Authenticate": "Bearer"},
     )
 
-    try:
-        # Décoder le token JWT
-        payload = jwt_service.decode_token(token)
-        user_id: str = payload.get("sub")
-        
-        if user_id is None:
-            raise credentials_exception
-            
-    except jwt.ExpiredSignatureError:
-        raise HTTPException(
-            status_code=status.HTTP_401_UNAUTHORIZED,
-            detail="Token expiré",
-            headers={"WWW-Authenticate": "Bearer"},
-        )
-    except jwt.InvalidTokenError:
+    # Vérifier et décoder l'access token
+    payload = TokenService.verify_access_token(token)
+    
+    if not payload:
+        raise credentials_exception
+    
+    user_id: str = payload.get("sub")
+    
+    if user_id is None:
         raise credentials_exception
 
     # Récupérer l'utilisateur depuis la base de données

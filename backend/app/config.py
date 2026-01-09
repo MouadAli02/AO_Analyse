@@ -100,6 +100,12 @@ class Settings(BaseSettings):
     google_redirect_uri: str = "http://localhost:8000/api/v1/auth/google/callback"
     frontend_url: str = "http://localhost:3000"
     
+    # JWT Configuration
+    jwt_secret_key: str = "change-me-in-production-jwt-secret"
+    jwt_algorithm: str = "HS256"
+    access_token_expire_minutes: int = 15  # 15 minutes
+    refresh_token_expire_days: int = 7     # 7 days
+    
     # Access Control
     allowed_domains: Optional[List[str]] = Field(default=None)  # ex: ["monentreprise.com"]
     allowed_emails: Optional[List[str]] = Field(default=None)    # ex: ["admin@exemple.com"]
