@@ -19,6 +19,7 @@ class User(Base):
     google_id = Column(String, unique=True, index=True, nullable=False)
     role = Column(String, default="user", nullable=False)  # user, admin
     is_active = Column(Boolean, default=True, nullable=False)
+    is_approved = Column(Boolean, default=False, nullable=False)  # contrôle d'accès
     created_at = Column(DateTime, default=datetime.utcnow, nullable=False)
     updated_at = Column(DateTime, default=datetime.utcnow, onupdate=datetime.utcnow, nullable=False)
     last_login = Column(DateTime, nullable=True)

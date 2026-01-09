@@ -27,6 +27,15 @@ export function LoginPage() {
     const token = searchParams.get('token');
     const userParam = searchParams.get('user');
     const error = searchParams.get('error');
+    const status = searchParams.get('status');
+
+    // Compte en attente d'approbation
+    if (status === 'pending') {
+      setError('Votre compte est en attente d\'approbation par un administrateur. Vous recevrez un email une fois votre accès validé.');
+      setIsLoading(false);
+      hasProcessedAuth.current = true;
+      return;
+    }
 
     if (error) {
       setError('Erreur lors de l\'authentification avec Google');

@@ -4,6 +4,7 @@ import { Dashboard } from './pages/Dashboard';
 import { KanbanBoard } from './pages/KanbanBoard';
 import { TenderDetailView } from './pages/TenderDetailView';
 import { LoginPage } from './pages/LoginPage';
+import { AdminUsersPage } from './pages/AdminUsersPage';
 import Navbar from './components/Navbar';
 import { ProtectedRoute } from './components/ProtectedRoute';
 import { AuthProvider } from './contexts/AuthContext';
@@ -31,6 +32,17 @@ function App() {
               <>
                 <Navbar />
                 <KanbanBoard />
+              </>
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/admin/users"
+          element={
+            <ProtectedRoute>
+              <>
+                <Navbar />
+                <AdminUsersPage />
               </>
             </ProtectedRoute>
           }

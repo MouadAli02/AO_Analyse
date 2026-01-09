@@ -21,6 +21,7 @@ class UserResponse(UserBase):
     id: str
     role: str
     is_active: bool
+    is_approved: bool
     created_at: datetime
     last_login: Optional[datetime] = None
 

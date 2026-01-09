@@ -70,6 +70,12 @@ async def get_current_user(
             status_code=status.HTTP_403_FORBIDDEN,
             detail="Utilisateur inactif"
         )
+    
+    if not user.is_approved:
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Compte en attente d'approbation"
+        )
 
     return user
 

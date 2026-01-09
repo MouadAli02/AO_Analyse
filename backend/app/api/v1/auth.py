@@ -76,11 +76,31 @@ async def google_callback(
         )
         user = result.scalar_one_or_none()
 
+        # Vérifier whitelist pour auto-approve
+        from app.config import settings
+        domain = email.split("@")[-1].lower()
+        auto_approve = False
+        
+        # Vérifier domaine autorisé
+        if settings.allowed_domains and domain in [d.lower() for d in settings.allowed_domains]:
+            auto_approve = True
+        
+        # Vérifier email autorisé
+        if settings.allowed_emails and email.lower() in [e.lower() for e in settings.allowed_emails]:
+            auto_approve = True
+        
+        # Si l'utilisateur existe et a le rôle admin, auto-approve
+        if user and user.role == "admin":
+            auto_approve = True
+
         if user:
             # Mettre à jour les informations de l'utilisateur
             user.name = name
             user.picture = picture
             user.last_login = datetime.utcnow()
+            # Auto-approve si pas déjà approuvé
+            if auto_approve and not user.is_approved:
+                user.is_approved = True
         else:
             # Créer un nouvel utilisateur
             user = User(
@@ -90,12 +110,17 @@ async def google_callback(
                 picture=picture,
                 role="user",
                 is_active=True,
+                is_approved=auto_approve,
                 last_login=datetime.utcnow()
             )
             db.add(user)
 
         await db.commit()
         await db.refresh(user)
+        
+        # Si pas approuvé, rediriger vers page pending
+        if not user.is_approved:
+            return RedirectResponse(url=f"{settings.frontend_url}/login?status=pending")
 
         # Générer le JWT
         jwt_token = jwt_service.create_access_token(

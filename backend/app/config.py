@@ -1,7 +1,7 @@
 """Configuration centralisée de l'application."""
 from functools import lru_cache
 from pathlib import Path
-from typing import List
+from typing import List, Optional
 from pydantic import Field, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
@@ -98,6 +98,27 @@ class Settings(BaseSettings):
     google_client_id: str = ""
     google_client_secret: str = ""
     google_redirect_uri: str = "http://localhost:8000/api/v1/auth/google/callback"
+    frontend_url: str = "http://localhost:3000"
+    
+    # Access Control
+    allowed_domains: Optional[List[str]] = Field(default=None)  # ex: ["monentreprise.com"]
+    allowed_emails: Optional[List[str]] = Field(default=None)    # ex: ["admin@exemple.com"]
+    
+    @field_validator("allowed_domains", "allowed_emails", mode="before")
+    @classmethod
+    def parse_allowed_lists(cls, v):
+        """Parse listes depuis string JSON ou CSV."""
+        if v is None or v == "":
+            return []
+        if isinstance(v, str):
+            # Si chaîne vide, retourner liste vide
+            if not v.strip():
+                return []
+            if v.startswith("["):
+                import json
+                return json.loads(v)
+            return [item.strip() for item in v.split(",") if item.strip()]
+        return v if v is not None else []
     
     # Monitoring
     enable_metrics: bool = True
