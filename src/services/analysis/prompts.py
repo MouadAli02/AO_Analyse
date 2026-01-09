@@ -101,19 +101,19 @@ SCHÉMA JSON À PRODUIRE
     "lieu_rdv": null,
     "sanction_non_participation": null,
     "documents_requis": [
-      {{ "document": null, "exigence": null, "eliminatoire": null, "reference": null }}
+      {{ "document": null, "exigence": null, "reference": null }}
     ]
   }},
 
   "enveloppe_1": {{
     "dossier_administratif": {{
       "documents_requis": [
-        {{ "document": null, "exigence": null, "eliminatoire": null, "reference": null }}
+        {{ "document": null, "exigence": null, "reference": null }}
       ]
     }},
     "dossier_technique_qualification_env1": {{
       "documents_requis": [
-        {{ "document": null, "exigence": null, "eliminatoire": null, "reference": null }}
+        {{ "document": null, "exigence": null, "reference": null }}
       ]
     }}
   }},
@@ -121,7 +121,7 @@ SCHÉMA JSON À PRODUIRE
   "enveloppe_2": {{
     "offre_financiere": {{
       "documents_requis": [
-        {{ "document": null, "exigence": null, "eliminatoire": null, "reference": null }}
+        {{ "document": null, "exigence": null, "reference": null }}
       ]
     }}
   }},
@@ -129,7 +129,7 @@ SCHÉMA JSON À PRODUIRE
   "enveloppe_3": {{
     "offre_technique": {{
       "documents_requis": [
-        {{ "document": null, "exigence": null, "eliminatoire": null, "reference": null }}
+        {{ "document": null, "exigence": null, "reference": null }}
       ]
     }},
     "equipe_projet": {{
@@ -143,7 +143,7 @@ SCHÉMA JSON À PRODUIRE
         }}
       ],
       "documents_equipe": [
-        {{ "document": null, "exigence": null, "eliminatoire": null, "reference": null }}
+        {{ "document": null, "exigence": null, "reference": null }}
       ]
     }}
   }},

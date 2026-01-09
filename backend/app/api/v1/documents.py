@@ -41,10 +41,9 @@ class DocumentUploadResponse(BaseModel):
 
 
 class DocumentRequis(BaseModel):
-    """Schéma d'un document requis."""
+    """Schéma d'un document requis - tous les documents sont éliminatoires."""
     document: str
     exigence: Optional[str] = None
-    eliminatoire: Optional[bool] = None
     reference: Optional[str] = None
 
 
@@ -343,7 +342,6 @@ async def add_document_requis(
         new_doc = {
             "document": document.document,
             "exigence": document.exigence,
-            "eliminatoire": document.eliminatoire,
             "reference": document.reference
         }
         current[doc_list_key].append(new_doc)
@@ -417,7 +415,6 @@ async def update_document_requis(
         new_doc = {
             "document": document.document,
             "exigence": document.exigence,
-            "eliminatoire": document.eliminatoire,
             "reference": document.reference
         }
         

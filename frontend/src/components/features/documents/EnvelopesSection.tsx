@@ -690,7 +690,8 @@ export function EnvelopesSection({ data, aoId, onDataUpdate }: EnvelopesSectionP
     // JSON uses "document" field, frontend uses "nom"
     const docName = typeof doc === 'string' ? doc : (doc.document || doc.nom);
     const docDescription = typeof doc === 'string' ? null : (doc.exigence || doc.description);
-    const docObligatoire = typeof doc === 'string' ? true : (doc.eliminatoire === true);
+    // Tous les documents sont éliminatoires par défaut
+    const docObligatoire = true;
     const docObservations = typeof doc === 'string' ? null : doc.observations;
     const docReference = typeof doc === 'string' ? null : doc.reference;
 
@@ -726,16 +727,6 @@ export function EnvelopesSection({ data, aoId, onDataUpdate }: EnvelopesSectionP
                 placeholder="Exigence optionnelle"
                 rows={2}
               />
-            </div>
-            <div className="flex items-center gap-2">
-              <input
-                type="checkbox"
-                id={`edit-obligatoire-${docKey}`}
-                checked={editForm.obligatoire ?? true}
-                onChange={(e) => setEditForm({ ...editForm, obligatoire: e.target.checked })}
-                className="w-4 h-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500"
-              />
-              <label htmlFor={`edit-obligatoire-${docKey}`} className="text-sm text-gray-700">Document obligatoire</label>
             </div>
             <div className="flex items-center gap-2 pt-2">
               <button
@@ -1002,16 +993,6 @@ export function EnvelopesSection({ data, aoId, onDataUpdate }: EnvelopesSectionP
                         placeholder="Exigence optionnelle"
                         rows={2}
                       />
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <input
-                        type="checkbox"
-                        id={`add-obligatoire-${id}`}
-                        checked={addForm.obligatoire ?? true}
-                        onChange={(e) => setAddForm({ ...addForm, obligatoire: e.target.checked })}
-                        className="w-4 h-4 text-green-600 border-gray-300 rounded focus:ring-green-500"
-                      />
-                      <label htmlFor={`add-obligatoire-${id}`} className="text-sm text-gray-700">Document obligatoire</label>
                     </div>
                     <div className="flex items-center gap-2 pt-2">
                       <button
