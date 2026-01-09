@@ -2,60 +2,27 @@
 
 ## Architecture
 ### Backend
+```mermaid
+flowchart TD
+    FE["Frontend<br/>React / TypeScript"]
+    API["API Backend<br/>FastAPI"]
+    DB["PostgreSQL<br/>Database"]
+    AGENT["Agent Orchestrator<br/>Agent OCR / Python"]
+    OCR["OCR Engine<br/>PaddleOCR / EasyOCR"]
+    LLM["Analyse IA<br/>LLM"]
+    WATCHDOG["Watchdog Service<br/>Backend"]
+    FS["Filesystem<br/>data/"]
 
-- FastAPI
-- PostgreSQL
-- Alembic
-- Authentification OAuth2/JWT (Google)
-- Logging avancé
-- Watchdog fichiers
-### Frontend
-
-- React + TypeScript
-- Tailwind CSS
-- Kanban interactif (drag & drop, statut, badge AO)
-## Quickstart
-
-1. Installer les dépendances backend : `pip install -r backend/requirements.txt`
-2. Installer les dépendances frontend : `npm install` dans le dossier frontend
-3. Configurer le fichier `.env` (voir `.env.example`)
-4. Lancer le backend : `uvicorn backend.app.main:app --reload`
-5. Lancer le frontend : `npm run dev` dans le dossier frontend
-## Configuration .env
-
-Exemple de variables :
-
-SECRET_KEY=...
-DATABASE_URL=...
-GOOGLE_CLIENT_ID=...
-GOOGLE_CLIENT_SECRET=...
-GOOGLE_REDIRECT_URI=...
-VITE_API_URL=...
-OPENROUTER_API_KEY=...
-GEMINI_API_KEY=...
-OCR_ENGINE=...
-WATCHDOG_ENABLED=...
-FILE_STABILITY_DELAY=...
-MAX_FILE_SIZE=...
-ALLOWED_EXTENSIONS=...
-ALLOWED_MIME_TYPES=...
-ENABLE_METRICS=...
-METRICS_PORT=...
-## Fonctionnalités avancées
-
-- Drag & drop Kanban
-- Statut AO
-- Badge AO
-- Logging avancé
-- Watchdog fichiers
-- Authentification Google OAuth2
-## Déploiement
-
-Utilisez Docker et docker-compose pour déployer l'application en production.
-
-## Contact
-
-Contactez l'équipe pour toute question technique.
+    FE --> API
+    API --> DB
+    API --> AGENT
+    AGENT --> OCR
+    AGENT --> LLM
+    AGENT --> FS
+    API --> WATCHDOG
+    WATCHDOG --> FS
+    FS --> API
+```
 
 # Documentation Agent OCR AI
 
@@ -66,16 +33,43 @@ Agent OCR AI est une solution Python modulaire pour l'automatisation de l'analys
 ## Diagramme d'architecture technique
 
 
-```mermaid
-flowchart LR
-    FE[Frontend\nReact/TS] --> API[FastAPI API\nBackend]
-    API --> DB[PostgreSQL\nDatabase]
-    API --> AGENT[Agent OCR\nPython]
-    AGENT --> OCR[OCR Engine\n(PaddleOCR/EasyOCR)]
-    AGENT --> LLM[Analyse IA\n(LLM)]
-    API --> WATCHDOG[Watchdog Service\n(Backend)]
-    FS[Filesystem\ndata/] --> API
-    WATCHDOG --> FS
+```plantuml
+@startuml
+!define RECTANGLE class
+RECTANGLE Frontend {
+    React/TS
+}
+RECTANGLE API {
+    FastAPI API\\nBackend
+}
+RECTANGLE DB {
+    PostgreSQL\\nDatabase
+}
+RECTANGLE AGENT {
+    Agent OCR\\nPython
+}
+RECTANGLE OCR {
+    OCR Engine\\n(PaddleOCR/EasyOCR)
+}
+RECTANGLE LLM {
+    Analyse IA\\n(LLM)
+}
+RECTANGLE WATCHDOG {
+    Watchdog Service\\n(Backend)
+}
+RECTANGLE FS {
+    Filesystem\\ndata/
+}
+
+Frontend --> API
+API --> DB
+API --> AGENT
+AGENT --> OCR
+AGENT --> LLM
+API --> WATCHDOG
+WATCHDOG --> FS
+FS --> API
+@enduml
 ```
 
 ## Fonctionnalités principales
