@@ -8,7 +8,14 @@ def create_client() -> tuple[OpenAI, str]:
 
     api_key = os.getenv("OPENROUTER_API_KEY")
     model = os.getenv("OPENROUTER_MODEL")
-
+    if not model:
+        # Si OPENROUTER_MODEL n'est pas défini, prendre le premier de OPENROUTER_MODELS
+        models_env = os.getenv("OPENROUTER_MODELS")
+        if models_env:
+            # Prend le premier modèle de la liste (séparateur virgule ou espace)
+            models = [m.strip() for m in models_env.replace(',', ' ').split() if m.strip()]
+            if models:
+                model = models[0]
     if not api_key or not model:
         raise RuntimeError("OPENROUTER_API_KEY ou MODEL manquant")
 

@@ -10,7 +10,7 @@ class GeminiAnalysisEngine:
     AnalyseEngine alternatif utilisant l'API Gemini directement (Google AI).
     La clé API est chargée automatiquement depuis la variable d'environnement GEMINI_API_KEY.
     """
-    def __init__(self, endpoint: str = "https://generativelanguage.googleapis.com/v1beta/models/gemini-pro:generateContent"):
+    def __init__(self, endpoint: str = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent"):
         self.api_key = os.environ.get("GEMINI_API_KEY", "")
         self.endpoint = endpoint
         self.logger = logging.getLogger(__name__)

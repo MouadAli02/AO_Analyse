@@ -11,17 +11,17 @@ from src.infrastructure.logging import setup_logger
 
 class AOAgent:
     def __init__(self):
+        import os
+        from dotenv import load_dotenv
+        load_dotenv()
         self.logger = setup_logger("AOAgent")
-        # Pour OpenRouter (LLM via OpenRouter)
-        # from src.services.analysis.engine import AnalysisEngine
-        # self.analysis_engine = AnalysisEngine()
-
-        # Pour Gemini (LLM via API Gemini directe)
-        # from src.services.analysis.engine2_1 import GeminiAnalysisEngine
-        # from src.services.analysis.prompts import USER_TEMPLATE
-        # self.analysis_engine = GeminiAnalysisEngine()
-
-        self.analysis_engine = AnalysisEngine()  # <-- Choisir le moteur ici
+        analysis_engine_type = os.getenv("ANALYSIS_ENGINE", "openrouter").lower()
+        if analysis_engine_type == "gemini":
+            from src.services.analysis.engine2_1 import GeminiAnalysisEngine
+            self.analysis_engine = GeminiAnalysisEngine()
+        else:
+            from src.services.analysis.engine import AnalysisEngine
+            self.analysis_engine = AnalysisEngine()
         self.processed_projects = set()
 
     def run_project(self, project_dir: Path):
