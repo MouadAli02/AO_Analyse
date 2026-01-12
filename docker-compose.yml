@@ -1,0 +1,79 @@
+version: '3.8'
+
+services:
+  backend:
+    build: ./backend
+    container_name: ao_backend
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=postgresql+asyncpg://postgres:postgres@postgres:5432/ao_system
+      - INPUT_DIR=/data/input
+      - OUTPUT_DIR=/data/output
+      - ARCHIVE_DIR=/data/archive
+      - WATCHDOG_ENABLED=true
+      - LOG_LEVEL=INFO
+      - ENVIRONMENT=production
+    volumes:
+      - ./data:/data
+      - ./backend/logs:/app/logs
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: unless-stopped
+    networks:
+      - ao_network
+
+  agent_ocr_ai:
+    build: ./src
+    container_name: ao_agent_ocr_ai
+    ports:
+      - "9000:9000"
+    environment:
+      - ENVIRONMENT=production
+    volumes:
+      - ./data:/data
+    restart: unless-stopped
+    networks:
+      - ao_network
+
+  frontend:
+    build: ./frontend
+    container_name: ao_frontend
+    ports:
+      - "5173:5173"
+    environment:
+      - NODE_ENV=production
+    volumes:
+      - ./frontend/public:/usr/share/nginx/html
+    depends_on:
+      - backend
+    restart: unless-stopped
+    networks:
+      - ao_network
+
+  postgres:
+    image: postgres:16-alpine
+    container_name: ao_postgres
+    environment:
+      - POSTGRES_DB=ao_system
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=postgres
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - ao_network
+
+volumes:
+  postgres_data:
+
+networks:
+  ao_network:
+    driver: bridge

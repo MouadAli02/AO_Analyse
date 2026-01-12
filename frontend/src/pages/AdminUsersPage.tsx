@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Shield, UserCheck, UserX, Trash2, Crown, Loader2, AlertCircle } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
+import { apiRequest } from '../utils/api';
 
 interface User {
   id: string;
@@ -38,22 +39,13 @@ export function AdminUsersPage() {
       setIsLoading(true);
       setError(null);
       
-      const token = localStorage.getItem('auth_token');
       const [allUsersRes, pendingUsersRes] = await Promise.all([
-        fetch(`${import.meta.env.VITE_API_URL || '/api'}/v1/admin/users`, {
-          headers: {
-            'Authorization': `Bearer ${token}`
-          }
-        }).then(res => res.json()),
-        fetch(`${import.meta.env.VITE_API_URL || '/api'}/v1/admin/users/pending`, {
-          headers: {
-            'Authorization': `Bearer ${token}`
-          }
-        }).then(res => res.json())
+        apiRequest('/v1/admin/users'),
+        apiRequest('/v1/admin/users/pending')
       ]);
-      
-      setUsers(allUsersRes);
-      setPendingUsers(pendingUsersRes);
+      // Sécurise l'accès à .data et vérifie que c'est un tableau
+      setUsers(Array.isArray(allUsersRes) ? allUsersRes : []);
+      setPendingUsers(Array.isArray(pendingUsersRes) ? pendingUsersRes : []);
     } catch (err: any) {
       console.error('Erreur chargement utilisateurs:', err);
       setError(err.response?.data?.detail || 'Erreur lors du chargement des utilisateurs');
@@ -64,13 +56,7 @@ export function AdminUsersPage() {
 
   const handleApprove = async (userId: string) => {
     try {
-      const token = localStorage.getItem('auth_token');
-      await fetch(`${import.meta.env.VITE_API_URL || '/api'}/v1/admin/users/${userId}/approve`, {
-        method: 'POST',
-        headers: {
-          'Authorization': `Bearer ${token}`
-        }
-      });
+      await apiRequest(`/v1/admin/users/${userId}/approve`, { method: 'POST' });
       await loadUsers();
     } catch (err: any) {
       alert(err.response?.data?.detail || 'Erreur lors de l\'approbation');
@@ -82,13 +68,7 @@ export function AdminUsersPage() {
       return;
     }
     try {
-      const token = localStorage.getItem('auth_token');
-      await fetch(`${import.meta.env.VITE_API_URL || '/api'}/v1/admin/users/${userId}/revoke`, {
-        method: 'POST',
-        headers: {
-          'Authorization': `Bearer ${token}`
-        }
-      });
+      await apiRequest(`/v1/admin/users/${userId}/revoke`, { method: 'POST' });
       await loadUsers();
     } catch (err: any) {
       alert(err.response?.data?.detail || 'Erreur lors de la révocation');
@@ -100,13 +80,7 @@ export function AdminUsersPage() {
       return;
     }
     try {
-      const token = localStorage.getItem('auth_token');
-      await fetch(`${import.meta.env.VITE_API_URL || '/api'}/v1/admin/users/${userId}/toggle-admin`, {
-        method: 'POST',
-        headers: {
-          'Authorization': `Bearer ${token}`
-        }
-      });
+      await apiRequest(`/v1/admin/users/${userId}/toggle-admin`, { method: 'POST' });
       await loadUsers();
     } catch (err: any) {
       alert(err.response?.data?.detail || 'Erreur lors du changement de rôle');
@@ -118,13 +92,7 @@ export function AdminUsersPage() {
       return;
     }
     try {
-      const token = localStorage.getItem('auth_token');
-      await fetch(`${import.meta.env.VITE_API_URL || '/api'}/v1/admin/users/${userId}`, {
-        method: 'DELETE',
-        headers: {
-          'Authorization': `Bearer ${token}`
-        }
-      });
+      await apiRequest(`/v1/admin/users/${userId}`, { method: 'DELETE' });
       await loadUsers();
     } catch (err: any) {
       alert(err.response?.data?.detail || 'Erreur lors de la suppression');
