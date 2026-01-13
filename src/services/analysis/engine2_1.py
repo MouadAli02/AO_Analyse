@@ -1,8 +1,10 @@
 
+
 import os
 import json
 import requests
 import logging
+from src.services.analysis.prompts import USER_TEMPLATE
 
 
 class GeminiAnalysisEngine:
@@ -19,12 +21,13 @@ class GeminiAnalysisEngine:
         combined = "\n".join(texts)
         if logger:
             logger.info(f"Texte combiné : {len(combined)} caractères")
-        # Prompt par défaut si non fourni
+        # Utilise USER_TEMPLATE de prompts.py si aucun prompt custom n'est fourni
         if user_prompt is None:
-            user_prompt = "{\"instruction\": \"Analyse le texte et retourne un JSON structuré.\", \"text_content\": \"{text_content}\"}"
+            user_prompt = USER_TEMPLATE
+        prompt_text = user_prompt.replace("{text_content}", combined)
         payload = {
             "contents": [
-                {"role": "user", "parts": [{"text": user_prompt.replace("{text_content}", combined)}]}
+                {"role": "user", "parts": [{"text": prompt_text}]}
             ]
         }
         params = {"key": self.api_key}
@@ -33,13 +36,16 @@ class GeminiAnalysisEngine:
             resp.raise_for_status()
             result = resp.json()
             # Gemini retourne le texte dans result['candidates'][0]['content']['parts'][0]['text']
-            raw = result["candidates"][0]["content"]["parts"][0]["text"]
-            if logger:
-                logger.info(f"Réponse Gemini brute : {raw}")
-            return json.loads(raw)
+            raw = result.get("candidates", [{}])[0].get("content", {}).get("parts", [{}])[0].get("text", "")
+            # Nettoyage des balises markdown ```json ... ```
+            if raw.strip().startswith("```json"):
+                raw = raw.strip()[7:]
+            if raw.strip().startswith("```"):
+                raw = raw.strip()[3:]
+            if raw.strip().endswith("```"):
+                raw = raw.strip()[:-3]
+            return json.loads(raw.strip())
         except Exception as e:
-            if logger:
-                logger.error(f"Erreur Gemini API : {e}")
             raise
 
 __all__ = ["GeminiAnalysisEngine"]
