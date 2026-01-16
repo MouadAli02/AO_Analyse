@@ -5,7 +5,6 @@
  * using the HTTP-Only refresh token cookie
  */
 
-import { refreshAccessToken } from '../api/authService';
 
 interface FetchOptions extends RequestInit {
   _retry?: boolean;
@@ -38,30 +37,11 @@ export async function fetchWithRefresh(
   // Make the request
   let response = await fetch(url, options);
   
-  // If 401 and not already retrying, attempt token refresh
-  if (response.status === 401 && !options._retry) {
-    console.log('Access token expired, attempting refresh...');
-    
-    const newToken = await refreshAccessToken();
-    
-    if (newToken) {
-      console.log('Token refreshed successfully, retrying request...');
-      
-      // Retry the original request with new token
-      options._retry = true;
-      
-      if (options.headers) {
-        (options.headers as Record<string, string>)['Authorization'] = `Bearer ${newToken}`;
-      }
-      
-      response = await fetch(url, options);
-    } else {
-      // Refresh failed, redirect to login
-      console.error('Token refresh failed, redirecting to login...');
-      localStorage.removeItem('auth_token');
-      localStorage.removeItem('user');
-      window.location.href = '/login';
-    }
+  // Si 401, déconnexion et redirection vers login
+  if (response.status === 401) {
+    localStorage.removeItem('auth_token');
+    localStorage.removeItem('user');
+    window.location.href = '/login';
   }
   
   return response;

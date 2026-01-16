@@ -103,8 +103,8 @@ class Settings(BaseSettings):
     # JWT Configuration
     jwt_secret_key: str = "change-me-in-production-jwt-secret"
     jwt_algorithm: str = "HS256"
-    access_token_expire_minutes: int = 15  # 15 minutes
-    refresh_token_expire_days: int = 7     # 7 days
+    access_token_expire_minutes: int = Field(default=600, validation_alias="ACCESS_TOKEN_EXPIRE_MINUTES")  # 10 heures
+    # refresh_token_expire_days supprimé (désactivation du refresh token)
     
     # Access Control
     allowed_domains: Optional[List[str]] = Field(default=None)  # ex: ["monentreprise.com"]

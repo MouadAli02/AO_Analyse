@@ -39,11 +39,11 @@ async def google_callback(
     """
     Callback appelé par Google après l'authentification.
     Échange le code contre un access token, récupère les infos utilisateur,
-    crée ou met à jour l'utilisateur dans la DB, génère access + refresh tokens.
+    crée ou met à jour l'utilisateur dans la DB, génère uniquement l'access token.
     
     Args:
         code: Code d'autorisation fourni par Google
-        response: Response object pour définir les cookies
+        response: Response object
         db: Session de base de données
         
     Returns:
@@ -124,25 +124,11 @@ async def google_callback(
         if not user.is_approved:
             return RedirectResponse(url=f"{settings.frontend_url}/login?status=pending")
 
-        # Générer access token (15min) et refresh token (7j)
+        # Générer access token (1 jour)
         access_token = TokenService.create_access_token(
             user_id=str(user.id),
             email=user.email,
             role=user.role
-        )
-        refresh_token = await TokenService.create_refresh_token(
-            user_id=str(user.id),
-            db=db
-        )
-        
-        # Définir refresh token comme HTTP-Only cookie (sécurité XSS)
-        response.set_cookie(
-            key="refresh_token",
-            value=refresh_token,
-            httponly=True,
-            secure=settings.environment == "production",  # HTTPS seulement en prod
-            samesite="lax",
-            max_age=settings.refresh_token_expire_days * 24 * 60 * 60  # 7 jours en secondes
         )
 
         # Rediriger vers le frontend avec l'access token en query param

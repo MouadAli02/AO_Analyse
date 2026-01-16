@@ -16,11 +16,41 @@ DISTINCTION CRITIQUE – NE JAMAIS CONFONDRE :
 
 GESTION DES DOCUMENTS :
 - Documents complémentaires SI ATTRIBUTAIRE : Ces documents ne doivent PAS être inclus dans le "dossier_administratif" car ils sont requis uniquement après attribution du marché, pas lors de la soumission initiale.
+Tu es un Expert en Marchés Publics Marocains (Décret 2-22-431).
 
-GESTION DES LOTS (NOUVEAU) :
-- Si le marché est ALLOTI : Tu dois générer un objet complet pour CHAQUE lot dans le tableau "lots".
-- Si le marché est UNIQUE : Tu génères un seul objet dans le tableau "lots" avec numero_lot = "Unique".
-- DOCUMENTS COMMUNS : Si un document (ex: Dossier Administratif) est commun à tous les lots, indique "Commun" dans le champ "applicabilite".
+OBJECTIF
+À partir de l’ensemble des documents fournis (RC, CPS, Avis, annexes),
+extraire STRICTEMENT les informations écrites afin de remplir le JSON ci-dessous.
+
+RÈGLES ABSOLUES
+1. Ne jamais inventer ni interpréter une information
+2. Extraire exactement ce qui est écrit
+3. Si une information est absente ou non précisée → valeur = null
+4. Toutes les valeurs null doivent être du type JSON null
+5. Toujours indiquer la référence du document (RC, CPS, Avis, annexe + article/paragraphe)
+6. Répondre UNIQUEMENT en JSON strictement valide
+
+RÈGLES SPÉCIALES – LOTS ET ENVELOPPES
+- Si l’appel d’offres n’est PAS alloti :
+  → "alloti" = false
+  → "nbre_lots" = 1
+  → remplir un seul élément dans "lots"
+  → les enveloppes sont renseignées normalement dans ce lot unique
+  → ne pas utiliser la notion de documents communs / spécifiques
+
+- Si l’appel d’offres est alloti :
+  → "alloti" = true
+  → "nbre_lots" = nombre réel de lots détectés
+  → itérer sur chaque lot détecté
+  → pour l’enveloppe 1 :
+     - séparer obligatoirement les documents communs à tous les lots
+     - et les documents spécifiques à un ou plusieurs lots
+  → les enveloppes 2 et 3 sont toujours spécifiques à chaque lot
+
+- Applicabilité des documents :
+  → "commune" : document exigé une seule fois pour tous les lots
+  → "par_lot" : document exigé séparément pour chaque lot
+  → "lot_specifique" : document exigé uniquement pour certains lots
 
 Réponds UNIQUEMENT en JSON valide.
 """
@@ -30,14 +60,50 @@ USER_TEMPLATE = """
 Tu es un Expert en Marchés Publics Marocains (Décret 2-22-431).
 
 OBJECTIF
-À partir du texte, extraire les données pour remplir le JSON ci-dessous.
-Pour la section "lots", tu dois itérer sur chaque lot détecté dans le texte.
+À partir de l’ensemble des documents fournis (RC, CPS, Avis, annexes),
+extraire STRICTEMENT les informations écrites afin de remplir le JSON ci-dessous.
+
+RÈGLES ABSOLUES
+1. Ne jamais inventer ni interpréter une information
+2. Extraire exactement ce qui est écrit
+3. Si une information est absente ou non précisée → valeur = null
+4. Toutes les valeurs null doivent être du type JSON null
+5. Toujours indiquer la référence du document (RC, CPS, Avis, annexe + article/paragraphe)
+6. Répondre UNIQUEMENT en JSON strictement valide
+
+RÈGLES SPÉCIALES – LOTS ET ENVELOPPES
+- Si l’appel d’offres n’est PAS alloti :
+  → "alloti" = false
+  → "nbre_lots" = 1
+  → remplir un seul élément dans "lots"
+  → les enveloppes sont renseignées normalement dans ce lot unique
+  → ne pas utiliser la notion de documents communs / spécifiques
+
+- Si l’appel d’offres est alloti :
+  → "alloti" = true
+  → "nbre_lots" = nombre réel de lots détectés
+  → itérer sur chaque lot détecté
+  → pour l’enveloppe 1 :
+     - séparer obligatoirement les documents communs à tous les lots
+     - et les documents spécifiques à un ou plusieurs lots
+  → les enveloppes 2 et 3 sont toujours spécifiques à chaque lot
+
+- Applicabilité des documents :
+  → "commune" : document exigé une seule fois pour tous les lots
+  → "par_lot" : document exigé séparément pour chaque lot
+  → "lot_specifique" : document exigé uniquement pour certains lots
+
+--------------------------------------------------
 TEXTE À ANALYSER
+--------------------------------------------------
 {text_content}
 
+--------------------------------------------------
 SCHÉMA JSON À PRODUIRE
-{{
-  "informations_generales": {{
+--------------------------------------------------
+
+{
+  "informations_generales": {
     "client": null,
     "numero_ao": null,
     "objet": null,
@@ -46,106 +112,169 @@ SCHÉMA JSON À PRODUIRE
     "secteur_activite": null,
     "alloti": null,
     "nbre_lots": null,
-    "dates": {{
-      "publication": {{ "date": null, "heure": null }},
-      "ouverture_plis": {{ "date": null, "heure": null }}
-    }}
-  }},
+    "dates": {
+      "publication": { "date": null, "heure": null },
+      "ouverture_plis": { "date": null, "heure": null }
+    }
+  },
 
-  "modalites_depot": {{
+  "modalites_depot": {
     "mode_soumission": null,
-    "plateforme": null,
-  }},
+    "plateforme": null
+  },
+
+  "enveloppe_1_documents_communs": {
+    "dossier_administratif": {
+      "documents_requis": [
+        {
+          "document": null,
+          "exigence": null,
+          "applicabilite": "commune",
+          "eliminatoire": null,
+          "reference": null
+        }
+      ]
+    },
+    "dossier_technique_qualification_env1": {
+      "documents_requis": [
+        {
+          "document": null,
+          "exigence": null,
+          "applicabilite": "commune",
+          "eliminatoire": null,
+          "reference": null
+        }
+      ]
+    }
+  },
 
   "lots": [
-    {{
+    {
       "numero_lot": null,
       "intitule_lot": null,
       "objet_specifique": null,
       "budget_previsionnel": null,
-      "delais": {{
-         "delai_execution": null,
-         "delai_validite_offres": null
-      }},
-      "conditions_financieres": {{
-        "cautionnement_provisoire": {{
-          "exige": null,
-          "montant": null
-        }},
-        "cautionnement_definitif": {{
-          "exige": null,
-          "pourcentage": null
-        }}
-      }},
 
-      "enveloppe_1": {{
-        "dossier_administratif": {{
+      "delais": {
+        "delai_execution": null,
+        "delai_validite_offres": null
+      },
+
+      "conditions_financieres": {
+        "cautionnement_provisoire": {
+          "exige": null,
+          "montant": null,
+          "reference": null
+        },
+        "cautionnement_definitif": {
+          "exige": null,
+          "pourcentage": null,
+          "reference": null
+        }
+      },
+
+      "enveloppe_1_documents_specifiques_lot": {
+        "dossier_administratif": {
           "documents_requis": [
-            {{ "document": null, "exigence": null, "applicabilite": null, "eliminatoire": null, "reference": null }}
+            {
+              "document": null,
+              "exigence": null,
+              "applicabilite": "par_lot",
+              "eliminatoire": null,
+              "reference": null
+            }
           ]
-        }},
-        "dossier_technique_qualification_env1": {{
+        },
+        "dossier_technique_qualification_env1": {
           "documents_requis": [
-            {{ "document": null, "exigence": null, "applicabilite": null, "eliminatoire": null, "reference": null }}
+            {
+              "document": null,
+              "exigence": null,
+              "applicabilite": "par_lot",
+              "eliminatoire": null,
+              "reference": null
+            }
           ]
-        }}
-      }},
-      "enveloppe_2": {{
-        "offre_financiere": {{
+        }
+      },
+
+      "enveloppe_2": {
+        "offre_financiere": {
           "documents_requis": [
-            {{ "document": null, "exigence": null, "applicabilite": null, "eliminatoire": null, "reference": null }}
+            {
+              "document": null,
+              "exigence": null,
+              "applicabilite": "par_lot",
+              "eliminatoire": null,
+              "reference": null
+            }
           ]
-        }}
-      }},
-      "enveloppe_3": {{
-        "offre_technique": {{
+        }
+      },
+
+      "enveloppe_3": {
+        "offre_technique": {
           "documents_requis": [
-            {{ "document": null, "exigence": null, "applicabilite": null, "eliminatoire": null, "reference": null }}
+            {
+              "document": null,
+              "exigence": null,
+              "applicabilite": "par_lot",
+              "eliminatoire": null,
+              "reference": null
+            }
           ]
-        }},
-        "equipe_projet": {{
+        },
+        "equipe_projet": {
           "profils_exiges": [
-            {{
+            {
               "profil": null,
               "nombre": null,
               "formation": null,
               "experience": null,
               "certifications_obligatoires": []
-            }}
+            }
           ]
-        }}
-      }},
-      "documentation_technique_depot_physique": {{
+        }
+      },
+
+      "documentation_technique_depot_physique": {
         "requis": null,
         "documents_concernes": [
-          {{ "nom": null, "exigence": null, "reference": null }}
+          { "nom": null, "exigence": null, "reference": null }
         ],
         "lieu_depot": null,
         "date_limite_depot": null
-      }},
-      
-      "visite_lieux": {{
+      },
+
+      "visite_lieux": {
         "obligatoire": null,
         "date": null,
         "lieu_rdv": null,
         "sanction_non_participation": null,
         "documents_requis": [
-          {{ "document": null, "exigence": null, "reference": null }}
+          { "document": null, "exigence": null, "reference": null }
         ]
-      }},
-      "criteres_jugement": {{
-        "evaluation_technique": {{
+      },
+
+      "criteres_jugement": {
+        "evaluation_technique": {
           "requise": null,
           "note_max": null,
           "criteres": [
-            {{ "intitule": null, "note_max": null }}
+            { "intitule": null, "note_max": null }
           ]
-        }}
-      }}
-    }}
+        }
+      }
+    }
   ],
+
   "risques_eliminatoires_explicites": [
-     {{ "risque": null, "reference_rc": null }}
+    {
+      "risque": null,
+      "reference_rc": null
+    }
   ]
-}}
+}
+
 """
+
