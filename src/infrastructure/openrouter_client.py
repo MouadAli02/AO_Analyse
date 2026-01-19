@@ -1,6 +1,9 @@
 import os
-from openai import OpenAI
+from openai import OpenAI, APIConnectionError, AuthenticationError
 from dotenv import load_dotenv
+import logging
+
+logger = logging.getLogger(__name__)
 
 
 def create_client() -> tuple[OpenAI, str]:
@@ -26,12 +29,21 @@ def create_client() -> tuple[OpenAI, str]:
             "HTTP-Referer": "https://localhost",
             "X-Title": "AO-Agent",
         },
+        timeout=30.0,
     )
 
-    # Vérification rapide de la clé API
+    # Vérification rapide de la clé API (optionnelle, peut échouer si pas de connexion)
     try:
         client.models.list()
+        logger.info("✓ Connexion OpenRouter établie avec succès")
+    except APIConnectionError as e:
+        logger.warning(f"⚠️  Impossible de vérifier la connexion OpenRouter (pas de réseau) : {e}")
+        logger.warning("   → Le client sera créé, mais les requêtes échoueront sans connexion internet")
+        # On ne lève pas d'erreur ici - le client peut quand même être créé
+    except AuthenticationError as e:
+        raise RuntimeError(f"❌ Clé API OpenRouter invalide ou expirée : {e}")
     except Exception as e:
-        raise RuntimeError(f"Clé API OpenRouter invalide : {e}")
+        logger.warning(f"⚠️  Impossible de vérifier la clé API : {e}")
+        logger.warning("   → Le client sera créé, vérification ignorée")
 
     return client, model

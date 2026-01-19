@@ -1,4 +1,6 @@
 import { createContext, useContext, useState, useEffect, ReactNode } from 'react';
+import { startTokenExpirationCheck, stopTokenExpirationCheck } from '../utils/tokenChecker';
+import { authService } from '../services/authService';
 
 interface User {
   id: string;
@@ -35,9 +37,21 @@ export function AuthProvider({ children }: AuthProviderProps) {
 
     if (storedToken && storedUser) {
       try {
+        // Vérifier si le token est expiré avant de le charger
+        if (!authService.isAuthenticated()) {
+          // Token expiré, nettoyer
+          localStorage.removeItem('auth_token');
+          localStorage.removeItem('auth_user');
+          setIsLoading(false);
+          return;
+        }
+        
         const parsedUser = JSON.parse(storedUser);
         setToken(storedToken);
         setUser(parsedUser);
+        
+        // Démarrer la vérification périodique du token
+        startTokenExpirationCheck();
       } catch (error) {
         console.error('Erreur lors de la récupération des données utilisateur:', error);
         localStorage.removeItem('auth_token');
@@ -46,6 +60,11 @@ export function AuthProvider({ children }: AuthProviderProps) {
     }
     
     setIsLoading(false);
+    
+    // Cleanup : arrêter la vérification au démontage
+    return () => {
+      stopTokenExpirationCheck();
+    };
   }, []);
 
   const login = (newToken: string, newUser: User) => {
@@ -53,6 +72,9 @@ export function AuthProvider({ children }: AuthProviderProps) {
     setUser(newUser);
     localStorage.setItem('auth_token', newToken);
     localStorage.setItem('auth_user', JSON.stringify(newUser));
+    
+    // Démarrer la vérification périodique du token
+    startTokenExpirationCheck();
   };
 
   const logout = () => {
@@ -60,6 +82,9 @@ export function AuthProvider({ children }: AuthProviderProps) {
     setUser(null);
     localStorage.removeItem('auth_token');
     localStorage.removeItem('auth_user');
+    
+    // Arrêter la vérification périodique
+    stopTokenExpirationCheck();
   };
 
   const value: AuthContextType = {

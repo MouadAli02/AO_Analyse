@@ -23,6 +23,49 @@ export interface AuthResponse {
   user: User;
 }
 
+interface JWTPayload {
+  sub: string;
+  email: string;
+  role: string;
+  type: string;
+  exp: number;
+  iat: number;
+}
+
+/**
+ * Décoder un JWT sans vérifier la signature (côté client)
+ */
+function parseJwt(token: string): JWTPayload | null {
+  try {
+    const base64Url = token.split('.')[1];
+    const base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
+    const jsonPayload = decodeURIComponent(
+      atob(base64)
+        .split('')
+        .map((c) => '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2))
+        .join('')
+    );
+    return JSON.parse(jsonPayload);
+  } catch (error) {
+    console.error('Erreur lors du décodage du JWT:', error);
+    return null;
+  }
+}
+
+/**
+ * Vérifie si le token est expiré
+ */
+function isTokenExpired(token: string): boolean {
+  const payload = parseJwt(token);
+  if (!payload || !payload.exp) {
+    return true;
+  }
+  
+  // exp est en secondes, Date.now() en millisecondes
+  const currentTime = Math.floor(Date.now() / 1000);
+  return payload.exp < currentTime;
+}
+
 export const authService = {
   /**
    * Initialise la connexion Google (redirige vers Google)
@@ -61,7 +104,16 @@ export const authService = {
    * Récupère le token d'authentification
    */
   getToken(): string | null {
-    return localStorage.getItem('auth_token');
+    const token = localStorage.getItem('auth_token');
+    
+    // Vérifier si le token existe et n'est pas expiré
+    if (token && isTokenExpired(token)) {
+      console.warn('Token expiré détecté, déconnexion automatique');
+      this.logout();
+      return null;
+    }
+    
+    return token;
   },
 
   /**
@@ -91,6 +143,19 @@ export const authService = {
    * Vérifie si l'utilisateur est authentifié
    */
   isAuthenticated(): boolean {
-    return !!this.getToken() && !!this.getUser();
+    const token = localStorage.getItem('auth_token');
+    
+    // Vérifier si le token existe, est valide et non expiré
+    if (!token) {
+      return false;
+    }
+    
+    if (isTokenExpired(token)) {
+      console.warn('Token expiré, déconnexion automatique');
+      this.logout();
+      return false;
+    }
+    
+    return !!this.getUser();
   },
 };
