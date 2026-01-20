@@ -31,6 +31,7 @@ interface EnvelopesSectionProps {
   data: any;
   aoId?: string;  // ID de l'appel d'offres pour les API
   onDataUpdate?: (newData: any) => void;
+  lotNumber?: number;  // Numéro du lot courant (pour afficher "Lot X" sur les documents par_lot)
 }
 
 interface DocumentFile {
@@ -55,7 +56,7 @@ interface DocumentRequisItem {
   type?: string;
 }
 
-export function EnvelopesSection({ data, aoId, onDataUpdate }: EnvelopesSectionProps) {
+export function EnvelopesSection({ data, aoId, onDataUpdate, lotNumber = 1 }: EnvelopesSectionProps) {
   const [expandedEnvelopes, setExpandedEnvelopes] = useState<Record<string, boolean>>({
     env1: true,
     env1_admin: true,
@@ -83,16 +84,58 @@ export function EnvelopesSection({ data, aoId, onDataUpdate }: EnvelopesSectionP
   // État local pour les données modifiées
   const [localData, setLocalData] = useState<any>(data);
   const [documentsLoaded, setDocumentsLoaded] = useState(false);
+  // Clé pour forcer le rechargement quand les données JSON changent
+  const [dataKey, setDataKey] = useState<string>('');
 
-  // Charger les documents une seule fois au montage
-  useEffect(() => {
-    if (aoId && localData && !documentsLoaded) {
-      loadDocumentsState();
-      setDocumentsLoaded(true);
+  // Calculer une clé basée sur les données pour détecter les changements significatifs
+  const computeDataKey = (d: any): string => {
+    if (!d) return '';
+    // Utiliser l'ID et une représentation des états "completed" des documents
+    try {
+      const dataToUse = d?.lots?.[0] || d;
+      const completedStates: boolean[] = [];
+      
+      // Collecter les états completed de toutes les sections
+      const sections = [
+        { enveloppe: 'enveloppe_1', section: 'dossier_administratif', listName: 'documents_requis' },
+        { enveloppe: 'enveloppe_1', section: 'dossier_technique_qualification_env1', listName: 'documents_requis' },
+        { enveloppe: 'documentation_technique_depot_physique', section: 'root', listName: 'documents_concernes' },
+        { enveloppe: 'enveloppe_2', section: 'offre_financiere', listName: 'documents_requis' },
+        { enveloppe: 'enveloppe_3', section: 'offre_technique', listName: 'documents_requis' },
+        { enveloppe: 'enveloppe_3', section: 'equipe_projet', listName: 'documents_equipe' },
+      ];
+      
+      sections.forEach(({ enveloppe, section, listName }) => {
+        let docs: any[] = [];
+        if (enveloppe === 'documentation_technique_depot_physique') {
+          docs = dataToUse?.documentation_technique_depot_physique?.[listName] || [];
+        } else {
+          docs = dataToUse?.[enveloppe]?.[section]?.[listName] || [];
+        }
+        docs.forEach((doc: any) => {
+          completedStates.push(doc?.completed === true);
+        });
+      });
+      
+      return `${d?.id || ''}-${completedStates.join(',')}`;
+    } catch {
+      return d?.id || '';
     }
-  }, [aoId, localData, documentsLoaded]);
+  };
 
-  // Synchroniser localData avec data prop (mais pas au premier chargement)
+  // Charger les documents quand les données changent significativement
+  useEffect(() => {
+    if (aoId && localData) {
+      const newKey = computeDataKey(localData);
+      if (newKey !== dataKey) {
+        setDataKey(newKey);
+        loadDocumentsState();
+        setDocumentsLoaded(true);
+      }
+    }
+  }, [aoId, localData]);
+
+  // Synchroniser localData avec data prop
   useEffect(() => {
     if (data && !editingDoc && !addingToSection) {
       setLocalData(data);
@@ -100,6 +143,8 @@ export function EnvelopesSection({ data, aoId, onDataUpdate }: EnvelopesSectionP
   }, [data, editingDoc, addingToSection]);
 
   const loadDocumentsState = async () => {
+    // Gérer le cas où les données ont un tableau de lots
+    const dataToUse = localData?.lots?.[0] || localData;
     
     const sections = [
       { id: 'env1_admin', enveloppe: 'enveloppe_1', section: 'dossier_administratif', listName: 'documents_requis' },
@@ -118,10 +163,10 @@ export function EnvelopesSection({ data, aoId, onDataUpdate }: EnvelopesSectionP
       
       // Cas spécial pour documentation_technique_depot_physique
       if (enveloppe === 'documentation_technique_depot_physique') {
-        const depotData = localData?.documentation_technique_depot_physique;
+        const depotData = dataToUse?.documentation_technique_depot_physique;
         docsRequisList = depotData?.[listName] || [];
       } else {
-        const enveloppeData = localData?.[enveloppe];
+        const enveloppeData = dataToUse?.[enveloppe];
         const sectionData = enveloppeData?.[section];
         docsRequisList = sectionData?.[listName] || [];
       }
@@ -182,9 +227,11 @@ export function EnvelopesSection({ data, aoId, onDataUpdate }: EnvelopesSectionP
     setDocuments(newDocuments);
   };
 
-  const env1 = localData?.enveloppe_1;
-  const env2 = localData?.enveloppe_2;
-  const env3 = localData?.enveloppe_3;
+  // Gérer le cas où les données ont un tableau de lots
+  const actualData = localData?.lots?.[0] || localData;
+  const env1 = actualData?.enveloppe_1;
+  const env2 = actualData?.enveloppe_2;
+  const env3 = actualData?.enveloppe_3;
 
   const toggleEnvelope = (key: string) => {
     setExpandedEnvelopes(prev => ({ ...prev, [key]: !prev[key] }));
@@ -208,7 +255,8 @@ export function EnvelopesSection({ data, aoId, onDataUpdate }: EnvelopesSectionP
   // Fonction pour obtenir les documents d'une section
   const getDocumentsFromSection = (sectionId: string): any[] => {
     const path = getDocumentsPath(sectionId);
-    let current: any = localData;
+    // Utiliser actualData qui gère le cas lots[0]
+    let current: any = actualData;
     for (const key of path) {
       if (!current || !current[key]) return [];
       current = current[key];
@@ -222,7 +270,10 @@ export function EnvelopesSection({ data, aoId, onDataUpdate }: EnvelopesSectionP
     if (path.length === 0) return;
 
     const newData = JSON.parse(JSON.stringify(localData));
-    let current = newData;
+    
+    // Détecter si les données sont dans lots[0]
+    const isInLots = newData?.lots && Array.isArray(newData.lots) && newData.lots.length > 0;
+    let current = isInLots ? newData.lots[0] : newData;
     
     for (let i = 0; i < path.length - 1; i++) {
       if (!current[path[i]]) {
@@ -451,17 +502,22 @@ export function EnvelopesSection({ data, aoId, onDataUpdate }: EnvelopesSectionP
       try {
         const { enveloppeNum, sectionName, docIndex } = parseDocKey(docKey);
         
+        // Détecter si les données sont dans lots[0]
+        const isInLots = localData?.lots && Array.isArray(localData.lots) && localData.lots.length > 0;
+        const lotsPrefix = isInLots ? 'lots.0.' : '';
+        
         // Construire le chemin vers le champ "completed" dans le JSON
         let path: string;
         
         if (enveloppeNum === 'depot_physique') {
           // Cas spécial pour documentation_technique_depot_physique
-          path = `documentation_technique_depot_physique.documents_concernes.${docIndex}.completed`;
+          path = `${lotsPrefix}documentation_technique_depot_physique.documents_concernes.${docIndex}.completed`;
         } else {
           // Déterminer le nom de la liste de documents selon la section
           const listName = sectionName === 'equipe_projet' ? 'documents_equipe' : 'documents_requis';
-          // Format: enveloppe_1.dossier_administratif.documents_requis.0.completed
-          path = `enveloppe_${enveloppeNum}.${sectionName}.${listName}.${docIndex}.completed`;
+          // Format: lots.0.enveloppe_1.dossier_administratif.documents_requis.0.completed (si lots)
+          // ou: enveloppe_1.dossier_administratif.documents_requis.0.completed (si pas lots)
+          path = `${lotsPrefix}enveloppe_${enveloppeNum}.${sectionName}.${listName}.${docIndex}.completed`;
         }
         
         const { error } = await api.appelsOffres.updateJsonData(aoId, path, newCheckedState);
@@ -484,22 +540,27 @@ export function EnvelopesSection({ data, aoId, onDataUpdate }: EnvelopesSectionP
             
             const newData = JSON.parse(JSON.stringify(prevData)); // Deep clone
             
+            // Détecter si les données sont dans lots[0]
+            const dataTarget = newData?.lots && Array.isArray(newData.lots) && newData.lots.length > 0 
+              ? newData.lots[0] 
+              : newData;
+            
             if (enveloppeNum === 'depot_physique') {
               // Cas spécial pour depot_physique
-              if (!newData.documentation_technique_depot_physique?.documents_concernes) return prevData;
-              if (!newData.documentation_technique_depot_physique.documents_concernes[docIndex]) return prevData;
+              if (!dataTarget.documentation_technique_depot_physique?.documents_concernes) return prevData;
+              if (!dataTarget.documentation_technique_depot_physique.documents_concernes[docIndex]) return prevData;
               
-              newData.documentation_technique_depot_physique.documents_concernes[docIndex].completed = newCheckedState;
+              dataTarget.documentation_technique_depot_physique.documents_concernes[docIndex].completed = newCheckedState;
             } else {
               const enveloppeKey = `enveloppe_${enveloppeNum}`;
               const listName = sectionName === 'equipe_projet' ? 'documents_equipe' : 'documents_requis';
               
-              if (!newData[enveloppeKey]) return prevData;
-              if (!newData[enveloppeKey][sectionName]) return prevData;
-              if (!newData[enveloppeKey][sectionName][listName]) return prevData;
-              if (!newData[enveloppeKey][sectionName][listName][docIndex]) return prevData;
+              if (!dataTarget[enveloppeKey]) return prevData;
+              if (!dataTarget[enveloppeKey][sectionName]) return prevData;
+              if (!dataTarget[enveloppeKey][sectionName][listName]) return prevData;
+              if (!dataTarget[enveloppeKey][sectionName][listName][docIndex]) return prevData;
               
-              newData[enveloppeKey][sectionName][listName][docIndex].completed = newCheckedState;
+              dataTarget[enveloppeKey][sectionName][listName][docIndex].completed = newCheckedState;
             }
             
             return newData;
@@ -742,6 +803,8 @@ export function EnvelopesSection({ data, aoId, onDataUpdate }: EnvelopesSectionP
     const docObligatoire = true;
     const docObservations = typeof doc === 'string' ? null : doc.observations;
     const docReference = typeof doc === 'string' ? null : doc.reference;
+    // Applicabilité: "par_concurrent" = Commun, "par_lot" = Lot X
+    const docApplicabilite = typeof doc === 'string' ? null : doc.applicabilite;
 
     const colorClasses: Record<string, string> = {
       blue: 'border-blue-300 bg-blue-50',
@@ -844,6 +907,17 @@ export function EnvelopesSection({ data, aoId, onDataUpdate }: EnvelopesSectionP
                         {!docObligatoire && (
                           <span className="inline-flex items-center gap-1 px-2 py-0.5 bg-gray-100 text-gray-600 text-xs font-medium rounded-full">
                             Optionnel
+                          </span>
+                        )}
+                        {/* Badge TYPE: Commun ou Lot X */}
+                        {docApplicabilite === 'par_concurrent' && (
+                          <span className="inline-flex items-center px-2.5 py-0.5 bg-purple-100 text-purple-700 text-xs font-semibold rounded-full border border-purple-200">
+                            Commun
+                          </span>
+                        )}
+                        {docApplicabilite === 'par_lot' && (
+                          <span className="inline-flex items-center px-2.5 py-0.5 bg-gray-100 text-gray-700 text-xs font-semibold rounded-full border border-gray-300">
+                            Lot {lotNumber}
                           </span>
                         )}
                         {isChecked && (
@@ -1203,7 +1277,7 @@ export function EnvelopesSection({ data, aoId, onDataUpdate }: EnvelopesSectionP
         </div>
 
         {isExpanded && (
-          <div className="p-5 space-y-4 animate-fadeIn">
+          <div className="p-5 space-y-4 animate-fadeIn max-h-[600px] overflow-y-auto">
             {renderSubSection(
               'env2',
               'Documents de l\'offre financière',
@@ -1218,10 +1292,11 @@ export function EnvelopesSection({ data, aoId, onDataUpdate }: EnvelopesSectionP
 
   const renderEnvelope1Section = () => {
     const isExpanded = expandedEnvelopes['env1'];
-    const adminDocs = env1?.dossier_administratif?.documents_requis || [];
-    const techDocs = env1?.dossier_technique_qualification_env1?.documents_requis || [];
-    const depotPhysiqueDocs = localData?.documentation_technique_depot_physique?.requis 
-      ? (localData?.documentation_technique_depot_physique?.documents_concernes || [])
+    // Toujours afficher les sections même si env1 est undefined (tableaux vides par défaut)
+    const adminDocs = env1?.dossier_administratif?.documents_requis ?? [];
+    const techDocs = env1?.dossier_technique_qualification_env1?.documents_requis ?? [];
+    const depotPhysiqueDocs = actualData?.documentation_technique_depot_physique?.requis 
+      ? (actualData?.documentation_technique_depot_physique?.documents_concernes || [])
       : [];
     
     const adminStats = getCompletionStats('env1_admin', adminDocs);
@@ -1286,7 +1361,7 @@ export function EnvelopesSection({ data, aoId, onDataUpdate }: EnvelopesSectionP
               onClick={(e) => {
                 e.stopPropagation();
                 const sections = ['env1_admin', 'env1_tech'];
-                if (localData?.documentation_technique_depot_physique?.requis) {
+                if (actualData?.documentation_technique_depot_physique?.requis) {
                   sections.push('env1_depot_physique');
                 }
                 exportEnvelopeToZip('Enveloppe_1_Administratif_Technique', sections);
@@ -1320,7 +1395,7 @@ export function EnvelopesSection({ data, aoId, onDataUpdate }: EnvelopesSectionP
         </div>
 
         {isExpanded && (
-          <div className="p-5 space-y-4 animate-fadeIn">
+          <div className="p-5 space-y-4 animate-fadeIn max-h-[600px] overflow-y-auto">
             {renderSubSection(
               'env1_admin',
               'Dossier Administratif',
@@ -1334,13 +1409,13 @@ export function EnvelopesSection({ data, aoId, onDataUpdate }: EnvelopesSectionP
               techDocs,
               env1?.dossier_technique_qualification_env1?.description
             )}
-            {localData?.documentation_technique_depot_physique?.requis && renderSubSection(
+            {actualData?.documentation_technique_depot_physique?.requis && renderSubSection(
               'env1_depot_physique',
               'Documentation technique - Dépôt physique',
               'indigo',
-              localData?.documentation_technique_depot_physique?.documents_concernes || [],
-              localData?.documentation_technique_depot_physique?.lieu_depot
-                ? `Lieu de dépôt : ${localData?.documentation_technique_depot_physique?.lieu_depot}${localData?.documentation_technique_depot_physique?.date_limite_depot ? ` - Date limite : ${localData?.documentation_technique_depot_physique?.date_limite_depot}` : ''}`
+              actualData?.documentation_technique_depot_physique?.documents_concernes || [],
+              actualData?.documentation_technique_depot_physique?.lieu_depot
+                ? `Lieu de dépôt : ${actualData?.documentation_technique_depot_physique?.lieu_depot}${actualData?.documentation_technique_depot_physique?.date_limite_depot ? ` - Date limite : ${actualData?.documentation_technique_depot_physique?.date_limite_depot}` : ''}`
                 : undefined
             )}
           </div>
@@ -1441,7 +1516,7 @@ export function EnvelopesSection({ data, aoId, onDataUpdate }: EnvelopesSectionP
         </div>
 
         {isExpanded && (
-          <div className="p-5 space-y-4 animate-fadeIn">
+          <div className="p-5 space-y-4 animate-fadeIn max-h-[600px] overflow-y-auto">
             {env3?.description && (
               <div className="p-3 bg-gray-50 rounded-lg border border-gray-200">
                 <p className="text-sm text-gray-600">{env3.description}</p>

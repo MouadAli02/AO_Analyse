@@ -59,6 +59,7 @@ class DocumentRequis(BaseModel):
     """Document requis."""
     document: Optional[str] = None
     exigence: Optional[str] = None
+    applicabilite: Optional[str] = None  # "par_concurrent" (Commun) ou "par_lot" (Lot X)
     eliminatoire: Optional[bool] = None
     reference: Optional[str] = None
 

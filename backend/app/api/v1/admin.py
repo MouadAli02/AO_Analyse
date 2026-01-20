@@ -106,7 +106,14 @@ async def approve_user(
     
     logger.info(f"Utilisateur {user.email} approuvé par {current_user.email}")
     
-    return {"message": f"Utilisateur {user.email} approuvé avec succès"}
+    # Envoyer email de notification
+    from app.services.email_service import email_service
+    email_sent = email_service.send_approval_email(user.email, user.name)
+    
+    return {
+        "message": f"Utilisateur {user.email} approuvé avec succès",
+        "email_sent": email_sent
+    }
 
 
 @router.post("/users/{user_id}/revoke")
@@ -145,7 +152,14 @@ async def revoke_user(
     
     logger.info(f"Utilisateur {user.email} révoqué par {current_user.email}")
     
-    return {"message": f"Accès de {user.email} révoqué avec succès"}
+    # Envoyer email de notification
+    from app.services.email_service import email_service
+    email_sent = email_service.send_revocation_email(user.email, user.name)
+    
+    return {
+        "message": f"Accès de {user.email} révoqué avec succès",
+        "email_sent": email_sent
+    }
 
 
 @router.post("/users/{user_id}/toggle-admin")

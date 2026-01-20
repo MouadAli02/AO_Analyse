@@ -6,6 +6,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from pathlib import Path
 
 from app.database import get_db
+from app.models.user import User
 from app.schemas import (
     AppelOffreCreate,
     AppelOffreResponse,
@@ -18,6 +19,7 @@ from app.schemas import (
 from app.services.ao_service import AOService
 from app.services.upload_service import UploadService
 from app.config import settings
+from app.core.dependencies import get_current_user
 
 logger = logging.getLogger(__name__)
 
@@ -28,7 +30,8 @@ router = APIRouter(prefix="/ao", tags=["Appels d'Offres"])
 async def create_ao(
     files: List[UploadFile] = File(...),
     uploaded_by: Optional[str] = None,
-    db: AsyncSession = Depends(get_db)
+    db: AsyncSession = Depends(get_db),
+    current_user: User = Depends(get_current_user)
 ):
     """
     Crée un nouvel Appel d'Offre et upload les documents.
@@ -92,7 +95,8 @@ async def create_ao(
 @router.get("/{ao_id}", response_model=AppelOffreResponse)
 async def get_ao(
     ao_id: str,
-    db: AsyncSession = Depends(get_db)
+    db: AsyncSession = Depends(get_db),
+    current_user: User = Depends(get_current_user)
 ):
     """
     Récupère un AO par son ID.
@@ -113,7 +117,8 @@ async def list_aos(
     status: Optional[str] = Query(None, description="Filtrer par statut"),
     page: int = Query(1, ge=1, description="Numéro de page"),
     page_size: int = Query(50, ge=1, le=100, description="Taille de page"),
-    db: AsyncSession = Depends(get_db)
+    db: AsyncSession = Depends(get_db),
+    current_user: User = Depends(get_current_user)
 ):
     """
     Liste les AOs avec pagination et filtres.
@@ -150,7 +155,8 @@ async def list_aos(
 @router.get("/{ao_id}/status", response_model=AppelOffreStatusResponse)
 async def get_ao_status(
     ao_id: str,
-    db: AsyncSession = Depends(get_db)
+    db: AsyncSession = Depends(get_db),
+    current_user: User = Depends(get_current_user)
 ):
     """
     Récupère uniquement le statut d'un AO.
@@ -169,7 +175,8 @@ async def get_ao_status(
 @router.get("/{ao_id}/documents", response_model=List[DocumentResponse])
 async def get_ao_documents(
     ao_id: str,
-    db: AsyncSession = Depends(get_db)
+    db: AsyncSession = Depends(get_db),
+    current_user: User = Depends(get_current_user)
 ):
     """
     Liste les documents d'un AO.
@@ -188,7 +195,8 @@ async def get_ao_documents(
 @router.get("/{ao_id}/extraction", response_model=ExtractionOCRResponse)
 async def get_ao_extraction(
     ao_id: str,
-    db: AsyncSession = Depends(get_db)
+    db: AsyncSession = Depends(get_db),
+    current_user: User = Depends(get_current_user)
 ):
     """
     Récupère l'extraction OCR brute (JSON validé).
@@ -215,7 +223,8 @@ async def get_ao_extraction(
 @router.get("/{ao_id}/metier", response_model=DonneesMetierResponse)
 async def get_ao_donnees_metier(
     ao_id: str,
-    db: AsyncSession = Depends(get_db)
+    db: AsyncSession = Depends(get_db),
+    current_user: User = Depends(get_current_user)
 ):
     """
     Récupère les données métier structurées.
@@ -243,7 +252,8 @@ async def get_ao_donnees_metier(
 async def add_documents_to_ao(
     ao_id: str,
     files: List[UploadFile] = File(...),
-    db: AsyncSession = Depends(get_db)
+    db: AsyncSession = Depends(get_db),
+    current_user: User = Depends(get_current_user)
 ):
     """
     Ajoute des documents à un AO existant.

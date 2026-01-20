@@ -1,0 +1,20 @@
+# Configuration alternative pour les tests avec Mailtrap
+# Mailtrap capture tous les emails sans les envoyer réellement
+# Parfait pour tester sans risque
+
+# 1. Créez un compte gratuit sur https://mailtrap.io/
+# 2. Allez dans "Email Testing" → "Inboxes" → "My Inbox"
+# 3. Copiez les credentials SMTP
+# 4. Utilisez cette configuration dans .env :
+
+SMTP_ENABLED=true
+SMTP_HOST=sandbox.smtp.mailtrap.io
+SMTP_PORT=2525  # ou 587
+SMTP_USERNAME=votre_username_mailtrap
+SMTP_PASSWORD=votre_password_mailtrap
+SMTP_USE_TLS=true
+SMTP_FROM_EMAIL=test@example.com
+SMTP_FROM_NAME=AOO Gouvernance
+
+# Avec Mailtrap, tous les emails sont capturés dans l'interface web
+# Vous pouvez voir exactement comment ils s'affichent

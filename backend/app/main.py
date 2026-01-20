@@ -109,6 +109,28 @@ app.add_middleware(
 )
 
 
+# Middleware de sécurité - Headers HTTP
+@app.middleware("http")
+async def add_security_headers(request: Request, call_next):
+    """Ajoute les headers de sécurité à toutes les réponses."""
+    response = await call_next(request)
+    
+    # Protection contre le sniffing de type MIME
+    response.headers["X-Content-Type-Options"] = "nosniff"
+    
+    # Protection contre le clickjacking
+    response.headers["X-Frame-Options"] = "DENY"
+    
+    # Protection XSS (pour les anciens navigateurs)
+    response.headers["X-XSS-Protection"] = "1; mode=block"
+    
+    # HSTS (si HTTPS activé en production)
+    if settings.environment == "production":
+        response.headers["Strict-Transport-Security"] = "max-age=31536000; includeSubDomains"
+    
+    return response
+
+
 # Exception handlers
 @app.exception_handler(AONotFoundException)
 async def ao_not_found_handler(request: Request, exc: AONotFoundException):
@@ -163,11 +185,11 @@ app.include_router(ao.router, prefix=settings.api_v1_prefix)
 app.include_router(health.router)
 app.include_router(auth.router, prefix=settings.api_v1_prefix)
 app.include_router(admin.router, prefix=settings.api_v1_prefix)
-# API Frontend compatible (prefix /api)
-app.include_router(appels_offres.router, prefix="/api")
+# API Frontend compatible (prefix /api/v1)
+app.include_router(appels_offres.router, prefix=settings.api_v1_prefix)
 # API Documents pour gestion des enveloppes
 from app.api.v1 import documents
-app.include_router(documents.router, prefix="/api")
+app.include_router(documents.router, prefix=settings.api_v1_prefix)
 
 
 # Health endpoint pour le frontend sous /api/health

@@ -12,7 +12,7 @@ from app.schemas.extraction import ExtractionOCRSchema
 from app.models import ExtractionOCR, DonneesMetier
 from app.services.ao_service import AOService
 from app.schemas import AOStatus
-from app.core.exceptions import JSONParsingException, JSONValidationException
+from app.core.exceptions import JSONParsingException, JSONValidationException, AONotFoundException
 
 logger = logging.getLogger(__name__)
 
@@ -50,8 +50,15 @@ class ParserService:
         logger.info(f"📖 Parsing JSON for AO: {ao_id}")
         
         try:
-            # Récupérer l'AO
-            ao = await AOService.get_ao_by_id(db, ao_id)
+            # Récupérer ou créer l'AO s'il n'existe pas
+            try:
+                ao = await AOService.get_ao_by_id(db, ao_id)
+                logger.debug(f"AO found in database: {ao_id}")
+            except AONotFoundException:
+                # L'AO n'existe pas, le créer
+                logger.info(f"AO not found, creating new entry: {ao_id}")
+                ao = await AOService.create_ao_from_json_detection(db, ao_id, json_path)
+                logger.info(f"✅ AO created: {ao_id}")
             
             # Lire le fichier JSON
             raw_json = await ParserService._read_json_file(json_path)
@@ -349,13 +356,13 @@ class ParserService:
             evaluation_financiere_mode=criteres.evaluation_financiere.mode_evaluation if criteres and criteres.evaluation_financiere else None,
             
             # JSONB (données complexes)
-            documents_requis=validated_data.model_dump().get("visite_lieux", {}).get("documents_requis"),
+            documents_requis=(validated_data.model_dump().get("visite_lieux") or {}).get("documents_requis"),
             enveloppes={
                 "enveloppe_1": validated_data.model_dump().get("enveloppe_1"),
                 "enveloppe_2": validated_data.model_dump().get("enveloppe_2"),
                 "enveloppe_3": validated_data.model_dump().get("enveloppe_3"),
             },
-            profils_exiges=validated_data.model_dump().get("enveloppe_3", {}).get("equipe_projet", {}).get("profils_exiges"),
+            profils_exiges=(validated_data.model_dump().get("enveloppe_3") or {}).get("equipe_projet", {}).get("profils_exiges") if validated_data.model_dump().get("enveloppe_3") else None,
             criteres_jugement=validated_data.model_dump().get("criteres_jugement"),
             clauses_eliminatoires={"clauses": validated_data.clauses_eliminatoires} if validated_data.clauses_eliminatoires else None,
         )

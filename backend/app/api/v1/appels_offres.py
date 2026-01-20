@@ -11,9 +11,11 @@ from enum import Enum
 
 from app.database import get_db
 from app.models import AppelOffre
+from app.models.user import User
 from app.services.ao_service import AOService
 from app.services.upload_service import UploadService
 from app.config import settings
+from app.core.dependencies import get_current_user
 
 logger = logging.getLogger(__name__)
 
@@ -25,12 +27,11 @@ router = APIRouter(prefix="/appels-offres", tags=["Appels d'Offres Frontend"])
 class FrontendStatus(str, Enum):
     """Statuts utilisés par le frontend."""
     BROUILLON = "brouillon"
-    EN_PREPARATION = "en_preparation"
-    SOUMIS = "soumis"
-    EN_EVALUATION = "en_evaluation"
+    EN_PREPARATION = "en_cours"
+    DEPOSE = "depose"
+    ATTRIBUTAIRE = "attributaire"
     GAGNE = "gagne"
     PERDU = "perdu"
-    ABANDONNE = "abandonne"
 
 
 class AppelOffreFrontend(BaseModel):
@@ -94,9 +95,38 @@ class ApiResponse(BaseModel):
 
 # === Helpers ===
 
+# Statuts métier valides pour le frontend
+VALID_BUSINESS_STATUSES = {'brouillon', 'en_cours', 'depose', 'attributaire', 'gagne', 'perdu'}
+
+# Mapping des statuts obsolètes/invalides vers les statuts valides
+STATUS_MAPPING = {
+    'en_evaluation': 'attributaire',  # en_evaluation -> attributaire
+    'en_preparation': 'en_cours',     # en_preparation -> en_cours
+    'soumis': 'depose',               # soumis -> depose
+    'en_analyse': 'attributaire',     # en_analyse -> attributaire
+    'abandonne': 'perdu',             # abandonne -> perdu
+    'uploaded': 'brouillon',          # statut technique -> brouillon
+    'processing': 'brouillon',        # statut technique -> brouillon
+    'completed': 'brouillon',         # statut technique -> brouillon
+    'failed': 'echoué',            # statut technique -> brouillon
+    'timeout': 'echoué',           # statut technique -> brouillon
+}
+
+
+def normalize_business_status(status: str) -> str:
+    """Normalise un statut vers un statut valide pour le frontend."""
+    if not status:
+        return 'brouillon'
+    status_lower = status.lower()
+    if status_lower in VALID_BUSINESS_STATUSES:
+        return status_lower
+    # Mapper les statuts obsolètes
+    return STATUS_MAPPING.get(status_lower, 'brouillon')
+
+
 def map_status_backend_to_frontend(backend_status: str) -> str:
     """Mappe les statuts backend vers frontend (DEPRECATED - utiliser business_status directement)."""
-    return backend_status
+    return normalize_business_status(backend_status)
 
 
 def map_status_frontend_to_backend(frontend_status: str) -> str:
@@ -108,102 +138,55 @@ def ao_to_frontend(ao: AppelOffre) -> dict:
     """Convertit un AppelOffre en format frontend."""
     # Extraire les données du JSON si disponible
     json_data = None
-    title = ""
-    client = None
-    date_limite = None
-    date_ouverture_plis = None
-    heure_ouverture_plis = None
-    budget = None
     
     if hasattr(ao, 'extraction') and ao.extraction and ao.extraction.raw_json:
         json_data = ao.extraction.raw_json
-        info = json_data.get('informations_generales', {}) if json_data else {}
-        title = info.get('objet', '') or f"AO-{ao.id[:8]}"
-        client = info.get('client')
-        date_limite = info.get('date_limite_depot')
-        # Récupérer la date d'ouverture des plis
-        dates_info = info.get('dates', {})
-        if dates_info:
-            ouverture_plis = dates_info.get('ouverture_plis', {})
-            if ouverture_plis:
-                date_ouverture_plis = ouverture_plis.get('date')
-                heure_ouverture_plis = ouverture_plis.get('heure')
-        budget_info = info.get('budget_estimatif', {})
-        budget = budget_info.get('acquisition') if isinstance(budget_info, dict) else None
     
     if hasattr(ao, 'donnees_metier') and ao.donnees_metier:
         dm = ao.donnees_metier
         if hasattr(dm, 'json_data') and dm.json_data:
             json_data = dm.json_data
-            info = json_data.get('informations_generales', {}) if json_data else {}
-            title = title or info.get('objet', '') or f"AO-{ao.id[:8]}"
-            client = client or info.get('client')
-            date_limite = date_limite or info.get('date_limite_depot')
-            # Récupérer la date d'ouverture des plis si pas déjà récupérée
-            if not date_ouverture_plis:
-                dates_info = info.get('dates', {})
-                if dates_info:
-                    ouverture_plis = dates_info.get('ouverture_plis', {})
-                    if ouverture_plis:
-                        date_ouverture_plis = ouverture_plis.get('date')
-                        heure_ouverture_plis = ouverture_plis.get('heure')
     
-    # Utiliser date_ouverture_plis comme date_limite si disponible
-    effective_date_limite = date_ouverture_plis or date_limite
+    # Si on a des données JSON, on retourne le format complet
+    if json_data:
+        # Ajouter l'id et le suivi_interne au JSON
+        result = dict(json_data)
+        result['id'] = ao.id
+        
+        # Assurer que suivi_interne existe
+        if 'suivi_interne' not in result:
+            result['suivi_interne'] = {}
+        
+        # Mettre à jour le status métier (normalisé)
+        raw_status = getattr(ao, 'business_status', None) or ao.status
+        result['suivi_interne']['status_metier'] = normalize_business_status(raw_status)
+        
+        # Ajouter les dates de création/modification
+        result['suivi_interne']['created_at'] = ao.created_at.isoformat() if ao.created_at else datetime.utcnow().isoformat()
+        result['suivi_interne']['updated_at'] = ao.updated_at.isoformat() if ao.updated_at else result['suivi_interne']['created_at']
+        
+        return result
     
-    # Fallback pour le titre
-    if not title:
-        title = ao.ao_number or f"AO-{ao.id[:8]}"
-    
+    # Fallback: format minimal si pas de JSON
     created_at = ao.created_at.isoformat() if ao.created_at else datetime.utcnow().isoformat()
-    updated_at = ao.updated_at.isoformat() if ao.updated_at else created_at
-    
-    # Utiliser business_status si disponible, sinon fallback sur status
-    business_status = getattr(ao, 'business_status', None) or ao.status
-    
-    # Lire la date de publication depuis metadata.json si présent
-    publication_date = None
-    publication_heure = None
-    try:
-        from pathlib import Path
-        import json as json_module
-        metadata_path = Path(ao.input_path) / "metadata.json"
-        
-        # Si metadata.json n'existe pas dans input, chercher dans archive
-        if not metadata_path.exists():
-            archive_path = Path(str(ao.input_path).replace("/input/", "/archive/").replace("\\input\\", "\\archive\\"))
-            metadata_path = archive_path / "metadata.json"
-        
-        if metadata_path.exists():
-            with open(metadata_path, "r", encoding="utf-8") as f:
-                metadata = json_module.load(f)
-                publication_date = metadata.get("publication_date")
-                publication_heure = metadata.get("publication_heure")
-    except Exception as e:
-        logger.error(f"Erreur lecture metadata.json: {e}")
-    
+    raw_status = getattr(ao, 'business_status', None) or ao.status
     return {
         "id": ao.id,
-        "title": title,
-        "client": client,
-        "numero_ao": ao.ao_number,
-        "numeroAo": ao.ao_number,
-        "dateLimiteDepot": effective_date_limite,
-        "date_limite_depot": effective_date_limite,
-        "date_ouverture_plis": date_ouverture_plis,
-        "heure_ouverture_plis": heure_ouverture_plis,
-        "budget": budget,
-        "status": business_status,
-        "processing_status": ao.status,
-        "jsonData": json_data,
-        "json_data": json_data,
-        "notes": ao.error_message or "",
-        "createdAt": created_at,
-        "created_at": created_at,
-        "updatedAt": updated_at,
-        "updated_at": updated_at,
-        "publication_date": publication_date,
-        "publication_heure": publication_heure,
+        "informations_generales": {
+            "numero_ao": ao.ao_number or f"AO-{ao.id[:8]}",
+            "objet": f"AO-{ao.id[:8]}",
+            "client": None,
+            "dates": {
+                "publication": {"date": None, "heure": None},
+                "ouverture_plis": {"date": None, "heure": None}
+            }
+        },
+        "lots": [],
+        "suivi_interne": {
+            "status_metier": normalize_business_status(raw_status),
+            "created_at": created_at,
+            "updated_at": ao.updated_at.isoformat() if ao.updated_at else created_at
+        }
     }
 
 
@@ -212,7 +195,8 @@ def ao_to_frontend(ao: AppelOffre) -> dict:
 @router.get("", response_model=ApiResponse)
 async def list_appels_offres(
     status: Optional[str] = Query(None, description="Filtrer par statut"),
-    db: AsyncSession = Depends(get_db)
+    db: AsyncSession = Depends(get_db),
+    current_user: User = Depends(get_current_user)
 ):
     """Liste tous les appels d'offres au format frontend."""
     try:
@@ -241,7 +225,8 @@ async def list_appels_offres(
 @router.get("/{ao_id}", response_model=ApiResponse)
 async def get_appel_offre(
     ao_id: str,
-    db: AsyncSession = Depends(get_db)
+    db: AsyncSession = Depends(get_db),
+    current_user: User = Depends(get_current_user)
 ):
     """Récupère un appel d'offre par ID."""
     try:
@@ -265,7 +250,8 @@ async def get_appel_offre(
 @router.get("/numero/{numero_ao}", response_model=ApiResponse)
 async def get_appel_offre_by_numero(
     numero_ao: str,
-    db: AsyncSession = Depends(get_db)
+    db: AsyncSession = Depends(get_db),
+    current_user: User = Depends(get_current_user)
 ):
     """Récupère un appel d'offre par son numéro."""
     try:
@@ -298,7 +284,8 @@ async def get_appel_offre_by_numero(
 @router.post("", response_model=ApiResponse, status_code=status.HTTP_201_CREATED)
 async def create_appel_offre(
     ao_data: AppelOffreCreateFrontend,
-    db: AsyncSession = Depends(get_db)
+    db: AsyncSession = Depends(get_db),
+    current_user: User = Depends(get_current_user)
 ):
     """Crée un nouvel appel d'offre depuis le frontend."""
     try:
@@ -357,7 +344,8 @@ async def create_appel_offre(
 async def update_appel_offre(
     ao_id: str,
     ao_data: AppelOffreUpdateFrontend,
-    db: AsyncSession = Depends(get_db)
+    db: AsyncSession = Depends(get_db),
+    current_user: User = Depends(get_current_user)
 ):
     """Met à jour un appel d'offre."""
     try:
@@ -420,7 +408,8 @@ async def update_appel_offre(
 async def update_status(
     ao_id: str,
     status_data: StatusUpdate,
-    db: AsyncSession = Depends(get_db)
+    db: AsyncSession = Depends(get_db),
+    current_user: User = Depends(get_current_user)
 ):
     """Met à jour uniquement le statut métier d'un appel d'offre."""
     try:
@@ -453,7 +442,8 @@ async def update_status(
 @router.delete("/{ao_id}", response_model=ApiResponse)
 async def delete_appel_offre(
     ao_id: str,
-    db: AsyncSession = Depends(get_db)
+    db: AsyncSession = Depends(get_db),
+    current_user: User = Depends(get_current_user)
 ):
     """Supprime un appel d'offre."""
     try:
@@ -486,9 +476,10 @@ async def delete_appel_offre(
 @router.get("/{ao_id}/original-documents", response_model=ApiResponse)
 async def get_original_documents(
     ao_id: str,
-    db: AsyncSession = Depends(get_db)
+    db: AsyncSession = Depends(get_db),
+    current_user: User = Depends(get_current_user)
 ):
-    """Récupère la liste des documents PDF originaux uploadés lors de la création de l'AO."""
+    """Récupère la liste des documents originaux uploadés lors de la création de l'AO (PDF, ZIP, DOC, DOCX, XLS, XLSX)."""
     try:
         from pathlib import Path
         import os
@@ -505,10 +496,12 @@ async def get_original_documents(
         
         input_dir = Path(ao.input_path)
         
+        # Extensions acceptées pour les documents originaux
+        ACCEPTED_EXTENSIONS = ['.pdf', '.zip', '.doc', '.docx', '.xls', '.xlsx']
+        
         # Vérifier d'abord dans input_path
-        if not input_dir.exists() or not list(input_dir.glob("*.pdf")):
-            # Si vide ou inexistant, chercher dans archive
-            # Remplacer data/input par data/archive
+        if not input_dir.exists():
+            # Si inexistant, chercher dans archive
             archive_path = Path(str(input_dir).replace("/input/", "/archive/").replace("\\input\\", "\\archive\\"))
             if archive_path.exists():
                 input_dir = archive_path
@@ -517,16 +510,19 @@ async def get_original_documents(
                 return {"data": [], "error": None}
         
         documents = []
-        for file_path in input_dir.glob("*.pdf"):
-            if file_path.is_file():
-                file_size = file_path.stat().st_size
-                # Construire l'URL pour accéder au fichier
-                file_url = f"/api/appels-offres/{ao_id}/original-documents/{file_path.name}"
-                documents.append({
-                    "name": file_path.name,
-                    "size": file_size,
-                    "url": file_url
-                })
+        for file_path in input_dir.iterdir():
+            # Vérifier que c'est un fichier et qu'il a une extension acceptée
+            if file_path.is_file() and file_path.suffix.lower() in ACCEPTED_EXTENSIONS:
+                # Exclure metadata.json et autres fichiers système
+                if file_path.name not in ['metadata.json', '.gitkeep']:
+                    file_size = file_path.stat().st_size
+                    # Construire l'URL pour accéder au fichier
+                    file_url = f"/api/v1/appels-offres/{ao_id}/original-documents/{file_path.name}"
+                    documents.append({
+                        "name": file_path.name,
+                        "size": file_size,
+                        "url": file_url
+                    })
         
         logger.info(f"Documents originaux récupérés pour AO {ao_id}: {len(documents)} fichiers")
         return {"data": documents, "error": None}
@@ -542,18 +538,40 @@ async def upload_pdfs(
     files: List[UploadFile] = File(...),
     publication_date: Optional[str] = Form(None),
     publication_heure: Optional[str] = Form(None),
-    db: AsyncSession = Depends(get_db)
+    db: AsyncSession = Depends(get_db),
+    current_user: User = Depends(get_current_user)
 ):
-    """Upload de fichiers PDF et création d'un AO."""
+    """Upload de fichiers (PDF, ZIP, DOC, DOCX, XLS, XLSX) et création d'un AO."""
     logger.info(f"Upload reçu - publication_date: {publication_date}, publication_heure: {publication_heure}")
     try:
         from uuid import uuid4
         from pathlib import Path
         
+        # Types de fichiers acceptés
+        ACCEPTED_EXTENSIONS = {'.pdf', '.zip', '.doc', '.docx', '.xls', '.xlsx'}
+        ACCEPTED_MIME_TYPES = {
+            'application/pdf',
+            'application/zip',
+            'application/x-zip-compressed',
+            'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+            'application/msword',
+            'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+            'application/vnd.ms-excel',
+        }
+        
         # Valider les fichiers
         for file in files:
-            if not file.filename.lower().endswith('.pdf'):
-                return {"data": None, "error": {"code": "INVALID_FILE", "message": f"Le fichier {file.filename} n'est pas un PDF"}}
+            file_ext = Path(file.filename).suffix.lower() if file.filename else ''
+            content_type = file.content_type or ''
+            
+            if file_ext not in ACCEPTED_EXTENSIONS and content_type not in ACCEPTED_MIME_TYPES:
+                return {
+                    "data": None, 
+                    "error": {
+                        "code": "INVALID_FILE", 
+                        "message": f"Le fichier {file.filename} n'est pas un format accepté (PDF, ZIP, DOC, DOCX, XLS, XLSX)"
+                    }
+                }
         
         ao_id = str(uuid4())
         input_path = (settings.input_dir / f"ao_{ao_id}").resolve()
@@ -570,6 +588,8 @@ async def upload_pdfs(
             with open(file_path, "wb") as f:
                 f.write(content)
             saved_files.append(file.filename)
+            
+            logger.info(f"Fichier sauvegardé: {file.filename} ({len(content)} bytes)")
         
         # Créer l'AO
         ao = AppelOffre(
@@ -617,12 +637,14 @@ async def upload_pdfs(
 async def download_original_document(
     ao_id: str,
     filename: str,
-    db: AsyncSession = Depends(get_db)
+    db: AsyncSession = Depends(get_db),
+    current_user: User = Depends(get_current_user)
 ):
-    """Télécharge ou prévisualise un document PDF original."""
+    """Télécharge ou prévisualise un document original (PDF, ZIP, DOC, DOCX, XLS, XLSX)."""
     try:
         from pathlib import Path
         from fastapi.responses import FileResponse
+        import mimetypes
         
         stmt = select(AppelOffre).where(AppelOffre.id == ao_id)
         result = await db.execute(stmt)
@@ -648,11 +670,29 @@ async def download_original_document(
                 "/archive/" in file_str or "\\archive\\" in file_str):
             raise HTTPException(status_code=403, detail="Accès interdit")
         
+        # Déterminer le type MIME du fichier
+        mime_type, _ = mimetypes.guess_type(filename)
+        if not mime_type:
+            # Types MIME par défaut selon l'extension
+            ext = file_path.suffix.lower()
+            mime_types_map = {
+                '.pdf': 'application/pdf',
+                '.zip': 'application/zip',
+                '.doc': 'application/msword',
+                '.docx': 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+                '.xls': 'application/vnd.ms-excel',
+                '.xlsx': 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
+            }
+            mime_type = mime_types_map.get(ext, 'application/octet-stream')
+        
+        # Pour les PDF, permettre l'affichage inline, pour les autres forcer le téléchargement
+        disposition = "inline" if mime_type == "application/pdf" else "attachment"
+        
         return FileResponse(
             path=str(file_path),
             filename=filename,
-            media_type="application/pdf",
-            headers={"Content-Disposition": f"inline; filename={filename}"}
+            media_type=mime_type,
+            headers={"Content-Disposition": f"{disposition}; filename={filename}"}
         )
     except HTTPException:
         raise
@@ -685,7 +725,8 @@ class JsonDataUpdate(BaseModel):
 async def update_json_data(
     ao_id: str,
     update: JsonDataUpdate,
-    db: AsyncSession = Depends(get_db)
+    db: AsyncSession = Depends(get_db),
+    current_user: User = Depends(get_current_user)
 ):
     """Met à jour une valeur dans les données JSON extraites."""
     try:

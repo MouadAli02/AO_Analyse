@@ -1,0 +1,5 @@
+{
+  "name": "Aoo Gouvernance",
+  "description": "Interface de gestion des Appels d'Offres (Marchés Publics Marocains) avec gestion multi-lots et enveloppes.",
+  "requestFramePermissions": []
+}

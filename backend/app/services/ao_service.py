@@ -2,6 +2,7 @@
 import logging
 from typing import Optional, List
 from datetime import datetime
+from pathlib import Path
 from sqlalchemy import select, func, desc
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
@@ -75,6 +76,62 @@ class AOService:
         )
         
         logger.info(f"AO created: {ao.id}, input_path: {input_path}")
+        return ao
+    
+    @staticmethod
+    async def create_ao_from_json_detection(
+        db: AsyncSession,
+        ao_id: str,
+        json_path: Path
+    ) -> AppelOffre:
+        """
+        Crée un AO automatiquement lors de la détection d'un fichier JSON par le watchdog.
+        
+        Args:
+            db: Session de base de données
+            ao_id: ID de l'AO (extrait du nom du fichier)
+            json_path: Chemin du fichier JSON
+        
+        Returns:
+            AppelOffre créé
+        """
+        from app.config import settings
+        
+        # Déterminer le chemin input correspondant
+        # Le fichier JSON est dans data/output, les PDFs sont dans data/input
+        input_path = settings.input_dir / f"ao_{ao_id}"
+        
+        # Vérifier si l'AO existe déjà
+        stmt = select(AppelOffre).where(AppelOffre.id == ao_id)
+        result = await db.execute(stmt)
+        existing = result.scalar_one_or_none()
+        
+        if existing:
+            logger.warning(f"AO already exists: {ao_id}")
+            return existing
+        
+        # Créer l'AO
+        ao = AppelOffre(
+            id=ao_id,
+            input_path=str(input_path),
+            status=AOStatus.PROCESSING.value,
+            processing_started_at=datetime.utcnow(),
+            uploaded_by="system_watchdog",
+        )
+        
+        db.add(ao)
+        await db.flush()
+        
+        # Log audit
+        await AOService.create_audit_log(
+            db=db,
+            ao_id=ao.id,
+            action="ao.auto_created_from_json",
+            status_after=AOStatus.PROCESSING.value,
+            details={"json_path": str(json_path), "auto_created": True}
+        )
+        
+        logger.info(f"AO auto-created from JSON detection: {ao.id}")
         return ao
     
     @staticmethod

@@ -130,9 +130,13 @@ export function TenderDetailView() {
   }
 
   const renderActiveSection = () => {
+    // Extraire le numéro de lot si les données sont allotis
+    const isAlloti = tenderData?.informations_generales?.alloti || tenderData?.lots?.length > 0;
+    const lotNumber = isAlloti && tenderData?.lots?.[0]?.numero_lot ? tenderData.lots[0].numero_lot : 1;
+    
     switch (activeTab) {
       case 'envelopes':
-        return <EnvelopesSection data={tenderData} aoId={ao?.id} onDataUpdate={handleDataUpdate} />;
+        return <EnvelopesSection data={tenderData} aoId={ao?.id} onDataUpdate={handleDataUpdate} lotNumber={lotNumber} />;
       case 'documents':
         return ao?.id ? <OriginalDocumentsSection aoId={ao.id} /> : null;
       case 'team':
@@ -146,7 +150,7 @@ export function TenderDetailView() {
       case 'contact':
         return <ContactSection data={tenderData} />;
       default:
-        return <EnvelopesSection data={tenderData} aoId={ao?.id} onDataUpdate={handleDataUpdate} />;
+        return <EnvelopesSection data={tenderData} aoId={ao?.id} onDataUpdate={handleDataUpdate} lotNumber={lotNumber} />;
     }
   };
 
