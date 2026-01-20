@@ -124,6 +124,24 @@ class ParserService:
             return True
             
         except Exception as e:
+            # Cas spécial: duplicate key = AO déjà traité (success silencieux)
+            if "duplicate key" in str(e).lower() or "unique" in str(e).lower():
+                logger.info(f"ℹ️ AO {ao_id} already processed, skipping")
+                try:
+                    await db.rollback()
+                    # Mettre à jour le statut à COMPLETED si ce n'était pas déjà le cas
+                    ao = await AOService.get_ao_by_id(db, ao_id)
+                    if ao.status not in [AOStatus.COMPLETED.value, AOStatus.ARCHIVED.value]:
+                        await AOService.update_status(
+                            db=db,
+                            ao_id=ao_id,
+                            new_status=AOStatus.COMPLETED
+                        )
+                        await db.commit()
+                except Exception:
+                    pass
+                return True  # Retourner True car le traitement existe déjà
+            
             logger.error(f"❌ Error parsing JSON for AO {ao_id}: {e}", exc_info=True)
             
             try:
@@ -356,7 +374,7 @@ class ParserService:
             evaluation_financiere_mode=criteres.evaluation_financiere.mode_evaluation if criteres and criteres.evaluation_financiere else None,
             
             # JSONB (données complexes)
-            documents_requis=(validated_data.model_dump().get("visite_lieux") or {}).get("documents_requis"),
+            documents_requis=(validated_data.model_dump().get("visite_lieux", {}) or {}).get("documents_requis"),
             enveloppes={
                 "enveloppe_1": validated_data.model_dump().get("enveloppe_1"),
                 "enveloppe_2": validated_data.model_dump().get("enveloppe_2"),

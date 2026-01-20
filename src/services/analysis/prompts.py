@@ -17,10 +17,16 @@ DISTINCTION CRITIQUE – NE JAMAIS CONFONDRE :
 1. DOSSIER TECHNIQUE (Enveloppe 1 - Qualification) : 
    → Preuves de capacité générale : Références passées, Moyens humains/matériels, Certificats ISO
    → Documents démontrant l'expertise de l'entreprise en général
+   → CONTIENT aussi LE CPS (Cahier des Prescriptions Spéciales) et le RC (Règlement de Consultation)et autres documents demandés
 
-2. OFFRE TECHNIQUE (Enveloppe 3 - Méthodologie) :
+2. OFFRE TECHNIQUE (Enveloppe 3 - Méthodologie spécifique au projet) :
    → Proposition spécifique pour CE marché : Planning détaillé, Équipe dédiée, Mémoire technique
    → Documents décrivant comment l'entreprise exécutera CE projet spécifique
+   → NE CONTIENT PAS le CPS ni le RC (ils sont dans l'Enveloppe 1)
+
+IMPORTANT : 
+- Le CPS et le RC doivent être mentionnés dans "dossier_technique_qualification_env1" (Enveloppe 1)
+- L'Enveloppe 3 "offre_technique" contient la méthodologie, le planning, l'équipe dédiée au projet, ect
 
 GESTION DOCUMENTS APRÈS ATTRIBUTION :
 - Documents complémentaires SI ATTRIBUTAIRE (ex: actes d'engagement complémentaires, attestations finales)
@@ -126,7 +132,7 @@ SCHÉMA JSON À PRODUIRE
           "documents_requis": [
             {{
               "document": null,
-              "exigence": null,
+              "exigence_descriptive": null,
               "applicabilite": "par_lot",
               "eliminatoire": null,
               "reference": null
@@ -137,7 +143,7 @@ SCHÉMA JSON À PRODUIRE
           "documents_requis": [
             {{
               "document": null,
-              "exigence": null,
+              "exigence_descriptive": null,
               "applicabilite": "par_lot",
               "eliminatoire": null,
               "reference": null
@@ -151,7 +157,7 @@ SCHÉMA JSON À PRODUIRE
           "documents_requis": [
             {{
               "document": null,
-              "exigence": null,
+              "exigence_descriptive": null,
               "applicabilite": "par_lot",
               "eliminatoire": null,
               "reference": null
@@ -165,7 +171,7 @@ SCHÉMA JSON À PRODUIRE
           "documents_requis": [
             {{
               "document": null,
-              "exigence": null,
+              "exigence_descriptive": null,
               "applicabilite": "par_lot",
               "eliminatoire": null,
               "reference": null
@@ -188,7 +194,7 @@ SCHÉMA JSON À PRODUIRE
       "documentation_technique_depot_physique": {{
         "requis": null,
         "documents_concernes": [
-          {{ "nom": null, "exigence": null, "reference": null }}
+          {{ "nom": null, "exigence_descriptive": null, "reference": null }}
         ],
         "lieu_depot": null,
         "date_limite_depot": null
@@ -200,7 +206,7 @@ SCHÉMA JSON À PRODUIRE
         "lieu_rdv": null,
         "sanction_non_participation": null,
         "documents_requis": [
-          {{ "document": null, "exigence": null, "reference": null }}
+          {{ "document": null, "exigence_descriptive": null, "reference": null }}
         ]
       }},
 

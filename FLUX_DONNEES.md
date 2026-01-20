@@ -318,7 +318,7 @@ equipe?.profils_exiges?.map(profil => (
 | JSON (Backend)                                           | Affichage (Frontend)    | Composant         |
 |---------------------------------------------------------|-------------------------|-------------------|
 | `conditions_financieres.cautionnement_provisoire.montant` | Caution provisoire      | TenderHeader      |
-| `conditions_financieres.cautionnement_provisoire.exige`   | Exigence caution        | FinancialSection  |
+| `conditions_financieres.cautionnement_provisoire.exige`   | exigence_descriptive caution        | FinancialSection  |
 | `conditions_financieres.cautionnement_definitif`          | Caution définitive      | FinancialSection  |
 
 ### Enveloppes

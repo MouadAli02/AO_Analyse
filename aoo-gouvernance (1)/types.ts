@@ -4,7 +4,7 @@ export interface DocumentRequis {
   id?: string; // Identifiant unique
   scope?: 'GLOBAL' | 'LOT'; // Portée du document
   document: string | null;
-  exigence: string | null;
+  exigence_descriptive: string | null;
   applicabilite: string | null;
   eliminatoire: boolean | null;
   reference: string | null;

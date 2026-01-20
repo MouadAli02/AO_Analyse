@@ -15,6 +15,8 @@ const ACCEPTED_FILE_TYPES = {
   'application/msword': ['.doc'],
   'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet': ['.xlsx'],
   'application/vnd.ms-excel': ['.xls'],
+  'text/csv': ['.csv'],
+  'application/csv': ['.csv'],
 };
 
 const getFileIcon = (fileName: string) => {
@@ -29,6 +31,7 @@ const getFileIcon = (fileName: string) => {
       return <File className="w-5 h-5 text-blue-500" />;
     case 'xls':
     case 'xlsx':
+    case 'csv':
       return <FileSpreadsheet className="w-5 h-5 text-green-500" />;
     default:
       return <File className="w-5 h-5 text-gray-500" />;
@@ -62,9 +65,9 @@ export const AddAOModal: React.FC<AddAOModalProps> = ({ isOpen, onClose, onSucce
       // Filtrer les fichiers acceptés
       const validFiles = selectedFiles.filter((file: File) => {
         const isValid = Object.keys(ACCEPTED_FILE_TYPES).includes(file.type) ||
-          file.name.match(/\.(pdf|zip|docx?|xlsx?)$/i);
+          file.name.match(/\.(pdf|zip|docx?|xlsx?|csv)$/i);
         if (!isValid) {
-          setError(`Le fichier "${file.name}" n'est pas un format accepté`);
+          setError(`Le fichier "${file.name}" n'est pas un format accepté (PDF, ZIP, DOC, DOCX, XLS, XLSX, CSV)`);
         }
         return isValid;
       });
@@ -89,10 +92,12 @@ export const AddAOModal: React.FC<AddAOModalProps> = ({ isOpen, onClose, onSucce
       const { aoService } = await import('../services/api');
       const ao = await aoService.getById(id);
       
-      // Vérifier le statut de traitement
-      const status = ao.status || 'uploaded';
+      // Vérifier le statut de traitement - priorité au status technique pour la détection de fin
+      const technicalStatus = (ao.status || '').toLowerCase();
+      const businessStatus = ao.suivi_interne?.status_metier || 'uploaded';
+      console.log('Status détecté pour', id, '- technique:', technicalStatus, 'métier:', businessStatus);
       
-      if (status === 'completed') {
+      if (technicalStatus === 'completed') {
         setProcessingStatus('Traitement terminé avec succès !');
         setSuccess(true);
         setTimeout(() => {
@@ -100,15 +105,15 @@ export const AddAOModal: React.FC<AddAOModalProps> = ({ isOpen, onClose, onSucce
           handleClose();
         }, 2000);
         return true;
-      } else if (status === 'failed' || status === 'timeout') {
+      } else if (technicalStatus === 'failed' || technicalStatus === 'timeout') {
         setProcessingStatus('Erreur lors du traitement');
         setError('Le traitement de l\'AO a échoué. Veuillez réessayer.');
         setIsProcessing(false);
         return true;
-      } else if (status === 'processing') {
+      } else if (technicalStatus === 'processing') {
         setProcessingStatus('Traitement en cours... Analyse des documents');
         return false;
-      } else if (status === 'uploaded') {
+      } else if (technicalStatus === 'uploaded' || !technicalStatus) {
         setProcessingStatus('En attente de traitement...');
         return false;
       }

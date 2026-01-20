@@ -447,7 +447,7 @@ export interface AOData {
 export interface DocumentRequis {
   id?: string;
   nom: string;
-  exigence?: string;
+  exigence_descriptive?: string;
   status: 'missing' | 'uploaded' | 'validated';
 }
 
@@ -824,7 +824,7 @@ USER_PROMPT = """Analyse ce document d'appel d'offres et extrait les information
       "enveloppe_1": {
         "dossier_administratif": {
           "documents_requis": [
-            {"nom": "Document", "exigence": "Détails"}
+            {"nom": "Document", "exigence_descriptive": "Détails"}
           ]
         }
       },

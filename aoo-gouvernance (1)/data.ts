@@ -59,31 +59,31 @@ export const mockAOs: AOData[] = [
         "enveloppe_1": {
           "dossier_administratif": {
             "documents_requis": [
-              { "id": "req_global_1", "scope": "GLOBAL", "document": "Déclaration sur l'honneur", "exigence": "Signée et cachetée", "applicabilite": "Commun", "eliminatoire": true, "reference": "Art. 4" },
-              { "id": "req_lot1_1", "scope": "LOT", "document": "Cautionnement provisoire", "exigence": "Original ou attestation", "applicabilite": "Lot 1", "eliminatoire": true, "reference": "Art. 5" },
-              { "id": "req_global_2", "scope": "GLOBAL", "document": "Pouvoirs conférés", "exigence": "En cas de groupement", "applicabilite": "Commun", "eliminatoire": false, "reference": "Art. 4" }
+              { "id": "req_global_1", "scope": "GLOBAL", "document": "Déclaration sur l'honneur", "exigence_descriptive": "Signée et cachetée", "applicabilite": "Commun", "eliminatoire": true, "reference": "Art. 4" },
+              { "id": "req_lot1_1", "scope": "LOT", "document": "Cautionnement provisoire", "exigence_descriptive": "Original ou attestation", "applicabilite": "Lot 1", "eliminatoire": true, "reference": "Art. 5" },
+              { "id": "req_global_2", "scope": "GLOBAL", "document": "Pouvoirs conférés", "exigence_descriptive": "En cas de groupement", "applicabilite": "Commun", "eliminatoire": false, "reference": "Art. 4" }
             ]
           },
           "dossier_technique_qualification_env1": {
             "documents_requis": [
-              { "id": "req_lot1_2", "scope": "LOT", "document": "Certificat de qualification et classification", "exigence": "Secteur B, Classe 1", "applicabilite": "Lot 1", "eliminatoire": true, "reference": "Règlement Consultation" },
-              { "id": "req_global_3", "scope": "GLOBAL", "document": "Attestations de référence", "exigence": "Au moins 2 attestations similaires", "applicabilite": "Commun", "eliminatoire": false, "reference": null }
+              { "id": "req_lot1_2", "scope": "LOT", "document": "Certificat de qualification et classification", "exigence_descriptive": "Secteur B, Classe 1", "applicabilite": "Lot 1", "eliminatoire": true, "reference": "Règlement Consultation" },
+              { "id": "req_global_3", "scope": "GLOBAL", "document": "Attestations de référence", "exigence_descriptive": "Au moins 2 attestations similaires", "applicabilite": "Commun", "eliminatoire": false, "reference": null }
             ]
           }
         },
         "enveloppe_2": {
           "offre_financiere": {
             "documents_requis": [
-              { "id": "req_lot1_3", "scope": "LOT", "document": "Acte d'engagement", "exigence": "Montant en chiffres et lettres", "applicabilite": "Lot 1", "eliminatoire": true, "reference": "Modèle A" },
-              { "id": "req_lot1_4", "scope": "LOT", "document": "Bordereau des prix - Détail estimatif", "exigence": "Format Excel + PDF", "applicabilite": "Lot 1", "eliminatoire": true, "reference": "Modèle B" }
+              { "id": "req_lot1_3", "scope": "LOT", "document": "Acte d'engagement", "exigence_descriptive": "Montant en chiffres et lettres", "applicabilite": "Lot 1", "eliminatoire": true, "reference": "Modèle A" },
+              { "id": "req_lot1_4", "scope": "LOT", "document": "Bordereau des prix - Détail estimatif", "exigence_descriptive": "Format Excel + PDF", "applicabilite": "Lot 1", "eliminatoire": true, "reference": "Modèle B" }
             ]
           }
         },
         "enveloppe_3": {
           "offre_technique": {
             "documents_requis": [
-              { "id": "req_global_4", "scope": "GLOBAL", "document": "Mémoire technique", "exigence": "Note méthodologique détaillée", "applicabilite": "Commun", "eliminatoire": false, "reference": "Chapitre III" },
-              { "id": "req_lot1_5", "scope": "LOT", "document": "Planning d'exécution", "exigence": "Diagramme de Gantt", "applicabilite": "Lot 1", "eliminatoire": false, "reference": null }
+              { "id": "req_global_4", "scope": "GLOBAL", "document": "Mémoire technique", "exigence_descriptive": "Note méthodologique détaillée", "applicabilite": "Commun", "eliminatoire": false, "reference": "Chapitre III" },
+              { "id": "req_lot1_5", "scope": "LOT", "document": "Planning d'exécution", "exigence_descriptive": "Diagramme de Gantt", "applicabilite": "Lot 1", "eliminatoire": false, "reference": null }
             ]
           },
           "equipe_projet": {
@@ -108,7 +108,7 @@ export const mockAOs: AOData[] = [
         "documentation_technique_depot_physique": {
           "requis": true,
           "documents_concernes": [
-            { "nom": "Échantillons de carrelage", "exigence": "3 variantes", "reference": "C.P.S" }
+            { "nom": "Échantillons de carrelage", "exigence_descriptive": "3 variantes", "reference": "C.P.S" }
           ],
           "lieu_depot": "Siège FRMF, Rabat",
           "date_limite_depot": "2026-02-05"
@@ -155,28 +155,28 @@ export const mockAOs: AOData[] = [
         "enveloppe_1": {
           "dossier_administratif": {
             "documents_requis": [
-              { "id": "req_global_1", "scope": "GLOBAL", "document": "Déclaration sur l'honneur", "exigence": "Signée et cachetée", "applicabilite": "Commun", "eliminatoire": true, "reference": "Art. 4" },
-              { "id": "req_lot2_1", "scope": "LOT", "document": "Cautionnement provisoire", "exigence": "Original ou attestation", "applicabilite": "Lot 2", "eliminatoire": true, "reference": "Art. 5" }
+              { "id": "req_global_1", "scope": "GLOBAL", "document": "Déclaration sur l'honneur", "exigence_descriptive": "Signée et cachetée", "applicabilite": "Commun", "eliminatoire": true, "reference": "Art. 4" },
+              { "id": "req_lot2_1", "scope": "LOT", "document": "Cautionnement provisoire", "exigence_descriptive": "Original ou attestation", "applicabilite": "Lot 2", "eliminatoire": true, "reference": "Art. 5" }
             ]
           },
           "dossier_technique_qualification_env1": {
             "documents_requis": [
-              { "id": "req_lot2_2", "scope": "LOT", "document": "Certificat qualification Électricité", "exigence": "Secteur D, Classe 3", "applicabilite": "Lot 2", "eliminatoire": true, "reference": null }
+              { "id": "req_lot2_2", "scope": "LOT", "document": "Certificat qualification Électricité", "exigence_descriptive": "Secteur D, Classe 3", "applicabilite": "Lot 2", "eliminatoire": true, "reference": null }
             ]
           }
         },
         "enveloppe_2": {
           "offre_financiere": {
             "documents_requis": [
-              { "id": "req_lot2_3", "scope": "LOT", "document": "Acte d'engagement", "exigence": "Montant en chiffres et lettres", "applicabilite": "Lot 2", "eliminatoire": true, "reference": "Modèle A" },
-              { "id": "req_lot2_4", "scope": "LOT", "document": "Bordereau des prix", "exigence": "Format Excel", "applicabilite": "Lot 2", "eliminatoire": true, "reference": "Modèle B" }
+              { "id": "req_lot2_3", "scope": "LOT", "document": "Acte d'engagement", "exigence_descriptive": "Montant en chiffres et lettres", "applicabilite": "Lot 2", "eliminatoire": true, "reference": "Modèle A" },
+              { "id": "req_lot2_4", "scope": "LOT", "document": "Bordereau des prix", "exigence_descriptive": "Format Excel", "applicabilite": "Lot 2", "eliminatoire": true, "reference": "Modèle B" }
             ]
           }
         },
         "enveloppe_3": {
           "offre_technique": {
             "documents_requis": [
-              { "id": "req_lot2_5", "scope": "LOT", "document": "Mémoire technique électricité", "exigence": "Schémas unifilaires", "applicabilite": "Lot 2", "eliminatoire": false, "reference": null }
+              { "id": "req_lot2_5", "scope": "LOT", "document": "Mémoire technique électricité", "exigence_descriptive": "Schémas unifilaires", "applicabilite": "Lot 2", "eliminatoire": false, "reference": null }
             ]
           },
           "equipe_projet": {

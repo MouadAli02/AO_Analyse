@@ -270,20 +270,29 @@ export const AODetail: React.FC<AODetailProps> = ({ data, onBack, onUpdate }) =>
     return (
       <div className="flex flex-col gap-1.5 mt-1">
         {selectedLots.map(lot => {
-          const val = type === 'budget' 
+          const rawVal = type === 'budget' 
              ? lot.budget_previsionnel 
              : lot.conditions_financieres?.cautionnement_provisoire?.montant;
           
           const label = lot.numero_lot === 'Unique' ? 'Unique' : `Lot ${lot.numero_lot}`;
           
           let formattedVal = '-';
-          if (val !== null && val !== undefined) {
-             if (type === 'budget') {
-                formattedVal = val >= 1000000 
-                  ? `${(val/1000000).toFixed(2)} M` 
-                  : `${(val/1000).toFixed(0)} k`;
+          if (rawVal !== null && rawVal !== undefined) {
+             // Si c'est déjà un string formaté, l'afficher tel quel
+             if (typeof rawVal === 'string') {
+                formattedVal = rawVal;
              } else {
-                formattedVal = `${(val/1000).toFixed(0)} k`;
+                // Si c'est un nombre, le formater
+                const val = Number(rawVal);
+                if (!isNaN(val)) {
+                   if (type === 'budget') {
+                      formattedVal = val >= 1000000 
+                        ? `${(val/1000000).toFixed(2)} M` 
+                        : `${(val/1000).toFixed(0)} k`;
+                   } else {
+                      formattedVal = `${(val/1000).toFixed(0)} k`;
+                   }
+                }
              }
           }
 
@@ -482,7 +491,7 @@ export const AODetail: React.FC<AODetailProps> = ({ data, onBack, onUpdate }) =>
                       id: `phys_${Math.random()}`,
                       scope: 'GLOBAL',
                       document: d.nom,
-                      exigence: d.exigence,
+                      exigence_descriptive: d.exigence_descriptive,
                       applicabilite: 'Commun',
                       eliminatoire: false,
                       reference: d.reference,
@@ -838,7 +847,7 @@ export const AODetail: React.FC<AODetailProps> = ({ data, onBack, onUpdate }) =>
                        </div>
                      ))}
                      {aggregatedTeam.length === 0 && (
-                       <p className="text-sm text-gray-400 italic">Aucune exigence spécifique pour la sélection.</p>
+                       <p className="text-sm text-gray-400 italic">Aucune exigence_descriptive spécifique pour la sélection.</p>
                      )}
                    </div>
                  </div>

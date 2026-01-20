@@ -56,6 +56,16 @@ interface DocumentRequisItem {
   type?: string;
 }
 
+// Définition centralisée des sections de documents
+const DOCUMENT_SECTIONS = [
+  { id: 'env1_admin', enveloppe: 'enveloppe_1', section: 'dossier_administratif', listName: 'documents_requis' },
+  { id: 'env1_tech', enveloppe: 'enveloppe_1', section: 'dossier_technique_qualification_env1', listName: 'documents_requis' },
+  { id: 'env1_depot_physique', enveloppe: 'documentation_technique_depot_physique', section: 'root', listName: 'documents_concernes' },
+  { id: 'env2', enveloppe: 'enveloppe_2', section: 'offre_financiere', listName: 'documents_requis' },
+  { id: 'env3_methodo', enveloppe: 'enveloppe_3', section: 'offre_technique', listName: 'documents_requis' },
+  { id: 'env3_equipe', enveloppe: 'enveloppe_3', section: 'equipe_projet', listName: 'documents_equipe' },
+] as const;
+
 export function EnvelopesSection({ data, aoId, onDataUpdate, lotNumber = 1 }: EnvelopesSectionProps) {
   const [expandedEnvelopes, setExpandedEnvelopes] = useState<Record<string, boolean>>({
     env1: true,
@@ -87,31 +97,43 @@ export function EnvelopesSection({ data, aoId, onDataUpdate, lotNumber = 1 }: En
   // Clé pour forcer le rechargement quand les données JSON changent
   const [dataKey, setDataKey] = useState<string>('');
 
+  // **FONCTIONS UTILITAIRES CENTRALISÉES**
+  
+  // Détecter si les données sont dans un tableau de lots
+  const isDataInLots = (d: any): boolean => {
+    return d?.lots && Array.isArray(d.lots) && d.lots.length > 0;
+  };
+
+  // Obtenir les données au bon niveau (lots[0] ou racine)
+  const getDataAtCorrectLevel = (d: any): any => {
+    return isDataInLots(d) ? d.lots[0] : d;
+  };
+
+  // Obtenir le préfixe de chemin pour l'API backend
+  const getPathPrefix = (d: any): string => {
+    return isDataInLots(d) ? 'lots.0.' : '';
+  };
+
+  // Obtenir les documents d'une section depuis les données
+  const getDocsFromSection = (data: any, enveloppe: string, section: string, listName: string): any[] => {
+    const dataAtLevel = getDataAtCorrectLevel(data);
+    
+    if (enveloppe === 'documentation_technique_depot_physique') {
+      return dataAtLevel?.documentation_technique_depot_physique?.[listName] || [];
+    } else {
+      return dataAtLevel?.[enveloppe]?.[section]?.[listName] || [];
+    }
+  };
+
   // Calculer une clé basée sur les données pour détecter les changements significatifs
   const computeDataKey = (d: any): string => {
     if (!d) return '';
-    // Utiliser l'ID et une représentation des états "completed" des documents
     try {
-      const dataToUse = d?.lots?.[0] || d;
       const completedStates: boolean[] = [];
       
-      // Collecter les états completed de toutes les sections
-      const sections = [
-        { enveloppe: 'enveloppe_1', section: 'dossier_administratif', listName: 'documents_requis' },
-        { enveloppe: 'enveloppe_1', section: 'dossier_technique_qualification_env1', listName: 'documents_requis' },
-        { enveloppe: 'documentation_technique_depot_physique', section: 'root', listName: 'documents_concernes' },
-        { enveloppe: 'enveloppe_2', section: 'offre_financiere', listName: 'documents_requis' },
-        { enveloppe: 'enveloppe_3', section: 'offre_technique', listName: 'documents_requis' },
-        { enveloppe: 'enveloppe_3', section: 'equipe_projet', listName: 'documents_equipe' },
-      ];
-      
-      sections.forEach(({ enveloppe, section, listName }) => {
-        let docs: any[] = [];
-        if (enveloppe === 'documentation_technique_depot_physique') {
-          docs = dataToUse?.documentation_technique_depot_physique?.[listName] || [];
-        } else {
-          docs = dataToUse?.[enveloppe]?.[section]?.[listName] || [];
-        }
+      // Utiliser la fonction centralisée pour parcourir les sections
+      DOCUMENT_SECTIONS.forEach(({ enveloppe, section, listName }) => {
+        const docs = getDocsFromSection(d, enveloppe, section, listName);
         docs.forEach((doc: any) => {
           completedStates.push(doc?.completed === true);
         });
@@ -143,33 +165,11 @@ export function EnvelopesSection({ data, aoId, onDataUpdate, lotNumber = 1 }: En
   }, [data, editingDoc, addingToSection]);
 
   const loadDocumentsState = async () => {
-    // Gérer le cas où les données ont un tableau de lots
-    const dataToUse = localData?.lots?.[0] || localData;
-    
-    const sections = [
-      { id: 'env1_admin', enveloppe: 'enveloppe_1', section: 'dossier_administratif', listName: 'documents_requis' },
-      { id: 'env1_tech', enveloppe: 'enveloppe_1', section: 'dossier_technique_qualification_env1', listName: 'documents_requis' },
-      { id: 'env1_depot_physique', enveloppe: 'documentation_technique_depot_physique', section: 'root', listName: 'documents_concernes' },
-      { id: 'env2', enveloppe: 'enveloppe_2', section: 'offre_financiere', listName: 'documents_requis' },
-      { id: 'env3_methodo', enveloppe: 'enveloppe_3', section: 'offre_technique', listName: 'documents_requis' },
-      { id: 'env3_equipe', enveloppe: 'enveloppe_3', section: 'equipe_projet', listName: 'documents_equipe' },
-    ];
-
     const newDocuments: Record<string, DocumentState> = {};
 
-    // 1. Charger les états "completed" depuis le JSON
-    sections.forEach(({ id, enveloppe, section, listName }) => {
-      let docsRequisList: any[] = [];
-      
-      // Cas spécial pour documentation_technique_depot_physique
-      if (enveloppe === 'documentation_technique_depot_physique') {
-        const depotData = dataToUse?.documentation_technique_depot_physique;
-        docsRequisList = depotData?.[listName] || [];
-      } else {
-        const enveloppeData = dataToUse?.[enveloppe];
-        const sectionData = enveloppeData?.[section];
-        docsRequisList = sectionData?.[listName] || [];
-      }
+    // 1. Charger les états "completed" depuis le JSON en utilisant la fonction centralisée
+    DOCUMENT_SECTIONS.forEach(({ id, enveloppe, section, listName }) => {
+      const docsRequisList = getDocsFromSection(localData, enveloppe, section, listName);
 
       docsRequisList.forEach((doc: any, index: number) => {
         const key = `${id}_${index}`;
@@ -271,9 +271,8 @@ export function EnvelopesSection({ data, aoId, onDataUpdate, lotNumber = 1 }: En
 
     const newData = JSON.parse(JSON.stringify(localData));
     
-    // Détecter si les données sont dans lots[0]
-    const isInLots = newData?.lots && Array.isArray(newData.lots) && newData.lots.length > 0;
-    let current = isInLots ? newData.lots[0] : newData;
+    // Utiliser la fonction centralisée pour obtenir le bon niveau
+    let current = getDataAtCorrectLevel(newData);
     
     for (let i = 0; i < path.length - 1; i++) {
       if (!current[path[i]]) {
@@ -295,10 +294,10 @@ export function EnvelopesSection({ data, aoId, onDataUpdate, lotNumber = 1 }: En
     if (!addForm.nom.trim()) return;
     
     const currentDocs = getDocumentsFromSection(sectionId);
-    // Convertir au format JSON (document/exigence/eliminatoire) pour la cohérence
+    // Convertir au format JSON (document/exigence_descriptive/eliminatoire) pour la cohérence
     const newDoc = {
       document: addForm.nom.trim(),
-      exigence: addForm.description?.trim() || undefined,
+      exigence_descriptive: addForm.description?.trim() || undefined,
       eliminatoire: addForm.obligatoire ?? true,
     };
     
@@ -310,7 +309,7 @@ export function EnvelopesSection({ data, aoId, onDataUpdate, lotNumber = 1 }: En
         backendSectionName,
         {
           document: newDoc.document,
-          exigence: newDoc.exigence,
+          exigence_descriptive: newDoc.exigence_descriptive,
           eliminatoire: newDoc.eliminatoire
         }
       );
@@ -334,14 +333,14 @@ export function EnvelopesSection({ data, aoId, onDataUpdate, lotNumber = 1 }: En
     if (typeof doc === 'string') {
       setEditForm({ nom: doc, obligatoire: true });
     } else {
-      // Support des deux formats : ancien (description/obligatoire) et nouveau (exigence/eliminatoire)
+      // Support des deux formats : ancien (description/obligatoire) et nouveau (exigence_descriptive/eliminatoire)
       const docName = (doc as any).document || (doc as any).nom || '';
-      const docExigence = (doc as any).exigence || (doc as any).description || '';
+      const docexigence_descriptive = (doc as any).exigence_descriptive || (doc as any).description || '';
       const docEliminatoire = (doc as any).eliminatoire ?? (doc as any).obligatoire ?? true;
       
       setEditForm({
         nom: docName,
-        description: docExigence,
+        description: docexigence_descriptive,
         obligatoire: docEliminatoire,
       });
     }
@@ -355,10 +354,10 @@ export function EnvelopesSection({ data, aoId, onDataUpdate, lotNumber = 1 }: En
     const currentDocs = getDocumentsFromSection(editingDoc.envelopeId);
     const updatedDocs = [...currentDocs];
     
-    // Convertir au format JSON (document/exigence/eliminatoire) pour la cohérence
+    // Convertir au format JSON (document/exigence_descriptive/eliminatoire) pour la cohérence
     const updatedDoc = {
       document: editForm.nom.trim(),
-      exigence: editForm.description?.trim() || undefined,
+      exigence_descriptive: editForm.description?.trim() || undefined,
       eliminatoire: editForm.obligatoire ?? true,
       // Préserver les champs existants
       reference: typeof updatedDocs[editingDoc.index] !== 'string' 
@@ -377,7 +376,7 @@ export function EnvelopesSection({ data, aoId, onDataUpdate, lotNumber = 1 }: En
         editingDoc.index,
         {
           document: updatedDoc.document,
-          exigence: updatedDoc.exigence,
+          exigence_descriptive: updatedDoc.exigence_descriptive,
           eliminatoire: updatedDoc.eliminatoire
         }
       );
@@ -487,6 +486,18 @@ export function EnvelopesSection({ data, aoId, onDataUpdate, lotNumber = 1 }: En
   const handleCheckDocument = async (docKey: string) => {
     const newCheckedState = !documents[docKey]?.checked;
     
+    // Fonction de rollback centralisée
+    const rollbackCheckState = () => {
+      setDocuments(prev => ({
+        ...prev,
+        [docKey]: {
+          ...prev[docKey],
+          checked: !newCheckedState,
+          files: prev[docKey]?.files || []
+        }
+      }));
+    };
+    
     // Mettre à jour l'état local immédiatement
     setDocuments(prev => ({
       ...prev,
@@ -502,48 +513,33 @@ export function EnvelopesSection({ data, aoId, onDataUpdate, lotNumber = 1 }: En
       try {
         const { enveloppeNum, sectionName, docIndex } = parseDocKey(docKey);
         
-        // Détecter si les données sont dans lots[0]
-        const isInLots = localData?.lots && Array.isArray(localData.lots) && localData.lots.length > 0;
-        const lotsPrefix = isInLots ? 'lots.0.' : '';
+        // Utiliser les fonctions centralisées
+        const pathPrefix = getPathPrefix(localData);
         
         // Construire le chemin vers le champ "completed" dans le JSON
         let path: string;
         
         if (enveloppeNum === 'depot_physique') {
           // Cas spécial pour documentation_technique_depot_physique
-          path = `${lotsPrefix}documentation_technique_depot_physique.documents_concernes.${docIndex}.completed`;
+          path = `${pathPrefix}documentation_technique_depot_physique.documents_concernes.${docIndex}.completed`;
         } else {
           // Déterminer le nom de la liste de documents selon la section
           const listName = sectionName === 'equipe_projet' ? 'documents_equipe' : 'documents_requis';
-          // Format: lots.0.enveloppe_1.dossier_administratif.documents_requis.0.completed (si lots)
-          // ou: enveloppe_1.dossier_administratif.documents_requis.0.completed (si pas lots)
-          path = `${lotsPrefix}enveloppe_${enveloppeNum}.${sectionName}.${listName}.${docIndex}.completed`;
+          path = `${pathPrefix}enveloppe_${enveloppeNum}.${sectionName}.${listName}.${docIndex}.completed`;
         }
         
         const { error } = await api.appelsOffres.updateJsonData(aoId, path, newCheckedState);
         
         if (error) {
           console.error('Erreur sauvegarde état document:', error);
-          // Rollback en cas d'erreur
-          setDocuments(prev => ({
-            ...prev,
-            [docKey]: {
-              ...prev[docKey],
-              checked: !newCheckedState,
-              files: prev[docKey]?.files || []
-            }
-          }));
+          rollbackCheckState();
         } else {
           // Mettre à jour localData avec la nouvelle valeur
           setLocalData((prevData: any) => {
             if (!prevData) return prevData;
             
             const newData = JSON.parse(JSON.stringify(prevData)); // Deep clone
-            
-            // Détecter si les données sont dans lots[0]
-            const dataTarget = newData?.lots && Array.isArray(newData.lots) && newData.lots.length > 0 
-              ? newData.lots[0] 
-              : newData;
+            const dataTarget = getDataAtCorrectLevel(newData);
             
             if (enveloppeNum === 'depot_physique') {
               // Cas spécial pour depot_physique
@@ -568,15 +564,7 @@ export function EnvelopesSection({ data, aoId, onDataUpdate, lotNumber = 1 }: En
         }
       } catch (err) {
         console.error('Erreur lors de la sauvegarde:', err);
-        // Rollback
-        setDocuments(prev => ({
-          ...prev,
-          [docKey]: {
-            ...prev[docKey],
-            checked: !newCheckedState,
-            files: prev[docKey]?.files || []
-          }
-        }));
+        rollbackCheckState();
       }
     }
   };
@@ -798,7 +786,7 @@ export function EnvelopesSection({ data, aoId, onDataUpdate, lotNumber = 1 }: En
     // Handle both string and object document formats
     // JSON uses "document" field, frontend uses "nom"
     const docName = typeof doc === 'string' ? doc : (doc.document || doc.nom);
-    const docDescription = typeof doc === 'string' ? null : (doc.exigence || doc.description);
+    const docDescription = typeof doc === 'string' ? null : (doc.exigence_descriptive || doc.description);
     // Tous les documents sont éliminatoires par défaut
     const docObligatoire = true;
     const docObservations = typeof doc === 'string' ? null : doc.observations;
@@ -831,12 +819,12 @@ export function EnvelopesSection({ data, aoId, onDataUpdate, lotNumber = 1 }: En
               />
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">Exigence</label>
+              <label className="block text-sm font-medium text-gray-700 mb-1">exigence_descriptive</label>
               <textarea
                 value={editForm.description || ''}
                 onChange={(e) => setEditForm({ ...editForm, description: e.target.value })}
                 className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
-                placeholder="Exigence optionnelle"
+                placeholder="exigence_descriptive optionnelle"
                 rows={2}
               />
             </div>
@@ -1142,12 +1130,12 @@ export function EnvelopesSection({ data, aoId, onDataUpdate, lotNumber = 1 }: En
                       />
                     </div>
                     <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-1">Exigence</label>
+                      <label className="block text-sm font-medium text-gray-700 mb-1">exigence_descriptive</label>
                       <textarea
                         value={addForm.description || ''}
                         onChange={(e) => setAddForm({ ...addForm, description: e.target.value })}
                         className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-green-500"
-                        placeholder="Exigence optionnelle"
+                        placeholder="exigence_descriptive optionnelle"
                         rows={2}
                       />
                     </div>

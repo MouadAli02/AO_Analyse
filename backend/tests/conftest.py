@@ -134,7 +134,7 @@ def sample_json_ocr():
                 "documents_requis": [
                     {
                         "document": "Déclaration sur l'honneur",
-                        "exigence": "Signée et datée",
+                        "exigence_descriptive": "Signée et datée",
                         "eliminatoire": True,
                         "reference": "RC Article 5"
                     }
@@ -149,7 +149,7 @@ def sample_json_ocr():
                 "documents_requis": [
                     {
                         "document": "Bordereau des prix",
-                        "exigence": "Signé et cacheté",
+                        "exigence_descriptive": "Signé et cacheté",
                         "eliminatoire": True,
                         "reference": "CPS Article 10"
                     }

@@ -224,7 +224,7 @@ export const api = {
     async addDocumentRequis(
       appelOffreId: string,
       sectionId: string,
-      document: { document: string; exigence?: string; eliminatoire?: boolean; reference?: string }
+      document: { document: string; exigence_descriptive?: string; eliminatoire?: boolean; reference?: string }
     ): Promise<ApiResponse<any>> {
       return apiRequest(`/documents/${appelOffreId}/enveloppe/${sectionId}`, {
         method: 'POST',
@@ -237,7 +237,7 @@ export const api = {
       appelOffreId: string,
       sectionId: string,
       index: number,
-      document: { document: string; exigence?: string; eliminatoire?: boolean; reference?: string }
+      document: { document: string; exigence_descriptive?: string; eliminatoire?: boolean; reference?: string }
     ): Promise<ApiResponse<any>> {
       return apiRequest(`/documents/${appelOffreId}/enveloppe/${sectionId}/${index}`, {
         method: 'PUT',

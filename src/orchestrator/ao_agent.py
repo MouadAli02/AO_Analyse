@@ -28,9 +28,14 @@ class AOAgent:
         project_name = project_dir.name
         self.logger.info(f" Nouveau projet détecté : {project_name}")
 
-        pdfs = list(project_dir.glob("*.pdf"))
-        if not pdfs:
-            self.logger.warning(" Aucun PDF trouvé")
+        # Chercher tous les types de fichiers acceptés
+        supported_extensions = ['*.pdf', '*.doc', '*.docx', '*.xls', '*.xlsx', '*.csv']
+        documents = []
+        for ext in supported_extensions:
+            documents.extend(list(project_dir.glob(ext)))
+        
+        if not documents:
+            self.logger.warning(" Aucun document supporté trouvé (PDF, DOC, DOCX, XLS, XLSX, CSV)")
             return
 
         # Dossiers projet
@@ -39,12 +44,12 @@ class AOAgent:
 
         texts = []
 
-        # OCR parallélisé
+        # OCR/Extraction parallélisée
         with ThreadPoolExecutor() as executor:
-            results = executor.map(ocr_worker, map(str, pdfs))
+            results = executor.map(ocr_worker, map(str, documents))
 
-        for pdf, text in zip(pdfs, results):
-            txt_path = ocr_dir / (pdf.stem + ".txt")
+        for doc, text in zip(documents, results):
+            txt_path = ocr_dir / (doc.stem + ".txt")
             save_text(txt_path, text)
             texts.append(text)
 
@@ -73,8 +78,8 @@ class AOAgent:
         # Archivage
         archive_dir = ARCHIVE_DIR / project_name
         ensure_dir(archive_dir)
-        for pdf in pdfs:
-            pdf.rename(archive_dir / pdf.name)
+        for doc in documents:
+            doc.rename(archive_dir / doc.name)
 
 
     def watch(self, interval: int = 30):

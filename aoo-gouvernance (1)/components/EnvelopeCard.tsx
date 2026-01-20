@@ -3,6 +3,7 @@ import React, { useState, useEffect } from 'react';
 import { ChevronDown, ChevronUp, AlertCircle, Upload, Archive, FolderOpen, Eye, X, Plus, Loader2, FileCheck, Trash2, Edit3, Save, Download, FileText, File as FileIcon } from 'lucide-react';
 import { DocumentRequis, UploadedFileInfo } from '../types';
 import { aoService } from '../services/api';
+import { CONFIG } from '../config';
 import JSZip from 'jszip';
 import { saveAs } from 'file-saver';
 
@@ -33,13 +34,13 @@ interface EnvelopeCardProps {
   uploadedFilesMap?: Record<string, UploadedFileInfo[]>; // Fichiers uploadés (clé: "sectionId_documentIndex")
 }
 
-// Modal pour voir les détails d'une exigence longue
-const ExigenceModal: React.FC<{ content: string; onClose: () => void }> = ({ content, onClose }) => {
+// Modal pour voir les détails d'une exigence_descriptive longue
+const ExigenceDescriptiveModal: React.FC<{ content: string; onClose: () => void }> = ({ content, onClose }) => {
   return (
     <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/50 backdrop-blur-sm p-4 animate-in fade-in duration-200">
       <div className="bg-white rounded-2xl shadow-2xl max-w-lg w-full overflow-hidden scale-100 transform transition-all">
         <div className="flex justify-between items-center p-4 border-b border-gray-100">
-          <h3 className="font-bold text-gray-900">Détail de l'exigence</h3>
+          <h3 className="font-bold text-gray-900">Détail de l'exigence_descriptive</h3>
           <button onClick={onClose} className="p-1 hover:bg-gray-100 rounded-full transition-colors">
             <X className="w-5 h-5 text-gray-500" />
           </button>
@@ -79,13 +80,15 @@ const DocumentsTable: React.FC<{
   const [uploadingIndex, setUploadingIndex] = useState<number | null>(null);
   const [expandedFilesIndex, setExpandedFilesIndex] = useState<number | null>(null);
   const [deletingFileId, setDeletingFileId] = useState<string | null>(null);
+  const [previewFile, setPreviewFile] = useState<UploadedFileInfo | null>(null);
+  const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const [isDocModalOpen, setIsDocModalOpen] = useState(false);
   const [docModalMode, setDocModalMode] = useState<'add' | 'edit'>('add');
   const [editingIndex, setEditingIndex] = useState<number | null>(null);
   const [editingKey, setEditingKey] = useState<string | null>(null);
   const [docForm, setDocForm] = useState({
     document: '',
-    exigence: '',
+    exigence_descriptive: '',
     eliminatoire: false,
     reference: ''
   });
@@ -96,7 +99,7 @@ const DocumentsTable: React.FC<{
 
   const getDocStorageKey = (doc: DocumentRequis) => {
     if (doc.id) return `id:${doc.id}`;
-    const parts = [doc.document, doc.exigence, doc.reference, doc.lotNumber, doc.applicabilite]
+    const parts = [doc.document, doc.exigence_descriptive, doc.reference, doc.lotNumber, doc.applicabilite]
       .map(v => (v ?? '').toString());
     return `sig:${parts.join('|')}`;
   };
@@ -218,7 +221,7 @@ const DocumentsTable: React.FC<{
     setDocModalMode('add');
     setEditingIndex(null);
     setEditingKey(null);
-    setDocForm({ document: '', exigence: '', eliminatoire: false, reference: '' });
+    setDocForm({ document: '', exigence_descriptive: '', eliminatoire: false, reference: '' });
     setIsDocModalOpen(true);
   };
 
@@ -229,7 +232,7 @@ const DocumentsTable: React.FC<{
     setEditingKey(getDocStorageKey(doc));
     setDocForm({
       document: doc.document || '',
-      exigence: doc.exigence || '',
+      exigence_descriptive: doc.exigence_descriptive || '',
       eliminatoire: !!doc.eliminatoire,
       reference: doc.reference || ''
     });
@@ -244,7 +247,7 @@ const DocumentsTable: React.FC<{
         id: `manual_${Date.now()}`,
         scope: 'GLOBAL',
         document: docForm.document.trim(),
-        exigence: docForm.exigence.trim() || null,
+        exigence_descriptive: docForm.exigence_descriptive.trim() || null,
         applicabilite: 'Commun',
         eliminatoire: docForm.eliminatoire,
         reference: docForm.reference.trim() || null,
@@ -270,7 +273,7 @@ const DocumentsTable: React.FC<{
       const updatedDoc = {
         ...documents[editingIndex],
         document: docForm.document.trim(),
-        exigence: docForm.exigence.trim() || null,
+        exigence_descriptive: docForm.exigence_descriptive.trim() || null,
         eliminatoire: docForm.eliminatoire,
         reference: docForm.reference.trim() || null
       };
@@ -296,7 +299,7 @@ const DocumentsTable: React.FC<{
       }
       nextOverrides[newKey] = {
         document: updatedDoc.document,
-        exigence: updatedDoc.exigence,
+        exigence_descriptive: updatedDoc.exigence_descriptive,
         eliminatoire: updatedDoc.eliminatoire,
         reference: updatedDoc.reference
       };
@@ -357,6 +360,37 @@ const DocumentsTable: React.FC<{
       console.error('Erreur téléchargement:', error);
       alert('Erreur lors du téléchargement');
     }
+  };
+
+  // Fonction pour prévisualiser un fichier
+  const handlePreviewFile = async (file: UploadedFileInfo) => {
+    if (!aoId) return;
+    try {
+      const blob = await aoService.getEnvelopeFile(aoId, file.id);
+      if (blob) {
+        const url = window.URL.createObjectURL(blob);
+        setPreviewUrl(url);
+        setPreviewFile(file);
+      } else {
+        alert('Impossible de prévisualiser le fichier');
+      }
+    } catch (error) {
+      console.error('Erreur prévisualisation:', error);
+      alert('Erreur lors de la prévisualisation');
+    }
+  };
+
+  const closePreview = () => {
+    if (previewUrl) {
+      window.URL.revokeObjectURL(previewUrl);
+    }
+    setPreviewUrl(null);
+    setPreviewFile(null);
+  };
+
+  const canPreview = (filename: string) => {
+    const ext = filename.toLowerCase().split('.').pop();
+    return ['pdf', 'png', 'jpg', 'jpeg', 'gif', 'bmp', 'svg'].includes(ext || '');
   };
 
   // Fonction pour supprimer un fichier uploadé
@@ -454,7 +488,7 @@ const DocumentsTable: React.FC<{
 
   return (
     <div className="overflow-x-auto relative">
-      {modalContent && <ExigenceModal content={modalContent} onClose={() => setModalContent(null)} />}
+      {modalContent && <ExigenceDescriptiveModal content={modalContent} onClose={() => setModalContent(null)} />}
       {isDocModalOpen && (
         <div className="fixed inset-0 z-[110] flex items-center justify-center bg-black/50 backdrop-blur-sm p-4 animate-in fade-in duration-200">
           <div className="bg-white rounded-2xl shadow-2xl max-w-lg w-full overflow-hidden">
@@ -479,12 +513,12 @@ const DocumentsTable: React.FC<{
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">Exigence</label>
+                <label className="block text-sm font-medium text-gray-700 mb-1">exigence_descriptive</label>
                 <textarea
-                  value={docForm.exigence}
-                  onChange={(e) => setDocForm({ ...docForm, exigence: e.target.value })}
+                  value={docForm.exigence_descriptive}
+                  onChange={(e) => setDocForm({ ...docForm, exigence_descriptive: e.target.value })}
                   className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
-                  placeholder="Exigence optionnelle"
+                  placeholder="exigence_descriptive optionnelle"
                   rows={3}
                 />
               </div>
@@ -533,14 +567,14 @@ const DocumentsTable: React.FC<{
           <tr>
             <th className="px-6 py-3 w-10 text-center">Fait</th>
             <th className="px-6 py-3 w-1/3">Document Requis</th>
-            <th className="px-6 py-3">Exigence / Référence</th>
+            <th className="px-6 py-3">exigence_descriptive / Référence</th>
             <th className="px-6 py-3 text-center">Type</th>
             <th className="px-6 py-3 text-right">Action</th>
           </tr>
         </thead>
         <tbody className="divide-y divide-gray-100">
           {documents.map((doc, idx) => {
-            const isLongExigence = doc.exigence && doc.exigence.length > 40;
+            const isLongexigence_descriptive = doc.exigence_descriptive && doc.exigence_descriptive.length > 40;
             const isDone = doc.status === 'validated' || doc.status === 'uploaded';
             const isUploading = uploadingIndex === idx;
             const uploadedFiles = getUploadedFilesForDoc(idx);
@@ -590,11 +624,11 @@ const DocumentsTable: React.FC<{
                 <td className="px-6 py-4">
                   <div className={`flex flex-col items-start gap-1 transition-opacity duration-200 ${isDone ? 'opacity-50' : ''}`}>
                     <span className="text-gray-700 block max-w-[200px]">
-                      {isLongExigence ? (
+                      {isLongexigence_descriptive ? (
                         <div className="flex items-center gap-2">
-                           <span className="truncate max-w-[150px]">{doc.exigence}</span>
+                           <span className="truncate max-w-[150px]">{doc.exigence_descriptive}</span>
                            <button 
-                            onClick={() => setModalContent(doc.exigence || '')}
+                            onClick={() => setModalContent(doc.exigence_descriptive || '')}
                             className="text-blue-600 hover:text-blue-800 p-1 hover:bg-blue-50 rounded transition-colors"
                             title="Voir le détail"
                            >
@@ -602,7 +636,7 @@ const DocumentsTable: React.FC<{
                            </button>
                         </div>
                       ) : (
-                        doc.exigence || "Standard"
+                        doc.exigence_descriptive || "Standard"
                       )}
                     </span>
                     {doc.reference && <span className="text-xs text-gray-400 font-mono bg-gray-50 px-1.5 py-0.5 rounded border border-gray-100">Ref: {doc.reference}</span>}
@@ -696,6 +730,15 @@ const DocumentsTable: React.FC<{
                             </div>
                           </div>
                           <div className="flex items-center gap-1 shrink-0">
+                            {canPreview(file.name) && (
+                              <button
+                                onClick={() => handlePreviewFile(file)}
+                                className="p-1.5 text-blue-600 hover:bg-blue-100 rounded-lg transition-colors"
+                                title="Visualiser"
+                              >
+                                <Eye className="w-4 h-4" />
+                              </button>
+                            )}
                             <button
                               onClick={() => handleDownloadFile(file)}
                               className="p-1.5 text-blue-600 hover:bg-blue-100 rounded-lg transition-colors"
@@ -744,6 +787,63 @@ const DocumentsTable: React.FC<{
       {documents.length === 0 && (
         <div className="px-6 py-8 text-center text-gray-400 italic bg-white">
           Aucun document requis pour cette section.
+        </div>
+      )}
+
+      {/* Modal de prévisualisation */}
+      {previewFile && previewUrl && (
+        <div className="fixed inset-0 z-[200] flex items-center justify-center bg-black/80 backdrop-blur-sm p-4 animate-in fade-in duration-200">
+          <div className="bg-white rounded-2xl shadow-2xl w-full max-w-6xl max-h-[90vh] overflow-hidden flex flex-col">
+            {/* Header */}
+            <div className="flex justify-between items-center p-4 border-b border-gray-200 bg-gradient-to-r from-blue-600 to-blue-700">
+              <div className="flex items-center gap-3">
+                <FileText className="w-5 h-5 text-white" />
+                <div>
+                  <h3 className="font-bold text-white">{previewFile.name}</h3>
+                  <p className="text-blue-100 text-xs">Prévisualisation du document</p>
+                </div>
+              </div>
+              <button
+                onClick={closePreview}
+                className="p-2 hover:bg-white/20 rounded-lg transition-colors"
+              >
+                <X className="w-6 h-6 text-white" />
+              </button>
+            </div>
+
+            {/* Content */}
+            <div className="flex-1 overflow-auto bg-gray-100 p-4">
+              {previewFile.name.toLowerCase().endsWith('.pdf') ? (
+                <iframe
+                  src={previewUrl}
+                  className="w-full h-full min-h-[600px] bg-white rounded-lg shadow"
+                  title={previewFile.name}
+                />
+              ) : (
+                <div className="flex items-center justify-center h-full">
+                  <img
+                    src={previewUrl}
+                    alt={previewFile.name}
+                    className="max-w-full max-h-full object-contain rounded-lg shadow-lg"
+                  />
+                </div>
+              )}
+            </div>
+
+            {/* Footer */}
+            <div className="p-4 bg-gray-50 border-t border-gray-200 flex justify-between items-center">
+              <p className="text-sm text-gray-600">
+                Utilisez les contrôles du navigateur pour zoomer ou naviguer
+              </p>
+              <button
+                onClick={() => previewFile && handleDownloadFile(previewFile)}
+                className="px-4 py-2 bg-blue-600 text-white text-sm font-medium rounded-lg hover:bg-blue-700 transition-colors flex items-center gap-2"
+              >
+                <Download className="w-4 h-4" />
+                Télécharger
+              </button>
+            </div>
+          </div>
         </div>
       )}
     </div>

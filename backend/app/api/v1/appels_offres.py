@@ -107,7 +107,7 @@ STATUS_MAPPING = {
     'abandonne': 'perdu',             # abandonne -> perdu
     'uploaded': 'brouillon',          # statut technique -> brouillon
     'processing': 'brouillon',        # statut technique -> brouillon
-    'completed': 'brouillon',         # statut technique -> brouillon
+    'completed': 'en_cours',          # statut technique -> en_cours (traitement terminé, prêt à travailler)
     'failed': 'echoué',            # statut technique -> brouillon
     'timeout': 'echoué',           # statut technique -> brouillon
 }
@@ -160,6 +160,7 @@ def ao_to_frontend(ao: AppelOffre) -> dict:
         # Mettre à jour le status métier (normalisé)
         raw_status = getattr(ao, 'business_status', None) or ao.status
         result['suivi_interne']['status_metier'] = normalize_business_status(raw_status)
+        result['status'] = ao.status  # Ajouter aussi le status technique brut
         
         # Ajouter les dates de création/modification
         result['suivi_interne']['created_at'] = ao.created_at.isoformat() if ao.created_at else datetime.utcnow().isoformat()
@@ -497,7 +498,7 @@ async def get_original_documents(
         input_dir = Path(ao.input_path)
         
         # Extensions acceptées pour les documents originaux
-        ACCEPTED_EXTENSIONS = ['.pdf', '.zip', '.doc', '.docx', '.xls', '.xlsx']
+        ACCEPTED_EXTENSIONS = ['.pdf', '.zip', '.doc', '.docx', '.xls', '.xlsx', '.csv']
         
         # Vérifier d'abord dans input_path
         if not input_dir.exists():
@@ -508,6 +509,21 @@ async def get_original_documents(
                 logger.info(f"Documents trouvés dans archive: {archive_path}")
             else:
                 return {"data": [], "error": None}
+        else:
+            # Si input existe, vérifier s'il contient des fichiers avec les extensions acceptées
+            has_files = any(
+                f.is_file() and f.suffix.lower() in ACCEPTED_EXTENSIONS and f.name not in ['metadata.json', '.gitkeep']
+                for f in input_dir.iterdir()
+            )
+            
+            # Si input est vide ou ne contient pas de fichiers acceptés, chercher dans archive
+            if not has_files:
+                archive_path = Path(str(input_dir).replace("/input/", "/archive/").replace("\\input\\", "\\archive\\"))
+                if archive_path.exists():
+                    input_dir = archive_path
+                    logger.info(f"Input vide, documents trouvés dans archive: {archive_path}")
+                else:
+                    return {"data": [], "error": None}
         
         documents = []
         for file_path in input_dir.iterdir():
@@ -548,7 +564,7 @@ async def upload_pdfs(
         from pathlib import Path
         
         # Types de fichiers acceptés
-        ACCEPTED_EXTENSIONS = {'.pdf', '.zip', '.doc', '.docx', '.xls', '.xlsx'}
+        ACCEPTED_EXTENSIONS = {'.pdf', '.zip', '.doc', '.docx', '.xls', '.xlsx', '.csv'}
         ACCEPTED_MIME_TYPES = {
             'application/pdf',
             'application/zip',
@@ -557,6 +573,8 @@ async def upload_pdfs(
             'application/msword',
             'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
             'application/vnd.ms-excel',
+            'text/csv',
+            'application/csv',
         }
         
         # Valider les fichiers
@@ -569,7 +587,7 @@ async def upload_pdfs(
                     "data": None, 
                     "error": {
                         "code": "INVALID_FILE", 
-                        "message": f"Le fichier {file.filename} n'est pas un format accepté (PDF, ZIP, DOC, DOCX, XLS, XLSX)"
+                        "message": f"Le fichier {file.filename} n'est pas un format accepté (PDF, ZIP, DOC, DOCX, XLS, XLSX, CSV)"
                     }
                 }
         
@@ -681,12 +699,20 @@ async def download_original_document(
                 '.doc': 'application/msword',
                 '.docx': 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
                 '.xls': 'application/vnd.ms-excel',
-                '.xlsx': 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
+                '.xlsx': 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+                '.csv': 'text/csv',
+                '.png': 'image/png',
+                '.jpg': 'image/jpeg',
+                '.jpeg': 'image/jpeg',
+                '.gif': 'image/gif',
+                '.bmp': 'image/bmp',
+                '.svg': 'image/svg+xml'
             }
             mime_type = mime_types_map.get(ext, 'application/octet-stream')
         
-        # Pour les PDF, permettre l'affichage inline, pour les autres forcer le téléchargement
-        disposition = "inline" if mime_type == "application/pdf" else "attachment"
+        # Pour les PDF et images, permettre l'affichage inline, pour les autres forcer le téléchargement
+        previewable_types = ['application/pdf', 'image/png', 'image/jpeg', 'image/gif', 'image/bmp', 'image/svg+xml']
+        disposition = "inline" if mime_type in previewable_types else "attachment"
         
         return FileResponse(
             path=str(file_path),

@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
-import { FileText, Download, File, FileSpreadsheet, Archive, Loader2, AlertCircle, CheckCircle } from 'lucide-react';
+import { FileText, Download, File, FileSpreadsheet, Archive, Loader2, AlertCircle, CheckCircle, Eye, X } from 'lucide-react';
 import { aoService } from '../services/api';
+import { CONFIG } from '../config';
 
 interface OriginalDocumentsProps {
   aoId: string;
@@ -18,6 +19,7 @@ const getFileIcon = (fileName: string) => {
       return <File className="w-5 h-5 text-blue-500" />;
     case 'xls':
     case 'xlsx':
+    case 'csv':
       return <FileSpreadsheet className="w-5 h-5 text-green-500" />;
     default:
       return <File className="w-5 h-5 text-gray-500" />;
@@ -29,6 +31,8 @@ export const OriginalDocuments: React.FC<OriginalDocumentsProps> = ({ aoId }) =>
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [downloading, setDownloading] = useState<string | null>(null);
+  const [previewFile, setPreviewFile] = useState<string | null>(null);
+  const [previewUrl, setPreviewUrl] = useState<string | null>(null);
 
   useEffect(() => {
     loadDocuments();
@@ -72,6 +76,32 @@ export const OriginalDocuments: React.FC<OriginalDocumentsProps> = ({ aoId }) =>
     } finally {
       setDownloading(null);
     }
+  };
+
+  const handlePreview = async (filename: string) => {
+    try {
+      setError(null);
+      const blob = await aoService.downloadDocument(aoId, filename);
+      const url = window.URL.createObjectURL(blob);
+      setPreviewUrl(url);
+      setPreviewFile(filename);
+    } catch (err: any) {
+      console.error('Erreur lors de la prévisualisation:', err);
+      setError(err.message || 'Erreur lors de la prévisualisation');
+    }
+  };
+
+  const closePreview = () => {
+    if (previewUrl) {
+      window.URL.revokeObjectURL(previewUrl);
+    }
+    setPreviewUrl(null);
+    setPreviewFile(null);
+  };
+
+  const canPreview = (filename: string) => {
+    const ext = filename.toLowerCase().split('.').pop();
+    return ['pdf', 'png', 'jpg', 'jpeg', 'gif', 'bmp', 'svg'].includes(ext || '');
   };
 
   if (loading) {
@@ -134,18 +164,29 @@ export const OriginalDocuments: React.FC<OriginalDocumentsProps> = ({ aoId }) =>
                   Original
                 </span>
               </div>
-              <button
-                onClick={() => handleDownload(filename)}
-                disabled={downloading === filename}
-                className="ml-3 p-2 hover:bg-blue-100 rounded-lg transition-colors text-blue-600 disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-1.5"
-                title="Télécharger"
-              >
-                {downloading === filename ? (
-                  <Loader2 className="w-4 h-4 animate-spin" />
-                ) : (
-                  <Download className="w-4 h-4" />
+              <div className="flex items-center gap-2">
+                {canPreview(filename) && (
+                  <button
+                    onClick={() => handlePreview(filename)}
+                    className="p-2 hover:bg-blue-100 rounded-lg transition-colors text-blue-600 flex items-center gap-1.5"
+                    title="Visualiser"
+                  >
+                    <Eye className="w-4 h-4" />
+                  </button>
                 )}
-              </button>
+                <button
+                  onClick={() => handleDownload(filename)}
+                  disabled={downloading === filename}
+                  className="p-2 hover:bg-blue-100 rounded-lg transition-colors text-blue-600 disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-1.5"
+                  title="Télécharger"
+                >
+                  {downloading === filename ? (
+                    <Loader2 className="w-4 h-4 animate-spin" />
+                  ) : (
+                    <Download className="w-4 h-4" />
+                  )}
+                </button>
+              </div>
             </div>
           ))}
         </div>
@@ -157,6 +198,63 @@ export const OriginalDocuments: React.FC<OriginalDocumentsProps> = ({ aoId }) =>
           Ces documents ont été uploadés lors de la création de l'AO et traités par OCR
         </p>
       </div>
+
+      {/* Modal de prévisualisation */}
+      {previewFile && previewUrl && (
+        <div className="fixed inset-0 z-[200] flex items-center justify-center bg-black/80 backdrop-blur-sm p-4 animate-in fade-in duration-200">
+          <div className="bg-white rounded-2xl shadow-2xl w-full max-w-6xl max-h-[90vh] overflow-hidden flex flex-col">
+            {/* Header */}
+            <div className="flex justify-between items-center p-4 border-b border-gray-200 bg-gradient-to-r from-blue-600 to-blue-700">
+              <div className="flex items-center gap-3">
+                {getFileIcon(previewFile)}
+                <div>
+                  <h3 className="font-bold text-white">{previewFile}</h3>
+                  <p className="text-blue-100 text-xs">Prévisualisation du document</p>
+                </div>
+              </div>
+              <button
+                onClick={closePreview}
+                className="p-2 hover:bg-white/20 rounded-lg transition-colors"
+              >
+                <X className="w-6 h-6 text-white" />
+              </button>
+            </div>
+
+            {/* Content */}
+            <div className="flex-1 overflow-auto bg-gray-100 p-4">
+              {previewFile.toLowerCase().endsWith('.pdf') ? (
+                <iframe
+                  src={previewUrl}
+                  className="w-full h-full min-h-[600px] bg-white rounded-lg shadow"
+                  title={previewFile}
+                />
+              ) : (
+                <div className="flex items-center justify-center h-full">
+                  <img
+                    src={previewUrl}
+                    alt={previewFile}
+                    className="max-w-full max-h-full object-contain rounded-lg shadow-lg"
+                  />
+                </div>
+              )}
+            </div>
+
+            {/* Footer */}
+            <div className="p-4 bg-gray-50 border-t border-gray-200 flex justify-between items-center">
+              <p className="text-sm text-gray-600">
+                Utilisez les contrôles du navigateur pour zoomer ou naviguer
+              </p>
+              <button
+                onClick={() => handleDownload(previewFile)}
+                className="px-4 py-2 bg-blue-600 text-white text-sm font-medium rounded-lg hover:bg-blue-700 transition-colors flex items-center gap-2"
+              >
+                <Download className="w-4 h-4" />
+                Télécharger
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 };
