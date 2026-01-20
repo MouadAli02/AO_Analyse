@@ -22,6 +22,7 @@ import { EnvelopeCard, EnvelopeSection } from './EnvelopeCard';
 import { StatCard } from './StatCard';
 import { LotSelector } from './LotSelector';
 import { OriginalDocuments } from './OriginalDocuments';
+import { ImportantNotes } from './ImportantNotes';
 import { AOData, DocumentRequis, ProfilExige, Lot, StatutAO } from '../types';
 import { aoService } from '../services/api';
 
@@ -713,6 +714,9 @@ export const AODetail: React.FC<AODetailProps> = ({ data, onBack, onUpdate }) =>
           selectedIndices={selectedIndices}
           onToggle={handleToggleLot}
         />
+
+        {/* Section Notes Importantes - Affichée en haut pour visibilité maximale */}
+        <ImportantNotes />
 
         {selectedIndices.length === 0 ? (
           <div className="text-center py-12 bg-white rounded-xl border border-dashed border-gray-300">

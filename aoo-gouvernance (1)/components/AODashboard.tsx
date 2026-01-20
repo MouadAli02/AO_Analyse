@@ -202,7 +202,7 @@ export const AODashboard: React.FC<AODashboardProps> = ({ aos, onSelect, onDelet
          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
             <div className="bg-white p-5 rounded-2xl border border-gray-100 shadow-sm flex items-center justify-between">
                <div>
-                 <p className="text-sm font-medium text-gray-500">Volume d'affaires</p>
+                 <p className="text-sm font-medium text-gray-500">Total budget estimatif</p>
                  <p className="text-2xl font-bold text-gray-900 mt-1">{formatBudget(stats.totalBudget)}</p>
                </div>
                <div className="w-12 h-12 bg-emerald-50 rounded-full flex items-center justify-center text-emerald-600">
@@ -211,7 +211,7 @@ export const AODashboard: React.FC<AODashboardProps> = ({ aos, onSelect, onDelet
             </div>
             <div className="bg-white p-5 rounded-2xl border border-gray-100 shadow-sm flex items-center justify-between">
                <div>
-                 <p className="text-sm font-medium text-gray-500">Dossiers Actifs</p>
+                 <p className="text-sm font-medium text-gray-500">Appels d'offres</p>
                  <p className="text-2xl font-bold text-gray-900 mt-1">{stats.total}</p>
                </div>
                <div className="w-12 h-12 bg-blue-50 rounded-full flex items-center justify-center text-blue-600">
