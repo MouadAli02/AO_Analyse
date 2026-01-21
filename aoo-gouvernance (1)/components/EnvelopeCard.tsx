@@ -90,18 +90,25 @@ const DocumentsTable: React.FC<{
     document: '',
     exigence_descriptive: '',
     eliminatoire: false,
-    reference: ''
+    reference: '',
+    type: 'commun' as 'commun' | string
   });
   const [overrideMap, setOverrideMap] = useState<Record<string, Partial<DocumentRequis>>>(docOverridesMap || {});
   const [addedMap, setAddedMap] = useState<Record<string, DocumentRequis[]>>(addedDocsMap || {});
 
   const storageKey = aoId ? `ao:${aoId}:lot:${lotNumber ?? 'global'}:docStatus` : null;
 
-  const getDocStorageKey = (doc: DocumentRequis) => {
+  const getLegacyDocStorageKey = (doc: DocumentRequis) => {
     if (doc.id) return `id:${doc.id}`;
     const parts = [doc.document, doc.exigence_descriptive, doc.reference, doc.lotNumber, doc.applicabilite]
       .map(v => (v ?? '').toString());
     return `sig:${parts.join('|')}`;
+  };
+
+  const getDocStorageKey = (doc: DocumentRequis) => {
+    const baseKey = getLegacyDocStorageKey(doc);
+    const sectionPrefix = sectionKey || 'global';
+    return `section:${sectionPrefix}:${baseKey}`;
   };
 
   useEffect(() => {
@@ -120,32 +127,14 @@ const DocumentsTable: React.FC<{
     const applyMap = (docsList: DocumentRequis[], map?: Record<string, DocumentRequis['status']>) => {
       if (!map) return null;
       return docsList.map(doc => {
-        if (doc.status === 'uploaded') return doc;
         const key = getDocStorageKey(doc);
-        const storedStatus = map[key];
-        return storedStatus ? { ...doc, status: storedStatus } : doc;
-      });
-    };
+        const legacyKey = getLegacyDocStorageKey(doc);
+        const storedStatus = map[key] ?? map[legacyKey];
+        if (!storedStatus) return doc;
 
-    // Fonction pour vérifier si un document a des fichiers uploadés
-    const applyUploadedFiles = (docsList: DocumentRequis[], effectiveSectionKey: string) => {
-      if (!uploadedFilesMap) return docsList;
-      
-      return docsList.map((doc, idx) => {
-        const uploadKey = `${effectiveSectionKey}_${idx}`;
-        const uploadedFiles = uploadedFilesMap[uploadKey];
-        
-        if (uploadedFiles && uploadedFiles.length > 0) {
-          // Il y a des fichiers uploadés pour ce document
-          const latestFile = uploadedFiles[uploadedFiles.length - 1];
-          return {
-            ...doc,
-            status: 'uploaded' as const,
-            fileId: latestFile.id,
-            fileName: latestFile.name
-          };
-        }
-        return doc;
+        // Normaliser l'ancien statut "uploaded" vers "validated" (checkbox indépendant de l'upload)
+        const normalizedStatus = storedStatus === 'uploaded' ? 'validated' : storedStatus;
+        return { ...doc, status: normalizedStatus };
       });
     };
 
@@ -155,73 +144,88 @@ const DocumentsTable: React.FC<{
     });
     const extraDocs = sectionKey && addedMap[sectionKey] ? addedMap[sectionKey] : [];
 
-    let baseDocs = [...mergedDocs, ...extraDocs];
-    
-    // Appliquer les fichiers uploadés en premier (priorité)
-    const effectiveSectionKey = sectionKey || 'env1_admin';
-    baseDocs = applyUploadedFiles(baseDocs, effectiveSectionKey);
+    const baseDocs = [...mergedDocs, ...extraDocs];
 
-    if (docStatusMap && Object.keys(docStatusMap).length > 0) {
-      const updated = applyMap(baseDocs, docStatusMap);
+    let localMap: Record<string, DocumentRequis['status']> | null = null;
+
+    if (storageKey) {
+      const stored = localStorage.getItem(storageKey);
+      if (stored) {
+        try {
+          localMap = JSON.parse(stored) as Record<string, DocumentRequis['status']>;
+        } catch {
+          localMap = null;
+        }
+      }
+    }
+
+    // Fusionner: docStatusMap (backend) a priorité, localStorage sert de fallback
+    const mergedMap = docStatusMap && Object.keys(docStatusMap).length > 0
+      ? { ...(localMap || {}), ...docStatusMap }
+      : localMap;
+
+    if (mergedMap && Object.keys(mergedMap).length > 0) {
+      const updated = applyMap(baseDocs, mergedMap);
       if (updated) {
         setDocuments(updated);
         return;
       }
     }
 
-    if (!storageKey) {
-      setDocuments(baseDocs);
-      return;
-    }
-
-    const stored = localStorage.getItem(storageKey);
-    if (!stored) {
-      setDocuments(baseDocs);
-      return;
-    }
-
-    try {
-      const map = JSON.parse(stored) as Record<string, DocumentRequis['status']>;
-      const updated = applyMap(baseDocs, map);
-      if (updated) {
-        setDocuments(updated);
-      } else {
-        setDocuments(baseDocs);
-      }
-    } catch {
-      setDocuments(baseDocs);
-    }
+    setDocuments(baseDocs);
   }, [initialDocuments, storageKey, docStatusMap, overrideMap, addedMap, sectionKey, uploadedFilesMap]);
 
-  useEffect(() => {
+  const mergeAndPersistDocStatus = (target: 'local' | 'backend') => {
     if (!storageKey) return;
-    const map: Record<string, DocumentRequis['status']> = {};
-    documents.forEach(doc => {
-      if (doc.status) {
-        map[getDocStorageKey(doc)] = doc.status;
+
+    let baseMap: Record<string, DocumentRequis['status']> = {};
+
+    const stored = localStorage.getItem(storageKey);
+    if (stored) {
+      try {
+        baseMap = JSON.parse(stored) as Record<string, DocumentRequis['status']>;
+      } catch {
+        baseMap = {};
+      }
+    }
+
+    // Nettoyer les anciennes clés de la section courante puis réinjecter l'état actuel
+    const sectionPrefix = `section:${sectionKey || 'global'}:`;
+    Object.keys(baseMap).forEach(key => {
+      if (key.startsWith(sectionPrefix)) {
+        delete baseMap[key];
       }
     });
-    localStorage.setItem(storageKey, JSON.stringify(map));
-  }, [documents, storageKey]);
+
+    documents.forEach(doc => {
+      if (doc.status) {
+        baseMap[getDocStorageKey(doc)] = doc.status;
+      }
+    });
+
+    localStorage.setItem(storageKey, JSON.stringify(baseMap));
+
+    if (target === 'backend' && aoId) {
+      aoService.updateJsonPath(aoId, 'ui_state.docStatus', baseMap).catch(() => {
+        // ignore sync errors
+      });
+    }
+  };
+
+  useEffect(() => {
+    mergeAndPersistDocStatus('local');
+  }, [documents, storageKey, sectionKey]);
 
   useEffect(() => {
     if (!aoId) return;
-    const map: Record<string, DocumentRequis['status']> = {};
-    documents.forEach(doc => {
-      if (doc.status) {
-        map[getDocStorageKey(doc)] = doc.status;
-      }
-    });
-    aoService.updateJsonPath(aoId, 'ui_state.docStatus', map).catch(() => {
-      // ignore sync errors
-    });
-  }, [documents, aoId]);
+    mergeAndPersistDocStatus('backend');
+  }, [documents, aoId, storageKey, sectionKey]);
 
   const handleAddDocument = () => {
     setDocModalMode('add');
     setEditingIndex(null);
     setEditingKey(null);
-    setDocForm({ document: '', exigence_descriptive: '', eliminatoire: false, reference: '' });
+    setDocForm({ document: '', exigence_descriptive: '', eliminatoire: false, reference: '', type: 'commun' });
     setIsDocModalOpen(true);
   };
 
@@ -230,11 +234,16 @@ const DocumentsTable: React.FC<{
     setDocModalMode('edit');
     setEditingIndex(index);
     setEditingKey(getDocStorageKey(doc));
+    // Normaliser l'applicabilité pour l'affichage : "Commun" -> "commun"
+    const normalizedType = (doc.applicabilite || 'commun').toLowerCase() === 'commun' 
+      ? 'commun' 
+      : doc.applicabilite || 'commun';
     setDocForm({
       document: doc.document || '',
       exigence_descriptive: doc.exigence_descriptive || '',
       eliminatoire: !!doc.eliminatoire,
-      reference: doc.reference || ''
+      reference: doc.reference || '',
+      type: normalizedType
     });
     setIsDocModalOpen(true);
   };
@@ -243,12 +252,17 @@ const DocumentsTable: React.FC<{
     if (!docForm.document.trim()) return;
 
     if (docModalMode === 'add') {
+      // Convertir le type en applicabilité : "commun" -> "Commun", autres valeurs inchangées
+      const applicabilite = docForm.type.toLowerCase() === 'commun' 
+        ? 'Commun' 
+        : docForm.type.trim();
+      
       const newDoc: DocumentRequis = {
         id: `manual_${Date.now()}`,
         scope: 'GLOBAL',
         document: docForm.document.trim(),
         exigence_descriptive: docForm.exigence_descriptive.trim() || null,
-        applicabilite: 'Commun',
+        applicabilite: applicabilite,
         eliminatoire: docForm.eliminatoire,
         reference: docForm.reference.trim() || null,
         status: 'pending'
@@ -270,10 +284,16 @@ const DocumentsTable: React.FC<{
     }
 
     if (docModalMode === 'edit' && editingIndex !== null) {
+      // Convertir le type en applicabilité : "commun" -> "Commun", autres valeurs inchangées
+      const applicabilite = docForm.type.toLowerCase() === 'commun' 
+        ? 'Commun' 
+        : docForm.type.trim();
+      
       const updatedDoc = {
         ...documents[editingIndex],
         document: docForm.document.trim(),
         exigence_descriptive: docForm.exigence_descriptive.trim() || null,
+        applicabilite: applicabilite,
         eliminatoire: docForm.eliminatoire,
         reference: docForm.reference.trim() || null
       };
@@ -300,6 +320,7 @@ const DocumentsTable: React.FC<{
       nextOverrides[newKey] = {
         document: updatedDoc.document,
         exigence_descriptive: updatedDoc.exigence_descriptive,
+        applicabilite: updatedDoc.applicabilite,
         eliminatoire: updatedDoc.eliminatoire,
         reference: updatedDoc.reference
       };
@@ -322,13 +343,7 @@ const DocumentsTable: React.FC<{
             // Passer les informations de section et d'index au handler d'upload
             const effectiveSectionKey = sectionKey || 'env1_admin';
             await onUpload(files, docName, enveloppe, effectiveSectionKey, index);
-            // Update local state to show uploaded (afficher le nombre de fichiers si multiple)
-            const displayName = files.length > 1 
-              ? `${files.length} fichiers uploadés` 
-              : files[0].name;
-            setDocuments(prev => prev.map((doc, i) => 
-                i === index ? { ...doc, status: 'uploaded', fileName: displayName } : doc
-            ));
+            // Ne pas modifier le status - le checkbox reste indépendant
         } catch (error) {
             console.error("Upload failed", error);
             alert("Erreur lors du téléversement");
@@ -423,7 +438,7 @@ const DocumentsTable: React.FC<{
   const toggleDocumentStatus = (index: number) => {
     setDocuments(prev => prev.map((doc, i) => {
         if (i !== index) return doc;
-        const newStatus = doc.status === 'pending' || !doc.status ? 'validated' : 'pending';
+        const newStatus = doc.status === 'validated' ? 'pending' : 'validated';
         return { ...doc, status: newStatus };
     }));
   };
@@ -436,13 +451,29 @@ const DocumentsTable: React.FC<{
     
     if (confirmed) {
       try {
-        // Appeler l'API pour supprimer le document requis du backend
-        // Utiliser originalIndex et lotIndex si disponibles (pour AO multi-lots)
-        if (aoId && sectionKey) {
+        // Vérifier si c'est un document ajouté manuellement
+        const isManuallyAdded = doc.id && doc.id.startsWith('manual_');
+        
+        // Supprimer tous les fichiers uploadés associés à ce document
+        const uploadedFiles = getUploadedFilesForDoc(index);
+        if (uploadedFiles.length > 0 && onDeleteFile) {
+          const effectiveSectionKey = sectionKey || 'env1_admin';
+          for (const file of uploadedFiles) {
+            try {
+              await onDeleteFile(file.id, effectiveSectionKey, index);
+              console.log(`Fichier ${file.name} supprimé avec le document`);
+            } catch (error) {
+              console.error(`Erreur suppression fichier ${file.name}:`, error);
+            }
+          }
+        }
+        
+        // Si c'est un document backend, appeler l'API
+        if (aoId && sectionKey && !isManuallyAdded) {
           const deleteIndex = doc.originalIndex !== undefined ? doc.originalIndex : index;
           const lotIdx = doc.lotIndex;
           
-          console.log(`Suppression document: sectionKey=${sectionKey}, deleteIndex=${deleteIndex}, lotIndex=${lotIdx}`);
+          console.log(`Suppression document backend: sectionKey=${sectionKey}, deleteIndex=${deleteIndex}, lotIndex=${lotIdx}`);
           
           await aoService.deleteDocumentRequis(aoId, sectionKey, deleteIndex, lotIdx);
           
@@ -452,9 +483,10 @@ const DocumentsTable: React.FC<{
           }
         }
 
-        // Mettre à jour l'état local après suppression réussie
+        // Mettre à jour l'état local IMMÉDIATEMENT
         setDocuments(prev => prev.filter((_, i) => i !== index));
 
+        // Nettoyer les overrides
         const docKey = getDocStorageKey(doc);
         if (overrideMap[docKey]) {
           const nextOverrides = { ...overrideMap };
@@ -467,10 +499,11 @@ const DocumentsTable: React.FC<{
           }
         }
 
-        if (sectionKey && addedMap[sectionKey]) {
+        // Si c'est un document ajouté manuellement, le retirer de addedMap
+        if (sectionKey && isManuallyAdded) {
           const nextAdded = {
             ...addedMap,
-            [sectionKey]: addedMap[sectionKey].filter(d => d.id !== doc.id)
+            [sectionKey]: (addedMap[sectionKey] || []).filter(d => d.id !== doc.id)
           };
           setAddedMap(nextAdded);
           if (aoId) {
@@ -532,6 +565,17 @@ const DocumentsTable: React.FC<{
                   placeholder="Référence (optionnel)"
                 />
               </div>
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-1">Type / Applicabilité</label>
+                <input
+                  type="text"
+                  value={docForm.type}
+                  onChange={(e) => setDocForm({ ...docForm, type: e.target.value })}
+                  className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                  placeholder="Ex: commun, Lot 1, Lot 2, etc."
+                />
+                <p className="text-xs text-gray-500 mt-1">Entrez "commun" ou le numéro de lot (Ex: Lot 1)</p>
+              </div>
               <label className="flex items-center gap-2 text-sm text-gray-700">
                 <input
                   type="checkbox"
@@ -575,7 +619,7 @@ const DocumentsTable: React.FC<{
         <tbody className="divide-y divide-gray-100">
           {documents.map((doc, idx) => {
             const isLongexigence_descriptive = doc.exigence_descriptive && doc.exigence_descriptive.length > 40;
-            const isDone = doc.status === 'validated' || doc.status === 'uploaded';
+            const isDone = doc.status === 'validated';
             const isUploading = uploadingIndex === idx;
             const uploadedFiles = getUploadedFilesForDoc(idx);
             const hasFiles = uploadedFiles.length > 0;
