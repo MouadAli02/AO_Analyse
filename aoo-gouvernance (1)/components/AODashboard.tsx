@@ -38,9 +38,10 @@ interface AODashboardProps {
   };
   onLogout?: () => void;
   onShowAdminUsers?: () => void;
+  onShowAdminPermissions?: () => void;
 }
 
-export const AODashboard: React.FC<AODashboardProps> = ({ aos, onSelect, onDelete, onRefresh, user, onLogout, onShowAdminUsers }) => {
+export const AODashboard: React.FC<AODashboardProps> = ({ aos, onSelect, onDelete, onRefresh, user, onLogout, onShowAdminUsers, onShowAdminPermissions }) => {
   const [filterStatus, setFilterStatus] = useState<StatutAO | 'all'>('all');
   const [showAdvancedFilters, setShowAdvancedFilters] = useState(false);
   const [dateRange, setDateRange] = useState<{ start: string; end: string }>({ start: '', end: '' });
@@ -173,7 +174,7 @@ export const AODashboard: React.FC<AODashboardProps> = ({ aos, onSelect, onDelet
             
             <div className="flex items-center gap-3">
               {user && onLogout && (
-                <UserMenu user={user} onLogout={onLogout} onShowAdminUsers={onShowAdminUsers} />
+                <UserMenu user={user} onLogout={onLogout} onShowAdminUsers={onShowAdminUsers} onShowAdminPermissions={onShowAdminPermissions} />
               )}
               <div className="relative hidden md:block">
                 <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />

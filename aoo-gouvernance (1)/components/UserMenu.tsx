@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect } from 'react';
-import { LogOut, User, Shield } from 'lucide-react';
+import { LogOut, User, Shield, Lock } from 'lucide-react';
 
 interface UserMenuProps {
   user: {
@@ -10,9 +10,10 @@ interface UserMenuProps {
   };
   onLogout: () => void;
   onShowAdminUsers?: () => void;
+  onShowAdminPermissions?: () => void;
 }
 
-export function UserMenu({ user, onLogout, onShowAdminUsers }: UserMenuProps) {
+export function UserMenu({ user, onLogout, onShowAdminUsers, onShowAdminPermissions }: UserMenuProps) {
   const [isOpen, setIsOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
 
@@ -78,10 +79,23 @@ export function UserMenu({ user, onLogout, onShowAdminUsers }: UserMenuProps) {
                 setIsOpen(false);
                 onShowAdminUsers();
               }}
-              className="w-full px-4 py-2 text-left text-sm text-gray-700 hover:bg-gray-50 flex items-center gap-2 border-b border-gray-100"
+              className="w-full px-4 py-2 text-left text-sm text-gray-700 hover:bg-gray-50 flex items-center gap-2"
             >
               <Shield className="w-4 h-4" />
               Gérer les utilisateurs
+            </button>
+          )}
+          
+          {onShowAdminPermissions && user.role === 'admin' && (
+            <button
+              onClick={() => {
+                setIsOpen(false);
+                onShowAdminPermissions();
+              }}
+              className="w-full px-4 py-2 text-left text-sm text-gray-700 hover:bg-gray-50 flex items-center gap-2 border-b border-gray-100"
+            >
+              <Lock className="w-4 h-4" />
+              Gérer les permissions
             </button>
           )}
           

@@ -5,6 +5,7 @@ import { AODashboard } from './components/AODashboard';
 import { AODetail } from './components/AODetail';
 import { LoginPage } from './components/LoginPage';
 import { AdminUsersPage } from './components/AdminUsersPage';
+import { PermissionsPage } from './components/PermissionsPage';
 import { useAO } from './hooks/useAO';
 import { LoadingScreen, ErrorScreen } from './components/ui/Loading';
 
@@ -62,7 +63,7 @@ const App: React.FC = () => {
 const AuthenticatedApp: React.FC<{ user: any; onLogout: () => void }> = ({ user, onLogout }) => {
   const { aos, loading, error, refreshAOs, updateAO } = useAO();
   
-  const [currentView, setCurrentView] = useState<'dashboard' | 'detail' | 'admin-users'>('dashboard');
+  const [currentView, setCurrentView] = useState<'dashboard' | 'detail' | 'admin-users' | 'admin-permissions'>('dashboard');
   const [selectedAOId, setSelectedAOId] = useState<string | null>(null);
 
   // Charger l'AO depuis l'URL au démarrage
@@ -72,6 +73,12 @@ const AuthenticatedApp: React.FC<{ user: any; onLogout: () => void }> = ({ user,
     // Vérifier si c'est la route admin/users
     if (path === '/admin/users') {
       setCurrentView('admin-users');
+      return;
+    }
+    
+    // Vérifier si c'est la route admin/permissions
+    if (path === '/admin/permissions') {
+      setCurrentView('admin-permissions');
       return;
     }
     
@@ -95,6 +102,8 @@ const AuthenticatedApp: React.FC<{ user: any; onLogout: () => void }> = ({ user,
         setCurrentView('dashboard');
       } else if (path === '/admin/users') {
         setCurrentView('admin-users');
+      } else if (path === '/admin/permissions') {
+        setCurrentView('admin-permissions');
       } else {
         const aoId = path.substring(1);
         const ao = aos.find(a => a.id === aoId);
@@ -145,6 +154,11 @@ const AuthenticatedApp: React.FC<{ user: any; onLogout: () => void }> = ({ user,
     window.history.pushState({}, '', '/admin/users');
   };
 
+  const handleShowAdminPermissions = () => {
+    setCurrentView('admin-permissions');
+    window.history.pushState({}, '', '/admin/permissions');
+  };
+
   // Gestion des états UI globaux
   if (loading) {
     return <LoadingScreen />;
@@ -160,11 +174,10 @@ const AuthenticatedApp: React.FC<{ user: any; onLogout: () => void }> = ({ user,
         <AODashboard 
           aos={aos} 
           onSelect={handleSelectAO}
-          onDelete={handleDeleteAO}
-          onRefresh={refreshAOs}
           user={user}
           onLogout={onLogout}
           onShowAdminUsers={user?.role === 'admin' ? handleShowAdminUsers : undefined}
+          onShowAdminPermissions={user?.role === 'admin' ? handleShowAdminPermissions : undefined}
         />
       )}
       
@@ -178,6 +191,10 @@ const AuthenticatedApp: React.FC<{ user: any; onLogout: () => void }> = ({ user,
 
       {currentView === 'admin-users' && (
         <AdminUsersPage onBack={handleBack} />
+      )}
+
+      {currentView === 'admin-permissions' && (
+        <PermissionsPage onBack={handleBack} />
       )}
     </>
   );

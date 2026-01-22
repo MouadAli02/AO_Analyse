@@ -21,6 +21,17 @@ from app.schemas.metier import (
     DonneesMetierResponse,
     DonneesMetierCreate,
 )
+from app.schemas.permissions import (
+    AOPermissionCreate,
+    AOPermissionUpdate,
+    AOPermissionResponse,
+    AOPermissionBulkCreate,
+    AOPermissionPreset,
+    AOPermissionPresetCreate,
+    AOUserSummary,
+    AOPermissionList,
+    EnvelopeType,
+)
 
 __all__ = [
     "AOStatus",
@@ -37,4 +48,13 @@ __all__ = [
     "ExtractionOCRCreate",
     "DonneesMetierResponse",
     "DonneesMetierCreate",
+    "AOPermissionCreate",
+    "AOPermissionUpdate",
+    "AOPermissionResponse",
+    "AOPermissionBulkCreate",
+    "AOPermissionPreset",
+    "AOPermissionPresetCreate",
+    "AOUserSummary",
+    "AOPermissionList",
+    "EnvelopeType",
 ]
