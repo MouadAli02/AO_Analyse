@@ -28,16 +28,28 @@ def ocr_worker(pdf_path: str) -> str:
 
     logger.info(f"Début OCR pour le document : {pdf.name}")
     ocr_engine_type = os.getenv("OCR_ENGINE", "paddle").lower()
-    if ocr_engine_type == "easyocr":
-        gpu_env = os.getenv("EASYOCR_GPU", "false").lower()
-        gpu = gpu_env in ["1", "true", "yes"]
-        engine = EasyOCREngine(gpu=gpu)
-    else:
-        engine = OCREngine()
-    text = engine.extract_text(str(pdf))
+    
+    try:
+        if ocr_engine_type == "easyocr":
+            gpu_env = os.getenv("EASYOCR_GPU", "false").lower()
+            gpu = gpu_env in ["1", "true", "yes"]
+            engine = EasyOCREngine(gpu=gpu)
+        else:
+            engine = OCREngine()
+        text = engine.extract_text(str(pdf))
+    except Exception as e:
+        logger.error(f"❌ Erreur OCR pour {pdf.name}: {e}")
+        logger.warning(f"⚠️ Le fichier PDF {pdf.name} est peut-être corrompu ou invalide")
+        # Retourner une chaîne vide au lieu de crasher
+        text = ""
 
     # 💾 Cache
     cache_file.parent.mkdir(parents=True, exist_ok=True)
     cache_file.write_text(text, encoding="utf-8")
-    logger.info(f"Fin OCR pour le document : {pdf.name}")
+    
+    if text:
+        logger.info(f"✅ Fin OCR pour {pdf.name} - {len(text)} caractères extraits")
+    else:
+        logger.warning(f"⚠️ Aucun texte extrait de {pdf.name}")
+    
     return text

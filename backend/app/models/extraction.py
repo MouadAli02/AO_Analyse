@@ -97,16 +97,16 @@ class DonneesMetier(Base):
     # Dates importantes
     date_publication: Mapped[Optional[date]] = mapped_column(nullable=True)
     heure_publication: Mapped[Optional[str]] = mapped_column(
-        String(10), nullable=True
+        String(50), nullable=True
     )
     date_remise_plis: Mapped[Optional[date]] = mapped_column(
         nullable=True, index=True
     )
     heure_remise_plis: Mapped[Optional[str]] = mapped_column(
-        String(10), nullable=True
+        String(50), nullable=True
     )
     date_ouverture: Mapped[Optional[date]] = mapped_column(nullable=True)
-    heure_ouverture: Mapped[Optional[str]] = mapped_column(String(10), nullable=True)
+    heure_ouverture: Mapped[Optional[str]] = mapped_column(String(50), nullable=True)
     
     # Conditions financières
     cautionnement_provisoire_exige: Mapped[Optional[bool]] = mapped_column(

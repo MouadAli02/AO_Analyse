@@ -15,13 +15,7 @@ class AOAgent:
         from dotenv import load_dotenv
         load_dotenv()
         self.logger = setup_logger("AOAgent")
-        analysis_engine_type = os.getenv("ANALYSIS_ENGINE", "openrouter").lower()
-        if analysis_engine_type == "gemini":
-            from src.services.analysis.engine2_1 import GeminiAnalysisEngine
-            self.analysis_engine = GeminiAnalysisEngine()
-        else:
-            from src.services.analysis.engine import AnalysisEngine
-            self.analysis_engine = AnalysisEngine()
+        # Pas de sélection manuelle - on essaiera Gemini puis OpenRouter en fallback
         self.processed_projects = set()
 
     def run_project(self, project_dir: Path):
@@ -54,20 +48,32 @@ class AOAgent:
             texts.append(text)
 
 
-        # Analyse IA avec logs détaillés
+        # Analyse IA avec système de fallback automatique
+        result = None
         try:
-            self.logger.info(f"Début de l'analyse IA pour {project_name} (nombre de textes : {len(texts)})")
-            # Pour OpenRouter :
-            # result = self.analysis_engine.analyze(texts, logger=self.logger)
-
-            # Pour Gemini :
-            # result = self.analysis_engine.analyze(texts, USER_TEMPLATE, logger=self.logger)
-
-            result = self.analysis_engine.analyze(texts, logger=self.logger)  # <-- Adapter selon le moteur
-            self.logger.info(f"Analyse IA terminée pour {project_name}")
-        except Exception as e:
-            self.logger.error(f" Analyse IA échouée : {e}")
-            return  #  ON STOPPE UNIQUEMENT EN CAS D’ERREUR
+            # 1. Essayer d'abord avec Gemini
+            self.logger.info(f"🔍 Tentative d'analyse avec Gemini pour {project_name}")
+            from src.services.analysis.engine2_1 import GeminiAnalysisEngine
+            gemini_engine = GeminiAnalysisEngine()
+            result = gemini_engine.analyze(texts, logger=self.logger)
+            self.logger.info(f"✅ Analyse Gemini réussie pour {project_name}")
+        except Exception as gemini_error:
+            self.logger.warning(f"⚠️ Gemini a échoué : {gemini_error}")
+            self.logger.info(f"🔄 Passage à OpenRouter en fallback...")
+            try:
+                # 2. Fallback vers OpenRouter si Gemini échoue
+                from src.services.analysis.engine import AnalysisEngine
+                openrouter_engine = AnalysisEngine()
+                result = openrouter_engine.analyze(texts, logger=self.logger)
+                self.logger.info(f"✅ Analyse OpenRouter réussie pour {project_name}")
+            except Exception as openrouter_error:
+                self.logger.error(f"❌ OpenRouter a également échoué : {openrouter_error}")
+                self.logger.error(f"❌ Analyse IA complètement échouée pour {project_name}")
+                return  # Arrêt si les deux moteurs échouent
+        
+        if result is None:
+            self.logger.error(f"❌ Aucun résultat d'analyse obtenu pour {project_name}")
+            return
 
         # Sauvegarde JSON
         output_path = OUTPUT_DIR / f"{project_name}.json"
