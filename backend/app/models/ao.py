@@ -91,6 +91,8 @@ class AppelOffre(Base):
     audit_logs: Mapped[List["AuditLog"]] = relationship(
         "AuditLog", back_populates="appel_offre", cascade="all, delete-orphan"
     )
+    # Note: user_permissions relationship is defined in AOUserPermission model via backref
+    # with cascade delete handled at database level (ondelete="CASCADE")
     
     def __repr__(self) -> str:
         return f"<AppelOffre(id={self.id}, ao_number={self.ao_number}, status={self.status})>"

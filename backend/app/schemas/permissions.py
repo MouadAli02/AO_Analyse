@@ -15,14 +15,7 @@ class EnvelopeType(str, Enum):
 class AOPermissionBase(BaseModel):
     """Schéma de base pour les permissions."""
     can_view: bool = Field(default=True, description="Peut voir l'AO")
-    can_edit_administrative: bool = Field(default=False, description="Peut modifier l'enveloppe administrative")
-    can_edit_technique: bool = Field(default=False, description="Peut modifier l'enveloppe technique")
-    can_edit_financiere: bool = Field(default=False, description="Peut modifier l'enveloppe financière")
-    can_view_documents: bool = Field(default=True, description="Peut voir les documents")
-    can_upload_documents: bool = Field(default=False, description="Peut uploader des documents")
-    can_delete_documents: bool = Field(default=False, description="Peut supprimer des documents")
-    can_change_status: bool = Field(default=False, description="Peut changer le statut business")
-    can_export: bool = Field(default=True, description="Peut exporter les données")
+    can_edit: bool = Field(default=False, description="Peut modifier l'AO")
     notes: Optional[str] = Field(None, max_length=500, description="Notes de l'administrateur")
 
 
@@ -35,14 +28,7 @@ class AOPermissionCreate(AOPermissionBase):
 class AOPermissionUpdate(BaseModel):
     """Schéma pour mettre à jour une permission."""
     can_view: Optional[bool] = None
-    can_edit_administrative: Optional[bool] = None
-    can_edit_technique: Optional[bool] = None
-    can_edit_financiere: Optional[bool] = None
-    can_view_documents: Optional[bool] = None
-    can_upload_documents: Optional[bool] = None
-    can_delete_documents: Optional[bool] = None
-    can_change_status: Optional[bool] = None
-    can_export: Optional[bool] = None
+    can_edit: Optional[bool] = None
     notes: Optional[str] = Field(None, max_length=500)
 
 
@@ -78,11 +64,7 @@ class AOPermissionBulkCreate(BaseModel):
 class AOPermissionPreset(str, Enum):
     """Presets de permissions prédéfinis."""
     VIEWER = "viewer"  # Peut uniquement voir
-    EDITOR_ADMIN = "editor_admin"  # Peut modifier enveloppe administrative
-    EDITOR_TECH = "editor_tech"  # Peut modifier enveloppe technique
-    EDITOR_FINANCE = "editor_finance"  # Peut modifier enveloppe financière
-    EDITOR_FULL = "editor_full"  # Peut tout modifier
-    MANAGER = "manager"  # Peut tout faire sauf supprimer
+    EDITOR = "editor"  # Peut tout modifier
 
 
 class AOPermissionPresetCreate(BaseModel):
@@ -102,9 +84,9 @@ class AOUserSummary(BaseModel):
 
 
 class AOPermissionList(BaseModel):
-    """Liste des permissions pour un AO."""
-    ao_id: str
-    ao_number: Optional[str]
+    """Liste des permissions pour un AO ou un utilisateur."""
+    ao_id: Optional[str] = None
+    ao_number: Optional[str] = None
     total_users: int
     permissions: list[AOPermissionResponse]
 
@@ -113,68 +95,10 @@ class AOPermissionList(BaseModel):
 PERMISSION_PRESETS = {
     AOPermissionPreset.VIEWER: {
         "can_view": True,
-        "can_edit_administrative": False,
-        "can_edit_technique": False,
-        "can_edit_financiere": False,
-        "can_view_documents": True,
-        "can_upload_documents": False,
-        "can_delete_documents": False,
-        "can_change_status": False,
-        "can_export": True,
+        "can_edit": False,
     },
-    AOPermissionPreset.EDITOR_ADMIN: {
+    AOPermissionPreset.EDITOR: {
         "can_view": True,
-        "can_edit_administrative": True,
-        "can_edit_technique": False,
-        "can_edit_financiere": False,
-        "can_view_documents": True,
-        "can_upload_documents": True,
-        "can_delete_documents": False,
-        "can_change_status": False,
-        "can_export": True,
-    },
-    AOPermissionPreset.EDITOR_TECH: {
-        "can_view": True,
-        "can_edit_administrative": False,
-        "can_edit_technique": True,
-        "can_edit_financiere": False,
-        "can_view_documents": True,
-        "can_upload_documents": True,
-        "can_delete_documents": False,
-        "can_change_status": False,
-        "can_export": True,
-    },
-    AOPermissionPreset.EDITOR_FINANCE: {
-        "can_view": True,
-        "can_edit_administrative": False,
-        "can_edit_technique": False,
-        "can_edit_financiere": True,
-        "can_view_documents": True,
-        "can_upload_documents": True,
-        "can_delete_documents": False,
-        "can_change_status": False,
-        "can_export": True,
-    },
-    AOPermissionPreset.EDITOR_FULL: {
-        "can_view": True,
-        "can_edit_administrative": True,
-        "can_edit_technique": True,
-        "can_edit_financiere": True,
-        "can_view_documents": True,
-        "can_upload_documents": True,
-        "can_delete_documents": False,
-        "can_change_status": True,
-        "can_export": True,
-    },
-    AOPermissionPreset.MANAGER: {
-        "can_view": True,
-        "can_edit_administrative": True,
-        "can_edit_technique": True,
-        "can_edit_financiere": True,
-        "can_view_documents": True,
-        "can_upload_documents": True,
-        "can_delete_documents": True,
-        "can_change_status": True,
-        "can_export": True,
+        "can_edit": True,
     },
 }

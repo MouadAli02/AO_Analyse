@@ -1,17 +1,18 @@
 """Endpoints pour que les utilisateurs consultent leurs propres permissions et AO."""
 import logging
 from typing import List, Optional
-from fastapi import APIRouter, Depends, HTTPException, status, Query
+from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import select
+from sqlalchemy.orm import selectinload
 
 from app.database import get_db
 from app.models.user import User
 from app.models.ao import AppelOffre
-from app.schemas.permissions import AOPermissionResponse, AOUserSummary
+from app.models.ao_user_permission import AOUserPermission
+from app.schemas.permissions import AOPermissionResponse
 from app.schemas.ao import AppelOffreResponse
 from app.core.dependencies import get_current_user
-from app.services.permission_service import PermissionService
 
 logger = logging.getLogger(__name__)
 
@@ -20,7 +21,6 @@ router = APIRouter(prefix="/my", tags=["My Permissions"])
 
 @router.get("/permissions", response_model=List[AOPermissionResponse])
 async def get_my_permissions(
-    include_revoked: bool = Query(False, description="Inclure les permissions révoquées"),
     db: AsyncSession = Depends(get_db),
     current_user: User = Depends(get_current_user)
 ):
@@ -34,7 +34,13 @@ async def get_my_permissions(
     if current_user.role == "admin":
         return []
     
-    permissions = PermissionService.get_user_aos(db, current_user.id, include_revoked)
+    # Récupérer les permissions de l'utilisateur avec les relations
+    stmt = select(AOUserPermission).options(
+        selectinload(AOUserPermission.granted_by_user)
+    ).where(AOUserPermission.user_id == current_user.id)
+    
+    result = await db.execute(stmt)
+    permissions = result.scalars().all()
     
     permission_responses = []
     for perm in permissions:
@@ -43,14 +49,7 @@ async def get_my_permissions(
             user_id=perm.user_id,
             ao_id=perm.ao_id,
             can_view=perm.can_view,
-            can_edit_administrative=perm.can_edit_administrative,
-            can_edit_technique=perm.can_edit_technique,
-            can_edit_financiere=perm.can_edit_financiere,
-            can_view_documents=perm.can_view_documents,
-            can_upload_documents=perm.can_upload_documents,
-            can_delete_documents=perm.can_delete_documents,
-            can_change_status=perm.can_change_status,
-            can_export=perm.can_export,
+            can_edit=perm.can_edit,
             notes=perm.notes,
             granted_by=perm.granted_by,
             granted_at=perm.granted_at,
@@ -84,8 +83,13 @@ async def get_my_aos(
         result = await db.execute(select(AppelOffre))
         aos = result.scalars().all()
     else:
-        # Récupérer les AO de l'utilisateur via les permissions
-        permissions = PermissionService.get_user_aos(db, current_user.id, include_revoked=False)
+        # Récupérer les permissions de l'utilisateur
+        stmt = select(AOUserPermission).where(
+            AOUserPermission.user_id == current_user.id
+        )
+        result = await db.execute(stmt)
+        permissions = result.scalars().all()
+        
         ao_ids = [perm.ao_id for perm in permissions if perm.can_view]
         
         if not ao_ids:
@@ -97,8 +101,6 @@ async def get_my_aos(
         aos = result.scalars().all()
     
     # Convertir en réponses
-    from app.schemas.ao import AppelOffreResponse
-    
     ao_responses = []
     for ao in aos:
         ao_responses.append(AppelOffreResponse(
@@ -146,14 +148,7 @@ async def get_my_permission_for_ao(
             user_id=current_user.id,
             ao_id=ao_id,
             can_view=True,
-            can_edit_administrative=True,
-            can_edit_technique=True,
-            can_edit_financiere=True,
-            can_view_documents=True,
-            can_upload_documents=True,
-            can_delete_documents=True,
-            can_change_status=True,
-            can_export=True,
+            can_edit=True,
             notes="Admin - Accès complet",
             granted_by=current_user.id,
             granted_at=current_user.created_at,
@@ -165,8 +160,15 @@ async def get_my_permission_for_ao(
             granted_by_name=current_user.name,
         )
     
-    # Récupérer la permission
-    permission = PermissionService.get_user_permission(db, current_user.id, ao_id)
+    # Récupérer la permission avec async
+    stmt = select(AOUserPermission).options(
+        selectinload(AOUserPermission.granted_by_user)
+    ).where(
+        AOUserPermission.user_id == current_user.id,
+        AOUserPermission.ao_id == ao_id
+    )
+    result = await db.execute(stmt)
+    permission = result.scalar_one_or_none()
     
     if not permission:
         raise HTTPException(
@@ -179,14 +181,7 @@ async def get_my_permission_for_ao(
         user_id=permission.user_id,
         ao_id=permission.ao_id,
         can_view=permission.can_view,
-        can_edit_administrative=permission.can_edit_administrative,
-        can_edit_technique=permission.can_edit_technique,
-        can_edit_financiere=permission.can_edit_financiere,
-        can_view_documents=permission.can_view_documents,
-        can_upload_documents=permission.can_upload_documents,
-        can_delete_documents=permission.can_delete_documents,
-        can_change_status=permission.can_change_status,
-        can_export=permission.can_export,
+        can_edit=permission.can_edit,
         notes=permission.notes,
         granted_by=permission.granted_by,
         granted_at=permission.granted_at,

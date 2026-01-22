@@ -131,6 +131,22 @@ async def upload_document(
                 "error": {"code": "NOT_FOUND", "message": f"Appel d'offres {ao_id} non trouvé"}
             }
         
+        # Vérifier les permissions d'upload
+        if current_user.role != "admin":
+            from app.models.ao_user_permission import AOUserPermission
+            stmt_perm = select(AOUserPermission).where(
+                AOUserPermission.user_id == current_user.id,
+                AOUserPermission.ao_id == ao_id
+            )
+            result_perm = await db.execute(stmt_perm)
+            permission = result_perm.scalar_one_or_none()
+            
+            if not permission or not permission.can_edit:
+                return {
+                    "data": None,
+                    "error": {"code": "FORBIDDEN", "message": "Vous n'avez pas le droit de modifier cet appel d'offres"}
+                }
+        
         # Valider le fichier
         if not file.filename:
             return {
@@ -272,6 +288,22 @@ async def delete_document_file(
     try:
         logger.info(f"DELETE appelé - ao_id={ao_id}, file_id={file_id}, section_id={section_id}, document_index={document_index}")
         
+        # Vérifier les permissions de suppression
+        if current_user.role != "admin":
+            from app.models.ao_user_permission import AOUserPermission
+            stmt_perm = select(AOUserPermission).where(
+                AOUserPermission.user_id == current_user.id,
+                AOUserPermission.ao_id == ao_id
+            )
+            result_perm = await db.execute(stmt_perm)
+            permission = result_perm.scalar_one_or_none()
+            
+            if not permission or not permission.can_edit:
+                return {
+                    "data": None,
+                    "error": {"code": "FORBIDDEN", "message": "Vous n'avez pas le droit de modifier cet appel d'offres"}
+                }
+        
         # Chercher et supprimer le fichier
         base_path = settings.upload_dir / f"ao_{ao_id}"
         
@@ -318,6 +350,29 @@ async def add_document_requis(
 ):
     """Ajoute un nouveau document requis à une section."""
     try:
+        # Vérifier les permissions d'édition selon l'enveloppe
+        if current_user.role != "admin":
+            from app.models.ao_user_permission import AOUserPermission
+            stmt_perm = select(AOUserPermission).where(
+                AOUserPermission.user_id == current_user.id,
+                AOUserPermission.ao_id == ao_id
+            )
+            result_perm = await db.execute(stmt_perm)
+            permission = result_perm.scalar_one_or_none()
+            
+            if not permission:
+                return {
+                    "data": None,
+                    "error": {"code": "FORBIDDEN", "message": "Vous n'avez pas accès à cet appel d'offres"}
+                }
+            
+            # Vérifier la permission d'édition
+            if not permission.can_edit:
+                return {
+                    "data": None,
+                    "error": {"code": "FORBIDDEN", "message": "Vous n'avez pas le droit de modifier cet appel d'offres"}
+                }
+        
         # Récupérer l'AO avec ses données
         ao, json_data = await _get_ao_with_json(db, ao_id)
         
@@ -383,6 +438,29 @@ async def update_document_requis(
 ):
     """Met à jour un document requis existant."""
     try:
+        # Vérifier les permissions d'édition selon l'enveloppe
+        if current_user.role != "admin":
+            from app.models.ao_user_permission import AOUserPermission
+            stmt_perm = select(AOUserPermission).where(
+                AOUserPermission.user_id == current_user.id,
+                AOUserPermission.ao_id == ao_id
+            )
+            result_perm = await db.execute(stmt_perm)
+            permission = result_perm.scalar_one_or_none()
+            
+            if not permission:
+                return {
+                    "data": None,
+                    "error": {"code": "FORBIDDEN", "message": "Vous n'avez pas accès à cet appel d'offres"}
+                }
+            
+            # Vérifier la permission d'édition
+            if not permission.can_edit:
+                return {
+                    "data": None,
+                    "error": {"code": "FORBIDDEN", "message": "Vous n'avez pas le droit de modifier cet appel d'offres"}
+                }
+        
         ao, json_data = await _get_ao_with_json(db, ao_id)
         
         if not ao:
@@ -463,6 +541,29 @@ async def delete_document_requis(
     """Supprime un document requis."""
     try:
         logger.info(f"DELETE document requis - ao_id={ao_id}, section_id={section_id}, index={index}, lot_index={lot_index}")
+        
+        # Vérifier les permissions d'édition selon l'enveloppe (car supprimer un doc requis modifie l'enveloppe)
+        if current_user.role != "admin":
+            from app.models.ao_user_permission import AOUserPermission
+            stmt_perm = select(AOUserPermission).where(
+                AOUserPermission.user_id == current_user.id,
+                AOUserPermission.ao_id == ao_id
+            )
+            result_perm = await db.execute(stmt_perm)
+            permission = result_perm.scalar_one_or_none()
+            
+            if not permission:
+                return {
+                    "data": None,
+                    "error": {"code": "FORBIDDEN", "message": "Vous n'avez pas accès à cet appel d'offres"}
+                }
+            
+            # Vérifier la permission d'édition
+            if not permission.can_edit:
+                return {
+                    "data": None,
+                    "error": {"code": "FORBIDDEN", "message": "Vous n'avez pas le droit de modifier cet appel d'offres"}
+                }
         
         ao, json_data = await _get_ao_with_json(db, ao_id)
         

@@ -25,18 +25,9 @@ class AOUserPermission(Base):
     # ao_id doit correspondre au type de appel_offres.id qui est UUID(as_uuid=False) - stocké comme string
     ao_id = Column(UUID(as_uuid=False), ForeignKey("appel_offres.id", ondelete="CASCADE"), nullable=False, index=True)
     
-    # Permissions granulaires par enveloppe
-    can_view = Column(Boolean, default=True, nullable=False)  # Peut voir l'AO
-    can_edit_administrative = Column(Boolean, default=False, nullable=False)  # Peut modifier l'enveloppe administrative
-    can_edit_technique = Column(Boolean, default=False, nullable=False)  # Peut modifier l'enveloppe technique
-    can_edit_financiere = Column(Boolean, default=False, nullable=False)  # Peut modifier l'enveloppe financière
-    can_view_documents = Column(Boolean, default=True, nullable=False)  # Peut voir les documents
-    can_upload_documents = Column(Boolean, default=False, nullable=False)  # Peut uploader des documents
-    can_delete_documents = Column(Boolean, default=False, nullable=False)  # Peut supprimer des documents
-    
-    # Permissions additionnelles
-    can_change_status = Column(Boolean, default=False, nullable=False)  # Peut changer le statut business
-    can_export = Column(Boolean, default=True, nullable=False)  # Peut exporter les données
+    # Permissions simplifiées
+    can_view = Column(Boolean, default=True, nullable=False)  # Peut voir l'AO (lecture seule)
+    can_edit = Column(Boolean, default=False, nullable=False)  # Peut modifier l'AO (toutes les enveloppes, documents, statut)
     
     # Métadonnées JSON pour permissions personnalisées futures
     custom_permissions = Column(JSONB, nullable=True)
@@ -69,8 +60,4 @@ class AOUserPermission(Base):
     
     def has_any_edit_permission(self) -> bool:
         """Vérifie si l'utilisateur a au moins une permission d'édition."""
-        return (
-            self.can_edit_administrative or 
-            self.can_edit_technique or 
-            self.can_edit_financiere
-        )
+        return self.can_edit

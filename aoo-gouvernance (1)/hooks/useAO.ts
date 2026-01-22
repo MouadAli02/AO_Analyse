@@ -9,6 +9,7 @@ interface UseAOReturn {
   error: string | null;
   refreshAOs: () => Promise<void>;
   updateAO: (updatedAO: AOData) => Promise<void>;
+  updateAOLocal: (updatedAO: AOData) => void;
 }
 
 export const useAO = (): UseAOReturn => {
@@ -40,6 +41,15 @@ export const useAO = (): UseAOReturn => {
     fetchAOs();
   }, [fetchAOs]);
 
+  // Fonction pour mettre à jour un AO localement uniquement (pas de backend)
+  const updateAOLocal = (updatedAO: AOData) => {
+    setAos(prev => prev.map(a => 
+      a.id === updatedAO.id 
+        ? updatedAO 
+        : a
+    ));
+  };
+
   // Fonction pour mettre à jour un AO (Optimistic UI update possible ici)
   const updateAO = async (updatedAO: AOData) => {
     try {
@@ -64,6 +74,7 @@ export const useAO = (): UseAOReturn => {
     loading,
     error,
     refreshAOs: fetchAOs,
-    updateAO
+    updateAO,
+    updateAOLocal
   };
 };

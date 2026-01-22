@@ -5,7 +5,8 @@ import { AODashboard } from './components/AODashboard';
 import { AODetail } from './components/AODetail';
 import { LoginPage } from './components/LoginPage';
 import { AdminUsersPage } from './components/AdminUsersPage';
-import { PermissionsPage } from './components/PermissionsPage';
+import { PermissionsPageNew } from './components/PermissionsPageNew';
+import { StatsDashboard } from './components/StatsDashboard';
 import { useAO } from './hooks/useAO';
 import { LoadingScreen, ErrorScreen } from './components/ui/Loading';
 
@@ -61,9 +62,9 @@ const App: React.FC = () => {
 };
 
 const AuthenticatedApp: React.FC<{ user: any; onLogout: () => void }> = ({ user, onLogout }) => {
-  const { aos, loading, error, refreshAOs, updateAO } = useAO();
+  const { aos, loading, error, refreshAOs, updateAO, updateAOLocal } = useAO();
   
-  const [currentView, setCurrentView] = useState<'dashboard' | 'detail' | 'admin-users' | 'admin-permissions'>('dashboard');
+  const [currentView, setCurrentView] = useState<'dashboard' | 'detail' | 'admin-users' | 'admin-permissions' | 'stats'>('dashboard');
   const [selectedAOId, setSelectedAOId] = useState<string | null>(null);
 
   // Charger l'AO depuis l'URL au démarrage
@@ -79,6 +80,12 @@ const AuthenticatedApp: React.FC<{ user: any; onLogout: () => void }> = ({ user,
     // Vérifier si c'est la route admin/permissions
     if (path === '/admin/permissions') {
       setCurrentView('admin-permissions');
+      return;
+    }
+    
+    // Vérifier si c'est la route stats
+    if (path === '/stats') {
+      setCurrentView('stats');
       return;
     }
     
@@ -104,6 +111,8 @@ const AuthenticatedApp: React.FC<{ user: any; onLogout: () => void }> = ({ user,
         setCurrentView('admin-users');
       } else if (path === '/admin/permissions') {
         setCurrentView('admin-permissions');
+      } else if (path === '/stats') {
+        setCurrentView('stats');
       } else {
         const aoId = path.substring(1);
         const ao = aos.find(a => a.id === aoId);
@@ -159,6 +168,11 @@ const AuthenticatedApp: React.FC<{ user: any; onLogout: () => void }> = ({ user,
     window.history.pushState({}, '', '/admin/permissions');
   };
 
+  const handleShowStats = () => {
+    setCurrentView('stats');
+    window.history.pushState({}, '', '/stats');
+  };
+
   // Gestion des états UI globaux
   if (loading) {
     return <LoadingScreen />;
@@ -174,10 +188,12 @@ const AuthenticatedApp: React.FC<{ user: any; onLogout: () => void }> = ({ user,
         <AODashboard 
           aos={aos} 
           onSelect={handleSelectAO}
+          onDelete={handleDeleteAO}
           user={user}
           onLogout={onLogout}
           onShowAdminUsers={user?.role === 'admin' ? handleShowAdminUsers : undefined}
           onShowAdminPermissions={user?.role === 'admin' ? handleShowAdminPermissions : undefined}
+          onShowStats={user?.role === 'admin' ? handleShowStats : undefined}
         />
       )}
       
@@ -186,6 +202,7 @@ const AuthenticatedApp: React.FC<{ user: any; onLogout: () => void }> = ({ user,
           data={selectedAO} 
           onBack={handleBack} 
           onUpdate={updateAO}
+          onUpdateLocal={updateAOLocal}
         />
       )}
 
@@ -194,7 +211,34 @@ const AuthenticatedApp: React.FC<{ user: any; onLogout: () => void }> = ({ user,
       )}
 
       {currentView === 'admin-permissions' && (
-        <PermissionsPage onBack={handleBack} />
+        <PermissionsPageNew onBack={handleBack} />
+      )}
+
+      {currentView === 'stats' && (
+        <div className="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100">
+          <div className="max-w-7xl mx-auto p-6">
+            {/* Header avec bouton retour */}
+            <div className="mb-6">
+              <button
+                onClick={handleBack}
+                className="text-indigo-600 hover:text-indigo-800 font-medium flex items-center gap-2 transition-colors"
+              >
+                ← Retour au tableau de bord
+              </button>
+            </div>
+            
+            <StatsDashboard 
+              aos={aos} 
+              onSelectAO={(ao) => {
+                if (ao.id) {
+                  setSelectedAOId(ao.id);
+                  setCurrentView('detail');
+                  window.history.pushState({}, '', `/${ao.id}`);
+                }
+              }}
+            />
+          </div>
+        </div>
       )}
     </>
   );

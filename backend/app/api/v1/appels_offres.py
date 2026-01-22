@@ -4,7 +4,7 @@ from typing import List, Optional, Any
 from datetime import datetime
 from fastapi import APIRouter, Depends, HTTPException, UploadFile, File, Form, status, Query
 from sqlalchemy.ext.asyncio import AsyncSession
-from sqlalchemy import select, delete
+from sqlalchemy import select, delete, and_
 from sqlalchemy.orm.attributes import flag_modified
 from pydantic import BaseModel, Field
 from enum import Enum
@@ -14,6 +14,7 @@ from app.models import AppelOffre
 from app.models.user import User
 from app.services.ao_service import AOService
 from app.services.upload_service import UploadService
+from app.services.permission_service import PermissionService
 from app.config import settings
 from app.core.dependencies import get_current_user
 
@@ -98,6 +99,75 @@ class ApiResponse(BaseModel):
 # Statuts métier valides pour le frontend
 VALID_BUSINESS_STATUSES = {'brouillon', 'en_cours', 'depose', 'attributaire', 'gagne', 'perdu'}
 
+
+async def check_write_permission(db: AsyncSession, user: User, ao_id: str):
+    """Vérifie si l'utilisateur peut modifier l'AO."""
+    # Les admins ont tous les droits
+    if user.role == "admin":
+        return
+    
+    # Vérifier les permissions de l'utilisateur sur cet AO (requête async)
+    from app.models.ao_user_permission import AOUserPermission
+    from sqlalchemy import and_
+    
+    stmt = select(AOUserPermission).where(
+        and_(
+            AOUserPermission.user_id == user.id,
+            AOUserPermission.ao_id == ao_id
+        )
+    )
+    result = await db.execute(stmt)
+    # Cette fonction est remplacée par check_permission
+    # Garder pour compatibilité legacy si nécessaire
+    await check_permission(db, user, ao_id, require_edit=True)
+
+
+async def check_permission(db: AsyncSession, user: User, ao_id: str, require_edit: bool = False):
+    """
+    Vérifie si l'utilisateur a accès à un AO.
+    
+    Args:
+        db: Session de base de données
+        user: Utilisateur actuel
+        ao_id: ID de l'AO
+        require_edit: Si True, vérifie que l'utilisateur peut modifier (can_edit)
+                     Si False, vérifie uniquement l'accès en lecture (can_view)
+    """
+    # Les admins ont tous les droits
+    if user.role == "admin":
+        return
+    
+    # Récupérer la permission
+    from app.models.ao_user_permission import AOUserPermission
+    
+    stmt = select(AOUserPermission).where(
+        AOUserPermission.user_id == user.id,
+        AOUserPermission.ao_id == ao_id
+    )
+    result = await db.execute(stmt)
+    permission = result.scalar_one_or_none()
+    
+    if not permission:
+        raise HTTPException(
+            status_code=403,
+            detail="Vous n'avez pas accès à cet appel d'offre"
+        )
+    
+    # Vérifier le niveau de permission requis
+    if require_edit:
+        if not permission.can_edit:
+            raise HTTPException(
+                status_code=403,
+                detail="Vous n'avez pas la permission de modifier cet appel d'offre"
+            )
+    else:
+        if not permission.can_view:
+            raise HTTPException(
+                status_code=403,
+                detail="Vous n'avez pas accès à cet appel d'offre"
+            )
+
+
 # Mapping des statuts obsolètes/invalides vers les statuts valides
 STATUS_MAPPING = {
     'en_evaluation': 'attributaire',  # en_evaluation -> attributaire
@@ -158,8 +228,14 @@ def ao_to_frontend(ao: AppelOffre) -> dict:
             result['suivi_interne'] = {}
         
         # Mettre à jour le status métier (normalisé)
-        raw_status = getattr(ao, 'business_status', None) or ao.status
-        result['suivi_interne']['status_metier'] = normalize_business_status(raw_status)
+        # Priorité: 1. JSON existant, 2. business_status DB, 3. status technique
+        if 'status_metier' not in result['suivi_interne'] or not result['suivi_interne']['status_metier']:
+            raw_status = getattr(ao, 'business_status', None) or ao.status
+            result['suivi_interne']['status_metier'] = normalize_business_status(raw_status)
+        else:
+            # Le JSON a déjà un status_metier, on le normalise juste
+            result['suivi_interne']['status_metier'] = normalize_business_status(result['suivi_interne']['status_metier'])
+        
         result['status'] = ao.status  # Ajouter aussi le status technique brut
         
         # Ajouter les dates de création/modification
@@ -214,6 +290,23 @@ async def list_appels_offres(
         result = await db.execute(stmt)
         aos = result.scalars().all()
         
+        # Filtrer selon les permissions si pas admin
+        if current_user.role != "admin":
+            from app.models.ao_user_permission import AOUserPermission
+            
+            # Récupérer les IDs des AO accessibles
+            stmt_perms = select(AOUserPermission.ao_id).where(
+                and_(
+                    AOUserPermission.user_id == current_user.id,
+                    AOUserPermission.can_view == True
+                )
+            )
+            result_perms = await db.execute(stmt_perms)
+            accessible_ao_ids = set(result_perms.scalars().all())
+            
+            # Filtrer les AO
+            aos = [ao for ao in aos if ao.id in accessible_ao_ids]
+        
         # Convertir au format frontend
         data = [ao_to_frontend(ao) for ao in aos]
         
@@ -242,7 +335,29 @@ async def get_appel_offre(
         if not ao:
             return {"data": None, "error": {"code": "NOT_FOUND", "message": "Appel d'offre non trouvé"}}
         
+        # Vérifier les permissions si pas admin
+        if current_user.role != "admin":
+            from app.models.ao_user_permission import AOUserPermission
+            
+            stmt_perm = select(AOUserPermission).where(
+                and_(
+                    AOUserPermission.user_id == current_user.id,
+                    AOUserPermission.ao_id == ao_id,
+                    AOUserPermission.can_view == True
+                )
+            )
+            result_perm = await db.execute(stmt_perm)
+            permission = result_perm.scalar_one_or_none()
+            
+            if not permission:
+                raise HTTPException(
+                    status_code=403,
+                    detail="Vous n'avez pas accès à cet appel d'offre"
+                )
+        
         return {"data": ao_to_frontend(ao), "error": None}
+    except HTTPException:
+        raise
     except Exception as e:
         logger.error(f"Erreur lors de la récupération de l'AO {ao_id}: {e}")
         return {"data": None, "error": {"code": "SERVER_ERROR", "message": str(e)}}
@@ -321,6 +436,19 @@ async def create_appel_offre(
             )
             db.add(dm)
         
+        # Créer une permission complète pour le créateur (sauf si admin)
+        if current_user.role != "admin":
+            from app.models.ao_user_permission import AOUserPermission
+            permission = AOUserPermission(
+                id=uuid4(),
+                user_id=current_user.id,
+                ao_id=ao_id,
+                can_view=True,
+                can_edit=True,
+                granted_by=current_user.id
+            )
+            db.add(permission)
+        
         await db.commit()
         await db.refresh(ao)
         
@@ -350,8 +478,28 @@ async def update_appel_offre(
 ):
     """Met à jour un appel d'offre."""
     try:
+        # Vérifier que l'utilisateur a accès à cet AO
+        permission = None
+        if current_user.role != "admin":
+            from app.models.ao_user_permission import AOUserPermission
+            stmt_perm = select(AOUserPermission).where(
+                and_(
+                    AOUserPermission.user_id == current_user.id,
+                    AOUserPermission.ao_id == ao_id
+                )
+            )
+            result_perm = await db.execute(stmt_perm)
+            permission = result_perm.scalar_one_or_none()
+            
+            if not permission:
+                raise HTTPException(
+                    status_code=403,
+                    detail="Vous n'avez pas accès à cet appel d'offre"
+                )
+        
         from sqlalchemy.orm import selectinload
-        stmt = select(AppelOffre).where(AppelOffre.id == ao_id).options(
+        # Utiliser FOR UPDATE pour verrouiller et éviter les deadlocks
+        stmt = select(AppelOffre).where(AppelOffre.id == ao_id).with_for_update().options(
             selectinload(AppelOffre.extraction),
             selectinload(AppelOffre.donnees_metier)
         )
@@ -361,7 +509,7 @@ async def update_appel_offre(
         if not ao:
             return {"data": None, "error": {"code": "NOT_FOUND", "message": "Appel d'offre non trouvé"}}
         
-        # Mettre à jour les champs
+        # Mettre à jour les champs simples (pas besoin de permissions spéciales)
         if ao_data.numero_ao is not None:
             ao.ao_number = ao_data.numero_ao
         if ao_data.status is not None:
@@ -369,9 +517,16 @@ async def update_appel_offre(
         if ao_data.notes is not None:
             ao.error_message = ao_data.notes
         
-        # Mettre à jour json_data
+        # Mettre à jour json_data - Vérifier les permissions
         json_data = ao_data.json_data or ao_data.jsonData
         if json_data is not None:
+            # Vérifier si l'utilisateur a le droit d'édition
+            if current_user.role != "admin":
+                if not permission.can_edit:
+                    raise HTTPException(
+                        status_code=403,
+                        detail="Vous n'avez pas le droit de modifier cet appel d'offre"
+                    )
             from uuid import uuid4
             from app.models import DonneesMetier
             
@@ -399,6 +554,9 @@ async def update_appel_offre(
         
         logger.info(f"AO mis à jour: {ao.id}")
         return {"data": ao_to_frontend(ao), "error": None}
+    except HTTPException:
+        # Re-lever les HTTPException (403, 404, etc.) sans les catcher
+        raise
     except Exception as e:
         logger.error(f"Erreur lors de la mise à jour de l'AO {ao_id}: {e}")
         await db.rollback()
@@ -414,8 +572,29 @@ async def update_status(
 ):
     """Met à jour uniquement le statut métier d'un appel d'offre."""
     try:
+        # Vérifier les permissions (spécifique pour le changement de statut)
+        if current_user.role != "admin":
+            from app.models.ao_user_permission import AOUserPermission
+            from sqlalchemy import and_
+            
+            stmt_perm = select(AOUserPermission).where(
+                and_(
+                    AOUserPermission.user_id == current_user.id,
+                    AOUserPermission.ao_id == ao_id
+                )
+            )
+            result_perm = await db.execute(stmt_perm)
+            permission = result_perm.scalar_one_or_none()
+            
+            if not permission or not permission.can_edit:
+                raise HTTPException(
+                    status_code=403,
+                    detail="Vous n'avez pas le droit de modifier cet appel d'offre"
+                )
+        
         from sqlalchemy.orm import selectinload
-        stmt = select(AppelOffre).where(AppelOffre.id == ao_id).options(
+        # Utiliser FOR UPDATE pour verrouiller et éviter les deadlocks
+        stmt = select(AppelOffre).where(AppelOffre.id == ao_id).with_for_update().options(
             selectinload(AppelOffre.extraction),
             selectinload(AppelOffre.donnees_metier)
         )
@@ -434,6 +613,9 @@ async def update_status(
         
         logger.info(f"Statut métier AO mis à jour: {ao.id} -> {status_data.status}")
         return {"data": ao_to_frontend(ao), "error": None}
+    except HTTPException:
+        # Re-lever les HTTPException (403, 404, etc.) sans les catcher
+        raise
     except Exception as e:
         logger.error(f"Erreur lors de la mise à jour du statut de l'AO {ao_id}: {e}")
         await db.rollback()
@@ -446,14 +628,26 @@ async def delete_appel_offre(
     db: AsyncSession = Depends(get_db),
     current_user: User = Depends(get_current_user)
 ):
-    """Supprime un appel d'offre."""
+    """Supprime un appel d'offre. Seuls les administrateurs peuvent supprimer des AO."""
     try:
+        # Vérifier que l'utilisateur est admin
+        if current_user.role != "admin":
+            raise HTTPException(
+                status_code=status.HTTP_403_FORBIDDEN,
+                detail="Seuls les administrateurs peuvent supprimer des appels d'offres"
+            )
+        
         stmt = select(AppelOffre).where(AppelOffre.id == ao_id)
         result = await db.execute(stmt)
         ao = result.scalar_one_or_none()
         
         if not ao:
             return {"data": None, "error": {"code": "NOT_FOUND", "message": "Appel d'offre non trouvé"}}
+        
+        # Supprimer explicitement les permissions liées à cet AO
+        from app.models.ao_user_permission import AOUserPermission
+        stmt_perms = delete(AOUserPermission).where(AOUserPermission.ao_id == ao_id)
+        await db.execute(stmt_perms)
         
         # Supprimer le dossier input si existe
         from pathlib import Path
@@ -468,6 +662,8 @@ async def delete_appel_offre(
         
         logger.info(f"AO supprimé: {ao_id}")
         return {"data": {"id": ao_id}, "error": None}
+    except HTTPException:
+        raise
     except Exception as e:
         logger.error(f"Erreur lors de la suppression de l'AO {ao_id}: {e}")
         await db.rollback()
@@ -620,6 +816,20 @@ async def upload_pdfs(
         )
         
         db.add(ao)
+        
+        # Créer une permission complète pour l'utilisateur qui upload (sauf si admin)
+        if current_user.role != "admin":
+            from app.models.ao_user_permission import AOUserPermission
+            permission = AOUserPermission(
+                id=uuid4(),
+                user_id=current_user.id,
+                ao_id=ao_id,
+                can_view=True,
+                can_edit=True,
+                granted_by=current_user.id
+            )
+            db.add(permission)
+        
         await db.commit()
         await db.refresh(ao)
         
@@ -755,109 +965,133 @@ async def update_json_data(
     current_user: User = Depends(get_current_user)
 ):
     """Met à jour une valeur dans les données JSON extraites."""
-    try:
-        from sqlalchemy.orm import selectinload
-        stmt = select(AppelOffre).where(AppelOffre.id == ao_id).options(
-            selectinload(AppelOffre.extraction),
-            selectinload(AppelOffre.donnees_metier)
-        )
-        result = await db.execute(stmt)
-        ao = result.scalar_one_or_none()
+    # Retry logic pour gérer les deadlocks
+    max_retries = 3
+    for attempt in range(max_retries):
+        try:
+            # Vérifier les permissions d'édition
+            await check_permission(db, current_user, ao_id, require_edit=True)
+            
+            from sqlalchemy.orm import selectinload
+            # Utiliser FOR UPDATE pour verrouiller la ligne et éviter les deadlocks
+            stmt = select(AppelOffre).where(AppelOffre.id == ao_id).with_for_update().options(
+                selectinload(AppelOffre.extraction),
+                selectinload(AppelOffre.donnees_metier)
+            )
+            result = await db.execute(stmt)
+            ao = result.scalar_one_or_none()
         
-        if not ao:
-            return {"data": None, "error": {"code": "NOT_FOUND", "message": "Appel d'offre non trouvé"}}
+            if not ao:
+                return {"data": None, "error": {"code": "NOT_FOUND", "message": "Appel d'offre non trouvé"}}
 
-        dm = getattr(ao, "donnees_metier", None)
-        has_dm_json = bool(dm and getattr(dm, "json_data", None))
-        has_extraction_json = bool(ao.extraction and ao.extraction.raw_json)
+            dm = getattr(ao, "donnees_metier", None)
+            has_dm_json = bool(dm and getattr(dm, "json_data", None))
+            has_extraction_json = bool(ao.extraction and ao.extraction.raw_json)
 
-        if not has_dm_json and not has_extraction_json:
-            return {"data": None, "error": {"code": "NO_DATA", "message": "Pas de données JSON pour cet appel d'offre"}}
+            if not has_dm_json and not has_extraction_json:
+                return {"data": None, "error": {"code": "NO_DATA", "message": "Pas de données JSON pour cet appel d'offre"}}
 
-        # Source de vérité pour le frontend: DonneesMetier.json_data quand disponible.
-        # Sinon fallback sur ExtractionOCR.raw_json.
-        import copy
-        if has_dm_json:
-            json_data = copy.deepcopy(dm.json_data)
-        elif has_extraction_json:
-            json_data = copy.deepcopy(ao.extraction.raw_json)
-        else:
-            json_data = {}
-        
-        # Naviguer vers le chemin et mettre à jour la valeur
-        path_parts = update.path.split(".")
-        current = json_data
-        
-        # Naviguer jusqu'à l'avant-dernier élément
-        for part in path_parts[:-1]:
-            # Vérifier si c'est un index de liste (nombre)
-            if part.isdigit():
-                idx = int(part)
+            # Source de vérité pour le frontend: DonneesMetier.json_data quand disponible.
+            # Sinon fallback sur ExtractionOCR.raw_json.
+            import copy
+            if has_dm_json:
+                json_data = copy.deepcopy(dm.json_data)
+            elif has_extraction_json:
+                json_data = copy.deepcopy(ao.extraction.raw_json)
+            else:
+                json_data = {}
+            
+            # Naviguer vers le chemin et mettre à jour la valeur
+            path_parts = update.path.split(".")
+            current = json_data
+            
+            # Naviguer jusqu'à l'avant-dernier élément
+            for part in path_parts[:-1]:
+                # Vérifier si c'est un index de liste (nombre)
+                if part.isdigit():
+                    idx = int(part)
+                    if not isinstance(current, list):
+                        raise ValueError(f"Tentative d'accéder à l'index {idx} sur un non-liste: {type(current)}")
+                    if idx >= len(current):
+                        raise ValueError(f"Index {idx} hors limite (longueur: {len(current)})")
+                    current = current[idx]
+                else:
+                    # C'est une clé de dictionnaire
+                    if not isinstance(current, dict):
+                        raise ValueError(f"Tentative d'accéder à la clé '{part}' sur un non-dictionnaire: {type(current)}")
+                    if part not in current:
+                        current[part] = {}
+                    current = current[part]
+            
+            # Mettre à jour la valeur finale
+            last_part = path_parts[-1]
+            if last_part.isdigit():
+                idx = int(last_part)
                 if not isinstance(current, list):
-                    raise ValueError(f"Tentative d'accéder à l'index {idx} sur un non-liste: {type(current)}")
+                    raise ValueError(f"Tentative d'assigner à l'index {idx} sur un non-liste: {type(current)}")
                 if idx >= len(current):
                     raise ValueError(f"Index {idx} hors limite (longueur: {len(current)})")
-                current = current[idx]
+                current[idx] = update.value
             else:
-                # C'est une clé de dictionnaire
                 if not isinstance(current, dict):
-                    raise ValueError(f"Tentative d'accéder à la clé '{part}' sur un non-dictionnaire: {type(current)}")
-                if part not in current:
-                    current[part] = {}
-                current = current[part]
-        
-        # Mettre à jour la valeur finale
-        last_part = path_parts[-1]
-        if last_part.isdigit():
-            idx = int(last_part)
-            if not isinstance(current, list):
-                raise ValueError(f"Tentative d'assigner à l'index {idx} sur un non-liste: {type(current)}")
-            if idx >= len(current):
-                raise ValueError(f"Index {idx} hors limite (longueur: {len(current)})")
-            current[idx] = update.value
-        else:
-            if not isinstance(current, dict):
-                raise ValueError(f"Tentative d'assigner à la clé '{last_part}' sur un non-dictionnaire: {type(current)}")
-            current[last_part] = update.value
-        
-        from sqlalchemy import update as sql_update
-        from app.models.extraction import ExtractionOCR, DonneesMetier
+                    raise ValueError(f"Tentative d'assigner à la clé '{last_part}' sur un non-dictionnaire: {type(current)}")
+                current[last_part] = update.value
+            
+            from sqlalchemy import update as sql_update
+            from app.models.extraction import ExtractionOCR, DonneesMetier
 
-        # Sauvegarder les modifications - update SQL direct pour éviter les soucis de tracking JSONB
-        if ao.extraction:
-            logger.info(f"Updating raw_json for extraction {ao.extraction.id}")
-            stmt = sql_update(ExtractionOCR).where(
-                ExtractionOCR.appel_offre_id == ao_id
-            ).values(raw_json=json_data)
-            await db.execute(stmt)
+            # Sauvegarder les modifications - update SQL direct pour éviter les soucis de tracking JSONB
+            if ao.extraction:
+                logger.info(f"Updating raw_json for extraction {ao.extraction.id}")
+                stmt = sql_update(ExtractionOCR).where(
+                    ExtractionOCR.appel_offre_id == ao_id
+                ).values(raw_json=json_data)
+                await db.execute(stmt)
 
-        if dm:
-            logger.info(f"Updating json_data for donnees_metier {dm.id}")
-            stmt = sql_update(DonneesMetier).where(
-                DonneesMetier.appel_offre_id == ao_id
-            ).values(json_data=json_data)
-            await db.execute(stmt)
-        
-        ao.updated_at = datetime.utcnow()
-        
-        await db.commit()
-        
-        # Recharger l'AO avec les données fraîches
-        from sqlalchemy.orm import selectinload
-        stmt = select(AppelOffre).where(AppelOffre.id == ao_id).options(
-            selectinload(AppelOffre.extraction),
-            selectinload(AppelOffre.donnees_metier)
-        )
-        result = await db.execute(stmt)
-        ao = result.scalar_one()
-        
-        logger.info(f"JSON data updated for AO {ao_id}: {update.path} = {update.value}")
-        
-        return {
-            "data": ao_to_frontend(ao),
-            "error": None
-        }
-    except Exception as e:
-        logger.error(f"Erreur lors de la mise à jour du JSON pour AO {ao_id}: {e}")
-        await db.rollback()
-        return {"data": None, "error": {"code": "SERVER_ERROR", "message": str(e)}}
+            if dm:
+                logger.info(f"Updating json_data for donnees_metier {dm.id}")
+                stmt = sql_update(DonneesMetier).where(
+                    DonneesMetier.appel_offre_id == ao_id
+                ).values(json_data=json_data)
+                await db.execute(stmt)
+            
+            ao.updated_at = datetime.utcnow()
+            
+            await db.commit()
+            
+            # Recharger l'AO avec les données fraîches
+            from sqlalchemy.orm import selectinload
+            stmt = select(AppelOffre).where(AppelOffre.id == ao_id).options(
+                selectinload(AppelOffre.extraction),
+                selectinload(AppelOffre.donnees_metier)
+            )
+            result = await db.execute(stmt)
+            ao = result.scalar_one()
+            
+            logger.info(f"JSON data updated for AO {ao_id}: {update.path} = {update.value}")
+            
+            return {
+                "data": ao_to_frontend(ao),
+                "error": None
+            }
+        except HTTPException:
+            # Re-lever les HTTPException (403, 404, etc.) sans les catcher
+            raise
+        except Exception as e:
+            # Vérifier si c'est un deadlock et retry
+            error_msg = str(e)
+            if 'deadlock' in error_msg.lower() and attempt < max_retries - 1:
+                logger.warning(f"Deadlock détecté lors de la mise à jour du JSON pour AO {ao_id}, tentative {attempt + 1}/{max_retries}")
+                await db.rollback()
+                # Attendre un peu avant de réessayer (backoff exponentiel)
+                import asyncio
+                await asyncio.sleep(0.1 * (2 ** attempt))
+                continue
+            
+            # Si ce n'est pas un deadlock ou si on a épuisé les tentatives
+            logger.error(f"Erreur lors de la mise à jour du JSON pour AO {ao_id}: {e}")
+            await db.rollback()
+            return {"data": None, "error": {"code": "SERVER_ERROR", "message": str(e)}}
+    
+    # Si on arrive ici, toutes les tentatives ont échoué
+    return {"data": None, "error": {"code": "SERVER_ERROR", "message": "Impossible de mettre à jour après plusieurs tentatives"}}

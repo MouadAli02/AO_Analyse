@@ -31,7 +31,7 @@ class PermissionChecker:
         
         Args:
             ao_id: ID de l'AO à vérifier
-            required_permission: Permission requise (ex: "can_view", "can_edit_administrative")
+            required_permission: Permission requise (ex: "can_view", "can_edit")
             required_envelope: Type d'enveloppe pour les permissions d'édition
             allow_admin_bypass: Si True, les admins bypassent toutes les permissions
         """
@@ -98,14 +98,7 @@ class PermissionChecker:
         perm.user_id = user_id
         perm.ao_id = self.ao_id
         perm.can_view = True
-        perm.can_edit_administrative = True
-        perm.can_edit_technique = True
-        perm.can_edit_financiere = True
-        perm.can_view_documents = True
-        perm.can_upload_documents = True
-        perm.can_delete_documents = True
-        perm.can_change_status = True
-        perm.can_export = True
+        perm.can_edit = True
         return perm
 
 

@@ -26,7 +26,7 @@ DISTINCTION CRITIQUE – NE JAMAIS CONFONDRE :
 
 IMPORTANT : 
 - Le CPS et le RC doivent être mentionnés dans "dossier_technique_qualification_env1" (Enveloppe 1)
-- L'Enveloppe 3 "offre_technique" contient la méthodologie, le planning, l'équipe dédiée au projet, ect
+- L'Enveloppe 3 "offre_technique" si demandé peut contenir la méthodologie, le planning, l'équipe dédiée au projet, ect
 
 GESTION DOCUMENTS APRÈS ATTRIBUTION :
 - Documents complémentaires SI ATTRIBUTAIRE (ex: actes d'engagement complémentaires, attestations finales)

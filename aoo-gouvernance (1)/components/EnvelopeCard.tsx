@@ -32,6 +32,10 @@ interface EnvelopeCardProps {
   docOverridesMap?: Record<string, Partial<DocumentRequis>>;
   addedDocsMap?: Record<string, DocumentRequis[]>;
   uploadedFilesMap?: Record<string, UploadedFileInfo[]>; // Fichiers uploadés (clé: "sectionId_documentIndex")
+  // Permissions
+  canEdit?: boolean;
+  canUpload?: boolean;
+  canDelete?: boolean;
 }
 
 // Modal pour voir les détails d'une exigence_descriptive longue
@@ -73,8 +77,12 @@ const DocumentsTable: React.FC<{
   addedDocsMap?: Record<string, DocumentRequis[]>,
   sectionKey?: string,
   enveloppe?: string,
-  uploadedFilesMap?: Record<string, UploadedFileInfo[]>
-}> = ({ initialDocuments, lotNumber, onUpload, onDeleteFile, onDocumentDeleted, aoId, docStatusMap, docOverridesMap, addedDocsMap, sectionKey, enveloppe = 'env1', uploadedFilesMap }) => {
+  uploadedFilesMap?: Record<string, UploadedFileInfo[]>,
+  // Permissions
+  canEdit?: boolean,
+  canUpload?: boolean,
+  canDelete?: boolean
+}> = ({ initialDocuments, lotNumber, onUpload, onDeleteFile, onDocumentDeleted, aoId, docStatusMap, docOverridesMap, addedDocsMap, sectionKey, enveloppe = 'env1', uploadedFilesMap, canEdit = true, canUpload = true, canDelete = true }) => {
   const [documents, setDocuments] = useState<DocumentRequis[]>(initialDocuments);
   const [modalContent, setModalContent] = useState<string | null>(null);
   const [uploadingIndex, setUploadingIndex] = useState<number | null>(null);
@@ -205,7 +213,8 @@ const DocumentsTable: React.FC<{
 
     localStorage.setItem(storageKey, JSON.stringify(baseMap));
 
-    if (target === 'backend' && aoId) {
+    // Sauvegarder dans le backend seulement si l'utilisateur a la permission d'édition
+    if (target === 'backend' && aoId && canEdit) {
       aoService.updateJsonPath(aoId, 'ui_state.docStatus', baseMap).catch(() => {
         // ignore sync errors
       });
@@ -275,7 +284,7 @@ const DocumentsTable: React.FC<{
           [sectionKey]: [...(addedMap[sectionKey] || []), newDoc]
         };
         setAddedMap(nextAdded);
-        if (aoId) {
+        if (aoId && canEdit) {
           aoService.updateJsonPath(aoId, 'ui_state.addedDocs', nextAdded).catch(() => {
             // ignore sync errors
           });
@@ -305,7 +314,7 @@ const DocumentsTable: React.FC<{
           [sectionKey]: addedMap[sectionKey].map(doc => (doc.id === updatedDoc.id ? updatedDoc : doc))
         };
         setAddedMap(nextAdded);
-        if (aoId) {
+        if (aoId && canEdit) {
           aoService.updateJsonPath(aoId, 'ui_state.addedDocs', nextAdded).catch(() => {
             // ignore sync errors
           });
@@ -325,7 +334,7 @@ const DocumentsTable: React.FC<{
         reference: updatedDoc.reference
       };
       setOverrideMap(nextOverrides);
-      if (aoId) {
+      if (aoId && canEdit) {
         aoService.updateJsonPath(aoId, 'ui_state.docOverrides', nextOverrides).catch(() => {
           // ignore sync errors
         });
@@ -492,7 +501,7 @@ const DocumentsTable: React.FC<{
           const nextOverrides = { ...overrideMap };
           delete nextOverrides[docKey];
           setOverrideMap(nextOverrides);
-          if (aoId) {
+          if (aoId && canEdit) {
             aoService.updateJsonPath(aoId, 'ui_state.docOverrides', nextOverrides).catch(() => {
               // ignore sync errors
             });
@@ -506,7 +515,7 @@ const DocumentsTable: React.FC<{
             [sectionKey]: (addedMap[sectionKey] || []).filter(d => d.id !== doc.id)
           };
           setAddedMap(nextAdded);
-          if (aoId) {
+          if (aoId && canEdit) {
             aoService.updateJsonPath(aoId, 'ui_state.addedDocs', nextAdded).catch(() => {
               // ignore sync errors
             });
@@ -699,7 +708,7 @@ const DocumentsTable: React.FC<{
                 </td>
                 <td className="px-6 py-4 text-right">
                   <div className="flex items-center justify-end gap-2">
-                    {onUpload ? (
+                    {canUpload && onUpload ? (
                         <label className={`cursor-pointer p-2 rounded-lg transition-colors inline-flex items-center gap-2 text-xs font-semibold border border-transparent ${
                             isDone 
                             ? 'text-green-600 hover:text-green-800 hover:bg-green-100' 
@@ -721,25 +730,25 @@ const DocumentsTable: React.FC<{
                             )}
                             <span className="hidden xl:inline">{isUploading ? '...' : 'Téléverser'}</span>
                         </label>
-                    ) : (
-                        <button className="p-2 text-gray-400 cursor-not-allowed">
-                             <Upload className="w-4 h-4" />
-                        </button>
+                    ) : null}
+                    {canEdit && (
+                      <button
+                        onClick={() => handleEditDocument(idx)}
+                        className="p-2 hover:bg-blue-50 rounded-lg transition-colors text-blue-600 opacity-0 group-hover:opacity-100"
+                        title="Modifier le document"
+                      >
+                        <Edit3 className="w-4 h-4" />
+                      </button>
                     )}
-                    <button
-                      onClick={() => handleEditDocument(idx)}
-                      className="p-2 hover:bg-blue-50 rounded-lg transition-colors text-blue-600 opacity-0 group-hover:opacity-100"
-                      title="Modifier le document"
-                    >
-                      <Edit3 className="w-4 h-4" />
-                    </button>
-                    <button
-                      onClick={() => handleDeleteDocument(idx)}
-                      className="p-2 hover:bg-red-50 rounded-lg transition-colors text-red-600 opacity-0 group-hover:opacity-100"
-                      title="Supprimer le document"
-                    >
-                      <Trash2 className="w-4 h-4" />
-                    </button>
+                    {canDelete && (
+                      <button
+                        onClick={() => handleDeleteDocument(idx)}
+                        className="p-2 hover:bg-red-50 rounded-lg transition-colors text-red-600 opacity-0 group-hover:opacity-100"
+                        title="Supprimer le document"
+                      >
+                        <Trash2 className="w-4 h-4" />
+                      </button>
+                    )}
                   </div>
                 </td>
               </tr>
@@ -905,8 +914,11 @@ export const EnvelopeFolder: React.FC<{
   docOverridesMap?: Record<string, Partial<DocumentRequis>>,
   addedDocsMap?: Record<string, DocumentRequis[]>,
   enveloppe?: string,
-  uploadedFilesMap?: Record<string, UploadedFileInfo[]>
-}> = ({ section, lotNumber, onUpload, onDeleteFile, onDocumentDeleted, aoId, docStatusMap, docOverridesMap, addedDocsMap, enveloppe = 'env1', uploadedFilesMap }) => {
+  uploadedFilesMap?: Record<string, UploadedFileInfo[]>,
+  canEdit?: boolean,
+  canUpload?: boolean,
+  canDelete?: boolean
+}> = ({ section, lotNumber, onUpload, onDeleteFile, onDocumentDeleted, aoId, docStatusMap, docOverridesMap, addedDocsMap, enveloppe = 'env1', uploadedFilesMap, canEdit = true, canUpload = true, canDelete = true }) => {
   const [isOpen, setIsOpen] = useState(true);
   
   // Calculer les stats
@@ -957,7 +969,7 @@ export const EnvelopeFolder: React.FC<{
                 </div>
              </div>
            )}
-           <DocumentsTable initialDocuments={section.documents} lotNumber={lotNumber} onUpload={onUpload} onDeleteFile={onDeleteFile} onDocumentDeleted={onDocumentDeleted} aoId={aoId} docStatusMap={docStatusMap} docOverridesMap={docOverridesMap} addedDocsMap={addedDocsMap} sectionKey={section.sectionKey} enveloppe={enveloppe} uploadedFilesMap={uploadedFilesMap} />
+           <DocumentsTable initialDocuments={section.documents} lotNumber={lotNumber} onUpload={onUpload} onDeleteFile={onDeleteFile} onDocumentDeleted={onDocumentDeleted} aoId={aoId} docStatusMap={docStatusMap} docOverridesMap={docOverridesMap} addedDocsMap={addedDocsMap} sectionKey={section.sectionKey} enveloppe={enveloppe} uploadedFilesMap={uploadedFilesMap} canEdit={canEdit} canUpload={canUpload} canDelete={canDelete} />
          </div>
       )}
     </div>
@@ -981,7 +993,10 @@ export const EnvelopeCard: React.FC<EnvelopeCardProps> = ({
   docStatusMap,
   docOverridesMap,
   addedDocsMap,
-  uploadedFilesMap
+  uploadedFilesMap,
+  canEdit = true,
+  canUpload = true,
+  canDelete = true
 }) => {
   const [isOpen, setIsOpen] = useState(isOpenDefault);
   const [isExporting, setIsExporting] = useState(false);
@@ -1115,12 +1130,12 @@ export const EnvelopeCard: React.FC<EnvelopeCardProps> = ({
         {subSections ? (
            <div className="p-4 space-y-3 bg-gray-50/50 max-h-[600px] overflow-y-auto">
              {subSections.map((section, idx) => (
-               <EnvelopeFolder key={idx} section={section} lotNumber={lotNumber} onUpload={onUploadDocument} onDeleteFile={onDeleteFile} onDocumentDeleted={onDocumentDeleted} aoId={aoId} docStatusMap={docStatusMap} docOverridesMap={docOverridesMap} addedDocsMap={addedDocsMap} enveloppe={enveloppe} uploadedFilesMap={uploadedFilesMap} />
+               <EnvelopeFolder key={idx} section={section} lotNumber={lotNumber} onUpload={onUploadDocument} onDeleteFile={onDeleteFile} onDocumentDeleted={onDocumentDeleted} aoId={aoId} docStatusMap={docStatusMap} docOverridesMap={docOverridesMap} addedDocsMap={addedDocsMap} enveloppe={enveloppe} uploadedFilesMap={uploadedFilesMap} canEdit={canEdit} canUpload={canUpload} canDelete={canDelete} />
              ))}
            </div>
         ) : (
            <div className="p-0">
-             <DocumentsTable initialDocuments={documents || []} lotNumber={lotNumber} onUpload={onUploadDocument} onDeleteFile={onDeleteFile} aoId={aoId} docStatusMap={docStatusMap} docOverridesMap={docOverridesMap} addedDocsMap={addedDocsMap} sectionKey="global" enveloppe={enveloppe} uploadedFilesMap={uploadedFilesMap} />
+             <DocumentsTable initialDocuments={documents || []} lotNumber={lotNumber} onUpload={onUploadDocument} onDeleteFile={onDeleteFile} aoId={aoId} docStatusMap={docStatusMap} docOverridesMap={docOverridesMap} addedDocsMap={addedDocsMap} sectionKey="global" enveloppe={enveloppe} uploadedFilesMap={uploadedFilesMap} canEdit={canEdit} canUpload={canUpload} canDelete={canDelete} />
            </div>
         )}
       </div>

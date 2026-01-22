@@ -74,14 +74,7 @@ class PermissionService:
             user_id=permission_data.user_id,
             ao_id=permission_data.ao_id,
             can_view=permission_data.can_view,
-            can_edit_administrative=permission_data.can_edit_administrative,
-            can_edit_technique=permission_data.can_edit_technique,
-            can_edit_financiere=permission_data.can_edit_financiere,
-            can_view_documents=permission_data.can_view_documents,
-            can_upload_documents=permission_data.can_upload_documents,
-            can_delete_documents=permission_data.can_delete_documents,
-            can_change_status=permission_data.can_change_status,
-            can_export=permission_data.can_export,
+            can_edit=permission_data.can_edit,
             notes=permission_data.notes,
             granted_by=granted_by_user_id,
         )
@@ -253,14 +246,8 @@ class PermissionService:
         if not permission:
             return False
         
-        if envelope_type == EnvelopeType.ADMINISTRATIVE:
-            return permission.can_edit_administrative
-        elif envelope_type == EnvelopeType.TECHNIQUE:
-            return permission.can_edit_technique
-        elif envelope_type == EnvelopeType.FINANCIERE:
-            return permission.can_edit_financiere
-        
-        return False
+        # Avec le nouveau système simplifié, can_edit permet toute modification
+        return permission.can_edit
     
     @staticmethod
     def check_permission(
@@ -277,7 +264,7 @@ class PermissionService:
             db: Session de base de données
             user_id: ID de l'utilisateur
             ao_id: ID de l'AO
-            permission_name: Nom de la permission (ex: "can_edit_administrative")
+            permission_name: Nom de la permission (ex: "can_view", "can_edit")
             raise_exception: Si True, lève une exception si la permission est refusée
             
         Returns:

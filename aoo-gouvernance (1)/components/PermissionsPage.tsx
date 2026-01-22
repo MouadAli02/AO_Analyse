@@ -36,14 +36,7 @@ interface AOPermission {
   user_id: string;
   ao_id: string;
   can_view: boolean;
-  can_edit_administrative: boolean;
-  can_edit_technique: boolean;
-  can_edit_financiere: boolean;
-  can_view_documents: boolean;
-  can_upload_documents: boolean;
-  can_delete_documents: boolean;
-  can_change_status: boolean;
-  can_export: boolean;
+  can_edit: boolean;
   notes?: string;
   granted_at: string;
   updated_at: string;
@@ -58,24 +51,16 @@ interface PermissionsPageProps {
   onBack: () => void;
 }
 
-type PermissionPreset = 'viewer' | 'editor_admin' | 'editor_tech' | 'editor_finance' | 'editor_full' | 'manager';
+type PermissionPreset = 'viewer' | 'editor';
 
 const PRESET_LABELS: Record<PermissionPreset, string> = {
   viewer: 'Lecteur',
-  editor_admin: 'Éditeur Administratif',
-  editor_tech: 'Éditeur Technique',
-  editor_finance: 'Éditeur Financier',
-  editor_full: 'Éditeur Complet',
-  manager: 'Manager'
+  editor: 'Éditeur'
 };
 
 const PRESET_DESCRIPTIONS: Record<PermissionPreset, string> = {
-  viewer: 'Lecture seule + export',
-  editor_admin: '+ Modifier enveloppe administrative',
-  editor_tech: '+ Modifier enveloppe technique',
-  editor_finance: '+ Modifier enveloppe financière',
-  editor_full: '+ Modifier toutes les enveloppes',
-  manager: '+ Droits complets (supprimer documents)'
+  viewer: 'Lecture seule (consultation)',
+  editor: 'Lecture + Modification (toutes enveloppes, documents, statut)'
 };
 
 export function PermissionsPage({ onBack }: PermissionsPageProps) {
@@ -155,20 +140,8 @@ export function PermissionsPage({ onBack }: PermissionsPageProps) {
   };
 
   const getPermissionBadge = (permission: AOPermission) => {
-    if (permission.can_delete_documents && permission.can_change_status) {
-      return { label: 'Manager', color: 'bg-purple-100 text-purple-800' };
-    }
-    if (permission.can_edit_administrative && permission.can_edit_technique && permission.can_edit_financiere) {
-      return { label: 'Éditeur Complet', color: 'bg-blue-100 text-blue-800' };
-    }
-    if (permission.can_edit_administrative) {
-      return { label: 'Éditeur Admin', color: 'bg-green-100 text-green-800' };
-    }
-    if (permission.can_edit_technique) {
-      return { label: 'Éditeur Tech', color: 'bg-yellow-100 text-yellow-800' };
-    }
-    if (permission.can_edit_financiere) {
-      return { label: 'Éditeur Finance', color: 'bg-orange-100 text-orange-800' };
+    if (permission.can_edit) {
+      return { label: 'Éditeur', color: 'bg-blue-100 text-blue-800' };
     }
     return { label: 'Lecteur', color: 'bg-gray-100 text-gray-800' };
   };
@@ -320,29 +293,17 @@ export function PermissionsPage({ onBack }: PermissionsPageProps) {
                               </span>
                             </div>
                             
-                            <div className="ml-13 grid grid-cols-2 md:grid-cols-4 gap-2 mt-3">
+                            <div className="ml-13 flex items-center gap-3 mt-3">
                               {permission.can_view && (
                                 <div className="flex items-center text-xs text-gray-600">
                                   <Eye className="w-3 h-3 mr-1 text-green-500" />
-                                  <span>Voir</span>
+                                  <span>Lecture</span>
                                 </div>
                               )}
-                              {permission.can_edit_administrative && (
+                              {permission.can_edit && (
                                 <div className="flex items-center text-xs text-gray-600">
                                   <Edit2 className="w-3 h-3 mr-1 text-blue-500" />
-                                  <span>Admin</span>
-                                </div>
-                              )}
-                              {permission.can_edit_technique && (
-                                <div className="flex items-center text-xs text-gray-600">
-                                  <Edit2 className="w-3 h-3 mr-1 text-yellow-500" />
-                                  <span>Tech</span>
-                                </div>
-                              )}
-                              {permission.can_edit_financiere && (
-                                <div className="flex items-center text-xs text-gray-600">
-                                  <Edit2 className="w-3 h-3 mr-1 text-orange-500" />
-                                  <span>Finance</span>
+                                  <span>Modification</span>
                                 </div>
                               )}
                             </div>

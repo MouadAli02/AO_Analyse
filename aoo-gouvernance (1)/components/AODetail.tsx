@@ -25,18 +25,26 @@ import { OriginalDocuments } from './OriginalDocuments';
 import { ImportantNotes } from './ImportantNotes';
 import { AOData, DocumentRequis, ProfilExige, Lot, StatutAO } from '../types';
 import { aoService } from '../services/api';
+import { useAOPermissions } from '../hooks/usePermissions';
 
 interface AODetailProps {
   data: AOData;
   onBack: () => void;
   onUpdate: (ao: AOData) => void;
+  onUpdateLocal?: (ao: AOData) => void;
 }
 
 interface AggregatedProfile extends ProfilExige {
   lotsDistribution: { lotNum: string | number; count: number }[];
 }
 
-export const AODetail: React.FC<AODetailProps> = ({ data, onBack, onUpdate }) => {
+export const AODetail: React.FC<AODetailProps> = ({ data, onBack, onUpdate, onUpdateLocal }) => {
+  // Récupérer les permissions de l'utilisateur pour cet AO
+  const {
+    canEdit,
+    loading: permissionsLoading
+  } = useAOPermissions(data.id);
+
   // Gérer le cas du lot unique : créer un lot virtuel si data.lots est vide
   const effectiveLots = useMemo(() => {
     if (!data.lots || data.lots.length === 0) {
@@ -113,9 +121,12 @@ export const AODetail: React.FC<AODetailProps> = ({ data, onBack, onUpdate }) =>
         lastSavedSelection.current = currentSelectionStr;
         
         // Sauvegarder en DB pour synchroniser entre tous les utilisateurs
-        aoService.updateJsonPath(data.id!, 'ui_state.selectedLots', selectedIndices).catch((err) => {
-          console.warn('Erreur sauvegarde sélection lots:', err);
-        });
+        // Seulement si l'utilisateur a la permission d'édition
+        if (canEdit) {
+          aoService.updateJsonPath(data.id!, 'ui_state.selectedLots', selectedIndices).catch((err) => {
+            console.warn('Erreur sauvegarde sélection lots:', err);
+          });
+        }
       }, 500);
     }
 
@@ -138,15 +149,35 @@ export const AODetail: React.FC<AODetailProps> = ({ data, onBack, onUpdate }) =>
     });
   };
 
-  const handleStatusChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
+  const handleStatusChange = async (e: React.ChangeEvent<HTMLSelectElement>) => {
     const newStatus = e.target.value as StatutAO;
-    onUpdate({
+    
+    // Mise à jour optimiste de l'interface d'abord
+    const updatedAO = {
       ...data,
       suivi_interne: {
         ...data.suivi_interne,
         status_metier: newStatus
       }
-    });
+    };
+    
+    // Utiliser updateLocal si disponible (ne call pas le backend)
+    if (onUpdateLocal) {
+      onUpdateLocal(updatedAO);
+    } else {
+      onUpdate(updatedAO);
+    }
+    
+    // Sauvegarde dans le backend via updateJsonPath (ciblé)
+    try {
+      if (data.id) {
+        await aoService.updateJsonPath(data.id, 'suivi_interne.status_metier', newStatus);
+        console.log('Statut métier sauvegardé:', newStatus);
+      }
+    } catch (error) {
+      console.error('Erreur lors de la sauvegarde du statut:', error);
+      alert('Erreur lors de la sauvegarde du statut métier');
+    }
   };
 
   const handleDeleteAO = async () => {
@@ -161,8 +192,12 @@ export const AODetail: React.FC<AODetailProps> = ({ data, onBack, onUpdate }) =>
         await aoService.delete(data.id);
         alert('Appel d\'offres supprimé avec succès');
         onBack(); // Retour au dashboard
-      } catch (error) {
-        alert('Erreur lors de la suppression');
+      } catch (error: any) {
+        if (error?.status === 403) {
+          alert('⛔ Accès refusé\n\nSeuls les administrateurs peuvent supprimer des appels d\'offres.');
+        } else {
+          alert('Erreur lors de la suppression: ' + (error?.message || 'Erreur inconnue'));
+        }
         console.error(error);
       }
     }
@@ -603,32 +638,37 @@ export const AODetail: React.FC<AODetailProps> = ({ data, onBack, onUpdate }) =>
             </div>
             
             <div className="flex items-center gap-4">
-              <div className="hidden md:block">
-                <select 
-                  value={data.suivi_interne?.status_metier || 'brouillon'}
-                  onChange={handleStatusChange}
-                  className={`
-                    block w-full pl-3 pr-8 py-1.5 text-sm font-bold border-none rounded-full focus:ring-2 focus:ring-blue-500 cursor-pointer
-                    ${getStatusColor(data.suivi_interne?.status_metier || 'brouillon')}
-                  `}
-                >
-                  <option value="brouillon">Brouillon</option>
-                  <option value="en_cours">En préparation</option>
-                  <option value="depose">Déposé</option>
-                  <option value="attributaire">Attributaire</option>
-                  <option value="gagne">Gagné</option>
-                  <option value="perdu">Perdu</option>
-                </select>
-              </div>
+              {canEdit && (
+                <div className="hidden md:block">
+                  <select 
+                    value={data.suivi_interne?.status_metier || 'brouillon'}
+                    onChange={handleStatusChange}
+                    className={`
+                      block w-full pl-3 pr-8 py-1.5 text-sm font-bold border-none rounded-full focus:ring-2 focus:ring-blue-500 cursor-pointer
+                      ${getStatusColor(data.suivi_interne?.status_metier || 'brouillon')}
+                    `}
+                  >
+                    <option value="brouillon">Brouillon</option>
+                    <option value="en_cours">En préparation</option>
+                    <option value="depose">Déposé</option>
+                    <option value="attributaire">Attributaire</option>
+                    <option value="gagne">Gagné</option>
+                    <option value="perdu">Perdu</option>
+                  </select>
+                </div>
+              )}
 
-              <button
-                onClick={handleDeleteAO}
-                className="p-2 hover:bg-red-50 rounded-lg transition-colors text-red-600 flex items-center gap-2 border border-red-200 hover:border-red-300"
-                title="Supprimer l'appel d'offres"
-              >
-                <Trash2 className="w-4 h-4" />
-                <span className="hidden sm:inline text-sm font-medium">Supprimer</span>
-              </button>
+              {/* Note: Le bouton supprimer nécessite généralement des droits admin complets */}
+              {canEdit && (
+                <button
+                  onClick={handleDeleteAO}
+                  className="p-2 hover:bg-red-50 rounded-lg transition-colors text-red-600 flex items-center gap-2 border border-red-200 hover:border-red-300"
+                  title="Supprimer l'appel d'offres"
+                >
+                  <Trash2 className="w-4 h-4" />
+                  <span className="hidden sm:inline text-sm font-medium">Supprimer</span>
+                </button>
+              )}
 
               <div className="hidden md:flex items-center gap-4 border-l border-gray-200 pl-4">
                 <span className={`inline-flex items-center px-3 py-1 rounded-full text-xs font-medium ${(typeof remaining === 'number' && remaining < 10) ? 'bg-red-100 text-red-800' : 'bg-green-100 text-green-800'}`}>
@@ -766,6 +806,9 @@ export const AODetail: React.FC<AODetailProps> = ({ data, onBack, onUpdate }) =>
                 onUploadDocument={handleUploadDocument}
                 onDeleteFile={handleDeleteFile}
                 onDocumentDeleted={handleDocumentDeleted}
+                canEdit={canEdit}
+                canUpload={canEdit}
+                canDelete={canEdit}
               />
 
               <EnvelopeCard 
@@ -783,6 +826,9 @@ export const AODetail: React.FC<AODetailProps> = ({ data, onBack, onUpdate }) =>
                 onUploadDocument={handleUploadDocument}
                 onDeleteFile={handleDeleteFile}
                 onDocumentDeleted={handleDocumentDeleted}
+                canEdit={canEdit}
+                canUpload={canEdit}
+                canDelete={canEdit}
               />
 
               <EnvelopeCard 
@@ -800,6 +846,9 @@ export const AODetail: React.FC<AODetailProps> = ({ data, onBack, onUpdate }) =>
                 onUploadDocument={handleUploadDocument}
                 onDeleteFile={handleDeleteFile}
                 onDocumentDeleted={handleDocumentDeleted}
+                canEdit={canEdit}
+                canUpload={canEdit}
+                canDelete={canEdit}
               />
             </div>
 

@@ -39,9 +39,10 @@ interface AODashboardProps {
   onLogout?: () => void;
   onShowAdminUsers?: () => void;
   onShowAdminPermissions?: () => void;
+  onShowStats?: () => void;
 }
 
-export const AODashboard: React.FC<AODashboardProps> = ({ aos, onSelect, onDelete, onRefresh, user, onLogout, onShowAdminUsers, onShowAdminPermissions }) => {
+export const AODashboard: React.FC<AODashboardProps> = ({ aos, onSelect, onDelete, onRefresh, user, onLogout, onShowAdminUsers, onShowAdminPermissions, onShowStats }) => {
   const [filterStatus, setFilterStatus] = useState<StatutAO | 'all'>('all');
   const [showAdvancedFilters, setShowAdvancedFilters] = useState(false);
   const [dateRange, setDateRange] = useState<{ start: string; end: string }>({ start: '', end: '' });
@@ -132,8 +133,12 @@ export const AODashboard: React.FC<AODashboardProps> = ({ aos, onSelect, onDelet
           onDelete(ao.id);
         }
         alert('Appel d\'offres supprimé avec succès');
-      } catch (error) {
-        alert('Erreur lors de la suppression');
+      } catch (error: any) {
+        if (error?.status === 403) {
+          alert('⛔ Accès refusé\n\nSeuls les administrateurs peuvent supprimer des appels d\'offres.');
+        } else {
+          alert('Erreur lors de la suppression: ' + (error?.message || 'Erreur inconnue'));
+        }
         console.error(error);
       }
     }
@@ -173,6 +178,15 @@ export const AODashboard: React.FC<AODashboardProps> = ({ aos, onSelect, onDelet
             </div>
             
             <div className="flex items-center gap-3">
+              {onShowStats && (
+                <button
+                  onClick={onShowStats}
+                  className="flex items-center gap-2 px-4 py-2 text-sm font-medium text-indigo-600 bg-indigo-50 hover:bg-indigo-100 rounded-lg transition-colors border border-indigo-200 shadow-sm"
+                >
+                  <BarChart3 className="w-4 h-4" />
+                  Statistiques
+                </button>
+              )}
               {user && onLogout && (
                 <UserMenu user={user} onLogout={onLogout} onShowAdminUsers={onShowAdminUsers} onShowAdminPermissions={onShowAdminPermissions} />
               )}
