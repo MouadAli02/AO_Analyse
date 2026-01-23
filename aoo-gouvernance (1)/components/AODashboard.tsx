@@ -48,6 +48,41 @@ export const AODashboard: React.FC<AODashboardProps> = ({ aos, onSelect, onDelet
   const [dateRange, setDateRange] = useState<{ start: string; end: string }>({ start: '', end: '' });
   const [searchTerm, setSearchTerm] = useState('');  const [isAddModalOpen, setIsAddModalOpen] = useState(false);
 
+  const parseCurrency = (v: any): number => {
+    if (v === null || v === undefined || v === '') return 0;
+    if (typeof v === 'number') return v;
+    if (typeof v === 'string') {
+      let s = v.trim();
+      s = s.replace(/[^0-9,.-]/g, '');
+      if (s.indexOf('.') !== -1 && s.indexOf(',') !== -1) {
+        s = s.replace(/\./g, '').replace(',', '.');
+      } else if (s.indexOf(',') !== -1 && s.indexOf('.') === -1) {
+        s = s.replace(',', '.');
+      } else {
+        s = s.replace(/\./g, '');
+      }
+      const n = parseFloat(s);
+      return isNaN(n) ? 0 : n;
+    }
+    return 0;
+  };
+
+  const tryParseDate = (s: string): Date | null => {
+    if (!s) return null;
+    const iso = new Date(s);
+    if (!isNaN(iso.getTime())) return iso;
+    const m = String(s).match(/(\d{1,2})\/(\d{1,2})\/(\d{4})(?:[^\d]*(\d{1,2})(?::(\d{2}))?)?/);
+    if (m) {
+      const day = parseInt(m[1], 10);
+      const month = parseInt(m[2], 10) - 1;
+      const year = parseInt(m[3], 10);
+      const hour = m[4] ? parseInt(m[4], 10) : 0;
+      const minute = m[5] ? parseInt(m[5], 10) : 0;
+      return new Date(year, month, day, hour, minute);
+    }
+    return null;
+  };
+
   const handleAddSuccess = () => {
     if (onRefresh) {
       onRefresh();
@@ -58,7 +93,7 @@ export const AODashboard: React.FC<AODashboardProps> = ({ aos, onSelect, onDelet
     const total = aos.length;
     const totalBudget = aos.reduce((acc, ao) => {
       const lots = ao.lots || [];
-      return acc + lots.reduce((sum, lot) => sum + (lot.budget_previsionnel || 0), 0);
+      return acc + lots.reduce((sum, lot) => sum + parseCurrency(lot.budget_previsionnel), 0);
     }, 0);
     // Urgency threshold set to 5 days
     const urgent = aos.filter(ao => {
@@ -157,6 +192,7 @@ export const AODashboard: React.FC<AODashboardProps> = ({ aos, onSelect, onDelet
   };
 
   const formatBudget = (val: number) => {
+    if (typeof val !== 'number' || isNaN(val)) return 'N/A';
     if (val >= 1000000) return `${(val / 1000000).toFixed(1)} M`;
     return `${(val / 1000).toFixed(0)} K`;
   };
@@ -335,11 +371,10 @@ export const AODashboard: React.FC<AODashboardProps> = ({ aos, onSelect, onDelet
            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {filteredAOs.map((ao, idx) => {
               const lots = ao.lots || [];
-              const budget = lots.reduce((acc, l) => acc + (l.budget_previsionnel || 0), 0);
+              const budget = lots.reduce((acc, l) => acc + parseCurrency(l.budget_previsionnel), 0);
               const dateOuverture = ao.informations_generales?.dates?.ouverture_plis?.date;
-              const daysLeft = dateOuverture 
-                ? Math.ceil((new Date(dateOuverture).getTime() - new Date().getTime()) / (1000 * 60 * 60 * 24))
-                : 0;
+              const parsedDate = dateOuverture ? tryParseDate(dateOuverture) : null;
+              const daysLeft = parsedDate ? Math.ceil((parsedDate.getTime() - new Date().getTime()) / (1000 * 60 * 60 * 24)) : NaN;
               
               return (
                 <div 
@@ -404,7 +439,7 @@ export const AODashboard: React.FC<AODashboardProps> = ({ aos, onSelect, onDelet
                         <span className="block text-xs text-gray-400 mb-1">Date Limite</span>
                         <div className={`flex items-center gap-1.5 text-sm font-bold ${daysLeft < 15 ? 'text-red-600' : 'text-gray-900'}`}>
                           <Clock className="w-3.5 h-3.5" />
-                          <span>{daysLeft < 0 ? 'dépassé' : `${daysLeft}j restants`}</span>
+                          <span>{isNaN(daysLeft) ? 'N/A' : (daysLeft < 0 ? 'dépassé' : `${daysLeft}j restants`)}</span>
                         </div>
                       </div>
                     </div>

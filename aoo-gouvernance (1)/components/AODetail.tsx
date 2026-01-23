@@ -434,11 +434,36 @@ export const AODetail: React.FC<AODetailProps> = ({ data, onBack, onUpdate, onUp
   };
 
   const daysRemaining = () => {
-    const dateOuverture = data.informations_generales?.dates?.ouverture_plis?.date;
-    if (!dateOuverture) return 'N/A';
-    const target = new Date(dateOuverture);
-    const today = new Date('2025-01-14');
+    const dateOuvertureRaw = data.informations_generales?.dates?.ouverture_plis?.date;
+    if (!dateOuvertureRaw) return 'N/A';
+
+    // Try to parse common formats robustly:
+    // - ISO parsable strings (YYYY-MM-DD...)
+    // - French format: DD/MM/YYYY optionally with "à HH" or "HH:MM"
+    const tryParse = (s: string): Date | null => {
+      const iso = new Date(s);
+      if (!isNaN(iso.getTime())) return iso;
+
+      // Match patterns like "27/01/2026" or "26/01/2026 à 16 heures" or "26/01/2026 16:00"
+      const m = s.match(/(\d{1,2})\/(\d{1,2})\/(\d{4})(?:[^\d]*(\d{1,2})(?::(\d{2}))?)?/);
+      if (m) {
+        const day = parseInt(m[1], 10);
+        const month = parseInt(m[2], 10) - 1;
+        const year = parseInt(m[3], 10);
+        const hour = m[4] ? parseInt(m[4], 10) : 0;
+        const minute = m[5] ? parseInt(m[5], 10) : 0;
+        return new Date(year, month, day, hour, minute);
+      }
+
+      return null;
+    };
+
+    const target = tryParse(String(dateOuvertureRaw));
+    if (!target) return 'N/A';
+
+    const today = new Date();
     const diffTime = target.getTime() - today.getTime();
+    if (isNaN(diffTime)) return 'N/A';
     const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
     return diffDays;
   };
@@ -671,9 +696,18 @@ export const AODetail: React.FC<AODetailProps> = ({ data, onBack, onUpdate, onUp
               )}
 
               <div className="hidden md:flex items-center gap-4 border-l border-gray-200 pl-4">
-                <span className={`inline-flex items-center px-3 py-1 rounded-full text-xs font-medium ${(typeof remaining === 'number' && remaining < 10) ? 'bg-red-100 text-red-800' : 'bg-green-100 text-green-800'}`}>
-                  {remaining} jours restants
-                </span>
+                {(() => {
+                  const isNumber = typeof remaining === 'number' && !isNaN(remaining as any);
+                  const isUrgent = isNumber && remaining < 10 && remaining >= 0;
+                  const isExpired = isNumber && remaining < 0;
+                  const chipClass = isExpired || isUrgent ? 'bg-red-100 text-red-800' : 'bg-green-100 text-green-800';
+                  const label = isNumber ? (isExpired ? 'dépassé' : `${remaining} jours restants`) : 'N/A';
+                  return (
+                    <span className={`inline-flex items-center px-3 py-1 rounded-full text-xs font-medium ${chipClass}`}>
+                      {label}
+                    </span>
+                  );
+                })()}
               </div>
             </div>
           </div>
