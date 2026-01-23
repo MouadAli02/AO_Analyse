@@ -434,13 +434,26 @@ export const StatsDashboard: React.FC<StatsDashboardProps> = ({ aos, onSelectAO 
                 </td>
                 <td className="py-3 px-4 text-right">
                   <span className="font-bold text-lg text-indigo-600">
-                    {aos.reduce((total, ao) => {
-                      const lotsTotal = ao.lots?.reduce((lotSum, lot) => {
-                        const montant = lot.conditions_financieres?.cautionnement_provisoire?.montant || 0;
-                        return lotSum + (lot.conditions_financieres?.cautionnement_provisoire?.exige ? montant : 0);
-                      }, 0) || 0;
-                      return total + lotsTotal;
-                    }, 0).toLocaleString('fr-FR')} DH
+                    {(() => {
+                      // On récupère tous les montants numériques, en ignorant les unités
+                      let total = 0;
+                      aos.forEach(ao => {
+                        ao.lots?.forEach(lot => {
+                          if (lot.conditions_financieres?.cautionnement_provisoire?.exige) {
+                            let montant = lot.conditions_financieres?.cautionnement_provisoire?.montant;
+                            if (typeof montant === 'string') {
+                              // Nettoyer la chaîne pour ne garder que les chiffres et le séparateur décimal
+                              montant = montant.replace(/[^\d.,]/g, '').replace(',', '.');
+                              montant = parseFloat(montant);
+                            }
+                            if (typeof montant === 'number' && !isNaN(montant)) {
+                              total += montant;
+                            }
+                          }
+                        });
+                      });
+                      return total.toLocaleString('fr-FR', {minimumFractionDigits: 2, maximumFractionDigits: 2}) + ' DH';
+                    })()}
                   </span>
                 </td>
               </tr>
