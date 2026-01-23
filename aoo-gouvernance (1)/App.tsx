@@ -223,7 +223,7 @@ const AuthenticatedApp: React.FC<{ user: any; onLogout: () => void }> = ({ user,
                 onClick={handleBack}
                 className="text-indigo-600 hover:text-indigo-800 font-medium flex items-center gap-2 transition-colors"
               >
-                ← Retour au tableau de bord
+                ← Retour au menu
               </button>
             </div>
             

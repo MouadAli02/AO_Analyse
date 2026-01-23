@@ -408,7 +408,7 @@ VALID_BUSINESS_STATUSES = {
     'en_cours',       # En cours de traitement
     'depose',         # Soumis
     'attributaire',   # En évaluation/analyse
-    'gagne',          # Gagné
+    'gagne',          # Appouvé
     'perdu'           # Perdu/échoué
 }
 
@@ -700,7 +700,7 @@ export type StatutAO =
   | 'en_cours'       // En traitement
   | 'depose'         // Soumis
   | 'attributaire'   // En évaluation
-  | 'gagne'          // Gagné
+  | 'gagne'          // Appouvé
   | 'perdu';         // Perdu
 
 export interface Lot {

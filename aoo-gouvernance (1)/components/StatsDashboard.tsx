@@ -120,7 +120,7 @@ export const StatsDashboard: React.FC<StatsDashboardProps> = ({ aos, onSelectAO 
     },
     {
       status: 'gagne',
-      label: 'Gagné',
+      label: 'Appouvé',
       count: stats.gagne,
       color: 'text-green-600',
       bgColor: 'bg-green-100',
@@ -174,7 +174,7 @@ export const StatsDashboard: React.FC<StatsDashboardProps> = ({ aos, onSelectAO 
             <div>
               <p className="text-green-100 text-sm font-medium">Taux de réussite</p>
               <p className="text-4xl font-bold mt-2">{successRate}%</p>
-              <p className="text-green-100 text-xs mt-1">{stats.gagne}/{completed} gagnés</p>
+              <p className="text-green-100 text-xs mt-1">{stats.gagne}/{completed} Appouvés</p>
             </div>
             <TrendingUp className="w-12 h-12 text-green-200 opacity-80" />
           </div>
@@ -417,7 +417,7 @@ export const StatsDashboard: React.FC<StatsDashboardProps> = ({ aos, onSelectAO 
                     <td className="py-3 px-4 text-right">
                       {lot.conditions_financieres?.cautionnement_provisoire?.montant ? (
                         <span className="font-semibold text-gray-900">
-                          {lot.conditions_financieres.cautionnement_provisoire.montant.toLocaleString('fr-FR')} DH
+                          {lot.conditions_financieres.cautionnement_provisoire.montant.toLocaleString('fr-FR')} 
                         </span>
                       ) : (
                         <span className="text-gray-400">-</span>

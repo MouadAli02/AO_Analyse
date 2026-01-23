@@ -298,9 +298,9 @@ export const AODetail: React.FC<AODetailProps> = ({ data, onBack, onUpdate, onUp
       if (val === null || val === undefined) return '-';
       
       if (type === 'budget' && val >= 1000000) {
-        return `${(val/1000000).toFixed(2)} M MAD`;
+        return `${(val/1000000).toFixed(2)} M `;
       }
-      return `${val.toLocaleString()} MAD`;
+      return `${val.toLocaleString()} `;
     }
 
     return (
@@ -385,11 +385,11 @@ export const AODetail: React.FC<AODetailProps> = ({ data, onBack, onUpdate, onUp
     const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
     const isPassed = diffDays < 0;
     
-    // Si gagné ou perdu, affichage spécifique
+    // Si Appouvé ou perdu, affichage spécifique
     if (statusMetier === 'gagne') {
       return {
         value: dateStr,
-        subValue: '✓ Marché gagné',
+        subValue: '✓ Marché Appouvé',
         urgent: false,
         className: 'bg-green-50 border-green-200',
         textClassName: 'text-green-700',
@@ -652,7 +652,7 @@ export const AODetail: React.FC<AODetailProps> = ({ data, onBack, onUpdate, onUp
                     <option value="en_cours">En préparation</option>
                     <option value="depose">Déposé</option>
                     <option value="attributaire">Attributaire</option>
-                    <option value="gagne">Gagné</option>
+                    <option value="gagne">Appouvé</option>
                     <option value="perdu">Perdu</option>
                   </select>
                 </div>
@@ -713,39 +713,48 @@ export const AODetail: React.FC<AODetailProps> = ({ data, onBack, onUpdate, onUp
                  </div>
                </div>
                
-               <div className="grid grid-cols-2 md:grid-cols-4 gap-3 w-full md:w-[520px] flex-shrink-0">
-                  {(() => {
-                    const dateLimiteInfo = getDateLimiteDisplay();
-                    return (
-                      <StatCard 
-                        label="Date Limite" 
-                        value={dateLimiteInfo.value}
-                        subValue={dateLimiteInfo.subValue}
-                        icon={Calendar}
-                        urgent={dateLimiteInfo.urgent}
-                        className={dateLimiteInfo.className}
-                        textClassName={dateLimiteInfo.textClassName}
-                        labelClassName={dateLimiteInfo.labelClassName}
-                      />
-                    );
-                  })()}
-                  <StatCard 
-                    label="Cautions" 
-                    value={renderFinancialData('caution')}
-                    icon={ShieldAlert}
-                  />
-                  <StatCard 
-                    label="Budgets" 
-                    value={renderFinancialData('budget')}
-                    icon={Calculator}
-                  />
-                  <StatCard 
-                    label="Délai Exéc." 
-                    value={renderDelayData()}
-                    icon={Clock}
-                  />
-               </div>
+               {/* Stat cards moved to bottom of the page for better layout (see user request) */}
              </div>
+             
+              {/* Stat cards: affichage en bas de la page */}
+              <div className="mt-8">
+                <div className="max-w-7xl mx-auto px-0">
+                  <div className="grid grid-cols-2 md:grid-cols-4 gap-3 w-full">
+                    {(() => {
+                      const dateLimiteInfo = getDateLimiteDisplay();
+                      return (
+                        <StatCard 
+                          label="Date Limite" 
+                          value={dateLimiteInfo.value}
+                          subValue={dateLimiteInfo.subValue}
+                          icon={Calendar}
+                          urgent={dateLimiteInfo.urgent}
+                          className={dateLimiteInfo.className}
+                          textClassName={dateLimiteInfo.textClassName}
+                          labelClassName={dateLimiteInfo.labelClassName}
+                        />
+                      );
+                    })()}
+                    <StatCard 
+                      label="Cautions" 
+                      value={renderFinancialData('caution')}
+                      icon={ShieldAlert}
+                    />
+                    <StatCard 
+                      label="Budgets" 
+                      value={renderFinancialData('budget')}
+                      icon={Calculator}
+                    />
+                    <StatCard 
+                      label="Délai Exéc." 
+                      value={renderDelayData()}
+                      icon={Clock}
+                    />
+                  </div>
+                </div>
+              </div>
+
+
            </div>
         </div>
 
@@ -850,10 +859,9 @@ export const AODetail: React.FC<AODetailProps> = ({ data, onBack, onUpdate, onUp
                 canUpload={canEdit}
                 canDelete={canEdit}
               />
-            </div>
-
-            <div className="space-y-6">
-              <div className="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
+              
+              {/* Équipe Cumulée déplacée sous les enveloppes */}
+              <div className="mt-4 bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
                  <div className="p-4 border-b border-gray-100 bg-gray-50 flex items-center gap-2">
                    <Users className="w-5 h-5 text-purple-600" />
                    <h3 className="font-bold text-gray-900">Équipe Cumulée</h3>
@@ -882,7 +890,6 @@ export const AODetail: React.FC<AODetailProps> = ({ data, onBack, onUpdate, onUp
                               )}
                             </div>
                           </div>
-                          
                           {selectedIndices.length > 1 && (
                             <div className="ml-12 pl-1 border-l-2 border-gray-100">
                               <p className="text-[10px] uppercase font-semibold text-gray-400 mb-1 pl-2">Répartition par lot :</p>
@@ -905,7 +912,9 @@ export const AODetail: React.FC<AODetailProps> = ({ data, onBack, onUpdate, onUp
                    </div>
                  </div>
               </div>
+            </div>
 
+            <div className="space-y-6">
                <div className="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
                  <div className="p-4 border-b border-gray-100 bg-gray-50 flex items-center gap-2">
                    <Briefcase className="w-5 h-5 text-indigo-600" />
@@ -957,7 +966,6 @@ export const AODetail: React.FC<AODetailProps> = ({ data, onBack, onUpdate, onUp
 
               {/* Composant pour afficher les documents originaux uploadés */}
               {data.id && <OriginalDocuments aoId={data.id} />}
-
             </div>
           </div>
         )}

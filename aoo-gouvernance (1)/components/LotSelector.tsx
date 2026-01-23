@@ -49,9 +49,9 @@ export const LotSelector: React.FC<LotSelectorProps> = ({ lots, selectedIndices,
                  <p className="text-xs text-gray-500 mt-1 line-clamp-2 max-w-[200px]">
                    {lot.objet_specifique || 'Pas de description'}
                  </p>
-                 <div className="mt-2 text-xs font-mono font-medium text-gray-500">
-                    Budget: {lot.budget_previsionnel?.toLocaleString() || 'N/A'} MAD
-                 </div>
+                <div className="mt-2 text-xs font-mono font-medium text-gray-500">
+                  Budget: {lot.budget_previsionnel?.toLocaleString() || 'N/A'}
+                </div>
               </div>
               <div className={`absolute top-3 right-3 transition-colors ${isSelected ? 'text-blue-600' : 'text-gray-300 group-hover:text-blue-400'}`}>
                 {isSelected ? <CheckSquare className="w-5 h-5" /> : <Square className="w-5 h-5" />}

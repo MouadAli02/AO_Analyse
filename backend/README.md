@@ -326,7 +326,7 @@ Response: {
 - `en_preparation` - Documents en cours de constitution
 - `soumis` - Dossier soumis
 - `en_evaluation` - En cours d'évaluation
-- `gagne` - Appel d'offre gagné
+- `gagne` - Appel d'offre Appouvé
 - `perdu` - Appel d'offre perdu
 - `abandonne` - Abandon
 

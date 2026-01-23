@@ -96,7 +96,7 @@ export function Dashboard() {
       en_preparation: { bg: 'bg-blue-50', text: 'text-blue-700', dot: 'bg-blue-500', label: 'En préparation' },
       soumis: { bg: 'bg-amber-50', text: 'text-amber-700', dot: 'bg-amber-500', label: 'Soumis' },
       en_evaluation: { bg: 'bg-purple-50', text: 'text-purple-700', dot: 'bg-purple-500', label: 'En évaluation' },
-      gagne: { bg: 'bg-emerald-50', text: 'text-emerald-700', dot: 'bg-emerald-500', label: 'Gagné' },
+      gagne: { bg: 'bg-emerald-50', text: 'text-emerald-700', dot: 'bg-emerald-500', label: 'Appouvé' },
       perdu: { bg: 'bg-red-50', text: 'text-red-700', dot: 'bg-red-500', label: 'Perdu' },
     };
 
@@ -197,7 +197,7 @@ export function Dashboard() {
             <p className="text-xs text-gray-500 mt-0.5">En cours</p>
           </div>
 
-          {/* Gagnés */}
+          {/* Appouvés */}
           <div className="bg-white rounded-xl border border-gray-200 p-4 hover:shadow-sm transition-shadow">
             <div className="flex items-center justify-between mb-3">
               <div className="p-2 bg-emerald-50 rounded-lg">
@@ -205,7 +205,7 @@ export function Dashboard() {
               </div>
             </div>
             <p className="text-2xl font-bold text-emerald-600">{stats.gagne}</p>
-            <p className="text-xs text-gray-500 mt-0.5">Gagnés</p>
+            <p className="text-xs text-gray-500 mt-0.5">Appouvés</p>
           </div>
 
           {/* Taux de succès */}
@@ -248,7 +248,7 @@ export function Dashboard() {
                 <option value="en_preparation">En préparation</option>
                 <option value="soumis">Soumis</option>
                 <option value="en_evaluation">En évaluation</option>
-                <option value="gagne">Gagné</option>
+                <option value="gagne">Appouvé</option>
                 <option value="perdu">Perdu</option>
               </select>
             </div>

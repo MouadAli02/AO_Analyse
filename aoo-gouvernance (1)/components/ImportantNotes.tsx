@@ -7,10 +7,10 @@ export const ImportantNotes: React.FC = () => {
   const notesCategories = [
     {
       icon: '📄',
-      title: 'Objet du marché',
+      title: 'Objet de l\'appel d\'offres',
       color: 'blue',
       notes: [
-        "L'objet du marché doit être clairement défini et conforme au dossier d'appel d'offres.",
+        "L'objet de l'appel d'offres doit être claire et bien défini.",
         "Toute offre non conforme à l'objet sera rejetée."
       ]
     },
@@ -37,8 +37,8 @@ export const ImportantNotes: React.FC = () => {
       title: 'Capacités et références',
       color: 'indigo',
       notes: [
-        "Les attestations de référence doivent préciser l'objet, la période d'exécution et le montant.",
-        "Les références doivent être similaires à l'objet du marché."
+        "L'attestation de référence doit préciser l'objet, la période d'exécution, le montant, la qualité et le nom du signataire de l'attestation, ainsi que l'appréciation sur l'exécution des prestations.",
+        "L'attestation de référence doit être similaire à l'objet du marché. Le nombre minimal d’attestations exigé doit être respecté."
       ]
     },
     {
@@ -73,8 +73,8 @@ export const ImportantNotes: React.FC = () => {
       title: 'Dépôt et ouverture des plis',
       color: 'rose',
       notes: [
-        "Les offres doivent être déposées avant la date et l'heure limites fixées.",
-        "Toute offre parvenue hors délai sera rejetée."
+        "Le dossier d'appel d'offres doit être déposé avant la date et l'heure limites fixées.",
+        "Tout dossier d'appel d'offres parvenu hors délai sera refusé par le portail des marchés publics."
       ]
     },
     {
@@ -91,8 +91,8 @@ export const ImportantNotes: React.FC = () => {
       title: 'Signature et engagement',
       color: 'violet',
       notes: [
-        "Les documents doivent être signés par une personne habilitée.",
-        "Toute fausse déclaration entraîne l'exclusion du soumissionnaire."
+        "Les documents doivent être signés par une personne juridiquement habilitée.",
+        "Toute fausse déclaration entraîne l'exclusion du soumissionnaire et des poursuites judiciaires."
       ]
     },
     {
@@ -100,8 +100,8 @@ export const ImportantNotes: React.FC = () => {
       title: 'Dispositions générales',
       color: 'red',
       notes: [
-        "Le maître d'ouvrage se réserve le droit de ne pas donner suite à l'appel d'offres.",
-        "Le soumissionnaire est réputé avoir pris connaissance de toutes les clauses du DAO."
+        "Le maître d'ouvrage se réserve le droit de ne pas donner suite à l'appel d'offres avec obligation d'en publier le motif.",
+        "Le soumissionnaire est réputé avoir pris connaissance de toutes les clauses du décret des marchés publics."
       ]
     }
   ];
@@ -136,9 +136,9 @@ export const ImportantNotes: React.FC = () => {
           </div>
           <div className="text-left">
             <h3 className="text-xl font-bold text-white flex items-center gap-2">
-              Notes Importantes (NB)
-              <span className="px-2 py-0.5 bg-white/20 rounded-full text-xs font-medium">
-                {notesCategories.length} points
+              (NB)Notes Importantes :
+              <span className="text-xl font-bold text-white flex items-center gap-2">
+                <strong>{notesCategories.length}</strong> points à surveiller
               </span>
             </h3>
             <p className="text-sm text-orange-50 mt-0.5">

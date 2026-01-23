@@ -62,10 +62,10 @@ export const AODashboard: React.FC<AODashboardProps> = ({ aos, onSelect, onDelet
     }, 0);
     // Urgency threshold set to 5 days
     const urgent = aos.filter(ao => {
-        const dates = ao.informations_generales?.dates?.ouverture_plis;
-        if (!dates || !dates.date) return false;
-        const days = Math.ceil((new Date(dates.date).getTime() - new Date().getTime()) / (1000 * 60 * 60 * 24));
-        return days < 5;
+      const dates = ao.informations_generales?.dates?.ouverture_plis;
+      if (!dates || !dates.date) return false;
+      const days = Math.ceil((new Date(dates.date).getTime() - new Date().getTime()) / (1000 * 60 * 60 * 24));
+      return days < 5 && days >= 0;
     }).length;
     return { total, totalBudget, urgent };
   }, [aos]);
@@ -150,15 +150,15 @@ export const AODashboard: React.FC<AODashboardProps> = ({ aos, onSelect, onDelet
       case 'en_cours': return 'En préparation';
       case 'depose': return 'Déposé';
       case 'attributaire': return 'Attributaire';
-      case 'gagne': return 'Gagné';
+      case 'gagne': return 'Appouvé';
       case 'perdu': return 'Perdu';
       default: return status;
     }
   };
 
   const formatBudget = (val: number) => {
-    if (val >= 1000000) return `${(val / 1000000).toFixed(1)} M MAD`;
-    return `${(val / 1000).toFixed(0)} K MAD`;
+    if (val >= 1000000) return `${(val / 1000000).toFixed(1)} M`;
+    return `${(val / 1000).toFixed(0)} K`;
   };
 
   return (
@@ -254,7 +254,7 @@ export const AODashboard: React.FC<AODashboardProps> = ({ aos, onSelect, onDelet
                   { id: 'en_cours', label: 'En préparation' },
                   { id: 'depose', label: 'Déposé' },
                   { id: 'attributaire', label: 'Attributaire' },
-                  { id: 'gagne', label: 'Gagné' },
+                  { id: 'gagne', label: 'Appouvé' },
                   { id: 'perdu', label: 'Perdu' },
                 ].map(tab => (
                   <button
@@ -404,7 +404,7 @@ export const AODashboard: React.FC<AODashboardProps> = ({ aos, onSelect, onDelet
                         <span className="block text-xs text-gray-400 mb-1">Date Limite</span>
                         <div className={`flex items-center gap-1.5 text-sm font-bold ${daysLeft < 15 ? 'text-red-600' : 'text-gray-900'}`}>
                           <Clock className="w-3.5 h-3.5" />
-                          <span>{daysLeft}j restants</span>
+                          <span>{daysLeft < 0 ? 'dépassé' : `${daysLeft}j restants`}</span>
                         </div>
                       </div>
                     </div>
