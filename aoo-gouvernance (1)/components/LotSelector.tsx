@@ -11,6 +11,44 @@ interface LotSelectorProps {
 export const LotSelector: React.FC<LotSelectorProps> = ({ lots, selectedIndices, onToggle }) => {
   if (lots.length <= 1) return null;
 
+  const parseCurrency = (v: any): number => {
+    if (v === null || v === undefined || v === '') return 0;
+    if (typeof v === 'number') return v;
+    if (typeof v === 'string') {
+      const text = v.trim();
+      const numberPattern = /\d{1,3}(?:[ \.,]\d{3})*(?:[\.,]\d+)?/g;
+      const matches = text.match(numberPattern);
+      if (!matches) return 0;
+      let sum = 0;
+      for (const m of matches) {
+        let s = m.replace(/ /g, '');
+        if (s.indexOf('.') !== -1 && s.indexOf(',') !== -1) {
+          const lastDot = s.lastIndexOf('.');
+          const lastComma = s.lastIndexOf(',');
+          if (lastComma > lastDot) {
+            s = s.replace(/\./g, '').replace(',', '.');
+          } else {
+            s = s.replace(/,/g, '');
+          }
+        } else if (s.indexOf(',') !== -1) {
+          s = s.replace(/\./g, '').replace(',', '.');
+        } else {
+          s = s.replace(/\./g, '');
+        }
+        const n = parseFloat(s);
+        if (!isNaN(n)) sum += n;
+      }
+      return sum;
+    }
+    return 0;
+  };
+
+  const formatBudget = (val: any) => {
+    const n = parseCurrency(val);
+    if (!n) return 'N/A';
+    return n.toLocaleString('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' DH TTC';
+  };
+
   return (
     <div className="mb-8">
       <div className="flex items-center justify-between mb-3">
@@ -50,7 +88,7 @@ export const LotSelector: React.FC<LotSelectorProps> = ({ lots, selectedIndices,
                    {lot.objet_specifique || 'Pas de description'}
                  </p>
                 <div className="mt-2 text-xs font-mono font-medium text-gray-500">
-                  Budget: {lot.budget_previsionnel?.toLocaleString() || 'N/A'}
+                  Budget: {formatBudget(lot.budget_previsionnel)}
                 </div>
               </div>
               <div className={`absolute top-3 right-3 transition-colors ${isSelected ? 'text-blue-600' : 'text-gray-300 group-hover:text-blue-400'}`}>

@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { AOData, StatutAO } from '../types';
 import { aoService } from '../services/api';
 import { AddAOModal } from './AddAOModal';
@@ -43,6 +43,14 @@ interface AODashboardProps {
 }
 
 export const AODashboard: React.FC<AODashboardProps> = ({ aos, onSelect, onDelete, onRefresh, user, onLogout, onShowAdminUsers, onShowAdminPermissions, onShowStats }) => {
+  // Auto-refresh AO list every 10 seconds
+  useEffect(() => {
+    if (!onRefresh) return;
+    const interval = setInterval(() => {
+      onRefresh();
+    }, 10000); // 10 seconds
+    return () => clearInterval(interval);
+  }, [onRefresh]);
   const [filterStatus, setFilterStatus] = useState<StatutAO | 'all'>('all');
   const [showAdvancedFilters, setShowAdvancedFilters] = useState(false);
   const [dateRange, setDateRange] = useState<{ start: string; end: string }>({ start: '', end: '' });
@@ -50,28 +58,53 @@ export const AODashboard: React.FC<AODashboardProps> = ({ aos, onSelect, onDelet
 
   const parseCurrency = (v: any): number => {
     if (v === null || v === undefined || v === '') return 0;
-    if (typeof v === 'number') return v;
-    if (typeof v === 'string') {
-      let s = v.trim();
-      s = s.replace(/[^0-9,.-]/g, '');
-      if (s.indexOf('.') !== -1 && s.indexOf(',') !== -1) {
-        s = s.replace(/\./g, '').replace(',', '.');
-      } else if (s.indexOf(',') !== -1 && s.indexOf('.') === -1) {
-        s = s.replace(',', '.');
-      } else {
-        s = s.replace(/\./g, '');
+    const parseSingle = (input: string): number => {
+      let s = String(input).replace(/[^0-9,\.\-]/g, '');
+      s = s.replace(/\s+/g, '');
+      const lastDot = s.lastIndexOf('.');
+      const lastComma = s.lastIndexOf(',');
+      let decimalSep: string | null = null;
+      if (lastDot !== -1 && lastComma !== -1) {
+        decimalSep = lastDot > lastComma ? '.' : ',';
+      } else if (lastComma !== -1) {
+        const after = s.length - lastComma - 1;
+        decimalSep = after === 3 ? null : ',';
+      } else if (lastDot !== -1) {
+        const after = s.length - lastDot - 1;
+        decimalSep = after === 3 ? null : '.';
       }
-      const n = parseFloat(s);
+      let normalized = s;
+      if (decimalSep) {
+        const thousandsSep = decimalSep === '.' ? ',' : '.';
+        normalized = normalized.split(thousandsSep).join('');
+        if (decimalSep === ',') normalized = normalized.split('.').join('');
+        normalized = normalized.replace(decimalSep, '.');
+      } else {
+        normalized = normalized.replace(/[.,]/g, '');
+      }
+      const n = parseFloat(normalized);
       return isNaN(n) ? 0 : n;
+    };
+
+    if (typeof v === 'number') return v;
+    if (Array.isArray(v)) return v.reduce((a, b) => a + parseCurrency(b), 0);
+    if (typeof v === 'string') {
+      const matches = v.match(/[0-9]+(?:[\s\.,][0-9]{1,3})*(?:[\.,][0-9]{1,})?/g);
+      if (!matches) return 0;
+      return matches.reduce((sum, m) => sum + parseSingle(m), 0);
     }
     return 0;
   };
 
   const tryParseDate = (s: string): Date | null => {
     if (!s) return null;
-    const iso = new Date(s);
+    // Log temporaire pour debug
+    // eslint-disable-next-line no-console
+    // ISO ou format standard JS
+    let iso = new Date(s);
     if (!isNaN(iso.getTime())) return iso;
-    const m = String(s).match(/(\d{1,2})\/(\d{1,2})\/(\d{4})(?:[^\d]*(\d{1,2})(?::(\d{2}))?)?/);
+    // Format JJ/MM/AAAA ou JJ-MM-AAAA
+    let m = String(s).match(/(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})(?:[^\d]*(\d{1,2})(?::(\d{2}))?)?/);
     if (m) {
       const day = parseInt(m[1], 10);
       const month = parseInt(m[2], 10) - 1;
@@ -79,6 +112,15 @@ export const AODashboard: React.FC<AODashboardProps> = ({ aos, onSelect, onDelet
       const hour = m[4] ? parseInt(m[4], 10) : 0;
       const minute = m[5] ? parseInt(m[5], 10) : 0;
       return new Date(year, month, day, hour, minute);
+    }
+    // Format JJ mois AAAA (ex: 06 février 2026)
+    m = String(s).match(/(\d{1,2})\s+([a-zA-Zéûîôàèù]+)\s+(\d{4})/);
+    if (m) {
+      const day = parseInt(m[1], 10);
+      const months = ['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
+      const month = months.findIndex(mois => m[2].toLowerCase().startsWith(mois.slice(0,3)));
+      const year = parseInt(m[3], 10);
+      if (month !== -1) return new Date(year, month, day);
     }
     return null;
   };
@@ -99,7 +141,9 @@ export const AODashboard: React.FC<AODashboardProps> = ({ aos, onSelect, onDelet
     const urgent = aos.filter(ao => {
       const dates = ao.informations_generales?.dates?.ouverture_plis;
       if (!dates || !dates.date) return false;
-      const days = Math.ceil((new Date(dates.date).getTime() - new Date().getTime()) / (1000 * 60 * 60 * 24));
+      const parsedDate = tryParseDate(dates.date);
+      if (!parsedDate) return false;
+      const days = Math.ceil((parsedDate.getTime() - new Date().getTime()) / (1000 * 60 * 60 * 24));
       return days < 5 && days >= 0;
     }).length;
     return { total, totalBudget, urgent };
@@ -375,7 +419,20 @@ export const AODashboard: React.FC<AODashboardProps> = ({ aos, onSelect, onDelet
               const dateOuverture = ao.informations_generales?.dates?.ouverture_plis?.date;
               const parsedDate = dateOuverture ? tryParseDate(dateOuverture) : null;
               const daysLeft = parsedDate ? Math.ceil((parsedDate.getTime() - new Date().getTime()) / (1000 * 60 * 60 * 24)) : NaN;
-              
+              // Format date (ex: 23/01/2026)
+              const dateFormatted = parsedDate ? parsedDate.toLocaleDateString('fr-FR') : null;
+              let dateState = '';
+              let dateStateClass = 'text-gray-400';
+              if (isNaN(daysLeft)) {
+                dateState = 'N/A';
+              } else if (daysLeft < 0) {
+                dateState = 'dépassé';
+                dateStateClass = 'text-red-600';
+              } else {
+                dateState = `${daysLeft}j restants`;
+                if (daysLeft < 15) dateStateClass = 'text-red-600';
+                else dateStateClass = 'text-gray-400';
+              }
               return (
                 <div 
                   key={idx} 
@@ -399,7 +456,17 @@ export const AODashboard: React.FC<AODashboardProps> = ({ aos, onSelect, onDelet
                       </span>
                       <div className="flex items-center gap-2">
                         <span className="text-xs font-mono text-gray-400 mt-1">
-                          {ao.informations_generales?.numero_ao?.split('/')[0] || 'N/A'}
+                          {(() => {
+                            const n = ao.informations_generales?.numero_ao;
+                            if (typeof n === 'string') return n.split('/')[0];
+                            if (n && typeof n === 'object') {
+                              if (typeof n.valeur === 'string') return n.valeur;
+                              if (typeof n.reference === 'string') return n.reference;
+                              return JSON.stringify(n);
+                            }
+                            if (n !== undefined && n !== null) return String(n);
+                            return 'N/A';
+                          })()}
                         </span>
                         <button
                           onClick={(e) => handleDeleteAO(e, ao)}
@@ -414,12 +481,34 @@ export const AODashboard: React.FC<AODashboardProps> = ({ aos, onSelect, onDelet
                     {/* Title & Client */}
                     <div className="mb-6 flex-1">
                       <h3 className="text-base font-bold text-gray-900 mb-2 line-clamp-2 leading-snug group-hover:text-blue-600 transition-colors" style={{ wordWrap: 'break-word', overflowWrap: 'break-word' }}>
-                        {ao.informations_generales?.objet || 'Sans titre'}
+                        {(() => {
+                          const o = ao.informations_generales?.objet;
+                          if (typeof o === 'string') return o;
+                          if (o && typeof o === 'object') {
+                            if (typeof o.valeur === 'string') return o.valeur;
+                            if (typeof o.reference === 'string') return o.reference;
+                            return JSON.stringify(o);
+                          }
+                          if (o !== undefined && o !== null) return String(o);
+                          return 'Sans titre';
+                        })()}
                       </h3>
                       <div className="space-y-1">
                         <div className="flex items-center gap-2 text-sm text-gray-500">
                           <Building2 className="w-4 h-4 text-gray-400 shrink-0" />
-                          <span className="truncate">{ao.informations_generales?.client || 'Client inconnu'}</span>
+                          <span className="truncate">{
+                            (() => {
+                              const c = ao.informations_generales?.client;
+                              if (typeof c === 'string') return c;
+                              if (c && typeof c === 'object') {
+                                if (typeof c.valeur === 'string') return c.valeur;
+                                if (typeof c.reference === 'string') return c.reference;
+                                return JSON.stringify(c);
+                              }
+                              if (c !== undefined && c !== null) return String(c);
+                              return 'Client inconnu';
+                            })()
+                          }</span>
                         </div>
                         {ao.informations_generales?.maitre_ouvrage_delegue && (
                           <div className="flex items-center gap-2 text-xs text-gray-400 pl-6">
@@ -437,9 +526,14 @@ export const AODashboard: React.FC<AODashboardProps> = ({ aos, onSelect, onDelet
                       </div>
                       <div>
                         <span className="block text-xs text-gray-400 mb-1">Date Limite</span>
-                        <div className={`flex items-center gap-1.5 text-sm font-bold ${daysLeft < 15 ? 'text-red-600' : 'text-gray-900'}`}>
-                          <Clock className="w-3.5 h-3.5" />
-                          <span>{isNaN(daysLeft) ? 'N/A' : (daysLeft < 0 ? 'dépassé' : `${daysLeft}j restants`)}</span>
+                        <div className="flex flex-col">
+                          <div className="flex items-center gap-1.5 text-sm font-bold text-gray-900">
+                            <Clock className="w-3.5 h-3.5" />
+                            <span className="font-bold">{dateFormatted || 'N/A'}</span>
+                          </div>
+                          {dateFormatted && (
+                            <span className={`text-xs mt-0.5 font-bold ${dateStateClass}`}>{dateState}</span>
+                          )}
                         </div>
                       </div>
                     </div>
@@ -452,7 +546,19 @@ export const AODashboard: React.FC<AODashboardProps> = ({ aos, onSelect, onDelet
                       </div>
                       <div className="flex items-center gap-1.5">
                           <MapPin className="w-3.5 h-3.5" />
-                          <span className="truncate max-w-[100px]">{ao.informations_generales?.secteur_activite?.split('/')[0] || 'N/A'}</span>
+                          <span className="truncate max-w-[100px]">{
+                            (() => {
+                              const s = ao.informations_generales?.secteur_activite;
+                              if (typeof s === 'string') return s.split('/')[0];
+                              if (s && typeof s === 'object') {
+                                if (typeof s.valeur === 'string') return s.valeur;
+                                if (typeof s.reference === 'string') return s.reference;
+                                return JSON.stringify(s);
+                              }
+                              if (s !== undefined && s !== null) return String(s);
+                              return 'N/A';
+                            })()
+                          }</span>
                       </div>
                     </div>
 
