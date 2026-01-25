@@ -1,3 +1,6 @@
+
+from dotenv import load_dotenv
+load_dotenv()
 import argparse
 from src.orchestrator.ao_agent import AOAgent
 

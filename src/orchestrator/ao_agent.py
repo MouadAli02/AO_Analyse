@@ -12,8 +12,6 @@ from src.infrastructure.logging import setup_logger
 class AOAgent:
     def __init__(self):
         import os
-        from dotenv import load_dotenv
-        load_dotenv()
         self.logger = setup_logger("AOAgent")
         # Pas de sélection manuelle - on essaiera Gemini puis OpenRouter en fallback
         self.processed_projects = set()

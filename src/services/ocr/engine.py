@@ -1,10 +1,13 @@
+
 import numpy as np
 from pdf2image import convert_from_path
-from paddleocr import PaddleOCR
+
 
 
 class OCREngine:
     def __init__(self):
+        # Import PaddleOCR seulement si la classe est instanciée
+        from paddleocr import PaddleOCR
         self.ocr = PaddleOCR(use_textline_orientation=True, lang="fr")
 
     def extract_text(self, pdf_path: str) -> str:

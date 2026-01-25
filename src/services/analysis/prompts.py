@@ -134,7 +134,6 @@ SCHÉMA JSON À PRODUIRE
               "document": null,
               "exigence_descriptive": null,
               "applicabilite": "par_lot",
-              "eliminatoire": true,
               "reference": null
             }}
           ]
@@ -145,7 +144,6 @@ SCHÉMA JSON À PRODUIRE
               "document": null,
               "exigence_descriptive": null,
               "applicabilite": "par_lot",
-              "eliminatoire": true,
               "reference": null
             }}
           ]
@@ -159,7 +157,6 @@ SCHÉMA JSON À PRODUIRE
               "document": null,
               "exigence_descriptive": null,
               "applicabilite": "par_lot",
-              "eliminatoire": true,
               "reference": null
             }}
           ]
@@ -173,7 +170,6 @@ SCHÉMA JSON À PRODUIRE
               "document": null,
               "exigence_descriptive": null,
               "applicabilite": "par_lot",
-              "eliminatoire": true,
               "reference": null
             }}
           ]

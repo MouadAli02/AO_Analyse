@@ -97,7 +97,7 @@ const DocumentsTable: React.FC<{
   const [docForm, setDocForm] = useState({
     document: '',
     exigence_descriptive: '',
-    eliminatoire: false,
+    eliminatoire: true, // Par défaut true
     reference: '',
     type: 'commun' as 'commun' | string
   });
@@ -250,7 +250,7 @@ const DocumentsTable: React.FC<{
     setDocForm({
       document: doc.document || '',
       exigence_descriptive: doc.exigence_descriptive || '',
-      eliminatoire: !!doc.eliminatoire,
+      eliminatoire: doc.eliminatoire !== undefined ? doc.eliminatoire : true,
       reference: doc.reference || '',
       type: normalizedType
     });
@@ -272,7 +272,7 @@ const DocumentsTable: React.FC<{
         document: docForm.document.trim(),
         exigence_descriptive: docForm.exigence_descriptive.trim() || null,
         applicabilite: applicabilite,
-        eliminatoire: docForm.eliminatoire,
+        eliminatoire: docForm.eliminatoire !== undefined ? docForm.eliminatoire : true,
         reference: docForm.reference.trim() || null,
         status: 'pending'
       };
@@ -303,7 +303,7 @@ const DocumentsTable: React.FC<{
         document: docForm.document.trim(),
         exigence_descriptive: docForm.exigence_descriptive.trim() || null,
         applicabilite: applicabilite,
-        eliminatoire: docForm.eliminatoire,
+        eliminatoire: docForm.eliminatoire !== undefined ? docForm.eliminatoire : true,
         reference: docForm.reference.trim() || null
       };
       setDocuments(prev => prev.map((doc, i) => (i === editingIndex ? updatedDoc : doc)));

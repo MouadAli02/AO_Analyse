@@ -906,7 +906,7 @@ export const AODetail: React.FC<AODetailProps> = ({ data, onBack, onUpdate, onUp
                        <div key={idx} className="relative">
                           <div className="flex items-start gap-3 mb-2">
                             <div className="w-10 h-10 rounded-full bg-purple-100 flex items-center justify-center font-bold text-purple-600 shrink-0">
-                              {profil.nombre}
+                              {profil.nombre === null || profil.nombre === undefined ? 'NaN' : profil.nombre}
                             </div>
                             <div>
                               <p className="font-semibold text-gray-900 text-sm">{profil.profil}</p>

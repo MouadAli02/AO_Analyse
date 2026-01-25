@@ -12,8 +12,6 @@ CACHE_DIR.mkdir(exist_ok=True)
 def ocr_worker(pdf_path: str) -> str:
     import logging
     import os
-    from dotenv import load_dotenv
-    load_dotenv()
     logger = logging.getLogger(__name__)
     pdf = Path(pdf_path)
 
