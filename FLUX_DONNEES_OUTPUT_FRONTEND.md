@@ -207,7 +207,7 @@ class AppelOffre(Base):
     input_path: str  # Chemin du dossier input
     output_path: str  # Chemin du fichier JSON dans output/
     status: str  # uploaded, processing, completed, failed
-    business_status: str  # brouillon, en_cours, depose, etc.
+    business_status: str  # Nouveau, en_cours, depose, etc.
     ao_number: str  # Numéro officiel de l'AO
     created_at: datetime
     updated_at: datetime
@@ -404,18 +404,18 @@ Le backend normalise les statuts pour assurer la cohérence :
 ```python
 # Statuts métier valides
 VALID_BUSINESS_STATUSES = {
-    'brouillon',      # En préparation
+    'Nouveau',      # En préparation
     'en_cours',       # En cours de traitement
     'depose',         # Soumis
-    'attributaire',   # En évaluation/analyse
-    'gagne',          # Appouvé
+    'Attributaire',   # En évaluation/analyse
+    'gagne',          # Approuvé
     'perdu'           # Perdu/échoué
 }
 
 # Mapping des statuts techniques → métier
 STATUS_MAPPING = {
-    'uploaded': 'brouillon',
-    'processing': 'brouillon',
+    'uploaded': 'Nouveau',
+    'processing': 'Nouveau',
     'completed': 'en_cours',
     'failed': 'echoué',
     'timeout': 'echoué',
@@ -696,11 +696,11 @@ export interface AOData {
 }
 
 export type StatutAO = 
-  | 'brouillon'      // En préparation
+  | 'Nouveau'      // En préparation
   | 'en_cours'       // En traitement
   | 'depose'         // Soumis
-  | 'attributaire'   // En évaluation
-  | 'gagne'          // Appouvé
+  | 'Attributaire'   // En évaluation
+  | 'gagne'          // Approuvé
   | 'perdu';         // Perdu
 
 export interface Lot {

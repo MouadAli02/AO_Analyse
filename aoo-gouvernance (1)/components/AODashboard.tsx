@@ -43,6 +43,15 @@ interface AODashboardProps {
 }
 
 export const AODashboard: React.FC<AODashboardProps> = ({ aos, onSelect, onDelete, onRefresh, user, onLogout, onShowAdminUsers, onShowAdminPermissions, onShowStats }) => {
+    const statusTabs = [
+      { id: 'all', label: 'Tous' },
+      { id: 'Nouveau', label: 'Nouveau' },
+      { id: 'en_cours', label: 'En préparation' },
+      { id: 'depose', label: 'Déposé' },
+      { id: 'Attribué', label: 'Attribué' },
+      { id: 'gagne', label: 'Approuvé' },
+      { id: 'perdu', label: 'Non Attribué' },
+    ];
   // Auto-refresh AO list every 10 seconds
   useEffect(() => {
     if (!onRefresh) return;
@@ -186,12 +195,12 @@ export const AODashboard: React.FC<AODashboardProps> = ({ aos, onSelect, onDelet
 
   const getStatusColor = (status: StatutAO) => {
     switch (status) {
-      case 'brouillon': return 'bg-blue-100 text-blue-700 border-blue-200';
+      case 'Nouveau': return 'bg-blue-100 text-blue-700 border-blue-200';
       case 'en_cours': return 'bg-amber-100 text-amber-700 border-amber-200';
       case 'depose': return 'bg-emerald-100 text-emerald-700 border-emerald-200';
-      case 'attributaire': return 'bg-purple-100 text-purple-700 border-purple-200';
+      case 'Attribué': return 'bg-purple-100 text-purple-700 border-purple-200';
       case 'gagne': return 'bg-green-500 text-white border-green-600';
-      case 'perdu': return 'bg-red-100 text-red-700 border-red-200';
+      case 'Non Attribué': return 'bg-red-100 text-red-700 border-red-200';
       default: return 'bg-gray-100 text-gray-700';
     }
   };
@@ -225,12 +234,12 @@ export const AODashboard: React.FC<AODashboardProps> = ({ aos, onSelect, onDelet
 
   const getStatusLabel = (status: StatutAO) => {
     switch (status) {
-      case 'brouillon': return 'Brouillon';
+      case 'Nouveau': return 'Nouveau';
       case 'en_cours': return 'En préparation';
       case 'depose': return 'Déposé';
-      case 'attributaire': return 'Attributaire';
-      case 'gagne': return 'Appouvé';
-      case 'perdu': return 'Perdu';
+      case 'Attribué': return 'Attribué';
+      case 'gagne': return 'Approuvé';
+      case 'Non Attribué': return 'Non Attribué';
       default: return status;
     }
   };
@@ -328,15 +337,7 @@ export const AODashboard: React.FC<AODashboardProps> = ({ aos, onSelect, onDelet
          <div className="flex flex-col gap-4 mb-6">
            <div className="flex items-center justify-between overflow-x-auto pb-2 gap-4">
               <div className="flex items-center gap-2">
-                {[
-                  { id: 'all', label: 'Tous' },
-                  { id: 'brouillon', label: 'Brouillon' },
-                  { id: 'en_cours', label: 'En préparation' },
-                  { id: 'depose', label: 'Déposé' },
-                  { id: 'attributaire', label: 'Attributaire' },
-                  { id: 'gagne', label: 'Appouvé' },
-                  { id: 'perdu', label: 'Perdu' },
-                ].map(tab => (
+                {statusTabs.map(tab => (
                   <button
                     key={tab.id}
                     onClick={() => setFilterStatus(tab.id as any)}
@@ -451,8 +452,8 @@ export const AODashboard: React.FC<AODashboardProps> = ({ aos, onSelect, onDelet
                   <div className="p-6 flex-1 flex flex-col">
                     {/* Card Header */}
                     <div className="flex justify-between items-start mb-4">
-                      <span className={`inline-flex items-center px-2.5 py-1 rounded-md text-xs font-bold uppercase tracking-wider border ${getStatusColor(ao.suivi_interne?.status_metier || 'brouillon')}`}>
-                        {getStatusLabel(ao.suivi_interne?.status_metier || 'brouillon')}
+                      <span className={`inline-flex items-center px-2.5 py-1 rounded-md text-xs font-bold uppercase tracking-wider border ${getStatusColor(ao.suivi_interne?.status_metier || 'Nouveau')}`}>
+                        {getStatusLabel(ao.suivi_interne?.status_metier || 'Nouveau')}
                       </span>
                       <div className="flex items-center gap-2">
                         <span className="text-xs font-mono text-gray-400 mt-1">

@@ -35,7 +35,7 @@ export function JsonUploader({ onDataLoaded, currentData, onSaveSuccess }: JsonU
           numero_ao: info?.numero_ao || null,
           date_limite_depot: info?.date_limite_depot || null,
           budget: budget?.acquisition || null,
-          status: 'brouillon',
+          status: 'Nouveau',
           json_data: jsonData,
           notes: ''
         });

@@ -4,12 +4,12 @@ import { Eye, Calendar, DollarSign, GripVertical, Sparkles, ArrowLeft } from 'lu
 import { api, AppelOffre, Status } from '../api/client';
 
 const COLUMNS: { id: Status; label: string; gradient: string; bgColor: string }[] = [
-  { id: 'brouillon', label: 'Brouillon', gradient: 'from-gray-400 to-slate-500', bgColor: 'bg-gray-50' },
+  { id: 'Nouveau', label: 'Nouveau', gradient: 'from-gray-400 to-slate-500', bgColor: 'bg-gray-50' },
   { id: 'en_preparation', label: 'En préparation', gradient: 'from-blue-400 to-indigo-500', bgColor: 'bg-blue-50' },
   { id: 'soumis', label: 'Soumis', gradient: 'from-amber-400 to-orange-500', bgColor: 'bg-amber-50' },
-  { id: 'en_evaluation', label: 'Attributaire', gradient: 'from-purple-400 to-violet-500', bgColor: 'bg-purple-50' },
-  { id: 'gagne', label: 'Appouvé', gradient: 'from-emerald-400 to-teal-500', bgColor: 'bg-emerald-50' },
-  { id: 'perdu', label: 'Perdu', gradient: 'from-red-400 to-rose-500', bgColor: 'bg-red-50' },
+  { id: 'en_evaluation', label: 'Attribué', gradient: 'from-purple-400 to-violet-500', bgColor: 'bg-purple-50' },
+  { id: 'gagne', label: 'Approuvé', gradient: 'from-emerald-400 to-teal-500', bgColor: 'bg-emerald-50' },
+  { id: 'Non Attribué', label: 'Non Attribué', gradient: 'from-red-400 to-rose-500', bgColor: 'bg-red-50' },
   { id: 'abandonne', label: 'Abandonné', gradient: 'from-slate-400 to-gray-500', bgColor: 'bg-slate-50' },
 ];
 

@@ -248,11 +248,15 @@ async def delete_user(
             detail="Vous ne pouvez pas supprimer votre propre compte"
         )
     
+    # Supprimer d'abord toutes les permissions AO liées à cet utilisateur
+    await db.execute(
+        sql_delete(AOUserPermission).where(AOUserPermission.user_id == user.id)
+    )
+    await db.commit()
+    # Ensuite supprimer l'utilisateur
     await db.delete(user)
     await db.commit()
-    
     logger.info(f"Utilisateur {user.email} supprimé par {current_user.email}")
-    
     return {"message": f"Utilisateur {user.email} supprimé avec succès"}
 
 

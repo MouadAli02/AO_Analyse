@@ -16,7 +16,7 @@ if (envApiUrl.endsWith('/api')) {
 export const API_BASE_URL = envApiUrl;
 
 // Types
-export type Status = 'brouillon' | 'en_preparation' | 'soumis' | 'en_evaluation' | 'gagne' | 'perdu' | 'abandonne';
+export type Status = 'Nouveau' | 'en_preparation' | 'soumis' | 'en_evaluation' | 'gagne' | 'Non Attribué' | 'abandonne';
 
 export interface AppelOffre {
   id: string;

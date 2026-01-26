@@ -82,25 +82,25 @@ export function Dashboard() {
     enPreparation: appelOffres.filter(ao => ao.status === 'en_preparation').length,
     soumis: appelOffres.filter(ao => ao.status === 'soumis').length,
     gagne: appelOffres.filter(ao => ao.status === 'gagne').length,
-    perdu: appelOffres.filter(ao => ao.status === 'perdu').length,
+    'Non Attribué': appelOffres.filter(ao => ao.status === 'Non Attribué').length,
     enEvaluation: appelOffres.filter(ao => ao.status === 'en_evaluation').length,
   };
 
   const successRate = stats.total > 0 
-    ? Math.round((stats.gagne / (stats.gagne + stats.perdu || 1)) * 100) 
+    ? Math.round((stats.gagne / (stats.gagne + stats['Non Attribué'] || 1)) * 100) 
     : 0;
 
   const getStatusBadge = (status: string) => {
     const statusConfig: Record<string, { bg: string; text: string; dot: string; label: string }> = {
-      brouillon: { bg: 'bg-gray-50', text: 'text-gray-700', dot: 'bg-gray-400', label: 'Brouillon' },
+      Nouveau: { bg: 'bg-gray-50', text: 'text-gray-700', dot: 'bg-gray-400', label: 'Nouveau' },
       en_preparation: { bg: 'bg-blue-50', text: 'text-blue-700', dot: 'bg-blue-500', label: 'En préparation' },
       soumis: { bg: 'bg-amber-50', text: 'text-amber-700', dot: 'bg-amber-500', label: 'Soumis' },
       en_evaluation: { bg: 'bg-purple-50', text: 'text-purple-700', dot: 'bg-purple-500', label: 'En évaluation' },
-      gagne: { bg: 'bg-emerald-50', text: 'text-emerald-700', dot: 'bg-emerald-500', label: 'Appouvé' },
-      perdu: { bg: 'bg-red-50', text: 'text-red-700', dot: 'bg-red-500', label: 'Perdu' },
+      gagne: { bg: 'bg-emerald-50', text: 'text-emerald-700', dot: 'bg-emerald-500', label: 'Approuvé' },
+      'Non Attribué': { bg: 'bg-red-50', text: 'text-red-700', dot: 'bg-red-500', label: 'Non Attribué' },
     };
 
-    const config = statusConfig[status] || statusConfig.brouillon;
+    const config = statusConfig[status] || statusConfig.Nouveau;
     return (
       <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium ${config.bg} ${config.text}`}>
         <span className={`w-1.5 h-1.5 rounded-full ${config.dot}`}></span>
@@ -197,7 +197,7 @@ export function Dashboard() {
             <p className="text-xs text-gray-500 mt-0.5">En cours</p>
           </div>
 
-          {/* Appouvés */}
+          {/* Approuvés */}
           <div className="bg-white rounded-xl border border-gray-200 p-4 hover:shadow-sm transition-shadow">
             <div className="flex items-center justify-between mb-3">
               <div className="p-2 bg-emerald-50 rounded-lg">
@@ -205,7 +205,7 @@ export function Dashboard() {
               </div>
             </div>
             <p className="text-2xl font-bold text-emerald-600">{stats.gagne}</p>
-            <p className="text-xs text-gray-500 mt-0.5">Appouvés</p>
+            <p className="text-xs text-gray-500 mt-0.5">Approuvés</p>
           </div>
 
           {/* Taux de succès */}
@@ -244,12 +244,13 @@ export function Dashboard() {
                 className="px-3 py-2 border border-gray-200 rounded-lg text-sm bg-white focus:outline-none focus:ring-2 focus:ring-blue-500"
               >
                 <option value="all">Tous les statuts</option>
-                <option value="brouillon">Brouillon</option>
+                <option value="Nouveau">Nouveau</option>
                 <option value="en_preparation">En préparation</option>
                 <option value="soumis">Soumis</option>
                 <option value="en_evaluation">En évaluation</option>
-                <option value="gagne">Appouvé</option>
+                <option value="gagne">Approuvé</option>
                 <option value="perdu">Perdu</option>
+                              <option value="Non Attribué">Non Attribué</option>
               </select>
             </div>
 

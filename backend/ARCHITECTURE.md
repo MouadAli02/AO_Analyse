@@ -61,7 +61,7 @@ AOService.create()
     │
     │ INSERT dans PostgreSQL
     │ - status: "uploaded"
-    │ - business_status: "brouillon"
+    │ - business_status: "Nouveau"
     │ - input_path
     │ - total_documents
     │ - total_size_bytes
@@ -175,7 +175,7 @@ class AppelOffre(Base):
     
     # Statuts
     status: str                  # Technical status (uploaded, processing, completed, failed)
-    business_status: str         # Business status (brouillon, en_preparation, soumis, etc.)
+    business_status: str         # Business status (Nouveau, en_preparation, soumis, etc.)
     
     # Filesystem
     input_path: str              # Chemin vers data/input/ao_{UUID}/
@@ -411,7 +411,7 @@ async def test_ao(db_session):
     ao = AppelOffre(
         id=str(uuid4()),
         status="uploaded",
-        business_status="brouillon"
+        business_status="Nouveau"
     )
     db_session.add(ao)
     await db_session.commit()

@@ -297,9 +297,9 @@ class AppelOffre(Base):
         default='uploaded'
     )
     business_status = Column(
-        Enum('brouillon', 'soumis', 'en_analyse', 'gagne', 'perdu',
+        Enum('Nouveau', 'soumis', 'en_analyse', 'gagne', 'perdu',
              name='business_status'),
-        default='brouillon'
+        default='Nouveau'
     )
     
     # Données extraites
@@ -425,7 +425,7 @@ export interface AOData {
   reference?: string;
   objet?: string;
   status: 'uploaded' | 'processing' | 'completed' | 'error' | 'archived';
-  business_status: 'brouillon' | 'soumis' | 'en_analyse' | 'gagne' | 'perdu';
+  business_status: 'Nouveau' | 'soumis' | 'en_analyse' | 'gagne' | 'perdu';
   
   // Données extraites
   acheteur?: Acheteur;
@@ -853,7 +853,7 @@ CREATE TABLE appels_offres (
     
     -- Statuts
     status VARCHAR(20) DEFAULT 'uploaded',
-    business_status VARCHAR(20) DEFAULT 'brouillon',
+    business_status VARCHAR(20) DEFAULT 'Nouveau',
     
     -- Données JSON
     json_data JSONB,

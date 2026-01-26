@@ -88,7 +88,7 @@ export interface Lot {
   };
 }
 
-export type StatutAO = 'brouillon' | 'en_cours' | 'depose' | 'attributaire' | 'gagne' | 'perdu';
+export type StatutAO = 'Nouveau' | 'en_cours' | 'depose' | 'Attribué' | 'gagne' | 'Non Attribué';
 
 export interface SuiviInterne {
   status_metier: StatutAO;

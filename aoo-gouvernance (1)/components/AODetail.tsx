@@ -385,11 +385,11 @@ export const AODetail: React.FC<AODetailProps> = ({ data, onBack, onUpdate, onUp
     const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
     const isPassed = diffDays < 0;
     
-    // Si Appouvé ou perdu, affichage spécifique
+    // Si Approuvé ou perdu, affichage spécifique
     if (statusMetier === 'gagne') {
       return {
         value: dateStr,
-        subValue: '✓ Marché Appouvé',
+        subValue: '✓ Marché Approuvé',
         urgent: false,
         className: 'bg-green-50 border-green-200',
         textClassName: 'text-green-700',
@@ -398,10 +398,10 @@ export const AODetail: React.FC<AODetailProps> = ({ data, onBack, onUpdate, onUp
       };
     }
     
-    if (statusMetier === 'perdu') {
+    if (statusMetier === 'Non Attribué') {
       return {
         value: dateStr,
-        subValue: '✕ Marché perdu',
+        subValue: '✕ Marché Non Attribué',
         urgent: false,
         className: 'bg-gray-100 border-gray-300',
         textClassName: 'text-gray-600',
@@ -624,12 +624,13 @@ export const AODetail: React.FC<AODetailProps> = ({ data, onBack, onUpdate, onUp
 
   const getStatusColor = (status: StatutAO) => {
     switch (status) {
-      case 'brouillon': return 'text-blue-700 bg-blue-50';
+      case 'Nouveau': return 'text-blue-700 bg-blue-50';
       case 'en_cours': return 'text-amber-700 bg-amber-50';
       case 'depose': return 'text-emerald-700 bg-emerald-50';
-      case 'attributaire': return 'text-purple-700 bg-purple-50';
+      case 'Attribué':
+        return 'text-purple-700 bg-purple-50';
       case 'gagne': return 'text-green-700 bg-green-50';
-      case 'perdu': return 'text-red-700 bg-red-50';
+      case 'Non Attribué': return 'text-red-700 bg-red-50';
       default: return 'text-gray-700 bg-gray-50';
     }
   };
@@ -666,19 +667,19 @@ export const AODetail: React.FC<AODetailProps> = ({ data, onBack, onUpdate, onUp
               {canEdit && (
                 <div className="hidden md:block">
                   <select 
-                    value={data.suivi_interne?.status_metier || 'brouillon'}
+                    value={data.suivi_interne?.status_metier || 'Nouveau'}
                     onChange={handleStatusChange}
                     className={`
                       block w-full pl-3 pr-8 py-1.5 text-sm font-bold border-none rounded-full focus:ring-2 focus:ring-blue-500 cursor-pointer
-                      ${getStatusColor(data.suivi_interne?.status_metier || 'brouillon')}
+                      ${getStatusColor(data.suivi_interne?.status_metier || 'Nouveau')}
                     `}
                   >
-                    <option value="brouillon">Brouillon</option>
+                    <option value="Nouveau">Nouveau</option>
                     <option value="en_cours">En préparation</option>
                     <option value="depose">Déposé</option>
-                    <option value="attributaire">Attributaire</option>
-                    <option value="gagne">Appouvé</option>
-                    <option value="perdu">Perdu</option>
+                    <option value="Attribué">Attribué</option>
+                    <option value="gagne">Approuvé</option>
+                    <option value="Non Attribué">Non Attribué</option>
                   </select>
                 </div>
               )}

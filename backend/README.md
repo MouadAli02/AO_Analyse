@@ -180,7 +180,7 @@ Response: {
       "title": "...",
       "client": "...",
       "date_limite_depot": "2026-01-27",
-      "status": "brouillon",
+      "status": "Nouveau",
       "json_data": {...}
     }
   ]
@@ -291,7 +291,7 @@ Response: {
   "id": str,                    # UUID
   "ao_number": str,             # Numéro AO unique
   "status": str,                # processing status
-  "business_status": str,       # business status (brouillon, en_preparation, etc.)
+  "business_status": str,       # business status (Nouveau, en_preparation, etc.)
   "input_path": str,            # Chemin vers input/
   "total_documents": int,
   "total_size_bytes": int,
@@ -322,11 +322,11 @@ Response: {
 - `failed` - Erreur de traitement
 
 **Business Status** (métier):
-- `brouillon` - Dossier en préparation
+- `Nouveau` - Dossier en préparation
 - `en_preparation` - Documents en cours de constitution
 - `soumis` - Dossier soumis
 - `en_evaluation` - En cours d'évaluation
-- `gagne` - Appel d'offre Appouvé
+- `gagne` - Appel d'offre Approuvé
 - `perdu` - Appel d'offre perdu
 - `abandonne` - Abandon
 

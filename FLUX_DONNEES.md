@@ -233,7 +233,7 @@ def ao_to_frontend(ao: AppelOffre) -> dict:
     "numeroAo": "AO-20250105-CF94",
     "dateLimiteDepot": "2025-11-14",
     "budget": "250.000,00 DH",
-    "status": "brouillon",
+    "status": "Nouveau",
     "jsonData": { /* TOUT LE JSON OCR */ },
     "createdAt": "2025-01-05T10:30:00Z",
     "updatedAt": "2025-01-05T10:35:00Z"
@@ -366,7 +366,7 @@ GET    /api/appels-offres/health       → Status frontend
 ```python
 # backend/app/api/v1/appels_offres.py (ligne 96)
 mapping = {
-    "uploaded": "brouillon",      # PDF uploadé, pas encore traité
+    "uploaded": "Nouveau",      # PDF uploadé, pas encore traité
     "processing": "en_preparation", # OCR/LLM en cours
     "completed": "gagne",         # Traitement réussi
     "failed": "perdu",            # Erreur de traitement
@@ -376,7 +376,7 @@ mapping = {
 
 ### Cycle de vie complet
 ```
-1. Upload PDF       → status = "uploaded"     → Frontend: "brouillon"
+1. Upload PDF       → status = "uploaded"     → Frontend: "Nouveau"
 2. OCR détecte PDF  → status = "processing"   → Frontend: "en_preparation"
 3. JSON parsé       → status = "completed"    → Frontend: "gagne"
 ```

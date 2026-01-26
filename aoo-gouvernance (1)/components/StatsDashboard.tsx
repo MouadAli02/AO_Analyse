@@ -21,12 +21,12 @@ export const StatsDashboard: React.FC<StatsDashboardProps> = ({ aos, onSelectAO 
 
   const stats = useMemo(() => {
     const counts: Record<StatutAO, number> = {
-      brouillon: 0,
+      Nouveau: 0,
       en_cours: 0,
       depose: 0,
-      attributaire: 0,
+      Attribué: 0,
       gagne: 0,
-      perdu: 0
+      'Non Attribué': 0
     };
 
     aos.forEach(ao => {
@@ -81,26 +81,18 @@ export const StatsDashboard: React.FC<StatsDashboardProps> = ({ aos, onSelectAO 
   };
 
   const total = aos.length;
-  const inProgress = stats.brouillon + stats.en_cours + stats.depose + stats.attributaire;
+  const inProgress = stats.Nouveau + stats.en_cours + stats.depose + stats.Attribué;
   const completed = stats.gagne + stats.perdu;
   const successRate = completed > 0 ? ((stats.gagne / completed) * 100).toFixed(1) : '0';
 
   const statCards: StatCard[] = [
     {
-      status: 'brouillon',
-      label: 'Brouillon',
-      count: stats.brouillon,
+      status: 'Nouveau',
+      label: 'Nouveau',
+      count: stats.Nouveau,
       color: 'text-gray-600',
       bgColor: 'bg-gray-100',
       icon: FileText
-    },
-    {
-      status: 'en_cours',
-      label: 'En préparation',
-      count: stats.en_cours,
-      color: 'text-blue-600',
-      bgColor: 'bg-blue-100',
-      icon: Clock
     },
     {
       status: 'depose',
@@ -111,25 +103,25 @@ export const StatsDashboard: React.FC<StatsDashboardProps> = ({ aos, onSelectAO 
       icon: Send
     },
     {
-      status: 'attributaire',
-      label: 'Attributaire',
-      count: stats.attributaire,
+      status: 'Attribué',
+      label: 'Attribué',
+      count: stats.Attribué,
       color: 'text-orange-600',
       bgColor: 'bg-orange-100',
       icon: Award
     },
     {
       status: 'gagne',
-      label: 'Appouvé',
+      label: 'Approuvé',
       count: stats.gagne,
       color: 'text-green-600',
       bgColor: 'bg-green-100',
       icon: TrendingUp
     },
     {
-      status: 'perdu',
-      label: 'Perdu',
-      count: stats.perdu,
+      status: 'Non Attribué',
+      label: 'Non Attribué',
+      count: stats['Non Attribué'],
       color: 'text-red-600',
       bgColor: 'bg-red-100',
       icon: TrendingDown
@@ -174,7 +166,7 @@ export const StatsDashboard: React.FC<StatsDashboardProps> = ({ aos, onSelectAO 
             <div>
               <p className="text-green-100 text-sm font-medium">Taux de réussite</p>
               <p className="text-4xl font-bold mt-2">{successRate}%</p>
-              <p className="text-green-100 text-xs mt-1">{stats.gagne}/{completed} Appouvés</p>
+              <p className="text-green-100 text-xs mt-1">{stats.gagne}/{completed} Approuvés</p>
             </div>
             <TrendingUp className="w-12 h-12 text-green-200 opacity-80" />
           </div>

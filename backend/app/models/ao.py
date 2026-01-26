@@ -37,7 +37,7 @@ class AppelOffre(Base):
     
     # Statut métier (cycle de vie commercial)
     business_status: Mapped[str] = mapped_column(
-        String(50), default="brouillon", index=True
+        String(50), default="Nouveau", index=True
     )
     
     # Métadonnées upload

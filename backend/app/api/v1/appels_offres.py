@@ -27,12 +27,12 @@ router = APIRouter(prefix="/appels-offres", tags=["Appels d'Offres Frontend"])
 
 class FrontendStatus(str, Enum):
     """Statuts utilisés par le frontend."""
-    BROUILLON = "brouillon"
+    Nouveau = "Nouveau"
     EN_PREPARATION = "en_cours"
     DEPOSE = "depose"
-    ATTRIBUTAIRE = "attributaire"
+    ATTRIBUE = "attribue"
     GAGNE = "gagne"
-    PERDU = "perdu"
+    NON_ATTRIBUE = "Non Attribué"
 
 
 class AppelOffreFrontend(BaseModel):
@@ -45,7 +45,7 @@ class AppelOffreFrontend(BaseModel):
     dateLimiteDepot: Optional[str] = None
     date_limite_depot: Optional[str] = None  # alias
     budget: Optional[str] = None
-    status: str = "brouillon"
+    status: str = "Nouveau"
     jsonData: Optional[Any] = None
     json_data: Optional[Any] = None  # alias
     notes: str = ""
@@ -64,7 +64,7 @@ class AppelOffreCreateFrontend(BaseModel):
     numero_ao: Optional[str] = None
     date_limite_depot: Optional[str] = None
     budget: Optional[str] = None
-    status: Optional[str] = "brouillon"
+    status: Optional[str] = "Nouveau"
     json_data: Optional[Any] = None
     jsonData: Optional[Any] = None
     notes: Optional[str] = ""
@@ -97,7 +97,7 @@ class ApiResponse(BaseModel):
 # === Helpers ===
 
 # Statuts métier valides pour le frontend
-VALID_BUSINESS_STATUSES = {'brouillon', 'en_cours', 'depose', 'attributaire', 'gagne', 'perdu'}
+VALID_BUSINESS_STATUSES = {'Nouveau', 'en_cours', 'depose', 'Attribué', 'gagne', 'Non Attribué'}
 
 
 async def check_write_permission(db: AsyncSession, user: User, ao_id: str):
@@ -170,28 +170,39 @@ async def check_permission(db: AsyncSession, user: User, ao_id: str, require_edi
 
 # Mapping des statuts obsolètes/invalides vers les statuts valides
 STATUS_MAPPING = {
-    'en_evaluation': 'attributaire',  # en_evaluation -> attributaire
+    'en_evaluation': 'attribue',  # en_evaluation -> attribué
     'en_preparation': 'en_cours',     # en_preparation -> en_cours
     'soumis': 'depose',               # soumis -> depose
-    'en_analyse': 'attributaire',     # en_analyse -> attributaire
-    'abandonne': 'perdu',             # abandonne -> perdu
-    'uploaded': 'brouillon',          # statut technique -> brouillon
-    'processing': 'brouillon',        # statut technique -> brouillon
+    'en_analyse': 'attribue',     # en_analyse -> attribué
+    'abandonne': 'Non Attribué',             # abandonne -> Non Attribué
+    'uploaded': 'Nouveau',          # statut technique -> Nouveau
+    'processing': 'Nouveau',        # statut technique -> Nouveau
     'completed': 'en_cours',          # statut technique -> en_cours (traitement terminé, prêt à travailler)
-    'failed': 'echoué',            # statut technique -> brouillon
-    'timeout': 'echoué',           # statut technique -> brouillon
+    'failed': 'echoué',            # statut technique -> Nouveau
+    'timeout': 'echoué',           # statut technique -> Nouveau
 }
 
 
 def normalize_business_status(status: str) -> str:
     """Normalise un statut vers un statut valide pour le frontend."""
     if not status:
-        return 'brouillon'
-    status_lower = status.lower()
-    if status_lower in VALID_BUSINESS_STATUSES:
-        return status_lower
+        return 'Nouveau'
+    # Accept exact match first
+    if status in VALID_BUSINESS_STATUSES:
+        return status
+    # Accept lower-case match for legacy
+    for valid in VALID_BUSINESS_STATUSES:
+        if status.lower() == valid.lower():
+            return valid
     # Mapper les statuts obsolètes
-    return STATUS_MAPPING.get(status_lower, 'brouillon')
+    mapped = STATUS_MAPPING.get(status.lower(), None)
+    if mapped:
+        # Try to match mapped value to valid statuses
+        for valid in VALID_BUSINESS_STATUSES:
+            if mapped.lower() == valid.lower():
+                return valid
+        return mapped
+    return 'Nouveau'
 
 
 def map_status_backend_to_frontend(backend_status: str) -> str:
@@ -419,7 +430,7 @@ async def create_appel_offre(
             id=ao_id,
             ao_number=ao_data.numero_ao,
             status="uploaded",
-            business_status=ao_data.status or "brouillon",
+            business_status=ao_data.status or "Nouveau",
             input_path=input_path,
         )
         
@@ -809,7 +820,7 @@ async def upload_pdfs(
         ao = AppelOffre(
             id=ao_id,
             status="uploaded",
-            business_status="brouillon",
+            business_status="Nouveau",
             input_path=str(input_path),
             total_documents=len(files),
             total_size_bytes=total_size,
