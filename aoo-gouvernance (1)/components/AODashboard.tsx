@@ -262,7 +262,7 @@ export const AODashboard: React.FC<AODashboardProps> = ({ aos, onSelect, onDelet
                  <LayoutGrid className="w-6 h-6" />
                </div>
                <div>
-                  <h1 className="text-xl font-bold text-gray-900 leading-none">Aoo Gouvernance</h1>
+                  <h1 className="text-xl font-bold text-gray-900 leading-none">AOO Gouvernance</h1>
                   <p className="text-xs text-gray-500 mt-1">Pilotage des Appels d'Offres</p>
                </div>
             </div>
