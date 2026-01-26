@@ -668,7 +668,7 @@ const DocumentsTable: React.FC<{
                       </button>
                     )}
                   </div>
-                  {doc.eliminatoire && (
+                  {(doc.eliminatoire === undefined || doc.eliminatoire === null || doc.eliminatoire === true) && (
                     <span className="mt-1 inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wide bg-red-100 text-red-700 border border-red-200">
                       Éliminatoire
                     </span>

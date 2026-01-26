@@ -61,13 +61,13 @@ export const mockAOs: AOData[] = [
             "documents_requis": [
               { "id": "req_global_1", "scope": "GLOBAL", "document": "Déclaration sur l'honneur", "exigence_descriptive": "Signée et cachetée", "applicabilite": "Commun", "eliminatoire": true, "reference": "Art. 4" },
               { "id": "req_lot1_1", "scope": "LOT", "document": "Cautionnement provisoire", "exigence_descriptive": "Original ou attestation", "applicabilite": "Lot 1", "eliminatoire": true, "reference": "Art. 5" },
-              { "id": "req_global_2", "scope": "GLOBAL", "document": "Pouvoirs conférés", "exigence_descriptive": "En cas de groupement", "applicabilite": "Commun", "eliminatoire": false, "reference": "Art. 4" }
+              { "id": "req_global_2", "scope": "GLOBAL", "document": "Pouvoirs conférés", "exigence_descriptive": "En cas de groupement", "applicabilite": "Commun", "eliminatoire": true, "reference": "Art. 4" }
             ]
           },
           "dossier_technique_qualification_env1": {
             "documents_requis": [
               { "id": "req_lot1_2", "scope": "LOT", "document": "Certificat de qualification et classification", "exigence_descriptive": "Secteur B, Classe 1", "applicabilite": "Lot 1", "eliminatoire": true, "reference": "Règlement Consultation" },
-              { "id": "req_global_3", "scope": "GLOBAL", "document": "Attestations de référence", "exigence_descriptive": "Au moins 2 attestations similaires", "applicabilite": "Commun", "eliminatoire": false, "reference": null }
+              { "id": "req_global_3", "scope": "GLOBAL", "document": "Attestations de référence", "exigence_descriptive": "Au moins 2 attestations similaires", "applicabilite": "Commun", "eliminatoire": true, "reference": null }
             ]
           }
         },
@@ -82,8 +82,8 @@ export const mockAOs: AOData[] = [
         "enveloppe_3": {
           "offre_technique": {
             "documents_requis": [
-              { "id": "req_global_4", "scope": "GLOBAL", "document": "Mémoire technique", "exigence_descriptive": "Note méthodologique détaillée", "applicabilite": "Commun", "eliminatoire": false, "reference": "Chapitre III" },
-              { "id": "req_lot1_5", "scope": "LOT", "document": "Planning d'exécution", "exigence_descriptive": "Diagramme de Gantt", "applicabilite": "Lot 1", "eliminatoire": false, "reference": null }
+              { "id": "req_global_4", "scope": "GLOBAL", "document": "Mémoire technique", "exigence_descriptive": "Note méthodologique détaillée", "applicabilite": "Commun", "eliminatoire": true, "reference": "Chapitre III" },
+              { "id": "req_lot1_5", "scope": "LOT", "document": "Planning d'exécution", "exigence_descriptive": "Diagramme de Gantt", "applicabilite": "Lot 1", "eliminatoire": true, "reference": null }
             ]
           },
           "equipe_projet": {
@@ -176,7 +176,7 @@ export const mockAOs: AOData[] = [
         "enveloppe_3": {
           "offre_technique": {
             "documents_requis": [
-              { "id": "req_lot2_5", "scope": "LOT", "document": "Mémoire technique électricité", "exigence_descriptive": "Schémas unifilaires", "applicabilite": "Lot 2", "eliminatoire": false, "reference": null }
+              { "id": "req_lot2_5", "scope": "LOT", "document": "Mémoire technique électricité", "exigence_descriptive": "Schémas unifilaires", "applicabilite": "Lot 2", "eliminatoire": true, "reference": null }
             ]
           },
           "equipe_projet": {

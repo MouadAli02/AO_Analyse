@@ -544,22 +544,22 @@ export const AODetail: React.FC<AODetailProps> = ({ data, onBack, onUpdate, onUp
        const seenPhys = new Set<string>();
        relevantLotsForPhysical.forEach(lot => {
           const docsConcernes = lot.documentation_technique_depot_physique?.documents_concernes || [];
-          docsConcernes.forEach((d: any) => {
+            docsConcernes.forEach((d: any) => {
               const key = d.nom;
               if (!seenPhys.has(key)) {
-                  seenPhys.add(key);
-                  physDocs.push({
-                      id: `phys_${Math.random()}`,
-                      scope: 'GLOBAL',
-                      document: d.nom,
-                      exigence_descriptive: d.exigence_descriptive,
-                      applicabilite: 'Commun',
-                      eliminatoire: false,
-                      reference: d.reference,
-                      lotNumber: lot.numero_lot
-                  });
+                seenPhys.add(key);
+                physDocs.push({
+                  id: `phys_${Math.random()}`,
+                  scope: 'GLOBAL',
+                  document: d.nom,
+                  exigence_descriptive: d.exigence_descriptive,
+                  applicabilite: 'Commun',
+                  eliminatoire: true, // Toujours éliminatoire pour dépôt physique
+                  reference: d.reference,
+                  lotNumber: lot.numero_lot
+                });
               }
-          });
+            });
        });
        if (physDocs.length > 0) {
           const places = Array.from(new Set(relevantLotsForPhysical.map(l => l.documentation_technique_depot_physique?.lieu_depot).filter(Boolean))).join(' / ');
