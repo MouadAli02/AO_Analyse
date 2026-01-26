@@ -12,6 +12,8 @@
 8. [API Reference](#8-api-reference)
 9. [Déploiement](#9-déploiement)
 10. [Troubleshooting](#10-troubleshooting)
+11. [Préparation & Déploiement Global](#11-préparation--déploiement-global)
+12. [Liens vers les guides d’architecture, sécurité et clean code](#12-liens-vers-les-guides-darchitecture-sécurité-clean-code)
 
 ---
 

@@ -1,0 +1,241 @@
+{
+  "informations_generales": {
+    "client": "Ministère de la Santé et de la Protection Sociale",
+    "maitre_ouvrage_delegue": "Direction des Équipements et de la Maintenance",
+    "numero_ao": "85/2025/2",
+    "objet": "LA REALISATION DE PRESTATIONS D’AUDIT DES MARCHES PASSES PAR LE MINISTERE DE DE LA SANTE ET DE LA PROTECTION SOCIALE",
+    "mode_passation": "Appel d’Offres International Ouvert sur Offres de Prix",
+    "type_ao": "application de l’alinéa 1 paragraphe 1 de l'article 19, l’alinéa b paragraphe 3 de l’article 19 l’alinéa b paragraphe 3 de l’article 20 du décret n°2-22-431 du 15 Chaabane 1444 (8 mars 2023 relatif aux marchés publics",
+    "secteur_activite": null,
+    "alloti": false,
+    "nbre_lots": 1,
+    "dates": {
+      "publication": {
+        "date": null,
+        "heure": null
+      },
+      "ouverture_plis": {
+        "date": "06/10/2025",
+        "heure": "10h"
+      }
+    }
+  },
+  "modalites_depot": {
+    "mode_soumission": "Électronique",
+    "plateforme": "www.marchespublics.gov.ma"
+  },
+  "lots": [
+    {
+      "numero_lot": 1,
+      "intitule_lot": "REALISATION DE PRESTATIONS D’AUDIT DES MARCHES PASSES PAR LE MINISTERE DE LA SANTE ET DE LA PROTECTION SOCIALE",
+      "objet_specifique": "Audit des exercices 2023 et 2024 de l’Administration Centrale et des sous-ordonnateurs déconcentrés du Ministère de la Santé et de la Protection Sociale (portant sur 150 marchés)",
+      "budget_previsionnel": "4 800 000.00 dhs TTC",
+      "delais": {
+        "delai_execution": "Six (06) mois",
+        "delai_validite_offres": "Soixante (60) jours"
+      },
+      "conditions_financieres": {
+        "cautionnement_provisoire": {
+          "exige": true,
+          "montant": "80 000.00 DH",
+          "reference": "Avis/Avis Arabe, CPS Article 3.5"
+        },
+        "cautionnement_definitif": {
+          "exige": true,
+          "pourcentage": "3%",
+          "reference": "CPS Article 3.5"
+        }
+      },
+      "enveloppe_1": {
+        "dossier_administratif": {
+          "documents_requis": [
+            {
+              "document": "Pièces justifiant les pouvoirs conférés à la personne agissant au nom du concurrent",
+              "exigence_descriptive": "Varie selon la forme juridique (auto-entrepreneur/personne physique: aucune, représentant: procuration légalisée/extrait statuts/PV organe compétent)",
+              "applicabilite": "par_lot",
+              "reference": "RC Article 9, I-A-1-a"
+            },
+            {
+              "document": "Déclaration sur l’honneur",
+              "exigence_descriptive": "Selon le modèle 9-1 prévu par l’arrêté n°1689-23 du 3 juillet 2023",
+              "applicabilite": "par_lot",
+              "reference": "RC Article 9, I-A-1-b"
+            },
+            {
+              "document": "Cautionnement Provisoire",
+              "exigence_descriptive": "Original du récépissé ou l’attestation de la caution personnelle et solidaire en tenant lieu, constitué par voie électronique.",
+              "applicabilite": "par_lot",
+              "reference": "RC Article 9, I-A-1-c"
+            },
+            {
+              "document": "Convention constitutive du groupement ou sa copie certifiée conforme",
+              "exigence_descriptive": "Si groupement. Doit être accompagnée d’une note indiquant l’objet, la nature, le mandataire, la durée, la répartition des prestations.",
+              "applicabilite": "si_groupement",
+              "reference": "RC Article 9, I-A-1-d"
+            }
+          ]
+        },
+        "dossier_technique_qualification_env1": {
+          "documents_requis": [
+            {
+              "document": "Certificat d’agrément",
+              "exigence_descriptive": "Copie certifiée conforme à l’original du certificat d’agrément D13 : « Etudes Générales » ou l’équivalent pour les non installés au Maroc. (Non exigé si concurrent est un expert-comptable)",
+              "applicabilite": "par_lot",
+              "reference": "RC Article 9, I-B"
+            },
+            {
+              "document": "Note moyens humains et techniques",
+              "exigence_descriptive": "Présenter une note moyens humains et techniques.",
+              "applicabilite": "par_lot",
+              "reference": "RC Article 9, I-B"
+            }
+          ]
+        }
+      },
+      "enveloppe_2": {
+        "offre_financiere": {
+          "documents_requis": [
+            {
+              "document": "Acte d’engagement",
+              "exigence_descriptive": "Doit être signé et indiquer le montant total en chiffres et en toutes lettres.",
+              "applicabilite": "par_lot",
+              "reference": "RC Article 11, RC Article 12, a"
+            },
+            {
+              "document": "Bordereau des prix, détail estimatif",
+              "exigence_descriptive": "Prix unitaires libellés en chiffres.",
+              "applicabilite": "par_lot",
+              "reference": "RC Article 11, RC Article 12, b"
+            }
+          ]
+        }
+      },
+      "enveloppe_3": {
+        "offre_technique": {
+          "documents_requis": [
+            {
+              "document": "Note technique",
+              "exigence_descriptive": "Dûment signée, mentionnant l’expérience du Prestataire dans le domaine de l’audit des marchés publics ou de la gestion des dépenses publiques, et présentant la méthodologie, l'approche et le planning détaillé.",
+              "applicabilite": "par_lot",
+              "reference": "RC Article 10, a"
+            },
+            {
+              "document": "Liste de la composition de l'équipe projet",
+              "exigence_descriptive": "Doit inclure les CVs signés et légalisés par les intéressés et dûment approuvés par le représentant du concurrent, ainsi que des copies légalisées des diplômes.",
+              "applicabilite": "par_lot",
+              "reference": "RC Article 10, b"
+            }
+          ]
+        },
+        "equipe_projet": {
+          "profils_exiges": [
+            {
+              "profil": "Chef de projet Expert",
+              "nombre": 1,
+              "formation": "Bac+5 ou plus, hautement qualifié (management, audit ou contrôle de gestion, solide formation dans l’audit et l’organisation)",
+              "experience": "Quinze (15) ans ou plus dans le domaine de management, et d’audit des marchés publics.",
+              "certifications_obligatoires": [
+                "Justifier l'appartenance au personnel permanent (déclarations mensuelles CNSS des douze derniers mois)",
+                "CV dûment signé et légalisé par l'intéressé et approuvé par le représentant habilité du concurrent",
+                "Copie légalisée du diplôme"
+              ]
+            },
+            {
+              "profil": "Expert comptable (Profil 1)",
+              "nombre": 1,
+              "formation": "Expert comptable",
+              "experience": "Dix (10) ans ou plus dans les domaines de management, d’audit des marchés publics ou contrôle de gestion.",
+              "certifications_obligatoires": [
+                "Justifier l'appartenance au personnel permanent (déclarations mensuelles CNSS des douze derniers mois)",
+                "CV dûment signé et légalisé par l'intéressé et approuvé par le représentant habilité du concurrent",
+                "Copie légalisée du diplôme"
+              ]
+            },
+            {
+              "profil": "Expert en audit et contrôle de gestion (Profil 2)",
+              "nombre": 1,
+              "formation": "Bac+5 ou plus en d’audit et contrôle de gestion",
+              "experience": "Dix (10) ans ou plus dans les domaines de management, d’audit des marchés publics ou contrôle de gestion.",
+              "certifications_obligatoires": [
+                "Justifier l'appartenance au personnel permanent (déclarations mensuelles CNSS des douze derniers mois)",
+                "CV dûment signé et légalisé par l'intéressé et approuvé par le représentant habilité du concurrent",
+                "Copie légalisée du diplôme"
+              ]
+            },
+            {
+              "profil": "Experts auditeurs (Profil 3)",
+              "nombre": 3,
+              "formation": "Bac+5 ou plus en gestion financière ou d’audit financier ou contrôle de gestion",
+              "experience": "Dix (10) ans ou plus dans les domaines d’audit des marchés publics ou de contrôle de gestion.",
+              "certifications_obligatoires": [
+                "CV dûment signé et légalisé par l'intéressé et approuvé par le représentant habilité du concurrent",
+                "Copie légalisée du diplôme",
+                "Si non permanent: convention ou projet de contrat signé et légalisé, engageant l’exécution des prestations jusqu’à la réception définitive (RC Article 10, N.B)"
+              ]
+            }
+          ]
+        }
+      },
+      "documentation_technique_depot_physique": {
+        "requis": false,
+        "documents_concernes": [],
+        "lieu_depot": null,
+        "date_limite_depot": null
+      },
+      "visite_lieux": {
+        "obligatoire": null,
+        "date": null,
+        "lieu_rdv": null,
+        "sanction_non_participation": null,
+        "documents_requis": []
+      },
+      "criteres_jugement": {
+        "evaluation_technique": {
+          "requise": true,
+          "note_max": 100,
+          "note_eliminatoire_min": 80,
+          "criteres": [
+            {
+              "intitule": "Expérience du Prestataire dans le domaine de l’audit des marchés publics ou de la gestion des dépenses publiques",
+              "note_max": 10
+            },
+            {
+              "intitule": "Qualité de la méthodologie proposée et adéquation de l’approche- Plan d’action",
+              "note_max": 50
+            },
+            {
+              "intitule": "Profil et expérience des membres de l’équipe",
+              "note_max": 40
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "risques_eliminatoires_explicites": [
+    {
+      "risque": "Absence de l’une des pièces constituant l’offre technique.",
+      "reference_rc": "RC Article 18, A, Motifs d’élimination, 1"
+    },
+    {
+      "risque": "L’obtention d’une note globale technique (NGT) strictement inférieure à 80/100 points.",
+      "reference_rc": "RC Article 18, A, Motifs d’élimination, 2"
+    },
+    {
+      "risque": "En cas de manque d’un profil dans l’équipe (manque d'un des 6 profils minimum requis).",
+      "reference_rc": "RC Article 18, A, Motifs d’élimination, 3"
+    },
+    {
+      "risque": "Si l’expérience du chef de projet est inférieure à 5 ans.",
+      "reference_rc": "RC Article 18, A, Motifs d’élimination, 4"
+    },
+    {
+      "risque": "Si les attestations de référence sont délivrées par des organismes privés.",
+      "reference_rc": "RC Article 18, A, Motifs d’élimination, 5"
+    },
+    {
+      "risque": "Toute soumission électronique dont les pièces ne sont pas signées individuellement via un certificat de signature électronique.",
+      "reference_rc": "RC Article 14, NB"
+    }
+  ]
+}

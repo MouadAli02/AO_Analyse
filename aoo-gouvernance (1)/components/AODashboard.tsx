@@ -158,14 +158,18 @@ export const AODashboard: React.FC<AODashboardProps> = ({ aos, onSelect, onDelet
     return { total, totalBudget, urgent };
   }, [aos]);
 
+  // N'afficher que les AO dont le status technique est exactement 'completed' (parsés)
   const filteredAOs = useMemo(() => {
     return aos.filter(ao => {
-      // 1. Filter by Status
+      // 0. Afficher uniquement si status === 'completed'
+      if (ao.status !== 'completed') {
+        return false;
+      }
+      // 1. Filter by Status métier
       const statusMetier = ao.suivi_interne?.status_metier;
       if (filterStatus !== 'all' && statusMetier !== filterStatus) {
         return false;
       }
-
       // 2. Filter by Search Term (Client or Object or Number)
       if (searchTerm) {
         const term = searchTerm.toLowerCase();
@@ -176,11 +180,9 @@ export const AODashboard: React.FC<AODashboardProps> = ({ aos, onSelect, onDelet
           (info.numero_ao?.toLowerCase().includes(term));
         if (!match) return false;
       }
-
       // 3. Filter by Date Range (Ouverture des plis)
       const dates = ao.informations_generales?.dates?.ouverture_plis;
       const dateOuverture = dates?.date;
-      
       // On compare les chaînes YYYY-MM-DD directement pour éviter les problèmes de timezone
       if (dateRange.start && dateOuverture) {
         if (dateOuverture < dateRange.start) return false;
@@ -188,7 +190,6 @@ export const AODashboard: React.FC<AODashboardProps> = ({ aos, onSelect, onDelet
       if (dateRange.end && dateOuverture) {
         if (dateOuverture > dateRange.end) return false;
       }
-
       return true;
     });
   }, [aos, filterStatus, dateRange, searchTerm]);

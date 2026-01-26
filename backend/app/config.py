@@ -39,12 +39,12 @@ class Settings(BaseSettings):
     database_max_overflow: int = 10
     
     # Filesystem
-    input_dir: Path = Field(default=Path("../data/input"))
-    output_dir: Path = Field(default=Path("../data/output"))
-    ocr_dir: Path = Field(default=Path("../data/ocr"))
-    archive_dir: Path = Field(default=Path("../data/archive"))
-    temp_dir: Path = Field(default=Path("../data/temp"))
-    upload_dir: Path = Field(default=Path("../data/upload"))
+    input_dir: Path = Field(default=Path("../agent/data/input"))
+    output_dir: Path = Field(default=Path("../agent/data/output"))
+    ocr_dir: Path = Field(default=Path("../agent/data/ocr"))
+    archive_dir: Path = Field(default=Path("../agent/data/archive"))
+    temp_dir: Path = Field(default=Path("../agent/data/temp"))
+    upload_dir: Path = Field(default=Path("../agent/data/upload"))
     
     @field_validator("input_dir", "output_dir", "ocr_dir", "archive_dir", "temp_dir", "upload_dir", mode="before")
     @classmethod

@@ -151,7 +151,6 @@ export const AODetail: React.FC<AODetailProps> = ({ data, onBack, onUpdate, onUp
 
   const handleStatusChange = async (e: React.ChangeEvent<HTMLSelectElement>) => {
     const newStatus = e.target.value as StatutAO;
-    
     // Mise à jour optimiste de l'interface d'abord
     const updatedAO = {
       ...data,
@@ -160,19 +159,19 @@ export const AODetail: React.FC<AODetailProps> = ({ data, onBack, onUpdate, onUp
         status_metier: newStatus
       }
     };
-    
     // Utiliser updateLocal si disponible (ne call pas le backend)
     if (onUpdateLocal) {
       onUpdateLocal(updatedAO);
     } else {
       onUpdate(updatedAO);
     }
-    
     // Sauvegarde dans le backend via updateJsonPath (ciblé)
     try {
       if (data.id) {
         await aoService.updateJsonPath(data.id, 'suivi_interne.status_metier', newStatus);
         console.log('Statut métier sauvegardé:', newStatus);
+        // Recharger la page après patch
+        window.location.reload();
       }
     } catch (error) {
       console.error('Erreur lors de la sauvegarde du statut:', error);

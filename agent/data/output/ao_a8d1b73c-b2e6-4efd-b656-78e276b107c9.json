@@ -1,0 +1,238 @@
+{
+  "informations_generales": {
+    "client": "Ministère de la Santé et de la Protection Sociale",
+    "maitre_ouvrage_delegue": "La Direction des Équipements et de la Maintenance (DEM)",
+    "numero_ao": "85/2025/2",
+    "objet": "LA REALISATION DE PRESTATIONS D’AUDIT DES MARCHES PASSES PAR LE MINISTERE DE LA SANTE ET DE LA PROTECTION SOCIALE",
+    "mode_passation": "Appel d’offres international ouvert sur offres de prix",
+    "type_ao": "International Ouvert",
+    "secteur_activite": "Audit des marchés publics",
+    "alloti": true,
+    "nbre_lots": 1,
+    "dates": {
+      "publication": {
+        "date": null,
+        "heure": null
+      },
+      "ouverture_plis": {
+        "date": "06/10/2025",
+        "heure": "10h"
+      }
+    }
+  },
+  "modalites_depot": {
+    "mode_soumission": "Par voie électronique (obligatoire)",
+    "plateforme": "www.marchespublics.gov.ma"
+  },
+  "lots": [
+    {
+      "numero_lot": 1,
+      "intitule_lot": "REALISATION DE PRESTATIONS D’AUDIT DES MARCHES PASSES PAR LE MINISTERE DE LA SANTE ET DE LA PROTECTION SOCIALE",
+      "objet_specifique": "Audit des marchés passés par l’Administration Centrale et les sous-ordonnateurs déconcentrés du Ministère de la Santé et de la Protection Sociale pour les exercices budgétaires 2023 et 2024 (150 marchés)",
+      "budget_previsionnel": "4 800 000.00 dhs TTC",
+      "delais": {
+        "delai_execution": "six (06) mois",
+        "delai_validite_offres": "soixante (60) jours"
+      },
+      "conditions_financieres": {
+        "cautionnement_provisoire": {
+          "exige": true,
+          "montant": "80 000.00 dirhams",
+          "reference": "Avis; CPS Article 3.5"
+        },
+        "cautionnement_definitif": {
+          "exige": true,
+          "pourcentage": "3% (trois pour cent) du montant initial du marché",
+          "reference": "CPS Article 3.5"
+        }
+      },
+      "enveloppe_1": {
+        "dossier_administratif": {
+          "documents_requis": [
+            {
+              "document": "Pièces justifiant les pouvoirs",
+              "exigence_descriptive": "Varient selon la forme juridique du concurrent (Procuration légalisée, Extrait des statuts, Procès-verbal, etc.)",
+              "applicabilite": "par_lot",
+              "reference": "RC Article 9-A-1-a"
+            },
+            {
+              "document": "Déclaration sur l’honneur",
+              "exigence_descriptive": "Selon le modèle 9-1 annexé",
+              "applicabilite": "par_lot",
+              "reference": "RC Article 9-A-1-b"
+            },
+            {
+              "document": "Récépissé du cautionnement provisoire ou attestation de caution personnelle et solidaire",
+              "exigence_descriptive": "Constitué par voie électronique",
+              "applicabilite": "par_lot",
+              "reference": "RC Article 9-A-1-c"
+            },
+            {
+              "document": "Convention constitutive du groupement (si groupement)",
+              "exigence_descriptive": "Copie certifiée conforme, accompagnée d’une note indiquant l’objet, la nature, le mandataire, la durée et la répartition des prestations.",
+              "applicabilite": "par_lot",
+              "reference": "RC Article 9-A-1-c"
+            }
+          ]
+        },
+        "dossier_technique_qualification_env1": {
+          "documents_requis": [
+            {
+              "document": "Certificat d’agrément",
+              "exigence_descriptive": "Copie certifiée conforme à l’original du certificat d’agrément D13 : « Études Générales » ou l’équivalent pour les non-installés au Maroc. Non exigé pour les experts-comptables.",
+              "applicabilite": "par_lot",
+              "reference": "RC Article 9-B"
+            },
+            {
+              "document": "Note sur les moyens humains et techniques",
+              "exigence_descriptive": "Présenter la note selon le modèle joint (Annexe n°4)",
+              "applicabilite": "par_lot",
+              "reference": "RC Article 9-B; Annexe n°4"
+            }
+          ]
+        }
+      },
+      "enveloppe_2": {
+        "offre_financiere": {
+          "documents_requis": [
+            {
+              "document": "L’acte d’engagement",
+              "exigence_descriptive": "Établi selon le modèle joint, signé et mentionnant le montant en chiffres et en lettres.",
+              "applicabilite": "par_lot",
+              "reference": "RC Article 11; Acte d'Engagement"
+            },
+            {
+              "document": "Le bordereau des prix, détail estimatif",
+              "exigence_descriptive": "Établi selon le modèle joint, prix unitaires en chiffres.",
+              "applicabilite": "par_lot",
+              "reference": "RC Article 11; Annexe n°2"
+            }
+          ]
+        }
+      },
+      "enveloppe_3": {
+        "offre_technique": {
+          "documents_requis": [
+            {
+              "document": "Note technique",
+              "exigence_descriptive": "Dûment signée, mentionnant l’expérience du Prestataire et présentant la méthodologie, l'approche proposée et les dispositifs et outils de suivi.",
+              "applicabilite": "par_lot",
+              "reference": "RC Article 10-a"
+            },
+            {
+              "document": "Planning détaillé et chronogramme",
+              "exigence_descriptive": "Détailler les missions, cohérent avec la méthodologie et incluant le chronogramme d'intervention et d'affectation des ressources.",
+              "applicabilite": "par_lot",
+              "reference": "RC Article 10-a"
+            },
+            {
+              "document": "Liste de la composition de l'équipe projet",
+              "exigence_descriptive": "Doit inclure les CVs signés et légalisés, et les copies légalisées des diplômes pour chaque membre de l'équipe.",
+              "applicabilite": "par_lot",
+              "reference": "RC Article 10-b"
+            }
+          ]
+        },
+        "equipe_projet": {
+          "profils_exiges": [
+            {
+              "profil": "Chef de projet Expert",
+              "nombre": 1,
+              "formation": "Bac+5 ou plus, hautement qualifié (management, audit ou contrôle de gestion)",
+              "experience": "15 ans ou plus (management et audit des marchés publics)",
+              "certifications_obligatoires": [
+                "Appartenance au personnel permanent (justification CNSS des 12 derniers mois)"
+              ]
+            },
+            {
+              "profil": "Expert comptable",
+              "nombre": 1,
+              "formation": "Expert comptable",
+              "experience": "10 ans ou plus (management, audit des marchés publics ou contrôle de gestion)",
+              "certifications_obligatoires": [
+                "Appartenance au personnel permanent (justification CNSS des 12 derniers mois)"
+              ]
+            },
+            {
+              "profil": "Expert en audit et contrôle de gestion",
+              "nombre": 1,
+              "formation": "Bac+5 ou plus (audit et contrôle de gestion)",
+              "experience": "10 ans ou plus (management, audit des marchés publics ou contrôle de gestion)",
+              "certifications_obligatoires": [
+                "Appartenance au personnel permanent (justification CNSS des 12 derniers mois)"
+              ]
+            },
+            {
+              "profil": "Experts auditeurs (Gestion financière/Audit financier/Contrôle de gestion)",
+              "nombre": 3,
+              "formation": "Bac+5 ou plus (gestion financière, audit financier ou contrôle de gestion)",
+              "experience": "10 ans ou plus (audit des marchés publics ou de contrôle de gestion)",
+              "certifications_obligatoires": [
+                "Si non permanent: Convention ou projet de contrat signé et légalisé, engageant l'exécution des prestations jusqu'à la réception définitive."
+              ]
+            }
+          ]
+        }
+      },
+      "documentation_technique_depot_physique": {
+        "requis": false,
+        "documents_concernes": [],
+        "lieu_depot": null,
+        "date_limite_depot": null
+      },
+      "visite_lieux": {
+        "obligatoire": null,
+        "date": null,
+        "lieu_rdv": null,
+        "sanction_non_participation": null,
+        "documents_requis": []
+      },
+      "criteres_jugement": {
+        "evaluation_technique": {
+          "requise": true,
+          "note_max": 100,
+          "criteres": [
+            {
+              "intitule": "Expérience du Prestataire (C1)",
+              "note_max": 10
+            },
+            {
+              "intitule": "Qualité de la méthodologie proposée et adéquation de l’approche-Plan d’action (C2)",
+              "note_max": 50
+            },
+            {
+              "intitule": "Profil et expérience des membres de l’équipe (C3)",
+              "note_max": 40
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "risques_eliminatoires_explicites": [
+    {
+      "risque": "Absence de l’une des pièces constituant l’offre technique",
+      "reference_rc": "RC Article 18-A"
+    },
+    {
+      "risque": "Obtention d’une note globale technique (NGT) strictement inférieure à 80/100 points",
+      "reference_rc": "RC Article 18-A"
+    },
+    {
+      "risque": "Manque d’un profil dans l’équipe minimale exigée",
+      "reference_rc": "RC Article 18-A"
+    },
+    {
+      "risque": "Expérience du chef de projet est inférieure à 5 ans",
+      "reference_rc": "RC Article 18-A"
+    },
+    {
+      "risque": "Attestations de référence (C1) délivrées par des organismes privés",
+      "reference_rc": "RC Article 18-A"
+    },
+    {
+      "risque": "Soumission électronique dont les pièces ne sont pas signées individuellement via un certificat de signature électronique",
+      "reference_rc": "RC Article 14 NB"
+    }
+  ]
+}

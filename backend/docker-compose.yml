@@ -9,14 +9,14 @@ services:
       - "8000:8000"
     environment:
       - DATABASE_URL=postgresql+asyncpg://postgres:postgres@postgres:5432/ao_system
-      - INPUT_DIR=/data/input
-      - OUTPUT_DIR=/data/output
-      - ARCHIVE_DIR=/data/archive
+      - INPUT_DIR=/agent/data/input
+      - OUTPUT_DIR=/agent/data/output
+      - ARCHIVE_DIR=/agent/data/archive
       - WATCHDOG_ENABLED=true
       - LOG_LEVEL=INFO
       - ENVIRONMENT=production
     volumes:
-      - ../data:/data  # Partagé avec le watcher
+      - ../agent/data:/agent/data  # Partagé avec le watcher
       - ./logs:/app/logs
     depends_on:
       postgres:

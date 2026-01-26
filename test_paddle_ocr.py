@@ -6,7 +6,7 @@ def test_paddle_ocr():
     os.environ["OCR_ENGINE"] = "paddle"
     engine = OCREngine()
     # Utiliser un petit PDF de test (à adapter selon vos fichiers)
-    test_pdf = "data/input/test_paddle.pdf"
+    test_pdf = "agent/data/input/test_paddle.pdf"
     if not os.path.exists(test_pdf):
         print(f"Fichier de test introuvable: {test_pdf}")
         return

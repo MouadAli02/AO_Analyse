@@ -17,7 +17,7 @@ RUN pip install --no-cache-dir -r requirements.txt
 COPY . .
 
 # Create directories
-RUN mkdir -p logs data/input data/output data/archive
+RUN mkdir -p logs agent/data/input agent/data/output agent/data/archive
 
 # Expose port
 EXPOSE 8000

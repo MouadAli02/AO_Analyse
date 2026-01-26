@@ -87,11 +87,11 @@ Créez un fichier `.env` avec ce contenu :
 DATABASE_URL=postgresql+asyncpg://ao_user:ao_password@localhost:5432/ao_system
 
 # Chemins des données
-INPUT_DIR=../data/input
-OUTPUT_DIR=../data/output
-ARCHIVE_DIR=../data/archive
-TEMP_DIR=../data/temp
-UPLOAD_DIR=../data/upload
+INPUT_DIR=../agent/data/input
+OUTPUT_DIR=../agent/data/output
+ARCHIVE_DIR=../agent/data/archive
+TEMP_DIR=../agent/data/temp
+UPLOAD_DIR=../agent/data/upload
 
 # Watchdog
 WATCHDOG_ENABLED=true
@@ -266,11 +266,11 @@ ao_agent_ocr_ai     Up X minutes        0.0.0.0:9000->9000/tcp
 DATABASE_URL=postgresql+asyncpg://ao_user:ao_password@localhost:5432/ao_system
 
 # Répertoires de données
-INPUT_DIR=../data/input
-OUTPUT_DIR=../data/output
-ARCHIVE_DIR=../data/archive
-TEMP_DIR=../data/temp
-UPLOAD_DIR=../data/upload
+INPUT_DIR=../agent/data/input
+OUTPUT_DIR=../agent/data/output
+ARCHIVE_DIR=../agent/data/archive
+TEMP_DIR=../agent/data/temp
+UPLOAD_DIR=../agent/data/upload
 
 # Watchdog pour surveillance des fichiers
 WATCHDOG_ENABLED=true
@@ -536,8 +536,8 @@ docker-compose exec backend alembic upgrade head
 
 ```bash
 # Nettoyer les fichiers temporaires
-rm -rf data/temp/*
-rm -rf data/upload/*
+rm -rf agent/data/temp/*
+rm -rf agent/data/upload/*
 
 # Garder les archives et outputs importants
 ```
