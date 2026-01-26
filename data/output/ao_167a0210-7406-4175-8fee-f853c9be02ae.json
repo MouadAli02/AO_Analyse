@@ -1,0 +1,281 @@
+{
+  "informations_generales": {
+    "client": "Trésorerie Générale du Royaume (TGR)",
+    "maitre_ouvrage_delegue": "Chef de la Division du Budget et de la Logistique",
+    "numero_ao": "N°79/2025/TGR",
+    "objet": "l’acquisition, l’installation et la mise en service d’équipements informatiques (matériels et logiciels) au profit de la Trésorerie Générale du Royaume, ainsi que les prestations de maintenance y afférente en lot unique.",
+    "mode_passation": "Appel d’offres ouvert international sur offres de prix",
+    "type_ao": "Ouvert international sur offres de prix",
+    "secteur_activite": null,
+    "alloti": false,
+    "nbre_lots": 1,
+    "dates": {
+      "publication": {
+        "date": null,
+        "heure": null
+      },
+      "ouverture_plis": {
+        "date": "9 décembre 2025",
+        "heure": "10 heures"
+      }
+    }
+  },
+  "modalites_depot": {
+    "mode_soumission": "Par voie électronique",
+    "plateforme": "www.marchespublics.gov.ma"
+  },
+  "lots": [
+    {
+      "numero_lot": 1,
+      "intitule_lot": "Acquisition, installation et mise en service d’équipements informatiques (matériels et logiciels) ainsi que les prestations de maintenance y afférente.",
+      "objet_specifique": "Acquisition, l’installation et la mise en service d’équipements informatiques (matériels et logiciels) et la maintenance d’équipements informatiques (matériels et logiciels).",
+      "budget_previsionnel": "Acquisition/Installation: 3 408 143.04 DH TTC. Maintenance: 647 999,35 DH TTC.",
+      "delais": {
+        "delai_execution": "Six (6) mois (pour l'acquisition/installation). Le marché de maintenance est reconduit tacitement d’année en année dans la limite d’une durée totale de trois (3) années consécutives.",
+        "delai_validite_offres": "soixante jours (60 jours)"
+      },
+      "conditions_financieres": {
+        "cautionnement_provisoire": {
+          "exige": true,
+          "montant": "60.000,00 DH",
+          "reference": "Avis, intro; CPS Partie I, Article 22"
+        },
+        "cautionnement_definitif": {
+          "exige": true,
+          "pourcentage": "3 % du montant initial du marché, arrondi au dirham supérieur.",
+          "reference": "CPS Partie I, Article 22; CPS Partie II, Article 22"
+        }
+      },
+      "enveloppe_1": {
+        "dossier_administratif": {
+          "documents_requis": [
+            {
+              "document": "Pièces justifiant les pouvoirs",
+              "exigence_descriptive": "Varie selon la forme juridique du concurrent.",
+              "applicabilite": "par_lot",
+              "eliminatoire": true,
+              "reference": "RC, Art 9, I-A, 1, a"
+            },
+            {
+              "document": "Déclaration sur l’honneur",
+              "exigence_descriptive": "Conforme au modèle ci-joint (annexe 3).",
+              "applicabilite": "par_lot",
+              "eliminatoire": true,
+              "reference": "RC, Art 9, I-A, 1, b"
+            },
+            {
+              "document": "Récépissé du cautionnement provisoire ou attestation de la caution personnelle et solidaire",
+              "exigence_descriptive": "L'original ou l'attestation en tenant lieu, constituée de manière dématérialisée via le portail.",
+              "applicabilite": "par_lot",
+              "eliminatoire": true,
+              "reference": "RC, Art 9, I-A, 1, c"
+            },
+            {
+              "document": "Convention constitutive du groupement",
+              "exigence_descriptive": "Convention constitutive du groupement ou sa copie certifiée conforme (si applicable).",
+              "applicabilite": "par_lot",
+              "eliminatoire": true,
+              "reference": "RC, Art 9, I-A, 1, d"
+            },
+            {
+              "document": "Cahier des Prescriptions Spéciales (CPS)",
+              "exigence_descriptive": "Paraphé et signé et portant la mention « lu et accepté ».",
+              "applicabilite": "par_lot",
+              "eliminatoire": true,
+              "reference": "RC, Art 9, E"
+            },
+            {
+              "document": "Règlement de Consultation (RC)",
+              "exigence_descriptive": "Paraphé et signé et portant la mention « lu et accepté ».",
+              "applicabilite": "par_lot",
+              "eliminatoire": true,
+              "reference": "RC, Art 9, F"
+            }
+          ]
+        },
+        "dossier_technique_qualification_env1": {
+          "documents_requis": [
+            {
+              "document": "Note sur les moyens humains et techniques",
+              "exigence_descriptive": "Indiquant les moyens humains et techniques du concurrent et mentionnant les prestations déjà exécutées/participées (lieu, date, nature, importance, qualité de participation).",
+              "applicabilite": "par_lot",
+              "eliminatoire": true,
+              "reference": "RC, Art 9, B, a"
+            },
+            {
+              "document": "Attestations de références (Qualification requise)",
+              "exigence_descriptive": "Au moins une attestation de références relative à l’acquisition d’équipements informatiques relatifs au domaine du stockage informatique ou l’acquisition et la maintenance d’équipements informatiques relatifs au domaine du stockage informatique, avec un montant supérieur ou égal à 1 000 000,00 Dhs TTC et réalisée pendant les années 2022 ou 2023 ou 2024.",
+              "applicabilite": "par_lot",
+              "eliminatoire": true,
+              "reference": "RC, Art 9, B, b; RC, Art 18, Phase 1"
+            }
+          ]
+        }
+      },
+      "enveloppe_2": {
+        "offre_financiere": {
+          "documents_requis": [
+            {
+              "document": "Acte d’engagement (Acquisition/Installation)",
+              "exigence_descriptive": "Établi conformément au modèle joint (annexe 1).",
+              "applicabilite": "par_lot",
+              "eliminatoire": true,
+              "reference": "RC, Art 9, D; Annexe 1"
+            },
+            {
+              "document": "Acte d’engagement (Maintenance)",
+              "exigence_descriptive": "Établi conformément au modèle joint (annexe 2).",
+              "applicabilite": "par_lot",
+              "eliminatoire": true,
+              "reference": "RC, Art 9, D; Annexe 2"
+            },
+            {
+              "document": "Bordereau des prix-détail estimatif (Acquisition/Installation)",
+              "exigence_descriptive": "Établi conformément au modèle joint au CPS.",
+              "applicabilite": "par_lot",
+              "eliminatoire": true,
+              "reference": "RC, Art 9, D"
+            },
+            {
+              "document": "Bordereau des prix-détail estimatif (Maintenance)",
+              "exigence_descriptive": "Établi conformément au modèle joint au CPS.",
+              "applicabilite": "par_lot",
+              "eliminatoire": true,
+              "reference": "RC, Art 9, D"
+            }
+          ]
+        }
+      },
+      "enveloppe_3": {
+        "offre_technique": {
+          "documents_requis": [
+            {
+              "document": "CVs des ressources affectées au projet",
+              "exigence_descriptive": "CVs du Chef de projet et d'au moins deux (2) ressources opérationnelles. Chaque CV doit être signé par le Prestataire, précisant diplômes, expériences, rôles, technologies et certificats obtenus.",
+              "applicabilite": "par_lot",
+              "eliminatoire": true,
+              "reference": "RC, Art 9, C, 1; RC, Art 18, Phase 3 A"
+            },
+            {
+              "document": "Copies certifiées conformes des diplômes",
+              "exigence_descriptive": "Copies certifiées conformes à l’original des diplômes des personnes affectées au projet.",
+              "applicabilite": "par_lot",
+              "eliminatoire": true,
+              "reference": "RC, Art 9, C, 2; RC, Art 18, Phase 3 A"
+            },
+            {
+              "document": "Attestation éditeur et/ou constructeur",
+              "exigence_descriptive": "Attestation écrite et signée par l'éditeur et/ou constructeur certifiant que le concurrent a les qualifications et supports pour réaliser les prestations objet du présent appel d’offres.",
+              "applicabilite": "par_lot",
+              "eliminatoire": true,
+              "reference": "RC, Art 9, C, 3; RC, Art 18, Phase 3 A"
+            }
+          ]
+        },
+        "equipe_projet": {
+          "profils_exiges": [
+            {
+              "profil": "Chef de projet",
+              "nombre": 1,
+              "formation": "supérieure ou égale à Bac+5",
+              "experience": "supérieure ou égale à 3 ans dans le domaine de gestion de projets",
+              "certifications_obligatoires": []
+            },
+            {
+              "profil": "Ressources opérationnelles",
+              "nombre": "Au minimum deux (2) ressources",
+              "formation": "BAC+5",
+              "experience": "minimale de 5 ans et ayant réalisé au moins un projet similaire durant les quatre dernières années",
+              "certifications_obligatoires": [
+                "certifiées"
+              ]
+            }
+          ]
+        }
+      },
+      "documentation_technique_depot_physique": {
+        "requis": true,
+        "documents_concernes": [
+          {
+            "nom": "Tableau de conformité du prix n°1 du BPDE d’acquisition",
+            "exigence_descriptive": "Contenant la réponse aux spécifications du prix n°1 du bordereau des prix-détail estimatif relatif à l’acquisition, l’installation et la mise en service d’équipements informatiques (matériels et logiciels). (Modèle en annexe joint au CPS)",
+            "reference": "Avis, intro; RC, Article 17"
+          },
+          {
+            "nom": "Prospectus ou notices ou documents techniques",
+            "exigence_descriptive": "Des prospectus ou des notices ou documents techniques des prix et le tableau de conformité du prix n°1. Les documents doivent émaner des constructeurs/éditeurs des équipements proposés.",
+            "reference": "Avis, intro; RC, Article 17"
+          }
+        ],
+        "lieu_depot": "Locaux de la Trésorerie Générale du Royaume : (Secrétariat de la Division du Budget et de la Logistique), Sise à : Rue Al Andaloussia, Hay Riad – Rabat",
+        "date_limite_depot": "au plus tard le jour ouvrable précédant la date d’ouverture des plis soit avant le 8 décembre 2025 à 16h ou remis séance tenante au président de la commission d'ouverture des plis.",
+        "reference": "Avis, intro"
+      },
+      "visite_lieux": {
+        "obligatoire": null,
+        "date": null,
+        "lieu_rdv": null,
+        "sanction_non_participation": null,
+        "documents_requis": []
+      },
+      "criteres_jugement": {
+        "evaluation_technique": {
+          "requise": true,
+          "note_max": 100,
+          "criteres": [
+            {
+              "intitule": "Chef de projet : Diplômes et Expérience professionnelle",
+              "note_max": 20
+            },
+            {
+              "intitule": "Equipe opérationnelle : Nombre, diplôme et expérience des cadres acceptés",
+              "note_max": 40
+            },
+            {
+              "intitule": "Garantie offerte au titre de la prestation (Attestation éditeur/constructeur)",
+              "note_max": 40
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "risques_eliminatoires_explicites": [
+    {
+      "risque": "Absence d'au moins une attestation de références relatives au stockage informatique (acquisition seule ou acquisition et maintenance) d'un montant supérieur ou égal à 1 000 000,00 Dhs TTC et réalisée entre 2022 et 2024.",
+      "reference_rc": "RC, Article 18, Phase 1"
+    },
+    {
+      "risque": "Présentation d'attestations de références n'indiquant pas la nature des prestations, leur montant, l'année de réalisation, le nom et la qualité du signataire, ou son appréciation.",
+      "reference_rc": "RC, Article 18, Phase 1, N.B"
+    },
+    {
+      "risque": "Non-respect des conditions de dépôt des prospectus, notices ou documents techniques et du tableau de conformité (dépôt séparé au lieu et date limite ou remis séance tenante).",
+      "reference_rc": "RC, Article 17; RC, Article 18, Phase 2"
+    },
+    {
+      "risque": "Caractéristiques techniques ou fonctionnalités des équipements proposées non conformes aux spécifications techniques du CPS, tel qu'établi par l'examen des prospectus et du tableau de conformité.",
+      "reference_rc": "RC, Article 18, Phase 2"
+    },
+    {
+      "risque": "Non-fourniture de l'ensemble des documents de l'offre technique (CVs, copies certifiées des diplômes, attestation éditeur/constructeur).",
+      "reference_rc": "RC, Article 18, Phase 3 A"
+    },
+    {
+      "risque": "Le Chef de projet ne dispose pas d'une formation académique supérieure ou égale à Bac+5 OU d'une expérience professionnelle supérieure ou égale à 3 ans dans le domaine de gestion de projets.",
+      "reference_rc": "RC, Article 18, Phase 3 B, Barème"
+    },
+    {
+      "risque": "L'équipe opérationnelle ne respecte pas les exigences minimales (moins de 2 ressources, non BAC+5 pour chacun, moins de 5 ans d’expérience pour chacun, OU n'ayant pas réalisé au moins un projet similaire durant les quatre dernières années).",
+      "reference_rc": "RC, Article 18, Phase 3 B, Barème"
+    },
+    {
+      "risque": "Obtention d'un score strictement inférieur ou égal à 80 points lors de l'évaluation technique.",
+      "reference_rc": "RC, Article 18, Phase 3 B, NB"
+    },
+    {
+      "risque": "Si l’une des deux offres (acquisition OU maintenance) est jugée excessive ou anormalement basse par rapport au montant de l’estimation du maître d’ouvrage, l’offre globale du concurrent est écartée.",
+      "reference_rc": "RC, Article 18, Phase 4, NB"
+    }
+  ]
+}

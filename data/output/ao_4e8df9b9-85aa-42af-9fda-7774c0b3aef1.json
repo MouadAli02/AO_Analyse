@@ -1,0 +1,302 @@
+{
+  "informations_generales": {
+    "client": "CAISSE NATIONALE DE SECURITE SOCIALE (CNSS)",
+    "maitre_ouvrage_delegue": null,
+    "numero_ao": "158/2025",
+    "objet": "Mise en place d’une plateforme DevSecOps, en lot unique",
+    "mode_passation": "Appel d’offres ouvert international sur offres de prix",
+    "type_ao": "Ouvert international",
+    "secteur_activite": null,
+    "alloti": false,
+    "nbre_lots": 1,
+    "dates": {
+      "publication": {
+        "date": null,
+        "heure": null
+      },
+      "ouverture_plis": {
+        "date": "10 décembre 2025",
+        "heure": "10h00"
+      }
+    },
+    "reference": "Avis / RC Header / CPS Art. 1"
+  },
+  "modalites_depot": {
+    "mode_soumission": "Par voie électronique",
+    "plateforme": "portail des marchés publics accessible à l'adresse : www.marchespublics.gov.ma",
+    "reference": "Avis / RC Art. 5 & 13"
+  },
+  "lots": [
+    {
+      "numero_lot": 1,
+      "intitule_lot": "Mise en place d’une plateforme DevSecOps, en lot unique",
+      "objet_specifique": "Mise en place dune plateforme DevSecOps; en lot unique.",
+      "budget_previsionnel": "6.600.000,00 dhs TTC (Six millions six cent mille) dirhams toutes taxes comprises. (Maintenance annuelle : 600.000,00 dhs TTC)",
+      "reference": "Avis / CPS Art. 1",
+      "delais": {
+        "delai_execution": "six (06) mois et deux (2) semaines",
+        "delai_validite_offres": "soixante (60) jours à compter de la date d’ouverture des plis",
+        "reference": "CPS Art. 10 / RC Art. 18"
+      },
+      "conditions_financieres": {
+        "cautionnement_provisoire": {
+          "exige": true,
+          "montant": "130.000,00 (Cent trente mille) dirhams",
+          "reference": "Avis / CPS Art. 13"
+        },
+        "cautionnement_definitif": {
+          "exige": true,
+          "pourcentage": "trois pour cent (3%) du montant du marché",
+          "reference": "CPS Art. 13"
+        }
+      },
+      "enveloppe_1": {
+        "dossier_administratif": {
+          "documents_requis": [
+            {
+              "document": "Pièces justifiant les pouvoirs",
+              "exigence_descriptive": "La ou les pièces justifiant les pouvoirs conférés à la personne agissant au nom du concurrent (varient selon la forme juridique)",
+              "applicabilite": "par_lot",
+              "eliminatoire": null,
+              "reference": "RC Art. 8, I-A, 1.a"
+            },
+            {
+              "document": "Déclaration sur l'honneur",
+              "exigence_descriptive": "Un exemplaire unique, comprenant les indications et les engagements précisés à l'article 29 du décret précité, signé électroniquement",
+              "applicabilite": "par_lot",
+              "eliminatoire": null,
+              "reference": "RC Art. 8, I-A, 1.b"
+            },
+            {
+              "document": "Récépissé du cautionnement provisoire ou attestation de la caution personnelle et solidaire",
+              "exigence_descriptive": null,
+              "applicabilite": "par_lot",
+              "eliminatoire": null,
+              "reference": "RC Art. 8, I-A, 1.c"
+            },
+            {
+              "document": "Attestation fiscale",
+              "exigence_descriptive": "Délivrée depuis moins d'un an par le percepteur, certifiant que le concurrent est en situation fiscale régulière ou a constitué les garanties",
+              "applicabilite": "par_lot",
+              "eliminatoire": true,
+              "reference": "RC Art. 8, I-A, 2.a"
+            },
+            {
+              "document": "Attestation CNSS/Prévoyance sociale",
+              "exigence_descriptive": "Délivrée depuis moins d'un an, certifiant que le concurrent est en situation régulière envers l'organisme concerné",
+              "applicabilite": "par_lot",
+              "eliminatoire": true,
+              "reference": "RC Art. 8, I-A, 2.b"
+            },
+            {
+              "document": "Copie du certificat d'immatriculation au registre de commerce (modèle 9)",
+              "exigence_descriptive": "Pour les personnes assujetties à l'obligation d'immatriculation",
+              "applicabilite": "par_lot",
+              "eliminatoire": true,
+              "reference": "RC Art. 8, I-A, 2.c"
+            }
+          ]
+        },
+        "dossier_technique_qualification_env1": {
+          "documents_requis": [
+            {
+              "document": "Note indiquant les moyens humains et techniques",
+              "exigence_descriptive": "Mentionnant le lieu, la date, la nature et l'importance des prestations exécutées ou auxquelles il a participé, avec précision de la qualité de sa participation",
+              "applicabilite": "par_lot",
+              "eliminatoire": null,
+              "reference": "RC Art. 8, I-B, a"
+            },
+            {
+              "document": "Attestations de références (ou copies certifiées conformes)",
+              "exigence_descriptive": "Au moins deux (2) attestations de références dans la réalisation des prestations similaires à l'objet d'appel d'offres avec un montant minimum de 2.000.000,00 DHS TTC par attestation.",
+              "applicabilite": "par_lot",
+              "eliminatoire": true,
+              "reference": "RC Art. 8, I-B, b"
+            }
+          ]
+        }
+      },
+      "enveloppe_2": {
+        "offre_financiere": {
+          "documents_requis": [
+            {
+              "document": "L'acte d'engagement (Annexe B)",
+              "exigence_descriptive": "Établi en un seul exemplaire, signé, comportant l'ensemble des indications y compris le relevé d'identité bancaire (RIB). Montant total libellé en chiffres et en toutes lettres.",
+              "applicabilite": "par_lot",
+              "eliminatoire": true,
+              "reference": "RC Art. 10"
+            },
+            {
+              "document": "Bordereau de prix global et Décomposition du montant global",
+              "exigence_descriptive": "Prix forfaitaires libellés en chiffres.",
+              "applicabilite": "par_lot",
+              "eliminatoire": true,
+              "reference": "RC Art. 10"
+            },
+            {
+              "document": "Bordereau des prix détail estimatif de la maintenance (Annexe C)",
+              "exigence_descriptive": "Prix mixtes libellés en chiffres.",
+              "applicabilite": "par_lot",
+              "eliminatoire": true,
+              "reference": "RC Art. 10"
+            }
+          ]
+        }
+      },
+      "enveloppe_3": {
+        "offre_technique": {
+          "documents_requis": [
+            {
+              "document": "Méthodologie et démarche de la prestation",
+              "exigence_descriptive": "De manière claire et détaillée; précisant la compréhension des besoins et la démarche méthodologique.",
+              "applicabilite": "par_lot",
+              "eliminatoire": false,
+              "reference": "RC Art. 11, 1)"
+            },
+            {
+              "document": "Planning et chronogramme de la prestation",
+              "exigence_descriptive": "Planning de travail détaillé et chronogramme d'affectation des ressources.",
+              "applicabilite": "par_lot",
+              "eliminatoire": false,
+              "reference": "RC Art. 11, 2)"
+            },
+            {
+              "document": "CV des intervenants et copies certifiées conformes des diplômes",
+              "exigence_descriptive": "CV signés par les intéressés et le soumissionnaire, plus l'original ou copies certifiées conformes des diplômes.",
+              "applicabilite": "par_lot",
+              "eliminatoire": true,
+              "reference": "RC Art. 11, 3)"
+            }
+          ]
+        },
+        "equipe_projet": {
+          "profils_exiges": [
+            {
+              "profil": "Directeur de projet",
+              "nombre": null,
+              "formation": "BAC+5 minimum dans l'informatique",
+              "experience": "Expérience minimale de 15 ans en gestion de projets informatiques. Expérience spécifique: au moins 5 missions dans des projets couvrant/incluant la mise en place des pipelines CI/CD et d'environnements DevSecOps.",
+              "certifications_obligatoires": [],
+              "reference": "RC Art. 11, Tableau"
+            },
+            {
+              "profil": "Chef de projet",
+              "nombre": null,
+              "formation": "BAC+5 minimum dans l'informatique",
+              "experience": "Expérience minimale de 10 ans en gestion de projets informatiques. Expérience spécifique: au moins 5 missions dans des projets couvrant/incluant la mise en place des pipelines CI/CD et d'environnements DevSecOps.",
+              "certifications_obligatoires": [],
+              "reference": "RC Art. 11, Tableau"
+            },
+            {
+              "profil": "Architecte technique",
+              "nombre": null,
+              "formation": "BAC+5 minimum dans l'informatique",
+              "experience": "Expérience minimale de 10 ans de mise en place de systèmes d'information en tant qu'architecte technique. Expérience spécifique: au moins 5 missions dans la mise en place des pipelines CI/CD et d'environnements DevSecOps.",
+              "certifications_obligatoires": [],
+              "reference": "RC Art. 11, Tableau"
+            },
+            {
+              "profil": "Expert DevSecOps",
+              "nombre": null,
+              "formation": "BAC+5 minimum dans l'informatique",
+              "experience": "Expérience minimale de 10 ans en implémentation et gestion des outils DevSecOps. Expérience spécifique: au moins 5 missions dans la mise en place des pipelines CI/CD et d'environnements DevSecOps.",
+              "certifications_obligatoires": [],
+              "reference": "RC Art. 11, Tableau"
+            },
+            {
+              "profil": "Formateur",
+              "nombre": null,
+              "formation": "BAC+5 minimum dans l'informatique",
+              "experience": "Expérience minimale de 5 ans dans l'implémentation de projets informatiques et d'intégration. Expérience spécifique: au moins 5 missions DevSecOps.",
+              "certifications_obligatoires": [],
+              "reference": "RC Art. 11, Tableau"
+            }
+          ]
+        }
+      },
+      "documentation_technique_depot_physique": {
+        "requis": false,
+        "documents_concernes": [],
+        "lieu_depot": null,
+        "date_limite_depot": null
+      },
+      "visite_lieux": {
+        "obligatoire": false,
+        "date": null,
+        "lieu_rdv": null,
+        "sanction_non_participation": null,
+        "documents_requis": []
+      },
+      "criteres_jugement": {
+        "evaluation_technique": {
+          "requise": true,
+          "note_max": 100,
+          "criteres": [
+            {
+              "intitule": "Compréhension du contexte et des enjeux de la CNSS et de sa transformation digitale",
+              "note_max": 10,
+              "reference": "RC Art. 15"
+            },
+            {
+              "intitule": "Démarche méthodologique",
+              "note_max": 10,
+              "reference": "RC Art. 15"
+            },
+            {
+              "intitule": "Planning et chronogramme d’affectation",
+              "note_max": 30,
+              "reference": "RC Art. 15"
+            },
+            {
+              "intitule": "Qualité des intervenants (Directeur de projet)",
+              "note_max": 10,
+              "reference": "RC Art. 15"
+            },
+            {
+              "intitule": "Qualité des intervenants (Chef de projet)",
+              "note_max": 10,
+              "reference": "RC Art. 15"
+            },
+            {
+              "intitule": "Qualité des intervenants (Architecte Technique)",
+              "note_max": 10,
+              "reference": "RC Art. 15"
+            },
+            {
+              "intitule": "Qualité des intervenants (Expert DevSecOps)",
+              "note_max": 10,
+              "reference": "RC Art. 15"
+            },
+            {
+              "intitule": "Qualité des intervenants (Formateur)",
+              "note_max": 10,
+              "reference": "RC Art. 15"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "risques_eliminatoires_explicites": [
+    {
+      "risque": "Note technique inférieure strictement à 70 points sur cent.",
+      "reference_rc": "RC Art. 15, NB"
+    },
+    {
+      "risque": "Si l'une des composantes de l'offre technique n'est pas respectée.",
+      "reference_rc": "RC Art. 11, NB"
+    },
+    {
+      "risque": "Si pour chaque intervenant le minimum exigé n'est pas respecté.",
+      "reference_rc": "RC Art. 11, NB"
+    },
+    {
+      "risque": "Les personnes physiques ou morales en liquidation judiciaire.",
+      "reference_rc": "RC Art. 7, 2"
+    },
+    {
+      "risque": "Les personnes qui représentent plus d'un concurrent dans le même marché du même lot.",
+      "reference_rc": "RC Art. 7, 2"
+    }
+  ]
+}

@@ -1,0 +1,1520 @@
+CN
+5 $
+Le devolr de vous ptotéger
+CAISSE NATIONALE DE SECURITE SOCIALE
+Pôle Finances et Achats
+Direction des Achats et Logistique
+APPEL DOFFRES OUVERT INTERNATIONAL
+N' 158/2025
+Dossier d'Appel d'Offres
+Concemant
+Mise en place d'une plateforme DevSecOps; en lot unique
+EXERCICE 2025
+{
+1
+
+AOOI n*158/2025 relatif à la mise en place d'une plateforme DevSecOps, en lot unique.
+Le devolr de vous proléger
+CAISSE NATIONALE DE SECURITE SOCIALE
+Pôle Finances et Achats
+Direction des Achats et Logistique
+REGLEMENT DE CONSULTATION
+Mode de passation
+Appel doffres ouvert international sur offres de prix
+NP 158/2025
+Concemant
+Mise en place dune plateforme DevSecOps, en lot unique.
+EXERCICE 2025
+2
+
+Règlement de consultatiop
+Article
+Objet du règlement de consultation
+Article
+2
+Répartition en lots
+Article
+3
+Contenu du dossier dappel d'offres
+Article
+Modification du contenu du dossier d'appel d'offres
+Article
+5
+Retrait du dossier d'appel d'offres
+Article
+Demande et communication d'informations aux concurrents
+Article
+7
+Conditions requises des concurrents
+Article
+8
+Liste des pièces justifiant les capacités et qualités des concurrents
+Article
+Droit du maitre douvrage sur le cautionnement provisoire
+Article
+10
+Offre financière
+Article
+11
+Offre technique
+Article
+12
+Présentation des dossiers des offres des concurrents
+Article
+13
+Dépôt et retrait des plis des concurrents
+Article
+14
+Ouverture et examen des offres et
+appréciation des capacités des soumissionnaires
+Article
+15
+Critères d'évaluation
+technique
+Article
+16
+Examen des offres financières et attribution
+Article
+17
+Préférence nationale
+Article
+18
+Délai de validité des offres
+Article
+19
+Monnaie de formulation des offres
+Article
+20
+Langue d'établissement des pièces des offres
+Annexe A
+Modèle de la déclaration sur l'honneur
+Annexe B
+Modèle de Pacte d'engagement
+Annexe €
+Modèle de [acte dengagement de maintenance
+
+Ja mise en
+en application de larticle
+du
+15
+Chaabane 1444 (8 mars 2023) relatif aux
+marchés publcs et conformément
+à larrêté du
+ministre délégué auprès de la ministre de
+Péconomie et des finances, chargé du budget nP 1692-23 du
+4
+hija 1444 du 23 juin 2023
+relatif
+la   dématérialisation
+des   procédures,
+des
+documents   et des pièces   relatifs
+marchés publics.
+ARTICLE
+1: OBJET DU REGLEMENT DE CONSULTATION
+Le présent règlement de consultation & pour objet
+Mise en
+place dune plateforme DevSecOps,
+en lot unique
+ARTICLE 2 : REPARTITION EN LOTS
+Le présent appel d 'offres donnera lieu à un seul marché.
+ARTICLE
+3 : CONTENU DU DOSSIER D'APPEL D'OFFRES
+Conformément aux
+dispositions de laticle 22 du décret précité, le dossier d'appel d 'offres doit
+comprendre:
+a
+Une copie de lavis d'appel d 'offres; tels que prévus à [article 23 du présent décret
+b
+Un exemplaire du cahier des prescriptions spéciales;
+C.
+Le modèle de lacte d'engagement;
+d.
+Le modèle de l'acte d 'engagement de maintenance
+e.
+Le modèle du bordereau de prix global et de la décomposition du montant global;
+f.
+Le modèle du bordereau des prix détail estimatif de la maintenance
+g.
+Le modèle de déclaration sur [honneur;
+h
+Le présent règlement de consultation
+ARTICLE 4 : MODIFICATION DU CONTENU DU DOSSIER D'APPEL D'OFFRES
+Le maitre d'ouvrage peut   introduire   des modifications dans le dossier d'appel d'offres sans
+changement de lobjet du marché, conformément aux dispositions du paragraphe 7 de l'article 22
+du décret précité.
+Ces modifications sont communiquées à tous les concurrents ayant téléchargé ledit dossier; et
+introduites dans les dossiers mis à la disposition des autres concurents.
+Ces modifications peuvent intervenir à tout moment à lintérieur du délai initial de publicité et au
+plus tard sept jours avant la date de la séance d 'ouverture des plis.
+Passé
+ce
+délai;   Jemaître
+d'ouvrage doit, par avis   rectificatif, reporter la date de la séance
+d'ouverture des
+Lorsque
+ces  modifications   nécessitent   la   publication
+d'un avis rectificatif, celui-ci est  publié
+confomément aux dispositions de l'article 23 du décret précité.
+minimum de dix jours. Ce délai court à
+du lendemain de la date de parution de lavis
+rectificatif dans le demnier support de publication; sans que la date de la nouvelle séance ne soit
+antérieure à celle prévue par Favis de publicité initial.
+Dans tous les cas, le délai de publicité
+à lalinéa 3 du paragraphe I-2 de larticle 23 du décret
+précité, doit être respecté.
+Les
+concurents
+ayant   téléchargé
+les
+dossiers
+d
+'appel
+d'offres
+doivent
+être   informés   des
+modifications qui ont été apportées et de la nouvelle date de la séance d 'ouventure des plis, le cas
+échéant.
+place
+passé
+plis.
+partir
+prévu
+Dire
+
+AOOI n9158/2025 rlatif à la mise en place dune plateforme DevSecOps , en lot unique,
+Lorsqu'un concurrent estime que le délai
+par Yavis d'appel d 'offre publier dans les joumaux
+n'est pas suffisant compte tenu de la complexité des prestations objet de lappel d 'offre; il peut, au
+cours
+première moitié  du délai de publicité, demander
+au maître d'ouvrage par lettre
+transmise   par tout moyen   pouvant
+date de la séance
+d'ouverture des plis. Cette lettre doit comporter tous les éléments permettant au maître d 'ouvrage
+d'apprécier la demande de report.
+Si le maitre d 'ouvrage reconnaît le bienfondé de la demande du concurrent; il procède au report de
+la
+date
+de la séance d'ouverture   des  plis.
+Le report
+dont
+la
+durée
+du report est laissée à
+Fappréciation du maitre d 'ouvrage, fait Fobjet d'un avis rectificatif qui est publié dans les mêmes
+fomes que lavis d'appel d 'offres.
+Dans ce cas lavis de report de la date de la séance d'ouverture des plis; ne peut être effectué
+qu'une seule fois
+que soit le concurrent qui le demande.
+d
+'appel
+doffres.
+ARTICLE 5
+RETRAIT DU DOSSEER D'APPEL D'OFFRES
+Conformément aux dispositions de larticle 135 du décret précité et selon les conditions fixées de
+des finances, chargé du budget n' 1692-23 du
+dématérialisation des procédures; des documents et des pièces relatifs aux marchés publics.
+Le dossier dappel d'offres est mis à la disposition des concurrents dans le portail des marchés
+publics (www marchespublics-gov.ma)
+d'appel d'offres au portai] des marchés publics ou au premier joumnal et jusqu'à la date limite de
+remise des offres.
+ARTICLE 6
+DEMANDE ET COMMUNICA TION DINFORMATIONS AUX
+CONCURRENTS
+Conformément aux dispositions de larticle 25 du décret précité
+Tout concunrent peut demander au maître d'ouvrage; par lettre transmise par tout moyen pouvant
+d'offres ou les documents y afférents. Cette demande n'est recevable que si elle parvient au maître
+douvrage au moins sept (07) jours avant Ja date prévue pour la séance d'ouverture des plis:
+d'éclaircissement   reçue,
+au
+plus
+tard
+la
+date
+d'ouverture des plis.
+Tout   éclaircissement
+ou
+maître   d'ouvrage
+à
+un
+concurrent
+à la
+demande de ce dernier doit être communiqué, le même jour et dans les mêmes formes, aux autres
+concurrents ayant téléchargé le dossier d'appel d'offres et aux membres de la commission d'appel
+d'offres. Cet éclaircissement ou renseignement est mis à la disposition de tout concument potentiel
+dans le portail des marchés publics
+wwW
+marchespublics gov ma) _
+ARTICLE
+7: CONDITIONS REQUISES DES CONCURRENTS
+Conformément aux dispositions de larticle 27du décret
+1- Seules peuvent panticiper au présent appel d'offres les personnes physiques ou morales
+Justifient des
+capacités juridiques; techniques et financières requises.
+Sont
+en
+situation  fiscale   régulière, pour avoir   souscrit
+leurs   déclarations
+et
+sommes
+exigibles
+à
+5
+prévu
+quel
+précité:
+qui
+ou,
+
+AOOI n9158/025 rlatif
+la mise en place d'une plateforme DevSecOps, en lot
+Sont affiliées à la CNSS et souscrivent régulièrement leurs déclarations de salaires
+de cet organisme.
+Exercent une des activités en rapport avec l'objet du marché.
+2-
+ne
+sont pas admises à participer
+au
+présent   appel
+d'offres les personnes physiques ou
+morales qui sont
+En liquidation judiciaire;
+compétente.
+Ayant fait Y'objet d'une décision d'exclusion temporaire ou défiitive prononcée dans les
+conditions fixées par l'article 152 du décret précité.
+Les personnes qui représentent plus d'un concurrent dans le même marché du même lot.
+concerné
+Les   titulaires
+dont   Jes  marchés
+une
+faute
+Jeur
+incombe au titre des marchés d'achèvement y afférents.
+ARTICLE 8 : LISTE DES PIECES JUSTIFIANT LES CAPACITES ET QUALITES DES
+CONCURRENTS
+Chaque concurrent doit présenter un dossier administratif_et un dossier techpique
+A-LE DOSSIER ADMINISTRATIF_doit comprendre
+1.
+Pour chaque copcurrent au moment de la présentation des_offres
+9,
+La ou les
+justifiant les pouvoirs conférés à 1a personne agissant au nom du concunent
+ces
+pièces varient selon la fomme juridique du concurrent
+S'il s'agit d'un auto-entrepreneur ou d'une personne physique agissant pour son propre
+compte; aucune pièce n'est exigée
+Une copie certifiée confome de Ja procuration légalisée lorsqu'il agit
+au
+non
+d'une personne physique
+procès-verbal de Torgane compétent Jui conférant le pouvoir d'agir au nom de
+cette société
+L'acte par lequel la personne habilitée délègue son pouvoir à
+une
+tierce personne,
+le cas échéant.
+S'il s'agit d'une coopérative ou d'une union de coopératives; la ou les pièces justifiant
+les pouvoirs conférés à la personne agissant au nom de la coopérative ou de Yunion de
+coopératives:
+b.
+La déclaration
+sur
+un
+exemplaire unique; comprenant   les indications et les
+engagements précisés à larticle 29 du décret précité;
+hija 1444(23
+à la dématérialisation
+des procéduress des documents et des pièces
+relatifs
+aux
+marchés
+publics,
+doit
+être   signéle)
+électroniquement   conformément
+à
+En cas de groupement le récépissé du cautionnement provisoire ou Pattestation de la
+caution personnelle et solidaire doivent préciser qu'ils sont délivrés dans le
+dun
+groupement conforment à Particle 150 du décret précité.
+décret précité, ou sa copie certifiée conforme.
+6
+unique.
+auprès
+qui
+pièces
+lieu,
+
+2,
+fixées à larticle 43 du décret précité
+a)
+Une attestation ou sa copie certifiée confomme à loriginale délivrée depuis moins d'un an
+par le percepteur du lieu d'imposition certifiant que le concurrent est en situation fiscale
+régulière ou à défaut de paiement
+constitué les garanties prévues à Yarticle 27 du
+décret   précité.
+Cette
+attestation
+doit
+mentionner
+activité
+au
+titre
+de   laquelle
+le
+concurrent est imposé
+b)
+Une   attestation ou
+sa
+an par la
+Caisse Nationale de Sécurité Sociale ou par tout autre organisme de prévoyance sociale
+certifiant que le concunrent est en situation régulière envers lorganisme concemé.
+Une copie du certificat d'immatriculation au registre de commerce (modèle 9) pour les
+personnes   assujetties à l'obligation d'immatriculation au registre de commerce
+en vertu
+de la législation en vigueur;
+d)
+L'équivalent des attestations visées aux paragraphes a) b) et c) ci-dessus délivrées par
+les   administrations
+ou
+les   organismes   compétents de
+leurs
+pays
+d'origine
+de
+provenance pour les concurrents non installés au Maroc.
+La date de production; au maître d'ouvrage; des pièces prévues aux a) et b) ci-dessus sert de base
+pour ['appréciation de leur validité.
+NB
+A
+défaut
+de délivrance
+ou
+les   organismes
+compétents,
+ils
+sont   remplacés   par
+une
+attestation   délivrée
+par
+une
+autorité   judiciaire
+ou
+administrative du pays d'origine ou
+de provenance certifiant que ces documents ne
+sont pas
+produits.
+BLLEDOSSIERTECHNIQUE doit comprendre
+a)
+Une note indiquant  les moyens humains et techniques du concurrent, et mentionnant le
+lieu; la date; la nature et Timportance des prestations qu'il
+exécutées ou à lexécution
+desquelles il a participé, avec précision de la qualité de sa participation
+b)   Les attestations ou leurs copies certifiées conformes à loriginal délivrées par les maîtres
+d'ouvrage publics ou
+sous  la direction desquels le
+concurrent
+exécuté   lesdites  prestations
+ou par les titulaires de marcbés
+au
+titre des
+prestations sous-traitées. Chaque attestation précise notamment la nature des prestations;
+leur montant et lannée de réalisation ainsi que le nom et la
+qualité du signataire et son
+appréciation.
+Chaque
+concurrent
+doit   obligatoinement founir au moins deux (2) attestations de références
+dans la réalisation des prestations similaires à lobjet d'appel d'offres avec un montant minimum
+de 2.000.000,00 DHS TTC par attestation.
+1 .
+Au moment
+de la présentation de loffre, outre le dossier technique et les pièces du dossier
+administratif prévues à /alinéa
+1
+du I-A de larticle 28 du décret précité, une copie du texte
+Fbabilitant à exécuter les prestations objet du marché
+2
+S'il est retenu pour être attributaire du marché
+a)
+ou à défaut de
+paiement qu'il
+qu'il
+'un
+privés
+
+précité. Cette   attestation; qui n'est exigée que pour Jes établissements publics   soumis
+à
+b)
+Une attestation ou sa copie certifiée conforme délivrée depuis moins dun an par Ja Caisse
+Nationale de Sécurité Sociale ou par tout autre
+organisme de prévoyance sociale certifiant
+que le concurrent est en situation régulière envers ['organisme concemné.
+La date de la production; au maître d'ouvrage, des pièces prévues aux a) et b) ci-dessus sert de
+base pour lappréciation de leur validité.
+ARTICLE 9
+DROIT DU MAITRE D'OUVRAGE SUR LE CAUTIONNEMENT
+PROVISOIRE
+Le cautionnement provisoire reste
+à Ja CNSS dans lun des cas suivants
+Si Toffre du concurrent est écartée pour les motifs
+aux a) b), c),d) ou e) du B) du
+Si le concurrent retire son offre
+lant le délai de validité des offres
+à larticle 36 du
+décret précité 
+Si lattributaire refuse de signer le marché
+Si le titulaire refuse d'accuser réception de l'approbation du marché qui Iui a été notifiée
+dans le délai fixé à l'article 143 du décret
+ARTICLE 10: OFFRE FINANCIERE
+Chaque concunrent doit présenter une offre financière comprenant
+au
+présent règlement de consultation)
+L'acte d'engagement par lequel le concurrent s'engage à réaliser Ies prestations objet du marché
+conformément aux conditions prévues aux cahiers des charges et moyennant un prix qu'il propose.
+Il est établi en un seul exemplaire.
+Cet
+acte
+son
+représentant   dûment   habilité; doit
+comporter 1ensemble des indications 
+y
+compris le relevé d'identité bancaire (RIB)
+Le montant total de l'acte d 'engagement doit être libellé en chiffres et en toutes lettres.
+En cas de discordance entre le montant libellé en chiffres et celui libellé en toutes lettres; il faut
+s'en tenir au montant écrit en toutes lettres.
+Lorsque lacte d'engagement est souscrit par un groupement tel qu'il
+défini à larticle 150 du
+décret précité; il doit être signé soit par chacun des membres du groupement
+soit seulement par le
+mandataire
+si   celui-ci   justifie
+des
+habilitations
+Sous
+forme
+de procurations   légalisées   pour
+représenter
+membres du groupement lors de la passation du marché.
+la part revenant à chacun des membres dudit groupement.
+prix de la maintenance
+Acquisition
+Les
+forfaitaires   du bordereau
+des
+global et de la décomposition du montant global
+doivent être libellés en chiffres.
+En cas
+de discordance  entre les montants totaux du bordeteau du prix global et ceux de la
+décomposition du montant global; le montant total de la décomposition du montant global prévaut:
+Les montants totaux du bordereau du prix global et de la décomposition du montant
+êtr libellés en chiffres .
+8 >
+acquis
+prévus
+prévu
+pend
+précité.
+requises
+est
+Jes
+prix
+prix
+
+AOOI n'158/2025 relatif
+la mise en place d'une plateforme DevSecOpB , en lot unique.
+En cas de discordance entre le montant total de l'acte d'engagement et de celui du bordereau du
+global, le montant de ce dernier prévaut pour établir le montant réel de lacte d'engagement.
+Les montants totaux des bordereaux des prix doivent être libellés en chiffres,
+Maintenance
+Les prix mixtes du bordereau des prix, du détail estimatif et ceux du bordereau des prix-détail
+estimatif doivent être libellés en chiffres.
+En cas de discordance entre les
+mixtes du bordereau des
+et ceux du détail estimatif, les
+du bordereau des
+prévalent,
+Les montants totaux du bordereau des prix ~détail estimatif doivent être libellés en chiffres.
+En cas de discordance entre le montant total de lacte d'engagement et celui du détail estimatif, du
+bordereau des prix-détail estimatif, le montant de ce demier document prévaut pour établir Je
+montant réel de lacte d'engagement,
+ARTICLE 11
+OFFRE TECHNIQUE
+Les concurrents doivent
+présenter une offre technique faisant ressortir leur capacité à réaliser les
+prestations   selon
+une
+procédure   technique   avantageuse.
+documents suivants
+1)   Méthodologie et démarche de la prestation
+Le prestataire est tenu de présenter dans son offre; de manière claire et détailléc; sa méthodologie
+pour assister la CNSS dans la mise en place d'une platefome CIICD intégrée GitLab Ultimate, le
+prestataire doit préciser les points suivants
+Comprébension des besoins.
+Démarche méthodologique.
+2)   Planning et chronogramme de la prestation
+Le prestataire doit proposer
+~Planning de travail détaillé indiquant le calendrier d 'exécution des principaux travaux à réaliser et
+et par phase de la mission. Le
+soumissionnaire devra fournir une
+explication argumentée de cette affectation.
+3)   Qualité des intervenants
+à
+la réalisation de la
+prestation.
+L'équipe
+sera
+évaluée
+en
+fonction
+de
+la
+qualification
+de
+ses
+membres
+et
+particulièrement de leurs expériences dans la réalisation des prestations similaires
+prix
+prix
+prix
+prix
+prix
+profil
+Oire
+
+AOOI n*158/2025 relatif à la mise en place dune plateforme DevSecOpB; en Jot unique
+Intervegant
+Profil
+Expérience
+Directeur de
+BAC+S minimum dans
+Ayant une expérience minimale de 15 ans en
+projet
+linformatique
+gestion de projets informatiques.
+Ayant travaillé sur au moins 5 missions dans
+des projets couvrant/incluant la mise en place
+des pipelines CICD et denvironnements
+DevSecOps.
+Chefde projet
+BAC+S minimum dans
+Ayant une
+expérience minimale de 10 ans en
+gestion de projets informatiques.
+Ayant travaillé sur au moins 5 missions dans
+des projets couvrantincluant la mise en place
+des pipelines CICD et d'environnements
+DevSecOps.
+Architecte
+BAC+S minimum dans
+Ayant une expérience minimale de 10 ans de
+technique
+Pinformatique
+mise en place de systèmes d'information en tant
+qu'architecte technique.
+Ayant travaillé sur au moins $ missions dans la
+mise en place des pipelines CICD et
+d'environnements DevSecOps.
+Expert
+BAC+S minimum dans
+Ayant une expérience minimale de 10 ans en
+DevSecOps
+Pinformatique
+implémentation et gestion des outils
+DevSecOps.
+Ayant travaillé sur au moins 5 missions dans la
+mise en place des pipelines CICD et
+d'environnements DevSecOps:
+Formateur
+BAC+5 minimum dans
+Ayant une expérience minimale de 5 ans dans
+F'informatique
+Pimplémentation de projets informatiques et
+dintégration
+Ayant travaillé sur au moins 5 missions
+DevSecOps.
+Les équipes seront évaluées en fonction des diplômes et des expériences dans la réalisation des
+prestations similaires.
+Le candidat doit obligatoirement joindre le curriculum vitae (CV) de lintervenant dûment
+ou
+photocopies   certifiées   conformes des
+diplômes.
+La CNSS se réserve Je droit de demander le remplacement dun ou plusieurs intervenants en cours
+dexécution de leur mission.
+Il est à noter
+en cas dindisponibilité de lun de ces intervenants au moment de la prestation; il
+ne
+peut être remplacé que par un autre dont le CV est équivalent ou supérieur et après accord
+préalable de la CNSS.
+Le soumissionnaire doit fournir
+CV signés par les intéressés et le soumissionnaire
+Loriginal ou copies certifiées conformes de tous les diplômes des intervenants
+10
+qu'
+
+NB
+Pour   chaque intervenant le
+minimum exigé
+doit être respecté sinon Poffre sera
+écartée avant même Pévaluation de Poffre technique
+Si Pune des composantes de Foffre technique n'est pas respectée; Poffre sera écartée.
+ARTICLE
+12
+PRESENTATION
+DES
+DOSSIERS
+DES
+OFFRES
+DES
+CONCURRENTS
+Conformément
+aux
+marchés publics, les pièces produites par le concurent doivent être insérées, individuellement
+dans lenveloppe électronique les concernant
+La première_enveloppe
+les pièces du dossier administratif et technique et le dossier
+d'appel d'offres téléchargé sur le
+des marchés publics (www.marchespublics.gov.ma)
+b.
+La deuxième enveloppe
+les pièces de l'offre financière du soumissionnaire
+Aussi,
+conformément
+aux
+conditions
+d'utilisation
+du   portail   des
+marchés   publics;   chaque
+document doit être signé, électroniquement; par le concurrent ou la personne dûment habilitée à
+C.
+La troisième enveloppe
+Poffre technique du soumissionnaire
+Aussi; conformément aux conditions d'utilisation du
+des marchés publics; chaque pièce
+est signée, élcctroniquement par le concurrent ou la personne dûment habilitée à le représenter,
+à Pexception des pièces dématérialisées.
+ARTICLE 13: DEPOI ET RETRAIT DES PLIS DES CONCURRENTS
+A-DEPOI ET RETRAIT DES PLIS
+Conformément
+aux
+dispositions
+de
+Farticle
+135 du règlement précité, et selon les conditions
+fixées au chapitre 4 de F'arrêté du ministre délégué auprès de la ministre de léconomie et des
+finances,   chargé
+du
+budget
+du
+hija
+1444
+du
+dématérialisation des procédures; des documents et des pièces relatifs aux marchés publics,
+le dépôt et le retrait des plis et des offres des concurrents s'effectuent pour le présent
+publics.
+Les plis déposés; transmis ou reçus sur support papier ou
+postérieurement au jour et à lheure
+fixés ci-dessus pe sont pas admis:
+Toutes
+les   pièces   exigées
+par
+le   présent   règlement
+de  consultation
+doivent être insérées,
+Particle 12 ci-dessus.
+du portall des marchés publics, chaque
+représenter,
+à
+Pexception
+des   pièces
+dématérialisées
+et
+ce,
+avant   leur
+insertion
+dans
+Penveloppe électronique correspondante
+Cette signature
+'effectue par le concurrent au moyen d'un centificat de signature électronique
+confomément aux dispositions des textes législatifs et réglementaires en vigueur et aux conditions
+signature électronique susmentionné, Le dépôt des 
+fait l'objet d'un
+horodatage automatique au
+Penvoi de /'eccusé de réception électronique au concurrent concemé à travers ledit portail
+Tout pli déposé peut être retiré par le concurrent antérieurement au jour et à lheuri
+louverture des
+et ce conformément aux dispositions de l'article 14 de Yarrêté
+unique,
+portail
+portail
+appel
+plis
+Dure
+précité
+plis
+
+Le retrait de tout pli s'effectue au moyen du certificat de signature électronique ayant servi au
+dépôt de ce pli. Les informations relatives au retrait des plis sont enregistrées automatiquement sur
+le registre de dépôt des plis.
+prévues au chapitre 4 de larrêté précité et avant la date et [heure limite d'ouverture des plis.
+B-DEPOT DES PLIS COMPLEMENTAIRES
+Le pli contenant les pièces produites; suite à la demande de la commission d'appel d'offres; par le
+concurrent auquel il est envisagé d'attribuer le marché, doit être transmis; par voie électronique;
+via le portail des marchés publics; dans les conditions fixées par F'arrêté du ministre délégué
+auprès de la ministre de Féconomie et des finances; chargé du budget nP 1692-23 du 4 hija
+1444 du 23 juin 2023 relatif à
+la dématérialisation des procédures, des documents et des
+pièces relatifs aux marcbés publics,
+Les   plis   déposés;   transmis
+Ou
+reçus
+postérieurement
+au
+délai
+fixé  dans
+la
+demande
+de
+la
+commission pe sont pas admis.
+NB
+La conclusion du marché issu de la procédure de la réponse électronique aux appels
+doffres est effectuée sur la base dun dossier sous format
+pièces
+non
+est tenu
+de
+présenter sous
+format papier tout document demandé pour la conclusion du marché
+ARTICLE
+14
+OUVERTURE
+ET
+EXAMEN
+DES
+OFFRES
+ET
+APPRECIATION
+DES CAPACITES DES SOUMISSIONNAIRES
+Louverture
+et
+Pexamen
+des
+offres
+et
+Fappréciation
+des   capacités
+des
+soumissionnaires
+s'effectuent confommément aux dispositions prévues aux articles 39, 41, 42 et 43 du décret précité
+et celles
+prévues au chapitre 6 de larrêté n91692-23 du 23/06/2023.
+ARTICLE 15 : CRITERES D'EVALUATION TECHNIQUE
+L'examen des offres techniques concerne les seuls concurrents admis à lissue de lexamen des
+dossiers administratif et technique; et ce conformément à l'article 8 ci-dessus.
+La commission procédera à 1évaluation des offres techniques sur la base des critères assortis des
+grilles de notation suivantes
+12
+
+AOOI n9158/2025 relatif à la mise en place dune plateforme DevSecOps; en lot
+Compréhension du contexte et des enjeux de la CNSS et de sa
+transformation digitale.
+~(10 points)
+Excellente
+Si la réponse représente une très bonne compréhension du
+contexte de la CNSS, de son métier; de ses contraintes et une grande
+maîtrise de ses besoins et de ses enjeux Métiers et technologiques actuels
+et futurs à travers |'intégration et ]'enrichissement; sur la base du retour
+Compréhension
+d'expérience du soumissionnaire; des éléments formulés dans le dossier de
+du contexte et des
+Ja consultation .
+(IOpoints)
+enjeux de la CNSS
+et de sa
+Satisfaisante
+Si les éléments fouris consistent en une compréhension
+10/100
+transformation
+suffisante mais non exhaustive ou non détaillée du contexte; des attentes et
+digitale
+des enjeux Métiers et technologiques de la
+CNSS .
+(05 points)
+Insuffisante
+Si aucun élément n'est fourni par le prestataire au sujet du
+contexte; des attentes et des besoins Métiers et
+technologiques de la
+CNSS, ou si les éléments fournis consistent en une simple reprise des
+éléments du dossier ou montrent une
+compréhension rudimentaire ou
+erronée
+(0 point)
+Démarche méthodologique
+(10 points)
+Excellente
+Si la démarche de mise en œuvre est détaillée (contenu;
+étapes; outils de travail; livrables .
+) pertinente et propose des apports et
+recommandations émanant d'expériences similaires du
+prestataire .
+(10 points)
+Démarche
+méthodologique
+Satisfaisante
+Si la démarche de mise en œuvre n'est pas suffisamment
+10/100
+détaillée sur
+un des livrables attendus 0u manque de pertinence ou n'est
+pas spécifique au contexte de la CNSS .
+(05 points)
+Insuffisante
+Si la démarche de mise en œuvre n'cst pas fournie; se limite
+à une
+reprise ou présente des lacunes ou omissions par rapport aux phases
+etlou livrables de la mission.
+(0 point)
+Planning
+~(15 points)
+Planning détaillé.
+15
+points
+Planning moyennement détaillé
+10 points
+Planning et
+Planning non détaillé
+Opoint
+chronogramme
+30 /100
+d'affectation
+Chronogramme d'affectation
+Chronogramme détaillé .
+points
+Chronogramme moyennement détaillé
+10
+points
+Chronogramme non détaillé
+Opoint
+Qualité des
+Directeur de projet. _
+(10 points)
+intervenants
+Expérience
+05 points
+Si >= 20 ans-
+05 points
+Si >= 15 ans
+04 points
+Nombre de missions
+Si >= 10 missions .
+05 points
+Si >= 5 missions .
+04 points
+13
+unique-
+
+AOOI n9158*2025 relatif à Ja mise en place dune plateforme
+DevSecOps, en lot
+Cbef de projet
+(10 points)
+Expérience
+0S points
+05 points
+04
+points
+Nombre de missions
+0S points
+Si >= 10 missions .
+05 points
+Si >= 5 missions .
+04
+50/100
+Architecte Technique
+(10 points)
+Expérience
+05 points
+Si >= 15 ans _
+05
+Si >= 10 ans
+points
+Nombre de missions
+Si >= 10 missions -
+05
+Si >= 5 missions ,
+points
+Expert DevSecOps
+(10 points)
+Expérience
+05 points
+Si >= 15 ans
+05 points
+Si >= 10 ans
+points
+Nombre de missions
+Si>= 10 missions -
+05
+points
+Si >= 5 missions .
+points
+Formateur
+(10 points)
+Expérience
+05 points
+Si >= 10 ans
+05
+Si >= 5 ans
+04
+points
+Nombre de missions
+05 poipts
+05 points
+Si >= 5 missions.
+TOTAL NOTE TECHNIQUE
+100/100
+CV
+Les concurrents ayant la note inférieure strictement à 70 points sur cent sont éliminés.
+Seules les offres conformes techniquement seront retenues pour ]ouverture des offres financières.
+NB
+14
+unique.
+points
+points
+points
+points
+points
+
+la mbe en
+ARTICLE 16
+EXAMEN DES OFFRES FINANCIRES ET ATTRIBUTION
+Conformément
+aux
+articles
+43
+et
+44
+du
+décret   précité,
+la   commission
+Texamen
+et
+Févaluation
+des
+offres
+financières
+des   concurrents,
+écarte
+concurrents
+dont
+les   offres
+financières non conformes selon les dispositions du paragraphe 2 de larticle 43 du décret précité,
+vérifie ensuite le résultat des opérations arithmétiques des offres financières des concuents
+retenus elle rectifie, le cas échéant les erreurs de calcul et rétablit les montants exactes des offres
+concernées.
+dans les
+conditions prévues à l'article 44 du décret précité, les offres financières jugées excessives et les
+offres financières jugées anormalement basses par rapport au montant de l'estimation établi par le
+maître d 'ouvrage.
+confomément aux dispositions de l'article 44 du décret précité, poursuit ses travaux et procède au
+classement des offres des concurents retenus au regard du prix de référence ainsi déterminé, en
+Ce prix de référence est calculé selon la fommule suivante
+Somme des Offres
+financières
+Estimation +
+Nombre des Offres
+Prix de référence
+financières
+2
+La commission
+procède ensuite au classement des offres des concunents retenus confonément
+aux
+dispositions de F'article 43 du décret précité, au regard du
+de référence ainsi déterminé.
+L'offre la mieux disante, est celle qui est la plus proche du prix de référence par défaut.
+En cas d'absence d'offres inférieures au
+de référence, loffre la mieux disante est celle qui est
+la plus proche par excès de ce prix.
+ARTICLE_17 ; PREFERENCE NATIONALE
+Lorsque
+des   concurrents
+non installés
+8u
+Maroc   soumissionnent
+aux
+marchés de travaux,
+de
+foumitures ou de services; une
+préférence est accordée; lors de l'évaluation des offres financières;
+aux
+offres   présentées   par   les
+concurrents
+installés
+Maroc,
+sous
+réserve du respect   des
+engagements
+dans le cadre d'accords intemationaux   dûment   ratifiés par le Royaume du
+Maroc. A
+cet effet; le montant de [offre financière présentée par le concurrent non installé au
+Maroc est:
+minoré d
+pourcentage fixé à quinze pour cent (15%), lorsque le montant de cette offre est le
+plus proche par défaut du
+de référence et qu'il existe des offres
+présentées par des concuments
+installés au Maroc inférieures à ce prix de référence
+majoré d
+un
+pourcentage fixé à quinze pour cent (15%) lorsque le montant de cette offre est le
+plus proche par excès du prix de référence; en
+cas
+d'absence d'offres inférieures à
+ce
+de
+référence
+majoré d'un pourcentage fixé à quinze pour cent (15%) lorsque le montant de cette offre est le
+plus proche par défaut du prix de référence; dans le cas où les offres présentées par les concurrents
+installés au Maroc sont supérieures à ce prix de référence.
+0
+Les dispositions du présent article nc s'appliquent pas au groupement, lorsqu'un ou plusieurs de'
+15
+unique,
+place
+après
+prix
+prix
+au
+pris
+'un
+prix
+prix
+Jire,
+
+AOOI n1582025 relatif
+supérieure à trente (30%)
+pour cent.
+ARTICLE 18
+DELAI DE VALIDITE DES OFFRES
+Conformément
+à larticle 36 du décret précité.
+Les soumissionnaires   restent
+engagés  par leurs
+offres pendant un délai de soirante (60) jours à compter de la date d 'ouverture des plis.
+Toutes
+fois   lorsque
+la
+commission
+d'appel
+d'offres
+considère   qu'elle
+n'est   pas
+en
+mesure
+d'effectuer son choix pendant le délai de validité des offres
+à lalinéa précédent, le maître
+d'ouvrage saisit les concurrents concemés avant lexpiration de ce délai; par lettre recommandée
+avec accusé de réception; en vue de leur demander une
+prorogation du délai de validité des offres
+d'une durée supplémentaire qu'il fixe.
+A cet effet; le maître douvrage fixe aux concurrents concemés une date limite pour faire connaître
+leurs réponses.
+Seuls les concurrents ayant donné leur accord à la demande de prorogation avant la date limite de
+réponse fixée par le maître d 'ouvrage, restent engagé pendant le délai supplémentaire convenu:
+Dans   le
+cas
+où
+un
+ou   quelques
+concurrents
+n'ont pas donné leur accord
+à
+la demande de
+prorogation
+Ou
+n'ont pas répondu
+engagements vis-à-vis du maître d'ouvrage et mainlevée leur est donnée de leur cautionnement
+provisoire, au plus tard quarante-huit heures à compter de la date limite de réponse fixée par le
+maître d'ouvrage.
+Si aucun des concurrents n'a pas donné son accord à la demande de
+'prorogation
+ou n'a pas répondu
+dans le délai, il est procédé à Yannulation de la procédure.
+ARTICLE
+19
+MONNAIE DE FORMULATION DES OFFRES
+Conformément  aux dispositions de larticle 21 du décret précité, le dirham est Ja monnaie dans
+laquelle doivent être exprimés les
+des offres
+présentées par les soumissionnaires;
+Lorsque   le
+concurrent   n'est pas installé
+au
+Maroc, son offre doit être exprimée en monnaie
+étrangère   convertible
+(Euros
+ce
+cas,
+pour être   évaluées
+et
+comparées   les
+montants des offres exprimées en Euros
+ou Dollars doivent être convertis en
+dirhams.
+Cette
+conversion doit s'effectuer sur la base du cours vendeur du dirham en vigueur le premier jour
+ouvrable de la semaine précédant celle du jour d'ouverture des plis donné par Bank Al-Maghreb .
+ARTICLE
+20
+LANGUE DETABLISSEMENT DES PIECES DES OFFRES
+Les pièces des offres  présentées par les concurrents doivent être établies en langues arabe
+ou
+Signé par
+1,2 Angi Rue
+Avenue Mohan
+Yassmine Centre
+bat 10180
+59 62/6
+Fax: 0537 70 59 56
+16
+prévu
+prix
+
+AOOI n9158/2025 rlatif à la mise en
+dune plateforme DevSecOps, en lot unique.
+Annexe A
+MODELE DE LA DECLARATION SURLHONNEUR
+Obiet du marché
+Mise en place d'une plateforme DevSecOps, en lot unique.
+A-Pour les Personnes Physiques
+Cas des personnes physiques agissant pour leur propre compte
+Je, soussigné
+(nom, prénom et qualité) agissant en
+mon nom
+personnel et pour mon propre compte,
+Téléphone n
+Fax n
+Adresse électronique
+Adresse du domicile élu
+Inscrit au registre du commerce de
+(Localité) sous le 
+Inscrite à la taxe
+professionnelle sous le numéro
+Numéro de lidentifiant commun de [entreprise
+Relevé d'identité bancair
+~(postal, bancaire
+ou à la
+TGR)) numérowo:
+En vertu des pouvoirs qui me sont conférés;
+B-Pour les Personnes Morales
+1) Cas des sociétés
+Je, soussigné
+(nom prénom et qualité) agissant au nometpour
+le compte de.
+(Raison sociale et forme juridique)
+Au capital social de
+NP de fax:
+Adresse électronique=
+Adresse du siège social de la société:
+Adresse du domicile élu
+Affilié à la CN.S.S sous le n%n
+Inscrit au registre du commerce de
+sous le
+Inscrite à la taxe professionnelle Bous le numéro
+Relevé didentité bancaire
+~(postal bancaire
+ou à la TGR)()
+En vertu des
+pouvoirs
+me sont
+conférés;
+2) Cas des établissements publics
+Je, soussigné
+(nom; prénom
+et
+qualité)   agissant
+au
+nom
+et pour le
+compte
+de_
+(dénomination de létablissement) .
+NP de téléphone
+N" de fax:
+Adresse électronique:
+Adresse du siège
+Affilié à (0).
+sous le n
+Inscrit au registre du commerce de {11).
+(Localité) sous le n
+Numéro de ]'identifiant commun de lentreprise (7
+professionnelle sous le numéro (7
+Références du texte ]'habilitant à exercer les missions objet du marché
+(postal, bancaire ou
+à la TGR)(z)numéro())
+En vettu des pouvoirs qui me sont conférés;
+axOu tout autre régimc particulicr de prévoyançe sociale.
+P) Supprimer la mention inutic.
+91
+(J Le releve d 'identité bancaire (RIB) conticnt 24 positions.
+Supprimer la mention inutile.
+Place
+qui
+
+AOOI n%1582025 relatif à La mise en place dune plateforme DevSecOps; en lot unique,
+0) Lc releve d'identité bancaire (RIB) conticnt 24 positions
+(10)
+(13)
+Supprimer la mcntion inutile,
+Déclare sur ['honpeur:
+que je remplis les conditions prévues à larticle 27 du décret relatif aux marchés publics;
+2
+m'engager à couvrir; dans les conditions fixées dans le cahier des charges, par une police d'assurance;
+les risques découlant de mon activité professionnelle;
+3
+m'engage; si j'envisage de recourir à la sous-traitance:
+à veiller à ce que celle-ci ne dépasse pas cinquante pour cent (50%) du montant du marché et
+qu'elle ne porte pas sur le lot ou le corps d'état principal du marché;
+m'assurer
+larticle 27 du décret n' 2-22-431 du 8 mars 2023.
+4
+atteste que je dispose des autorisations requises pour [exécution des prestations telles que prévues par
+la législation et la réglementation en vigueur;
+5
+atteste que je ne suis pas en liquidation judiciaire ou redressement judiciaire;
+6
+participer aux
+d'offres;(16)
+7 - je m'engage à ne pas recourir par moi-même ou par personne interposée à des pratiques de fraude ou de
+corruption des personnes
+interviennent; à quelque titre que ce soit, dans les procédures de passation; de
+gestion et d'exécution du marché;
+8
+je m'engage à ne pas faire, par moi-même ou par personne interposée; de promesses, de dons ou de
+présents; en vue d'influer sur la procédure de conclusion du marché et de son exécution;
+9.j'atteste que je ne suis pas en situation de conflit d'intérêts;
+10 - jatteste que je n'ai pas participé à la préparation du dossier de [appel d'offres considéré;
+Je certifie ]exactitude des renseignements contenus dans Ja présente déclaration sur lhonneur et dans les
+pièces   fournies   dans
+mon
+dossier de candidature;   sous
+de l'application des mesures   coercitives
+prévues à Tarticle 152 du décret n' 2-22-431 du 8 mars 2023.
+Fait à
+le.
+Signature et cachet du concurrent
+18
+appels
+qui
+peine
+
+Annexë B
+MODELE D'ACTE DENGAGEMENT
+A- Partie réservée & Padministration
+Appel d'offres ouvert intemational
+n
+158/2025
+Obiet du marché
+Mise en place d'une plateforme DevSecOps, en lot unique.
+Lieu dexécution
+Siège de la CNSS; 649, Bd Mohamed V
+Casablanca.
+Passé en
+marchés publics.
+B- Partie réservée au concunent agissant à titre individuel
+Je, soussigné
+(Prénom, nom et qualité) Agissant
+en
+mon nom
+personnel et pour mon propre compte,
+Adresse du domicile élu
+Affilié à (s)
+sous le n
+Inscrit au registre du commerce de
+(Localité) sous le
+Inscrite à la taxe
+professionnelle sous le numéro
+En vertu des pouvoirs
+me sont conférés;
+Pour Jes Personpes Morales(a)
+Je, soussigné
+(Prénom nom et qualité) Agissant au
+nom et pour
+le compte
+(Raison sociale et forme juridique)
+Au capital de
+Adresse du siège social de la société:
+Adresse du domicile élu
+Affilié à (s)
+sous le n"
+Inscrit au registre du commerce de
+(Localite) sous le n
+Inscrite à la taxe
+professionnelle sous le numéro
+NP de lIdentifiant Commun de 1Entreprise (ICE).
+En vertu des pouvoirs qui me sont conférés;
+Partie réservée aux concurrents membres d'un groupement:
+Nous soussignés: (6)
+Membre n
+1:
+Membre n
+En vertu des pouvoirs qui nous sont conférés; nous nous obligeons conjointementlsolidairement (choisir la
+mention adéquate) et désignons.
+~(prenoms, noms et qualité) en tant que mandataire du groupement ;
+D
+Partie commune à tous les concurrents
+A ci-dessus .
+'Après avoir apprécié à mon (notre) point de vue et sous ma (notre) responsabilité la nature et les difficultés
+que comportent ces prestations
+1) remets (remettons), revêtu de ma (nos) signature (s) un bordereau de prix, un détail estimatif
+d'appel d'offres
+2) m'engage (nous nous engageons)
+exécuter lesdites prestations conformément au cahler des
+prescriptions spéciales et moyennant les
+que J'af (nous avons) établi moi-même (nous-mêmes)
+lesquels font ressortir
+Montant hors T.VA.
+(En lettres et en chiffres)
+Taux de la TVA
+(En pourcentage)
+Montant de la TVA.
+(En lettres et en chiffres)
+Montant T.VA comprise
+(En lettres et en chiffreg)
+5 $ N
+19
+5
+unique.
+qui
+partie
+prix
+Dtro
+
+AOOI n9158/2025 relatlf à la mise en place dune plateforme DevSecOpe, en lot
+Lorsque le marcbé est conclu avec un groupement
+Part revenant au membre n
+1
+(en lettres et en chiffres)
+Part revenant au membre n
+n:
+(en lettres et en
+chiffres)
+La CN.S.S se libérera des sommes dues par elle en faisant donner crédit au compte
+(postal, bancaire ou à la TGR) (o
+ouvert au nom de
+(titulaire du marché) à.
+(localité) sous le relevé d'identification
+bancaire numéro,
+2(11)
+Fait, à
+le
+(Signature et cachet du concurrent)
+(4) Ces mentions De concernent que les personnes
+assujetties à ces obligations .
+(5)
+Indiquer Je CNSS ou tout autre régime particulier de prévoyance sociale.
+(1) Supprimer la mcntion inutile.
+(11) Le relevé d'identité bancaire (RIB) contient 24 positions,
+N 3
+unique.
+
+AOOI n9158/2025 rlatif à la miee en place d'une plateforme DevSecOps, en lot unique.
+Annexe C -MODELE D'ACTE D'ENGAGEMENT DE MAINTENANCE
+A- Partie réservée à Padministration
+Obiet du marché
+La maintenance de la solution DevSecOps.
+Lieu dexécution
+Siege de la CNSS, 649, Bd Mohamed V
+Casablanca.
+relatif aux marchés publics .
+B- Partie réservée au concurrent agissant à titre individuel
+Pour les Personpes Physiques :()
+Je, soussigné
+(Prénom; nom et qualité) Agissant
+en
+mon nom personnel et pour mon propre compte,
+Adresse du domicile élu
+Affilié à (5).-
+sous le n
+Inscrit au registre du commerce de
+(Localité) sous le n"
+Inscrite à la taxe
+professionnelle sous le numéro
+Numéro de l'identifiant commun de lentreprise
+En vertu des pouvoirs
+me sont
+conférés;
+Pour les Personnes Morales(e)
+Je, soussigné
+(Prénom; nom et qualité) Agissant au
+nom et pour
+le compte .
+(Raison sociale et forme juridique)
+Au capital de
+Adresse du domicile élu
+Affilié à (s)
+sous le n"
+Inscrit au registre du commerce de
+(Localité) sous le n
+Inscrite à la taxe
+professionnelle sous le numéro
+En vertu des pouvoirs
+me sont
+conférés;
+C - Partie réservée aux concurrents membres d'un groupement:
+Nous soussignés: ()
+Membre n
+1:
+Membre n
+n:
+En vertu des pouvoirs qui nous sont conférés; nous nous obligeons conjointementsolidairement (choisir la
+mention adéquate) et désignons .
+(prénoms; noms et qualité) en tant que mandataire du groupement
+D - Partie commune à tous
+concurrents
+Après avoir pris connaissance du dossier d'appel doffres; concerant les prestations précisées en objet de l
+partie A ci-dessus.
+Après avoir apprécié à mon (notre) point de vue et sous ma (notre) responsabilité la natur et les difficultés
+que comportent ces prestations
+etlou la décomposition du montant global) établi (s) conformément aux modèles figurant au dossier
+d'appel doffres ;
+2) m'engage (nous nous engageons) à exécuter lesdites prestations conformément au cahier des
+prescriptions spéciales et moyennant les prix que j'ai (nous avons) établi moi-même (nous-mêmes)
+lesquels font ressortir
+Montant hors T.VA.
+(En lettres et en chiffres)
+Taux de la TVA
+(En pourcentage)
+Montant de la T.VA-
+En lettres et en chiffres)
+Montant TV.A comprise
+(En lettres et en chiffres)
+51
+0
+qui
+qui
+les
+Jupddo
+
+Lorsque le marché est conclu avec un groupement
+Part revenant au membre n'
+(en lettres et en chiffres)
+Part revenant au membre n
+(en lettres et en chiffres)
+La CN.S.S se libérera des sommes dues par elle en faisant donner crédit au compte
+(postal; bancaire ou à la TGR) ()
+ouvert au nom de
+(titulaire du marché) à.
+(localité) sous le relevé d'identification
+bancaire numéro 
+Fait, à
+le
+(Signature et cachet du concurrent)
+Indiquer la CNSS ou tout autre régime particulier de prévoyance sociale
+(0
+(J0}
+Supprimer la meation inutile
+(1) Le relevé d'identité bancaire (RIB) contient 24 positions .
+22
+5
+unique.

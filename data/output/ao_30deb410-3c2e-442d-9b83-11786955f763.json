@@ -1,0 +1,853 @@
+{
+  "informations_generales": {
+    "client": "FÉDÉRATION ROYALE MAROCAINE DE FOOTBALL",
+    "maitre_ouvrage_delegue": "AGENCE NATIONALE DES ÉQUIPEMENTS PUBLICS",
+    "numero_ao": "29/INF/2025/CM6F",
+    "objet": "Acquisition et installation des équipements informatiques pour le compte de la Fédération Royale Marocaine de Football en 4 lots",
+    "mode_passation": "Appel d’offres ouvert",
+    "type_ao": "International sur offres de prix",
+    "secteur_activite": null,
+    "alloti": true,
+    "nbre_lots": 4,
+    "dates": {
+      "publication": {
+        "date": null,
+        "heure": null
+      },
+      "ouverture_plis": {
+        "date": "06 février 2026",
+        "heure": "10 heures"
+      }
+    }
+  },
+  "modalites_depot": {
+    "mode_soumission": "Par voie électronique",
+    "plateforme": "www.marchespublics.gov.ma"
+  },
+  "lots": [
+    {
+      "numero_lot": 1,
+      "intitule_lot": "Acquisition et installation des équipements « Système »",
+      "objet_specifique": "Acquisition et installation des équipements informatiques pour le compte de la Fédération Royale Marocaine de Football (Plateforme serveurs et sauvegarde)",
+      "budget_previsionnel": "13 313 954,40 DH TTC",
+      "delais": {
+        "delai_execution": "Cinq (05) mois",
+        "delai_validite_offres": "Soixante (60) jours"
+      },
+      "conditions_financieres": {
+        "cautionnement_provisoire": {
+          "exige": true,
+          "montant": "160 000,00 DH",
+          "reference": "Avis (Body), CPS Article 11.1, RC Article 24"
+        },
+        "cautionnement_definitif": {
+          "exige": true,
+          "pourcentage": "3%",
+          "reference": "CPS Article 11.2"
+        }
+      },
+      "enveloppe_1": {
+        "dossier_administratif": {
+          "documents_requis": [
+            {
+              "document": "Pièces justifiant les pouvoirs",
+              "exigence_descriptive": "Selon la forme juridique du concurrent (procuration, statuts, PV, délégation, etc.)",
+              "applicabilite": "par_lot",
+              "eliminatoire": null,
+              "reference": "RC Article 6, I, A.1, a"
+            },
+            {
+              "document": "Déclaration sur l'honneur",
+              "exigence_descriptive": "Exemplaire unique, conforme au modèle Annexe I, attestant des conditions de l'Article 27 du décret 2-22-431.",
+              "applicabilite": "par_lot",
+              "eliminatoire": null,
+              "reference": "RC Article 6, I, A.1, b / Annexe I"
+            },
+            {
+              "document": "Récépissé du cautionnement provisoire ou attestation de caution personnelle et solidaire",
+              "exigence_descriptive": "Original ou attestation de la caution personnelle et solidaire en tenant lieu. Doit être constitué par voie électronique.",
+              "applicabilite": "par_lot",
+              "eliminatoire": true,
+              "reference": "RC Article 6, I, A.1, c / RC Article 12, RC Article 24"
+            },
+            {
+              "document": "Convention constitutive du groupement",
+              "exigence_descriptive": "Copie certifiée conforme, si le concurrent est un groupement.",
+              "applicabilite": "par_lot",
+              "eliminatoire": null,
+              "reference": "RC Article 6, I, A.1, d"
+            },
+            {
+              "document": "Cahier des Prescriptions Spéciales (CPS)",
+              "exigence_descriptive": "Paraphé à toutes les pages et signé à la dernière page avec la mention « lu et accepté ».",
+              "applicabilite": "par_lot",
+              "eliminatoire": null,
+              "reference": "RC Article 6, D"
+            },
+            {
+              "document": "Règlement de Consultation (RC)",
+              "exigence_descriptive": "Paraphé à toutes les pages et signé à la dernière page avec la mention « lu et accepté ».",
+              "applicabilite": "par_lot",
+              "eliminatoire": null,
+              "reference": "RC Article 6, E"
+            }
+          ]
+        },
+        "dossier_technique_qualification_env1": {
+          "documents_requis": [
+            {
+              "document": "Note présentant les moyens humains et techniques",
+              "exigence_descriptive": "Indiquant lieu, date, nature et importance des prestations exécutées, et qualité de la participation, le cas échéant.",
+              "applicabilite": "par_lot",
+              "eliminatoire": null,
+              "reference": "RC Article 6, B, a"
+            },
+            {
+              "document": "Attestations de références (minimum 2)",
+              "exigence_descriptive": "Pour des prestations similaires au cours des cinq (5) dernières années, dont le montant dépasse Huit Millions (8.000.000) de dirhams TTC.",
+              "applicabilite": "par_lot",
+              "eliminatoire": true,
+              "reference": "RC Article 6, B, b"
+            },
+            {
+              "document": "Dossier Additif : Attestation de soutien constructeur ou éditeur",
+              "exigence_descriptive": "Pour tous les équipements (matériel et logiciel) proposés, attestant que le concurrent est habilité à commercialiser les produits originaux. Doit porter le numéro et l’objet de l’AO ainsi que le nom du maître d’ouvrage et du concurrent.",
+              "applicabilite": "par_lot",
+              "eliminatoire": null,
+              "reference": "RC Article 6, C"
+            }
+          ]
+        }
+      },
+      "enveloppe_2": {
+        "offre_financiere": {
+          "documents_requis": [
+            {
+              "document": "Acte d'engagement",
+              "exigence_descriptive": "Dûment rempli, signé, montant total en chiffres et en lettres, incluant le Relevé d'Identité Bancaire (RIB). Conforme au modèle Annexe II.",
+              "applicabilite": "par_lot",
+              "eliminatoire": true,
+              "reference": "RC Article 6, G, a / Annexe II"
+            },
+            {
+              "document": "Bordereau des prix - Détail estimatif",
+              "exigence_descriptive": "Prix unitaires en chiffres et montants totaux en chiffres.",
+              "applicabilite": "par_lot",
+              "eliminatoire": true,
+              "reference": "RC Article 6, G, b"
+            }
+          ]
+        }
+      },
+      "enveloppe_3": {
+        "offre_technique": {
+          "documents_requis": [
+            {
+              "document": "Documentation Technique (Prospectus, notices et/ou fiches techniques)",
+              "exigence_descriptive": "Pour les prix listés ci-dessous. Une seule marque doit être présentée par article. Tout concurrent présentant plus d'une marque sera écarté. Doit être conforme aux spécifications minimales du CPS.",
+              "applicabilite": "par_lot",
+              "eliminatoire": true,
+              "reference": "RC Article 6, F, RC Article 17 Phase 2"
+            },
+            {
+              "document": "Récapitulatif de la documentation technique",
+              "exigence_descriptive": "Rempli conformément au modèle joint en Annexe III.",
+              "applicabilite": "par_lot",
+              "eliminatoire": null,
+              "reference": "RC Article 6, F / Annexe III"
+            }
+          ]
+        },
+        "equipe_projet": {
+          "profils_exiges": []
+        }
+      },
+      "documentation_technique_depot_physique": {
+        "requis": true,
+        "documents_concernes": [
+          {
+            "nom": "Infrastructure Hyper Convergée HCI (A.1)",
+            "exigence_descriptive": "Prospectus/Notices/Fiches Techniques",
+            "reference": "CPS Article 31, A.1 / Annexe III"
+          },
+          {
+            "nom": "Stockage S3 pour le stockage persistent (A.2)",
+            "exigence_descriptive": "Prospectus/Notices/Fiches Techniques",
+            "reference": "CPS Article 31, A.2 / Annexe III"
+          },
+          {
+            "nom": "Switch d’interconnexion (A.3)",
+            "exigence_descriptive": "Prospectus/Notices/Fiches Techniques",
+            "reference": "CPS Article 31, A.3 / Annexe III"
+          },
+          {
+            "nom": "Solution logicielle de Sauvegarde pour la plateforme de virtualisation (A.4)",
+            "exigence_descriptive": "Prospectus/Notices/Fiches Techniques",
+            "reference": "CPS Article 31, A.4 / Annexe III"
+          },
+          {
+            "nom": "Robot de sauvegarde (A.5)",
+            "exigence_descriptive": "Prospectus/Notices/Fiches Techniques",
+            "reference": "CPS Article 31, A.5 / Annexe III"
+          },
+          {
+            "nom": "Serveur d’administration du robot (A.6)",
+            "exigence_descriptive": "Prospectus/Notices/Fiches Techniques",
+            "reference": "CPS Article 31, A.6 / Annexe III"
+          }
+        ],
+        "lieu_depot": "Bureau du Service des Achats de l’Agence Nationale des Equipements Publics, sis à Hay Nahda II à Rabat",
+        "date_limite_depot": "jeudi 05 février 2026 à 16. (16h00)"
+      },
+      "visite_lieux": {
+        "obligatoire": null,
+        "date": null,
+        "lieu_rdv": null,
+        "sanction_non_participation": null,
+        "documents_requis": []
+      },
+      "criteres_jugement": {
+        "evaluation_technique": {
+          "requise": true,
+          "note_max": null,
+          "criteres": [
+            {
+              "intitule": "Conformité aux spécifications techniques (Vérification des prospectus/notices)",
+              "note_max": null
+            }
+          ]
+        }
+      }
+    },
+    {
+      "numero_lot": 2,
+      "intitule_lot": "Acquisition et installation des équipements « Réseau »",
+      "objet_specifique": "Acquisition et installation des équipements informatiques pour le compte de la Fédération Royale Marocaine de Football (Équipements réseaux)",
+      "budget_previsionnel": "4 634 370,00 DH TTC",
+      "delais": {
+        "delai_execution": "Cinq (05) mois",
+        "delai_validite_offres": "Soixante (60) jours"
+      },
+      "conditions_financieres": {
+        "cautionnement_provisoire": {
+          "exige": true,
+          "montant": "55 000,00 DH",
+          "reference": "Avis (Body), CPS Article 11.1, RC Article 24"
+        },
+        "cautionnement_definitif": {
+          "exige": true,
+          "pourcentage": "3%",
+          "reference": "CPS Article 11.2"
+        }
+      },
+      "enveloppe_1": {
+        "dossier_administratif": {
+          "documents_requis": [
+            {
+              "document": "Pièces justifiant les pouvoirs",
+              "exigence_descriptive": "Selon la forme juridique du concurrent (procuration, statuts, PV, délégation, etc.)",
+              "applicabilite": "par_lot",
+              "eliminatoire": null,
+              "reference": "RC Article 6, I, A.1, a"
+            },
+            {
+              "document": "Déclaration sur l'honneur",
+              "exigence_descriptive": "Exemplaire unique, conforme au modèle Annexe I, attestant des conditions de l'Article 27 du décret 2-22-431.",
+              "applicabilite": "par_lot",
+              "eliminatoire": null,
+              "reference": "RC Article 6, I, A.1, b / Annexe I"
+            },
+            {
+              "document": "Récépissé du cautionnement provisoire ou attestation de caution personnelle et solidaire",
+              "exigence_descriptive": "Original ou attestation de la caution personnelle et solidaire en tenant lieu. Doit être constitué par voie électronique.",
+              "applicabilite": "par_lot",
+              "eliminatoire": true,
+              "reference": "RC Article 6, I, A.1, c / RC Article 12, RC Article 24"
+            },
+            {
+              "document": "Convention constitutive du groupement",
+              "exigence_descriptive": "Copie certifiée conforme, si le concurrent est un groupement.",
+              "applicabilite": "par_lot",
+              "eliminatoire": null,
+              "reference": "RC Article 6, I, A.1, d"
+            },
+            {
+              "document": "Cahier des Prescriptions Spéciales (CPS)",
+              "exigence_descriptive": "Paraphé à toutes les pages et signé à la dernière page avec la mention « lu et accepté ».",
+              "applicabilite": "par_lot",
+              "eliminatoire": null,
+              "reference": "RC Article 6, D"
+            },
+            {
+              "document": "Règlement de Consultation (RC)",
+              "exigence_descriptive": "Paraphé à toutes les pages et signé à la dernière page avec la mention « lu et accepté ».",
+              "applicabilite": "par_lot",
+              "eliminatoire": null,
+              "reference": "RC Article 6, E"
+            }
+          ]
+        },
+        "dossier_technique_qualification_env1": {
+          "documents_requis": [
+            {
+              "document": "Note présentant les moyens humains et techniques",
+              "exigence_descriptive": "Indiquant lieu, date, nature et importance des prestations exécutées, et qualité de la participation, le cas échéant.",
+              "applicabilite": "par_lot",
+              "eliminatoire": null,
+              "reference": "RC Article 6, B, a"
+            },
+            {
+              "document": "Attestations de références (minimum 2)",
+              "exigence_descriptive": "Pour des prestations similaires au cours des cinq (5) dernières années, dont le montant dépasse Deux Millions (2.000.000) de dirhams TTC.",
+              "applicabilite": "par_lot",
+              "eliminatoire": true,
+              "reference": "RC Article 6, B, b"
+            },
+            {
+              "document": "Dossier Additif : Attestation de soutien constructeur ou éditeur",
+              "exigence_descriptive": "Pour tous les équipements (matériel et logiciel) proposés, attestant que le concurrent est habilité à commercialiser les produits originaux. Doit porter le numéro et l’objet de l’AO ainsi que le nom du maître d’ouvrage et du concurrent.",
+              "applicabilite": "par_lot",
+              "eliminatoire": null,
+              "reference": "RC Article 6, C"
+            }
+          ]
+        }
+      },
+      "enveloppe_2": {
+        "offre_financiere": {
+          "documents_requis": [
+            {
+              "document": "Acte d'engagement",
+              "exigence_descriptive": "Dûment rempli, signé, montant total en chiffres et en lettres, incluant le Relevé d'Identité Bancaire (RIB). Conforme au modèle Annexe II.",
+              "applicabilite": "par_lot",
+              "eliminatoire": true,
+              "reference": "RC Article 6, G, a / Annexe II"
+            },
+            {
+              "document": "Bordereau des prix - Détail estimatif",
+              "exigence_descriptive": "Prix unitaires en chiffres et montants totaux en chiffres.",
+              "applicabilite": "par_lot",
+              "eliminatoire": true,
+              "reference": "RC Article 6, G, b"
+            }
+          ]
+        }
+      },
+      "enveloppe_3": {
+        "offre_technique": {
+          "documents_requis": [
+            {
+              "document": "Documentation Technique (Prospectus, notices et/ou fiches techniques)",
+              "exigence_descriptive": "Pour les prix listés ci-dessous. Une seule marque doit être présentée par article. Tout concurrent présentant plus d'une marque sera écarté. Doit être conforme aux spécifications minimales du CPS.",
+              "applicabilite": "par_lot",
+              "eliminatoire": true,
+              "reference": "RC Article 6, F, RC Article 17 Phase 2"
+            },
+            {
+              "document": "Récapitulatif de la documentation technique",
+              "exigence_descriptive": "Rempli conformément au modèle joint en Annexe III.",
+              "applicabilite": "par_lot",
+              "eliminatoire": null,
+              "reference": "RC Article 6, F / Annexe III"
+            }
+          ]
+        },
+        "equipe_projet": {
+          "profils_exiges": []
+        }
+      },
+      "documentation_technique_depot_physique": {
+        "requis": true,
+        "documents_concernes": [
+          {
+            "nom": "Switch Backbone (B.1)",
+            "exigence_descriptive": "Prospectus/Notices/Fiches Techniques",
+            "reference": "CPS Article 31, B.1 / Annexe III"
+          },
+          {
+            "nom": "Switch Fédérateur 24 Ports (B.2)",
+            "exigence_descriptive": "Prospectus/Notices/Fiches Techniques",
+            "reference": "CPS Article 31, B.2 / Annexe III"
+          },
+          {
+            "nom": "Switch Fédérateur 48 Ports (B.3)",
+            "exigence_descriptive": "Prospectus/Notices/Fiches Techniques",
+            "reference": "CPS Article 31, B.3 / Annexe III"
+          },
+          {
+            "nom": "Switch d’accès (POE) Type 1 (B.4)",
+            "exigence_descriptive": "Prospectus/Notices/Fiches Techniques",
+            "reference": "CPS Article 31, B.4 / Annexe III"
+          },
+          {
+            "nom": "Switch d’accès (POE) Type 2 (B.5)",
+            "exigence_descriptive": "Prospectus/Notices/Fiches Techniques",
+            "reference": "CPS Article 31, B.5 / Annexe III"
+          },
+          {
+            "nom": "Switch d’accès (POE) Type 3 (B.6)",
+            "exigence_descriptive": "Prospectus/Notices/Fiches Techniques",
+            "reference": "CPS Article 31, B.6 / Annexe III"
+          },
+          {
+            "nom": "Switch d’accès Type 4 (B.7)",
+            "exigence_descriptive": "Prospectus/Notices/Fiches Techniques",
+            "reference": "CPS Article 31, B.7 / Annexe III"
+          },
+          {
+            "nom": "Solution de Qualité de Service (QOS) (B.8)",
+            "exigence_descriptive": "Prospectus/Notices/Fiches Techniques",
+            "reference": "CPS Article 31, B.8 / Annexe III"
+          }
+        ],
+        "lieu_depot": "Bureau du Service des Achats de l’Agence Nationale des Equipements Publics, sis à Hay Nahda II à Rabat",
+        "date_limite_depot": "jeudi 05 février 2026 à 16. (16h00)"
+      },
+      "visite_lieux": {
+        "obligatoire": null,
+        "date": null,
+        "lieu_rdv": null,
+        "sanction_non_participation": null,
+        "documents_requis": []
+      },
+      "criteres_jugement": {
+        "evaluation_technique": {
+          "requise": true,
+          "note_max": null,
+          "criteres": [
+            {
+              "intitule": "Conformité aux spécifications techniques (Vérification des prospectus/notices)",
+              "note_max": null
+            }
+          ]
+        }
+      }
+    },
+    {
+      "numero_lot": 3,
+      "intitule_lot": "Acquisition et installation des équipements « Sécurité »",
+      "objet_specifique": "Acquisition et installation des équipements informatiques pour le compte de la Fédération Royale Marocaine de Football (Équipements Sécurité)",
+      "budget_previsionnel": "16 261 116,00 DH TTC",
+      "delais": {
+        "delai_execution": "Cinq (05) mois",
+        "delai_validite_offres": "Soixante (60) jours"
+      },
+      "conditions_financieres": {
+        "cautionnement_provisoire": {
+          "exige": true,
+          "montant": "195 000,00 DH",
+          "reference": "Avis (Body), CPS Article 11.1, RC Article 24"
+        },
+        "cautionnement_definitif": {
+          "exige": true,
+          "pourcentage": "3%",
+          "reference": "CPS Article 11.2"
+        }
+      },
+      "enveloppe_1": {
+        "dossier_administratif": {
+          "documents_requis": [
+            {
+              "document": "Pièces justifiant les pouvoirs",
+              "exigence_descriptive": "Selon la forme juridique du concurrent (procuration, statuts, PV, délégation, etc.)",
+              "applicabilite": "par_lot",
+              "eliminatoire": null,
+              "reference": "RC Article 6, I, A.1, a"
+            },
+            {
+              "document": "Déclaration sur l'honneur",
+              "exigence_descriptive": "Exemplaire unique, conforme au modèle Annexe I, attestant des conditions de l'Article 27 du décret 2-22-431.",
+              "applicabilite": "par_lot",
+              "eliminatoire": null,
+              "reference": "RC Article 6, I, A.1, b / Annexe I"
+            },
+            {
+              "document": "Récépissé du cautionnement provisoire ou attestation de caution personnelle et solidaire",
+              "exigence_descriptive": "Original ou attestation de la caution personnelle et solidaire en tenant lieu. Doit être constitué par voie électronique.",
+              "applicabilite": "par_lot",
+              "eliminatoire": true,
+              "reference": "RC Article 6, I, A.1, c / RC Article 12, RC Article 24"
+            },
+            {
+              "document": "Convention constitutive du groupement",
+              "exigence_descriptive": "Copie certifiée conforme, si le concurrent est un groupement.",
+              "applicabilite": "par_lot",
+              "eliminatoire": null,
+              "reference": "RC Article 6, I, A.1, d"
+            },
+            {
+              "document": "Cahier des Prescriptions Spéciales (CPS)",
+              "exigence_descriptive": "Paraphé à toutes les pages et signé à la dernière page avec la mention « lu et accepté ».",
+              "applicabilite": "par_lot",
+              "eliminatoire": null,
+              "reference": "RC Article 6, D"
+            },
+            {
+              "document": "Règlement de Consultation (RC)",
+              "exigence_descriptive": "Paraphé à toutes les pages et signé à la dernière page avec la mention « lu et accepté ».",
+              "applicabilite": "par_lot",
+              "eliminatoire": null,
+              "reference": "RC Article 6, E"
+            }
+          ]
+        },
+        "dossier_technique_qualification_env1": {
+          "documents_requis": [
+            {
+              "document": "Note présentant les moyens humains et techniques",
+              "exigence_descriptive": "Indiquant lieu, date, nature et importance des prestations exécutées, et qualité de la participation, le cas échéant.",
+              "applicabilite": "par_lot",
+              "eliminatoire": null,
+              "reference": "RC Article 6, B, a"
+            },
+            {
+              "document": "Attestations de références (minimum 2)",
+              "exigence_descriptive": "Pour des prestations similaires au cours des cinq (5) dernières années, dont le montant dépasse Huit Millions (8.000.000) de dirhams TTC.",
+              "applicabilite": "par_lot",
+              "eliminatoire": true,
+              "reference": "RC Article 6, B, b"
+            },
+            {
+              "document": "Dossier Additif : Attestation de soutien constructeur ou éditeur",
+              "exigence_descriptive": "Pour tous les équipements (matériel et logiciel) proposés, attestant que le concurrent est habilité à commercialiser les produits originaux. Doit porter le numéro et l’objet de l’AO ainsi que le nom du maître d’ouvrage et du concurrent.",
+              "applicabilite": "par_lot",
+              "eliminatoire": null,
+              "reference": "RC Article 6, C"
+            }
+          ]
+        }
+      },
+      "enveloppe_2": {
+        "offre_financiere": {
+          "documents_requis": [
+            {
+              "document": "Acte d'engagement",
+              "exigence_descriptive": "Dûment rempli, signé, montant total en chiffres et en lettres, incluant le Relevé d'Identité Bancaire (RIB). Conforme au modèle Annexe II.",
+              "applicabilite": "par_lot",
+              "eliminatoire": true,
+              "reference": "RC Article 6, G, a / Annexe II"
+            },
+            {
+              "document": "Bordereau des prix - Détail estimatif",
+              "exigence_descriptive": "Prix unitaires en chiffres et montants totaux en chiffres.",
+              "applicabilite": "par_lot",
+              "eliminatoire": true,
+              "reference": "RC Article 6, G, b"
+            }
+          ]
+        }
+      },
+      "enveloppe_3": {
+        "offre_technique": {
+          "documents_requis": [
+            {
+              "document": "Documentation Technique (Prospectus, notices et/ou fiches techniques)",
+              "exigence_descriptive": "Pour les prix listés ci-dessous. Une seule marque doit être présentée par article. Tout concurrent présentant plus d'une marque sera écarté. Doit être conforme aux spécifications minimales du CPS.",
+              "applicabilite": "par_lot",
+              "eliminatoire": true,
+              "reference": "RC Article 6, F, RC Article 17 Phase 2"
+            },
+            {
+              "document": "Récapitulatif de la documentation technique",
+              "exigence_descriptive": "Rempli conformément au modèle joint en Annexe III.",
+              "applicabilite": "par_lot",
+              "eliminatoire": null,
+              "reference": "RC Article 6, F / Annexe III"
+            }
+          ]
+        },
+        "equipe_projet": {
+          "profils_exiges": []
+        }
+      },
+      "documentation_technique_depot_physique": {
+        "requis": true,
+        "documents_concernes": [
+          {
+            "nom": "Pare-feu Frontale (C.1)",
+            "exigence_descriptive": "Prospectus/Notices/Fiches Techniques",
+            "reference": "CPS Article 31, C.1 / Annexe III"
+          },
+          {
+            "nom": "Pare-feu Dorsal (C.2)",
+            "exigence_descriptive": "Prospectus/Notices/Fiches Techniques",
+            "reference": "CPS Article 31, C.2 / Annexe III"
+          },
+          {
+            "nom": "Solution de sécurité EDR/XDR (C.3)",
+            "exigence_descriptive": "Prospectus/Notices/Fiches Techniques",
+            "reference": "CPS Article 31, C.3 / Annexe III"
+          },
+          {
+            "nom": "Solution Gestion de la Traçabilité des accès Administrateurs (PAM) (C.4)",
+            "exigence_descriptive": "Prospectus/Notices/Fiches Techniques",
+            "reference": "CPS Article 31, C.4 / Annexe III"
+          },
+          {
+            "nom": "Solution de Gestion des Accès des Applications (MFA) (C.5)",
+            "exigence_descriptive": "Prospectus/Notices/Fiches Techniques",
+            "reference": "CPS Article 31, C.5 / Annexe III"
+          },
+          {
+            "nom": "Solution de Gestion de la Gouvernance des accès (IAG) (C.6)",
+            "exigence_descriptive": "Prospectus/Notices/Fiches Techniques",
+            "reference": "CPS Article 31, C.6 / Annexe III"
+          },
+          {
+            "nom": "Solution de Sécurité des Applications WEB (WAF) (C.7)",
+            "exigence_descriptive": "Prospectus/Notices/Fiches Techniques",
+            "reference": "CPS Article 31, C.7 / Annexe III"
+          },
+          {
+            "nom": "Solution de Cyber Threat Intelligence (CTI) (C.8)",
+            "exigence_descriptive": "Prospectus/Notices/Fiches Techniques",
+            "reference": "CPS Article 31, C.8 / Annexe III"
+          },
+          {
+            "nom": "Solution Gestion et Corrélation de Logs (SIEM) (C.9)",
+            "exigence_descriptive": "Prospectus/Notices/Fiches Techniques",
+            "reference": "CPS Article 31, C.9 / Annexe III"
+          }
+        ],
+        "lieu_depot": "Bureau du Service des Achats de l’Agence Nationale des Equipements Publics, sis à Hay Nahda II à Rabat",
+        "date_limite_depot": "jeudi 05 février 2026 à 16. (16h00)"
+      },
+      "visite_lieux": {
+        "obligatoire": null,
+        "date": null,
+        "lieu_rdv": null,
+        "sanction_non_participation": null,
+        "documents_requis": []
+      },
+      "criteres_jugement": {
+        "evaluation_technique": {
+          "requise": true,
+          "note_max": null,
+          "criteres": [
+            {
+              "intitule": "Conformité aux spécifications techniques (Vérification des prospectus/notices)",
+              "note_max": null
+            }
+          ]
+        }
+      }
+    },
+    {
+      "numero_lot": 4,
+      "intitule_lot": "Acquisition et installation d’une solution de gestion des accès WIFI des Hôtels et Bâtiments du Complexe Mohamed VI",
+      "objet_specifique": "Acquisition et installation d’une solution de gestion des accès WIFI des Hôtels et Bâtiments du Complexe Mohamed VI",
+      "budget_previsionnel": "3 753 220,80 DH TTC",
+      "delais": {
+        "delai_execution": "Cinq (05) mois",
+        "delai_validite_offres": "Soixante (60) jours"
+      },
+      "conditions_financieres": {
+        "cautionnement_provisoire": {
+          "exige": true,
+          "montant": "45 000,00 DH",
+          "reference": "Avis (Body), CPS Article 11.1, RC Article 24"
+        },
+        "cautionnement_definitif": {
+          "exige": true,
+          "pourcentage": "3%",
+          "reference": "CPS Article 11.2"
+        }
+      },
+      "enveloppe_1": {
+        "dossier_administratif": {
+          "documents_requis": [
+            {
+              "document": "Pièces justifiant les pouvoirs",
+              "exigence_descriptive": "Selon la forme juridique du concurrent (procuration, statuts, PV, délégation, etc.)",
+              "applicabilite": "par_lot",
+              "eliminatoire": null,
+              "reference": "RC Article 6, I, A.1, a"
+            },
+            {
+              "document": "Déclaration sur l'honneur",
+              "exigence_descriptive": "Exemplaire unique, conforme au modèle Annexe I, attestant des conditions de l'Article 27 du décret 2-22-431.",
+              "applicabilite": "par_lot",
+              "eliminatoire": null,
+              "reference": "RC Article 6, I, A.1, b / Annexe I"
+            },
+            {
+              "document": "Récépissé du cautionnement provisoire ou attestation de caution personnelle et solidaire",
+              "exigence_descriptive": "Original ou attestation de la caution personnelle et solidaire en tenant lieu. Doit être constitué par voie électronique.",
+              "applicabilite": "par_lot",
+              "eliminatoire": true,
+              "reference": "RC Article 6, I, A.1, c / RC Article 12, RC Article 24"
+            },
+            {
+              "document": "Convention constitutive du groupement",
+              "exigence_descriptive": "Copie certifiée conforme, si le concurrent est un groupement.",
+              "applicabilite": "par_lot",
+              "eliminatoire": null,
+              "reference": "RC Article 6, I, A.1, d"
+            },
+            {
+              "document": "Cahier des Prescriptions Spéciales (CPS)",
+              "exigence_descriptive": "Paraphé à toutes les pages et signé à la dernière page avec la mention « lu et accepté ».",
+              "applicabilite": "par_lot",
+              "eliminatoire": null,
+              "reference": "RC Article 6, D"
+            },
+            {
+              "document": "Règlement de Consultation (RC)",
+              "exigence_descriptive": "Paraphé à toutes les pages et signé à la dernière page avec la mention « lu et accepté ».",
+              "applicabilite": "par_lot",
+              "eliminatoire": null,
+              "reference": "RC Article 6, E"
+            }
+          ]
+        },
+        "dossier_technique_qualification_env1": {
+          "documents_requis": [
+            {
+              "document": "Note présentant les moyens humains et techniques",
+              "exigence_descriptive": "Indiquant lieu, date, nature et importance des prestations exécutées, et qualité de la participation, le cas échéant.",
+              "applicabilite": "par_lot",
+              "eliminatoire": null,
+              "reference": "RC Article 6, B, a"
+            },
+            {
+              "document": "Attestations de références (minimum 2)",
+              "exigence_descriptive": "Pour des prestations similaires au cours des cinq (5) dernières années, dont le montant dépasse Deux Millions (2.000.000) de dirhams TTC.",
+              "applicabilite": "par_lot",
+              "eliminatoire": true,
+              "reference": "RC Article 6, B, b"
+            },
+            {
+              "document": "Dossier Additif : Attestation de soutien constructeur ou éditeur",
+              "exigence_descriptive": "Pour tous les équipements (matériel et logiciel) proposés, attestant que le concurrent est habilité à commercialiser les produits originaux. Doit porter le numéro et l’objet de l’AO ainsi que le nom du maître d’ouvrage et du concurrent.",
+              "applicabilite": "par_lot",
+              "eliminatoire": null,
+              "reference": "RC Article 6, C"
+            }
+          ]
+        }
+      },
+      "enveloppe_2": {
+        "offre_financiere": {
+          "documents_requis": [
+            {
+              "document": "Acte d'engagement",
+              "exigence_descriptive": "Dûment rempli, signé, montant total en chiffres et en lettres, incluant le Relevé d'Identité Bancaire (RIB). Conforme au modèle Annexe II.",
+              "applicabilite": "par_lot",
+              "eliminatoire": true,
+              "reference": "RC Article 6, G, a / Annexe II"
+            },
+            {
+              "document": "Bordereau des prix - Détail estimatif",
+              "exigence_descriptive": "Prix unitaires en chiffres et montants totaux en chiffres.",
+              "applicabilite": "par_lot",
+              "eliminatoire": true,
+              "reference": "RC Article 6, G, b"
+            }
+          ]
+        }
+      },
+      "enveloppe_3": {
+        "offre_technique": {
+          "documents_requis": [
+            {
+              "document": "Documentation Technique (Prospectus, notices et/ou fiches techniques)",
+              "exigence_descriptive": "Pour les prix listés ci-dessous. Une seule marque doit être présentée par article. Tout concurrent présentant plus d'une marque sera écarté. Doit être conforme aux spécifications minimales du CPS.",
+              "applicabilite": "par_lot",
+              "eliminatoire": true,
+              "reference": "RC Article 6, F, RC Article 17 Phase 2"
+            },
+            {
+              "document": "Récapitulatif de la documentation technique",
+              "exigence_descriptive": "Rempli conformément au modèle joint en Annexe III.",
+              "applicabilite": "par_lot",
+              "eliminatoire": null,
+              "reference": "RC Article 6, F / Annexe III"
+            }
+          ]
+        },
+        "equipe_projet": {
+          "profils_exiges": []
+        }
+      },
+      "documentation_technique_depot_physique": {
+        "requis": true,
+        "documents_concernes": [
+          {
+            "nom": "Solution de gestion des accès wifi (D.1)",
+            "exigence_descriptive": "Prospectus/Notices/Fiches Techniques",
+            "reference": "CPS Article 31, D.1 / Annexe III"
+          },
+          {
+            "nom": "Contrôleur WIFI (D.2)",
+            "exigence_descriptive": "Prospectus/Notices/Fiches Techniques",
+            "reference": "CPS Article 31, D.2 / Annexe III"
+          },
+          {
+            "nom": "Points d’accès (D.3)",
+            "exigence_descriptive": "Prospectus/Notices/Fiches Techniques",
+            "reference": "CPS Article 31, D.3 / Annexe III"
+          }
+        ],
+        "lieu_depot": "Bureau du Service des Achats de l’Agence Nationale des Equipements Publics, sis à Hay Nahda II à Rabat",
+        "date_limite_depot": "jeudi 05 février 2026 à 16. (16h00)"
+      },
+      "visite_lieux": {
+        "obligatoire": null,
+        "date": null,
+        "lieu_rdv": null,
+        "sanction_non_participation": null,
+        "documents_requis": []
+      },
+      "criteres_jugement": {
+        "evaluation_technique": {
+          "requise": true,
+          "note_max": null,
+          "criteres": [
+            {
+              "intitule": "Conformité aux spécifications techniques (Vérification des prospectus/notices)",
+              "note_max": null
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "risques_eliminatoires_explicites": [
+    {
+      "risque": "Offre excessive : montant supérieur de plus de vingt pour cent (20%) par rapport à l'estimation du coût des prestations.",
+      "reference_rc": "RC Article 18, 1"
+    },
+    {
+      "risque": "Offre anormalement basse : montant inférieur de plus de vingt-cinq pour cent (25%) par rapport à l'estimation du coût des prestations.",
+      "reference_rc": "RC Article 18, 2"
+    },
+    {
+      "risque": "Non-conformité aux critères de références techniques minimales exigées pour le lot concerné.",
+      "reference_rc": "RC Article 6, B, b"
+    },
+    {
+      "risque": "Présenter une documentation technique avec des prospectus/notices de plusieurs marques pour le même article.",
+      "reference_rc": "RC Article 6, F"
+    },
+    {
+      "risque": "Non-dépôt de la documentation technique avant la date et l'heure limites fixées (jeudi 05 février 2026 à 16h00).",
+      "reference_rc": "RC Article 7"
+    },
+    {
+      "risque": "Le récépissé du cautionnement provisoire (ou l’attestation de caution) n'est pas original, ou n'est pas conforme à l'objet, ou le montant est inférieur à la somme demandée, ou il comporte des réserves/restrictions.",
+      "reference_rc": "RC Article 24"
+    },
+    {
+      "risque": "L'offre financière n'est pas signée, ou est signée par une personne non habilitée à engager le concurrent.",
+      "reference_rc": "RC Article 17, Phase 3"
+    },
+    {
+      "risque": "L'offre financière exprime des restrictions ou des réserves.",
+      "reference_rc": "RC Article 17, Phase 3"
+    },
+    {
+      "risque": "L'offre financière présente des différences dans les libellés des prix, l’unité de compte ou les quantités par rapport aux données prévues dans le BDP/Détail Estimatif.",
+      "reference_rc": "RC Article 17, Phase 3"
+    }
+  ]
+}

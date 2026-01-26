@@ -1,0 +1,284 @@
+{
+  "informations_generales": {
+    "client": "Trésorerie Générale du Royaume (TGR)",
+    "maitre_ouvrage_delegue": "Chef de la Division du Budget et de la Logistique",
+    "numero_ao": "N°76/2025/TGR",
+    "objet": "La réalisation des prestations d’infogérance de la supervision des évènements de la sécurité du système d’information de la Trésorerie Générale du Royaume, en lot unique.",
+    "mode_passation": "Appel d’Offres ouvert international sur offres de prix",
+    "type_ao": "Ouvert International",
+    "secteur_activite": "null",
+    "alloti": false,
+    "nbre_lots": 1,
+    "dates": {
+      "publication": {
+        "date": null,
+        "heure": null
+      },
+      "ouverture_plis": {
+        "date": "23 Décembre 2025",
+        "heure": "10 heures"
+      }
+    }
+  },
+  "modalites_depot": {
+    "mode_soumission": "Par voie électronique",
+    "plateforme": "www.marchespublics.gov.ma"
+  },
+  "lots": [
+    {
+      "numero_lot": null,
+      "intitule_lot": "La réalisation des prestations d’infogérance de la supervision des évènements de la sécurité du système d’information de la Trésorerie Générale du Royaume, en lot unique.",
+      "objet_specifique": "La réalisation des prestations d’infogérance de la supervision des évènements de la sécurité du système d’information de la Trésorerie Générale du Royaume, en lot unique.",
+      "budget_previsionnel": "2.172.360,00 DH TTC",
+      "delais": {
+        "delai_execution": "Durée totale de trois (3) années consécutives (marché reconductible d'année en année)",
+        "delai_validite_offres": "60 jours"
+      },
+      "conditions_financieres": {
+        "cautionnement_provisoire": {
+          "exige": true,
+          "montant": "40.000,00 DH",
+          "reference": "Avis; CPS, Article 25"
+        },
+        "cautionnement_definitif": {
+          "exige": true,
+          "pourcentage": "3%",
+          "reference": "CPS, Article 25"
+        }
+      },
+      "enveloppe_1": {
+        "dossier_administratif": {
+          "documents_requis": [
+            {
+              "document": "Pièces justifiant les pouvoirs conférés à la personne agissant au nom du concurrent",
+              "exigence_descriptive": "Varie selon la forme juridique du concurrent (auto-entrepreneur, personne physique, représentant, société, coopérative/union de coopératives).",
+              "applicabilite": "par_lot",
+              "eliminatoire": null,
+              "reference": "RC, Article 11, I-A, 1, a"
+            },
+            {
+              "document": "Déclaration sur l'honneur",
+              "exigence_descriptive": "Doit comporter les mentions prévues à l’article 29 du décret 2-22-431, conformément au modèle ci-joint (annexe II).",
+              "applicabilite": "par_lot",
+              "eliminatoire": null,
+              "reference": "RC, Article 11, I-A, 1, b"
+            },
+            {
+              "document": "Original du récépissé du cautionnement provisoire ou l’attestation de la caution personnelle et solidaire",
+              "exigence_descriptive": "Doit être constituée de manière dématérialisée via le portail des marchés.",
+              "applicabilite": "par_lot",
+              "eliminatoire": null,
+              "reference": "RC, Article 11, I-A, 1, c"
+            },
+            {
+              "document": "Convention constitutive du groupement",
+              "exigence_descriptive": "Si le concurrent est un groupement (prévue à l’article 150 du décret 2-22-431), ou sa copie certifiée conforme.",
+              "applicabilite": "si_groupement",
+              "eliminatoire": null,
+              "reference": "RC, Article 11, I-A, 1, d"
+            }
+          ]
+        },
+        "dossier_technique_qualification_env1": {
+          "documents_requis": [
+            {
+              "document": "Note indiquant les moyens humains et techniques",
+              "exigence_descriptive": "Mentionnant, le cas échéant, le lieu, la date, la nature et l'importance des prestations exécutées ou à l'exécution desquelles il a participé, avec précision de la qualité de sa participation.",
+              "applicabilite": "par_lot",
+              "eliminatoire": null,
+              "reference": "RC, Article 11, I-B, a"
+            },
+            {
+              "document": "Attestations de référence",
+              "exigence_descriptive": "Au moins cinq attestations de référence émanant de clients distincts, portant sur des prestations de même nature (infogérance de la supervision des évènements de sécurité du système d’information) et qui ne soient pas des sociétés affiliées du concurrent. Parmi ces cinq attestations, deux doivent avoir chacune un montant annuel minimum de 1.000.000,00 Dhs TTC.",
+              "applicabilite": "par_lot",
+              "eliminatoire": true,
+              "reference": "RC, Article 11, I-B, b & Article 17.1"
+            },
+            {
+              "document": "Cahier des Prescriptions Spéciales (CPS)",
+              "exigence_descriptive": "Paraphé et signé, portant la mention « LU ET ACCEPTE ».",
+              "applicabilite": "par_lot",
+              "eliminatoire": null,
+              "reference": "RC, Article 11, E"
+            },
+            {
+              "document": "Règlement de Consultation (RC)",
+              "exigence_descriptive": "Paraphé et signé, portant la mention « LU ET ACCEPTE ».",
+              "applicabilite": "par_lot",
+              "eliminatoire": null,
+              "reference": "RC, Article 11, F"
+            }
+          ]
+        }
+      },
+      "enveloppe_2": {
+        "offre_financiere": {
+          "documents_requis": [
+            {
+              "document": "Acte d’engagement",
+              "exigence_descriptive": "Établi conformément au modèle ci-joint, en annexe I.",
+              "applicabilite": "par_lot",
+              "eliminatoire": null,
+              "reference": "RC, Article 11, D"
+            },
+            {
+              "document": "Bordereau du prix – détail estimatif",
+              "exigence_descriptive": "Établi conformément au modèle joint au CPS.",
+              "applicabilite": "par_lot",
+              "eliminatoire": null,
+              "reference": "RC, Article 11, D"
+            }
+          ]
+        }
+      },
+      "enveloppe_3": {
+        "offre_technique": {
+          "documents_requis": [
+            {
+              "document": "Curriculum vitae de tous les membres du personnel affectés au projet",
+              "exigence_descriptive": "Signés par le concurrent, en plus des copies des diplômes et des copies des certificats de chacun des membres proposés.",
+              "applicabilite": "par_lot",
+              "eliminatoire": true,
+              "reference": "RC, Article 11, C, Pièce 1"
+            },
+            {
+              "document": "Note détaillée précisant la démarche et les modalités d’exécution de la prestation",
+              "exigence_descriptive": "Doit définir l’Organisation des prestations (Qualité de l’offre, Organisation et démarche de conduite de projet, Plan de charges, Présentation des modèles de livrables) et la Méthodologie et outils utilisés.",
+              "applicabilite": "par_lot",
+              "eliminatoire": true,
+              "reference": "RC, Article 11, C, Pièce 2"
+            },
+            {
+              "document": "Copies légalisées des attestations de déclaration individuelles, délivrées par la CNSS",
+              "exigence_descriptive": "Justifiant l’appartenance de chacun des membres de l’équipe au concurrent pendant les trois (3) derniers mois sans interruptions.",
+              "applicabilite": "par_lot",
+              "eliminatoire": true,
+              "reference": "RC, Article 11, C, Pièce 3"
+            },
+            {
+              "document": "Engagement de localisation de l’équipe",
+              "exigence_descriptive": "Engagement de réaliser les prestations demandées par une équipe entièrement localisée au Maroc.",
+              "applicabilite": "par_lot",
+              "eliminatoire": true,
+              "reference": "RC, Article 11, C, Pièce 4"
+            }
+          ]
+        },
+        "equipe_projet": {
+          "profils_exiges": [
+            {
+              "profil": "Responsable SOC",
+              "nombre": 1,
+              "formation": "Bac+5 ou plus",
+              "experience": "6 ans au minimum dans le domaine de la sécurité des systèmes d’information, dont 3 ans en tant que responsable SOC",
+              "certifications_obligatoires": [
+                "CISSP",
+                "CISM",
+                "CISA",
+                "ISO27001 LI/LA ou équivalents"
+              ]
+            },
+            {
+              "profil": "Analyste niveau 1",
+              "nombre": 2,
+              "formation": "Bac+3 ou plus",
+              "experience": "Au moins 1 an au SOC",
+              "certifications_obligatoires": [
+                "ECIH (EC-Council Certified Incident Handler) ou équivalent"
+              ]
+            },
+            {
+              "profil": "Analyste niveau 2",
+              "nombre": 2,
+              "formation": "Bac+5 ou plus",
+              "experience": "3 ans au minimum en technologies de l’information, dont au moins 2 ans au SOC",
+              "certifications_obligatoires": [
+                "CHFI (Computer Hacking Forensic Investigator) ou équivalent"
+              ]
+            },
+            {
+              "profil": "Analyste niveau 3",
+              "nombre": 1,
+              "formation": "Bac+5 ou plus",
+              "experience": "5 ans au minimum en technologies de l’information, dont au moins 3 ans au SOC",
+              "certifications_obligatoires": [
+                "GCFA (GIAC Certified Forensic Analyst)",
+                "CHFI (Computer Hacking Forensic Investigator) ou équivalent"
+              ]
+            },
+            {
+              "profil": "Analyste en Threat Intelligence",
+              "nombre": 1,
+              "formation": "Bac+5 ou plus",
+              "experience": "5 ans au minimum en technologies de l’information, dont au moins 2 ans dans le renseignement sur les cybermenaces",
+              "certifications_obligatoires": [
+                "EC-Council CTIA (Certified Threat Intelligence Analyst) ou équivalent"
+              ]
+            },
+            {
+              "profil": "Analyste en Threat Hunting",
+              "nombre": 1,
+              "formation": "Bac+5 ou plus",
+              "experience": "5 ans au minimum en technologies de l’information, dont au moins 2 ans en SOC ou en threat hunting",
+              "certifications_obligatoires": [
+                "CHFI (Computer Hacking Forensic Investigator) ou équivalent"
+              ]
+            }
+          ]
+        }
+      },
+      "documentation_technique_depot_physique": {
+        "requis": false,
+        "documents_concernes": [],
+        "lieu_depot": null,
+        "date_limite_depot": null
+      },
+      "visite_lieux": {
+        "obligatoire": null,
+        "date": null,
+        "lieu_rdv": null,
+        "sanction_non_participation": null,
+        "documents_requis": []
+      },
+      "criteres_jugement": {
+        "evaluation_technique": {
+          "requise": true,
+          "note_max": 100,
+          "criteres": [
+            {
+              "intitule": "COMPETENCES DES INTERVENANTS",
+              "note_max": 75
+            },
+            {
+              "intitule": "DEMARCHE ET METHODOLOGIE DE REALISATION",
+              "note_max": 20
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "risques_eliminatoires_explicites": [
+    {
+      "risque": "Ne pas présenter au moins cinq attestations de référence conformes, dont deux ayant un montant annuel minimum de 1.000.000,00 Dhs TTC, pour des prestations de même nature et émanant de clients distincts non affiliés.",
+      "reference_rc": "RC, Article 17.1"
+    },
+    {
+      "risque": "Toute offre technique ne comportant pas l’ensemble des documents cités à l’article 11-C du Règlement de consultation.",
+      "reference_rc": "RC, Article 17.2, A"
+    },
+    {
+      "risque": "Toute offre ne répondant pas aux critères minimaux de l'équipe affectée au projet (nombre, formation, expérience et certifications obligatoires pour chaque profil).",
+      "reference_rc": "RC, Article 17.2, B"
+    },
+    {
+      "risque": "Proposer une même ressource pour plusieurs profils de l'équipe projet.",
+      "reference_rc": "RC, Article 17.2, B, N.B."
+    },
+    {
+      "risque": "Obtenir une note technique totale inférieure à 75 points.",
+      "reference_rc": "RC, Article 17.2, B"
+    }
+  ]
+}

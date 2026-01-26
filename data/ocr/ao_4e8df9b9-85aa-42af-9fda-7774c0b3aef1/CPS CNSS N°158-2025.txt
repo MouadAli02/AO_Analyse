@@ -1,0 +1,1020 @@
+CNs s
+Le devojr de vous protéger
+CAISSE NATIONALE DE SECURITE SOCIALE
+Pôle Finances et Achats
+Direction des Achats et Logistique
+Passé avec la_société
+CAHER DES PRESCRIPTIONS SPECIALES
+Concernant :
+Mise en
+place dune plateforme DevSecOps; en lot unique
+EXERCICE 2025
+
+SOMMAIRE
+Cahier des Prescriptions Spéciales
+Article
+1
+Objet et montant du marché
+Article
+2
+Consistance du marché
+Article
+3
+Documents constitutifs du marché
+Article
+4
+Références aux textes
+généraux et spéciaux applicables au marcbé
+Article
+5
+Validité et date de notification de Fapprobation du marché
+Article
+6
+Pièces mises à la disposition du prestataire
+Article
+7
+Election du domicile du prestataire
+Article
+8
+Nantissement
+Article
+9
+Sous traitance
+Article
+10
+Délai d'Exécution
+Article
+11
+Nature des prix
+Article
+12
+Caractère des prix
+Article
+13
+Cautionnement provisoire et Cautionnement définitif
+Article
+14
+Retenue de garantie
+Article
+15
+Modalités et conditions dexécution
+Article
+16
+Modalités de règlement
+Article
+17
+Pénalités de retard
+Article
+18
+Droits d'enregistrement
+Article
+19
+Article
+20
+Mesures coercitives
+Article
+21
+Règlement des différends et litiges
+Article
+22
+Propriété des rapports
+Article
+23
+Responsabilité du prestataire
+Article
+24
+Secret professionnel
+Article
+25
+Retenue à la source
+applicable
+aux titulaire étrangers non résident au Maroc
+Article
+26
+Protection des données à caractère personnel
+Article
+27
+Secret professionnel et confidentialité
+Article
+28
+Descriptif technique
+Annexe A - CLAUSE RELATIVE
+LA PROTECTION DES DONNEES
+CARACTERE
+PERSONNEL
+2
+010
+
+12025
+du décret n
+2-22-431 du 15 Chaabane 1444 (8 mars 2023) rlatif aux marchés publics et confonément
+à lanêté du ministre délégué auprès de la ministre de l'économie et des finances; chargé du budget n?
+1692-23 du 4 hija 1444 (23 juin 2023) relatif à la dématérialisation des procédures; des documents et
+des pièces relatifs aux marchés publics.
+ENTRE
+La Caisse Nationale de Sécurité Sociale; représenté par le Directeur Général ou son délégataire.
+Désigné ci-après par le terme "maître d'ouvrage"
+D'UNE PART
+ET
+M.
+en
+qualité de.
+agissant au nom et pour le compte
+de.
+Raison sociale et forme juridique) en vertu des pouvoirs
+lui sont
+conférés .
+Au capital social
+Identifiant Commun de lEntreprise (ICE) n
+Patente n"
+Registre de commerce de
+Sous le n"
+ffilié à la CNSS sous nf
+Faisant élection de domicile au
+Compte bancaire RIB (24 positions) .
+Ouvert auprès de .
+.Agence
+ville
+au nom du prestataire.
+Désigné ci-après par le tenme < PRESTATAIRE >
+D'AUTRE PART
+IL A ETE ARRETE
+ET CONVENU CE QUI SUIT
+06
+qui
+
+ARTICLE
+1
+OBJET ET MONTANT DU MARCHE
+Le présent marché a pour objet
+Mise en place dune plateforme DevSecOps; en lot unique.
+Le montant du marché :
+Le montant total hors taxes
+Le taux de la TVA: <
+% >
+Le montant de Ja TVA
+Le montant total s'élève à la somme TTC de
+En toutes lettres
+ARTICLE 2 : CONSISTANCE DU MARCEE
+Dans le cadre de la modernisation de ses processus de développement logiciel; la CNSS souhaite mettre
+en
+place une plateforme DevSecOps reposant sur [outil GitLab Ultimate. En version on-premise afin
+de centraliser ses processus de développement; d 'intégration et de déploiement,
+ARTICLE 3
+DOCUMENTS CONSTITUTIFS DU MARCHE
+Les documents constitutifs du marché sont ceux énumérés ci-après
+1.
+L'acte d'engagement
+2.
+Le présent cahier des prescriptions spéciales
+3.
+Le bordereau des prix de la décomposition du montant global
+4.
+Le bordereau de prix global
+5.
+Le bordereau des
+détail estimatif de la maintenance
+6.
+L'offre technique
+7.
+Le cahier des clauses administratives générales applicable aux marchés de travaux
+En cas de contradiction ou de différence entre les documents constitutifs du marché, ceux-ci prévalent
+dans l'ordre où ils sont énumérés ci-dessus.
+ARTICLE 4
+REFERENCE AUX TEXTES GENERAUX ET SPECIAUX
+APPLICABLES AU MARCHE
+Les parties contractantes du marché sont soumises aux dispositions des textes suivants
+Le décret n
+2-22-431 du 15 Chaabane 1444 (8 mars 2023) relatif aux marchés publics
+L'arrêté du ministre délégué
+de la ministre de l'économie et des finances, chargé du budget
+documents et des pièces relatifs aux marchés publics
+Dahir n' 1-15-05 du 29Rabii II 1436 (19 février 2015) portant promulgation de la loi n' 112-13
+relatif au nantissement des marchés publics;
+Dahir n?1-56-211 du 11 décembre 1956 relatif aux garanties pécuniaires des soumissionnaires et
+adjudicataires de marchés publics.
+Le cahier des clauses   administratives générales applicables aux marchés de travaux exécutés pour
+le compte de IEtat (CCAG-T)
+Le Décret Royal n' 330.66 du 10 Mohanem 1387 (21 avril 1967) portant règlement général de la
+comptabilité publique tel qu'il & été complété ou modifié
+Circulaire n'72/CAB du 26 novemhre 1992 d'application du Dahir n?1-56-211 du 11 décembre
+unique.
+prix
+auprès
+
+Marché n" /2025(AOOI n9158/2025) relatif à la mise en place dune platefune DevSecOpB, en lot unique.
+Le décret 092-16-344 du 22 juillet 2016 relatif aux délais de paiement et aux intérêts moratoires en
+matière de marchés de [Etat
+La loi n? 09-08 relative à la protection des personnes physiques à l'égard du traitement des
+données à caractère personnel
+La loi nP 69-00 relative au contrôle financier de lÉtat sur les entreprises publiques et autres
+organismes (adopté par le parlement le 3 juillet 2003) tel que modifié et complété
+Tous les textes réglementaires ayant trait à ce marché rendus epplicables à la date de signature du
+marché 
+NB
+Cette liste n'est pas limitative; le prestataire est tenu de se conformer également
+tous les
+textes et règlements en vigueur à la date de remise de son offre.
+ARTICLE
+5
+VALIDITE
+ET
+DATE
+DE
+NOTIFICATION
+DE
+VAPPROBATION
+DU
+MARCHE
+Le présent marché ne sera valable et définitif qu'après son approbation et sa notification par le Directeur
+Général de la CNSS, ou son délégataire.
+ARTICLE 6
+PIECES MISES A LA DISPOSITION DU PRESTATAIRE
+Aussitôt
+Ja notification de l'approbation du marché, le maître d 'ouvrage remet gratuitement au
+prestataire,
+contre
+décharge;
+les
+documents
+constitutifs
+du
+marché
+en
+Toccurrence
+les   pièces
+expressément
+désignées
+à
+Tarticle
+3
+du
+présent
+marché
+à
+du
+cahier
+des   clauses
+administratives générales.
+Le maître d 'ouvrage ne peut délivrer ces documents qu'
+constitution du cautionnement définitif, le
+cas échéant.
+ARTICLE 7
+ELECTION DU DOMICILE DU PRESTATAIRE
+Toutes   les  cotrespondances   relatives
+au
+présent   marché  sont   valablement   adressées
+audomicile du
+prestataire sis.
+Maroc.
+de quinze (15) jours suivant ce changement.
+ARTICLE 8 : NANTISSEMENT
+Dans léventualité d 'une affectation en nantissement; il sera fait application des dispositions du Dahir n?
+1-15-05 DU 29 rabii II 1436 (19 février 2015) relatif au nantissement des marchés publics; étant précisé
+que
+19) la liquidation des sommes dues par la CNSS, maître d'ouvrage; en exécution du présent marché sera
+par les soins du Directeur Général de la Caisse Nationale de Sécurité Sociale ou son représentant;
+au
+prestataire  ainsi qu'au bénéficiaire des  nantissements
+février 2015), est M. Directeur Général de la Caisse Nationale de Sécurité Sociale ou son représentant
+significations des créanciers du prestataire.
+Le maître d'ouvrage délivre sans frais, au prestataire, sur sa demande et contre récépissé, un exemplaire
+spécial du marché portant la mention "exemplaire unique" et destiné à fommer titre conformément aux
+dispositions du Dahir n' 1-15-05 DU 29 rabii II 1436 (19 février 2015) relatif au nantissement des
+marchés publics.
+Les frais de timbre de loriginal du Marché et de < l'exemplaire uniquc > remnis au prestataire sont à la
+charge de ce demnier.
+5
+U
+après
+'après
+opérée
+
+ARTICLE 9
+SOUS-TRAITANCE
+Conforément à larticle 151 du décret
+n? 2-22-43, les sous-traitants doivent satisfaire aux conditions
+requises des concurrents à ['article 27 du décret, si le foumisseur envisage de sous-traiter une partie du
+marché, il doit
+Faccord préalable du maître d 'ouvrage auquel il est notifié la nature de la
+conforme du contrat de la sous-traitance
+La sous-traitance ne
+en aucun cas dépasser cinquante pour cent (50%) du montant du marché.
+sous-traitants doivent satisfaire aux conditions
+requises des concurrents
+à larticle 151 du décret
+précité.
+ARTICLE 10
+DELALD'EXECUTION
+Le délai global pour ['exécution du présent marché
+fixé à six (06) mois et deux (2) semaines.
+Le délai par phase est comme suit
+Phase
+Délai
+Phase 1: Préparation et planification
+1 mois
+Phase 2
+Déploiement de la plateforme DevSecOps
+2 mois
+Phase 3
+3 mois
+Phase 4
+Formation
+2 semaines
+Le délai susvisé commence à compter du lendemain de la date de notification de lordre de service.
+Ce délai ne comprend pas les durées
+'approbation des livrables par le maitre d 'ouvrage
+Le délai susvisé commence à compter du lendemain de la date de notification de l'ordre de service de
+commencement des prestations;
+ARTICLE 11
+NATURE DES PRIX
+Le présent marché est à prix global
+Les sommes dues au prestataire sont calculées par
+application des prix globaux portés au bordereau des
+prix de la décomposition du montant global; joint au présent marché, aux quantités réellement exécutées
+conformément au marché.
+Les prix du marché sont réputés comprendre toutes les dépenses résultant de la livraison des prestations
+compris tous les droits, impôts; taxes; frais généraux; faux frais et assurer au prestataire une marge
+pour bénéfice et risques et d'une façon générale toutes les dépenses qui sont la conséquence nécessaire
+et directe de la livraison des prestations:
+ARTICLE 12
+CARACTERE DES PRIX
+Le
+présent marché est passé à prix femes.  Toutefois; si le taux de la taxe
+sur la valeur ajoutée est
+modifié
+érieurement
+à
+date limite de remise des offres, le maître d'ouvrage répercute cette
+modification sur le prix du règlement.
+ARTICLE 13
+CAUTIONNEMENT PROVISOIRE ET CAUTIONNEMENT DEFINITIF
+Le montant du cautionnement provisoire est fixé à
+130.000,00 (Cent trente mille) dirhams.
+Le montant du cautionnement définitif est fixé à trois pour cent (3%) du montant du marché.
+Le montant du cautionnement provisoire reste acquis à la CNSS dans le cas où le fourisseur ne réalise
+pas
+son   cautionnement   définitif dans un délai de 20 jours
+suivant
+de
+1'
+'approbation du présent marché.
+7
+(
+requérir
+partie
+peut
+Les
+est
+poste
+
+Le cautionnement définitif ou la caution
+le remplace sont libérées à la suite dune mainlevée délivrée
+par le maître d'ouvrage dès la signature du procès-verbal de la réception définitive.
+NB
+de la ministre de
+4
+bija 1444
+la
+dématérialisation des procedures;, des documents et des pièces relatifs aux marchés publics.
+ARTICLE 14: RETENUE DE GARANTIE
+Par dérogation à 1'article 16 du CCAG-T, il ne sera pas appliqué de retenue de garantie.
+ARTICLE 15
+MODALITES ET CONDITIONS D'EXECUTION
+MODALITES DEXECUTION
+de la CNSS , 649, boulevard Mohammed V
+Casablanca.
+Les livraisons effectuées par le fournisseur doivent être accompagnées d'un bon de livraison; de la
+partie; établi en deux (02) exemplaires.
+Ce_bulletin doit indiquer
+1.
+La date de livraison
+2.
+La référence au marché
+3.
+L'identification du
+prestataire
+4.
+L'identification
+de
+la
+prestation
+livrée   (No
+du
+marcbé,   désignation
+et
+caractéristique;
+Toute livraison doit s'effectuer pendant les jours ouvrables et en dehors des jours fériés et dans tous les
+cas selon un programme
+préétabli par le prestataire et accepté par le maitre d'ouvrage.
+Les documents foumis par le prestataire doivent être rédigés en langue française.
+CONDITIONS D'EXECUTION
+La remise des livrables de chaque phase déroulera au siège de la CNSS.
+Elle est effectuée en
+présence des représentants dûment habilités du maître d'ouvrage et du foumisseur.
+Le tableau ci-dessous énumère les livrables à foumir pour chaque phase
+Phases
+Dossier d'architecture technique
+Préparation et
+Environnement de déploiement
+pour héberger la
+planification
+plateforme DevSecOps.
+Plateforme DevSecOps Installée et configurée
+2
+Déploiement de la
+Dossier d'installation
+plateforme DevSecOps
+Dossier d'exploitation
+Pipelines types documentés et opérationnels pour chaque
+Mise en place des pipelines
+type de projet
+3
+DevSecOps de MaCNSS
+Rapports de tests (unitaires; SASTIDAST , accessibilité)
+intégrés dans la solution CL
+Supports de formations
+Formation_
+~Formations animées
+qui
+auprès
+prêt
+8
+
+Le maître douvrage s'assure en
+présence du prestataire ou de son représentant; de la conformité des
+prestations   réellement   exécutées
+aux
+spécifications   techniques
+du   marché
+se fera   par
+une
+commission de réception désignée à cet effet,
+Lorsque des contrôles préliminaires laissent apparaître des discordances entre la prestation indiquée
+dans le marcbé ou entre ]offre technique du foumnisseur et celle effectivement livrée, la livraison est
+refusée par les membres de la commission et le foumisseur est saisi immédiatement; par écrit ou par fax
+confinmé, pour le redressement des anomalies constatées.
+Les opérations seront sanctionnées par un procès-verbal de réception selon le planning
+dans le
+contrat_
+Le retard engendré par le remplacement ou la correction des prestations jugées non conformes par Je
+maitre d'ouvrage sera imputable au fourisseur et la non-réception par le maître d'ouvrage ne justifie
+Après   correction des défauts et anomalies constatées; ou remplacement des prestations  refusées, le
+maître d'ouvrage procède à nouveau aux mêmes opérations de vérification et de contrôle
+ARTICLE 16
+MODALITES DE REGLEMENI
+Pour l'établissement des factures; le prestataire est tenu de fournir au maître d'ouvrage une facture
+partielle établie en quatre (04) exemplaires et accompagnée par les bons de livraison décrivant les
+phases   livrées
+et indiquant le montant   total
+à
+à
+détemmination de ce montant.
+Le règlement sera effectué sur la base desdites factures en
+application des prix du bordereau des
+de
+la décomposition du montant global.
+Sur ordre du maître d'ouvrage; les sommes dues au prestataire seront versées au Compte bancaire RIB
+(24   positions)
+Ouvert
+de .
+Agence
+ville
+au nom du
+prestataire par la CNSS.
+Les factures doivent être numérotées, cachetées; signées, datées et arrêtées en toutes lettres, de même,
+Casablanca
+La facture doit comporter les informations_suivantes
+Numéro de la taxe professionnelle
+Numéro de la CNSS.
+Numéro de IIdentifiant Commun de [Entreprise;
+Numéro du marché
+Numéro du bon de livraison.
+Numéro compte bancaire (RIB)
+Toute facture portant des ratures; mal libellée ou dont les calculs ne sont pas exacts, sera retournée au
+prestataire pour rectification.
+ARTICLE 17
+PENALITES DE RETARD
+A défaut d'avoir terminé la livraison de la fourniture dans les délais prescrits (ou à la date d'achèvement
+prescrite lorsque le marché fixe ladite date), il
+sera
+appliqué
+au fournisseur une
+pénalité par jour
+calendaire de retard de
+un
+pour mille (1 %) du montant initial du marché modifié ou
+complété
+éventuellement par les avenants.
+elop .
+qui
+prévu
+prix
+auprès
+
+plateforme DevSecOps, en lot unique.
+Cette pénalité sera appliquée de plein droit et sans mise en demeure sur toutes les sommes dues au
+fournisseur.
+L
+responsabilités qu'il aura souscrites au titre du
+présent marché:
+Toutefois, le montant cumulé de ces pénalités est plafonné à huit pour cent (8%) du montant initial du
+marché modifié ou
+complété éventuellement par des avenants
+Lorsque le plafond des pénalités est atteint; 1'autorité compétente est en droit de résilier le marché
+mise en demeure
+cahier des clauses administratives générales applicables aux marchés de travaux.
+ARTICLE 18
+DROITS D'ENREGISTREMENT
+Le prestataire doit acquitter les droits auxquels peuvent donner lieu l'enregistrement du marché, tels que
+ces droits résultent des lois et règlements en vigueur.
+ARTICLE 19
+LUTTE CONTRE LA FRAUDE ET LA CORRUPTION
+Conformément à larticle 162 du décret précité, tout intervenant dans les procédures de passation des
+marchés, à quelque titre que ce soit; doit préserver son indépendance vis-à-vis des concurrents
+et
+s'abstenir d' accepter de leur part tout avantage ou gratification ou d' entretenir avec eux toute relation de
+nature à
+compromettre son objectivité et son impartialité
+Tout
+concours,
+d'une commission
+de
+négociation ou d'une sous-commission et toute autre personne appelée à participer aux travaux de ces
+commissions
+et jury
+sont
+tenus
+pourraient être, directement ou indirectement; impliqués.
+Le membre
+ou la personne qui
+se
+trouve
+dans  une situation de conflit
+d'intérêts doit
+'abstenir
+d'intervenir; de quelque manière que ce soit, dans la procédure de passation du marché public concemé
+Au sens du
+'présent article; on entend par conflit d'intérêts tout conflit né dune situation dans laquelle
+tout intervenant dans 1a procédure de passation dun marché public a un intérêt de nature à affecter
+Fexercice impartial et objectif de ses fonctions ou missions.
+ARTICLE 20
+MESURES COERCITIVES
+La résiliation du marché peut être prononcée conformément aux dispositions prévues par Yarticle 152 du
+décret précité.
+La résiliation du marché ne fera pas obstacle à la mise en œuvre de laction civile ou pénale qui pourrait
+être intentée au prestataire en raison de ses fautes ou infractions.
+En cas de
+présentation dune déclaration sur 1'honneur inexacte ou de pièces falsifiées ou lorsque des
+actes
+frauduleux
+de
+corruption;
+des   infractions   réitérées
+aux
+conditions
+de
+travail
+ou
+des
+manquements graves aux engagements contractuels conclus ont été relevés à la charge d'un concurrent;
+préjudice; le cas échéant; des poursuites judiciaires sont prises.
+ARTICLE 21
+REGLEMENT DES DIFFERENDS ET LITIGES
+Si en cours de la réalisation du marché, des différends et litiges surviennent avec le prestataire; les
+parties
+Les litiges entre le maître douvrage et le prestataire sont soumis devant les tribunaux compétents de
+Casablanca.
+ARTICLE 22
+PROPRIETE DES RAPPORTS
+Tous les rapports et documents sous_forme_papier ou électronique remis par le prestataire deviennent
+exclusive de la CNSS .
+après
+Oevelop
+propriété
+
+ARTICLE 23
+RESPONSABILITE DU PRESTATAIRE
+Le prestataire
+la
+responsabilité de ses prestations conformément aux usages et coutumes de la
+profession et aux dispositions de la
+de la réglementation et de la jurisprudence en la matière.
+Il
+de
+Pexécution défectueuse de ses prestations.
+ARTICLE 24
+SECRET PROFESSIONNEL
+Le
+prestataire et son personnel sont tenus au secret professionnel; pendant toute la durée du marché et
+son
+achèvement, sur les renseignements et documents recueillis ou
+à leur connaissance.
+Sans autorisation préalable, ils ne peuvent communiquer à des tiers la teneur de ces renseignements et
+De plus, ils ne peuvent faire un usage
+préjudiciable à la CNSS des renseignements qui leur sont foumis
+et des résultats dexamens,
+et recherches effectuées pour accomplir leur mission
+ARTICLE 25
+RETENUE
+LA SOURCE APPLICABLE AUX TITULAIRE ETRANGERS
+NON RESIDENT AU MAROC
+fixée au taux de dix pour cent (10%), sera
+prélevée sur le montant hors taxe sur la valeur ajoutée des
+fournitures réalisées au Maroc dans le cadre du
+présent marché.
+ARTICLE 26
+PROTECTION DES DONNEES
+CARACTERE PERSONNEL
+Conformément à la loi 09-08 relative à la protection des personnes physiques à ]'égard du traitement des
+données à caractère personnel; et afin de garantir le secret;, la sécurité et la confidentialité des données
+échangées dans le cadre des présentes, Je prestataire s'engage à
+Prendre toutes les
+précautions utiles afin de préserver la sécurité des données traités dans le cadre du
+présent  marché
+Utiliser les donnés mises à sa disposition; exclusivement; pour ]'exécution du
+marché
+Prendre toutes les mesures de sécunité, notamment matérielle et logistique; pour assurer la conservation et
+Pintégrité des données traités
+Prendre toute mesure permettant dempêcher toute utilisation détoumée, malveillante ou frauduleuse des
+données traitées
+Procéder; à la destruction des donnés, fichiers informatisés ou manuels, à la fin de la période définie dans
+le
+présent marché.
+Divulguer, sous quelque forme que ce soit, tout ou partie des infomations contenues dans des fichiers
+informatisés ou manuels; ou figurant sur tout
+support échangés  ou concernant les informations recueillies
+au cours de ]'exécution des prestations objet du présent marché
+Utiliser les supports ou documents qui lui ont été confiés; par quelque moyen ou finalité que ce soit; pour
+son
+compte ou pour le compte de tiers,
+des fins professionnelles, personnelles ou privées autres que
+celles définies dans le présent marché.
+De prendre copie ou stocker; quelles qu'en soient la forme et la finalité,
+tout ou
+partie des
+informations contenues sur les supports ou documents qui Jui ont été confiés ou recueillies par
+elle au cours de lexécution du contrat.
+10
+prend
+loi,
+prend
+portés
+après
+enquêtes
+présent
+
+Le prestataire sepgage
+à
+'première demande de la CNSS à apporter la preuve qu'il dispose des moyens organisationnels;
+techniques et financiers permettant de garantir le respect et l'effectivité de ]'obligation de secret;
+de confidentialité et de sécurité résultant du contrat
+à
+coopérer avec la CNSS dans toutes circonstances mettant en jeu ]'obligation de secret, de
+confidentialité et de sécurité
+permettre la réalisation par la CNSS ou toute personne mandatée par cette demière et sous
+réserve que les vérificateurs ne soient pas des concurrents directs du prestataire, de toute
+vérification lui paraissant utile de ]'exécution des obligations par le prestataire. Le prestataire
+'engage à coopérer de bonne foi et sans réserve avec les vérificateurs dès lors qu'il sera avisé de
+la réalisation d'un audit
+à mettre en œuvre à ses frais et sans délai toutes mesures correctives soulie
+de vérification.
+Le prestataire reconnaît
+'en cas de non-respect des obligations souscrites dans le cadre du contrat; 6a responsabilité
+pourra être engagée pénalement
+qu'il pourra être tenu responsable envers la CNSS des dommages qui seraient causés par suite
+d'un manquenent aux obligations résultant du contrat; ainsi qu'au versement de réparations du
+préjudice subi
+que la CNSS pourra prononcer la résiliation immédiate du contrat de prestation de services; sans
+indemnité en faveur du prestataire; en cas de non-respect du secret, de la confidentialité et de la
+sécurité des données.>
+NB
+La clause relative
+Ja_protection des données
+caractère personnel comprend
+L'annexe A dûment signé par le concurrent contenant la mention de collecte de consentement des prestataires;
+visée et cachetée par l'adjudicataire du marcbé.
+ARTICLE 27
+SECRET PROFESSIONNEL ET CONFIDENTIALITE
+respecter   strictement   le
+secret
+professionnel
+et la   confidentialité
+des
+informations
+auxquelles
+ils
+pourraient avoir accès dans le cadre de leurs missions et ce pendant toute la durée du contrat ainsi
+qu'après son expiration ou sa résiliation pour quelque motif que ce soit.
+informations de nature sensibles ou confidentielles ne devront en aucun
+cas être divulgués; copiés;
+exploités; transmis ou utilisés à dautres fins que la réalisation de la prestation du
+marché.
+Le prestataire  demeure pleinement et exclusivement responsable du respect de cette obligation par
+cas de manquement; même partiel ou involontaire au respect du
+secret
+professionnel_
+Qu
+à
+Fobligation_du_confidentialité_le_prestataire
+sera
+tenu   pour_entièrcment
+11
+qu'
+présent =
+
+responsable de toutes les conséquences dommageables y compris les préjudices financiers, juridiques ou
+réputationnels.
+ARTICLE 28
+DESCRIPTIF TECHNIQUE
+1
+Contexte
+Dans le cadre de la modemisation de ses processus de développement logiciel; la CNSS souhaite mettre
+en
+place une
+plateforme DevSecOps reposant sur loutil GitLabUltimate. En version on-premise afin
+de centraliser ses processus de développement; d'intégration et de déploiement.
+Objectifs
+Déploiement de GitLabUltimate on-premise hautement disponible;
+Configuration de pipelines CUCD pour ]'environnement applicatif de MaCNSS:
+L'amélioration de 1a collaboration entre les équipes de développement; de sécurité et
+dexploitation.
+Formation des équipes techniques de la CNSS sur les pratiques DevSecOps avec GitLab.
+Garantir la sécurité , la performance et la pérennité de la solution.
+Exigences techniques
+La prestation actuelle doit garantir les exigences suivantes
+Demière version stable publiée par ]'éditeur GitLab.
+Déploiement sur une infrastructure foumnit par la CNSS.
+Garantir la haute disponibilité de l'environnement.
+Intégration avec ]'annuaire Active Directory de Microsoft.
+Exigences fonctionnelles
+fonctionnalités
+couvrent les volets décrits ci-après,
+4.1. Code Source
+Gestion du code source et des entrepôts Git
+Workflow de gestion des Merge Requests et la révision du code.
+4.2. Entrepôts des artéfacts
+Utiliser les fonctionnalités de 1entrepôt intégré de type NPM.
+Utiliser les fonctionnalités d'Image Registry intégré pour les containers.
+Configuration des entrepôts en mode Proxy pour les dépendances externes.
+4.3.Sécurité et conformité
+4.3.1.
+Gestion des vulnérabilités et Analyse de sécurité
+Analyse Statique de Sécurité (SAST)
+La
+plateforme doit effectuer automatiquement une analyse statique du code source {SAST) à
+chaque commitmerge request.
+12
+unique.
+qui
+
+La platefome doit supporter l'analyse SAST pour les langages
+Java; JavaScript, TypeScript,
+Python
+La plateforme doit être configurée pour détecter les vulnérabilités OWASP
+10 et CWE
+25 et bloquer les chaines CIICD afin d'éviter le déploiement d 'artefacts vulnérables selon des
+règles qui seront arrêtées lors de lexécution du projet.
+Personnalisation des règles d'analyse SAST selon les exigences
+seront arrêter durant le
+projet.
+Analyse Dynamique de Sécurité (DAST)
+La plateforme doit effectuer des tests de sécurité dynamiques (DAST) sur [application
+MaCNSS.
+La platefome doit détecter les vulnérabilités XSS, injection SQL, CSRF , et autres failles
+OWASP.
+La platefome doit supporter l'analyse DAST pour les applications web et APIs RESTIGraphQL.
+Analyse des Dépendances
+La platefome doit scanner automatiquement toutes les dépendances.
+La plateforme doit identifier les vulnérabilités connues (CVE) dans les bibliothèques tierces.
+La platefome doit supporter l'analyse des gestionnaires de packages npm; Maven/Gradle; pip et
+Composer.
+La platefome doit foumir des recommandations de mise à jour pour les dépendances
+vulnérables.
+La platefore doit perettre de créer une liste blanche de dépendances approuvées.
+Analyse des Images de Conteneurs
+La plateforme doit scanner les images Docker pour détecter les vulnérabilités
+La plateforme doit analyser toutes les couches de limage conteneur
+La plateforme doit perettre lintégration de Container Scanning dans le pipeline CICD.
+La plateforme doit bloquer le déploiement d'images contenant des vulnérabilités critiques.
+Analyse des Secrets
+La plateforme doit détecter automatiquement les secrets exposés dans le code (Secret Detection)
+La platefomme doit identifier
+clés API, tokens; mots de passe; certificats; clés privées
+La platefome doit
+le commit de secrets dans [historique Git
+La plateforme doit alerter immédiatement en cas de détection de secrets
+La platefore doit penettre la révocation automatique de secrets exposés
+4.4. Pipeline CIICD
+Exigences pour la construction, les tests et le déploiement automatisés via des pipelines.
+Besoin de configurations de pipeline personnalisables
+Caractéristiques
+Configuration des pipelines CI/CD : définition; personnalisation et gestion des pipelines
+CI/CD via Code.
+CIICD intégré : possibilité de créer et de gérer la fonctionnalité CIICD au sein de la
+platefomme afin de simplifier lécriture du code; les tests et le déploiement d'applications.
+Surveillance du pipeline
+suivi de Yétat et des performances du
+'pipeline
+avec des outils
+de monitoring intégrés.
+13
+Top
+Top
+qui
+empêcher
+
+Facilité d'utilisation
+la mise en œuvre et la maintenance des configurations de pipeline
+sont simples et évolutives.
+Registty
+registries intégrés de packages; de containers et de modules Tenaform
+4.5.Metrics ct Reporting
+Visualisation des indicateurs de performances sur Yensemble de la chaîne de valeur au niveau de
+Yorganisation dans son ensemble et granularité à l'échelle des équipes et des projets.
+Reporting des metrics DORA4: Deployment frequency, lead time to change, change failure
+time to restore service.
+Conélation entre indicateurs de performance DevSecOps et sécurité.
+5.
+Consistance de la prestation
+Le titulaire du marché devra assurer
+La fouriture des licences GitLabUltimate (On-premise) pour cent (100) utilisateurs pour une
+durée de trois (3) ans.
+Linstallation et configuration de GitLabUltimate.
+La mise en place des pipelines CIICD de bout en bout d'une application Web et Mobile.
+Le transfert de
+compétences
+aux
+équipes de la CNSS .
+Le support et maintenance
+~installation,
+6
+Phases du projet
+Ci-dessous les phases; les activités et Jes livrables attendus de chaque phase du projet.
+solution.
+6.1. Phase ]
+Préparation et Planification
+Objectif
+T'architecture.
+Activités
+Kick-Off
+Ateliers d' Architecture
+technique et analyse de lexistant.
+Dimensionnement plateforme DevSecOps
+Préparation des prérequis Infrastructure et sécurité
+Livrables
+Document de cadrage.
+Dossier d'architecture technique
+6.2. Phase 2
+Déploiement de la plateforme DevSecOps
+Objectif
+Installer les outils nécessaires et configurer la sécurité initiale.
+Activités
+Déploiement des différents composants CI/CD
+Configuration des composants de la platefone DevSecOps
+Intégrer la platefone DevSecOps avec le système d'infomation existant
+Intégration avec YouTrack
+Intégration avec ADILDAP
+Intégration avec les IDE des développeurs
+testeurs
+Livrables
+Dossier d 'installation
+Dossier d'exploitation
+14
+rate;
+post-
+
+DevSecOps, en lot
+6,3.Phase 3
+Mise en place des pipelines DevSecOps de MaCNSS
+Objectif
+Mettre en place des pipelines types pour les projets Java, React Native et React.
+Activités
+Mise en place d'une pipeline DevSecOps type pour les projets Java
+Mise en place d'une pipeline DevSecOps type pour les
+Mobiles (React Native)
+Mise en place d'une pipeline DevSecOps type pour les
+Frontend (React)
+Livrables
+Pipelines types documentés et opérationnels pour chaque type de projet
+Rapports de tests (détection des secrets, SASTIAST, scan des images, etc) intégrés dans
+la solution CI.
+6.4. Phase 4
+Formation
+Objectif
+Fomer les équipes aux pratiques DevSecOps et aux outils déployés.
+Activités
+Fomations sur l'utilisation des outils DevSecOps pour deux groupes de 12 participants chacun.
+Fomations d'administration et d'exploitation de la plateforme DevSecOps pour un groupe de 12
+participants.
+Livrables
+Supports de formations
+15
+U
+06
+unique,
+projets
+projets
+{
+
+plateforme DevSecOpB , en lot unique;
+Annere A
+CLAUSE RELATIVE
+LA PROTECTION DES DONNEES A CARACTERE
+PERSONNEL
+Mention de collecte de consentement des fournisseurs
+La
+Caisse
+nationale
+de
+sécurité
+sociale
+(CNSS)
+collecte
+et
+traite
+les
+données
+à
+caractère
+personnel
+du
+foumisseur
+dans
+cadre
+du
+traitement
+ayant
+pour
+finalité
+la
+gestion
+des
+foumisseurs
+dans
+le
+respect
+des
+conditions
+de
+la
+délibération
+de
+la
+CNDP n' 98-AU-2015 du 12 juin 2015.
+Ce traitement
+a fait lobjet d'une demande d'autorisation auprès de la CNDP
+sous le numéro A-GF-
+489/2020 en date du 13/07/2022.
+traitement déclaré dès réception de Yautorisation.
+Toutefois; cette autorisation ne dispense pas le responsable du traitement de veiller au respect de
+toutes les dispositions de ladite loi et de ses textes d'application.
+Vous
+pouvez
+Vous
+adresser
+à
+Direction
+Achats
+et
+Logistique
+via
+la
+boite
+mail]
+reclamation pdcp@cnss ma
+exercer
+droits
+d'accès,
+de
+rectification
+et
+d'opposition
+Lu et approuvé
+Visa de consentement du fournisseur
+16
+pour
+(
+
+MARCHE N' _
+/2025
+Obiet
+Mise en place dune plateforme DevSecOps; en lot unique.
+Présenté par le Directeur Etudes_Développement
+Lu et approuvé par la société
+et Intégration SI
+1,2 Angl Ave Sous et
+e Centre
+Avenue M
+50
+abat 10180
+70 59 56
+/64-Fax: 0537
+Casablanca, Je.
+Présenté_par le Directeur du Pôle Transformation
+Approuvée_par le Directeur Général
+Digitale et Organisation
+de la CNSS ou son délégataire
+Casablança, le.
+17
+{

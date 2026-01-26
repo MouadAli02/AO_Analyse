@@ -1,0 +1,159 @@
+{
+  "informations_generales": {
+    "client": "Caisse Nationale de Sécurité Sociale (CNSS)",
+    "maitre_ouvrage_delegue": null,
+    "numero_ao": "158/2025",
+    "objet": "Mise en place d’une plateforme DevSecOps",
+    "mode_passation": "Appel d'offres ouvert international",
+    "type_ao": "Sur offres de prix",
+    "secteur_activite": null,
+    "alloti": false,
+    "nbre_lots": 1,
+    "dates": {
+      "publication": {
+        "date": null,
+        "heure": null
+      },
+      "ouverture_plis": {
+        "date": "2025-12-10",
+        "heure": "10:00:00"
+      }
+    }
+  },
+  "modalites_depot": {
+    "mode_soumission": "Voie électronique",
+    "plateforme": "www.marchespublics.gov.ma"
+  },
+  "lots": [
+    {
+      "numero_lot": 1,
+      "intitule_lot": "Lot unique",
+      "objet_specifique": "Mise en place d’une plateforme DevSecOps",
+      "budget_previsionnel": {
+        "montant_estime": 6600000.0,
+        "maintenance_annuelle": 600000.0,
+        "reference": "Avis d'appel d'offres"
+      },
+      "delais": {
+        "delai_execution": null,
+        "delai_validite_offres": null
+      },
+      "conditions_financieres": {
+        "cautionnement_provisoire": {
+          "exige": true,
+          "montant": 130000.0,
+          "reference": "Avis d'appel d'offres"
+        },
+        "cautionnement_definitif": {
+          "exige": null,
+          "pourcentage": null,
+          "reference": null
+        }
+      },
+      "enveloppe_1": {
+        "dossier_administratif": {
+          "documents_requis": [
+            {
+              "document": "Pièces justificatives",
+              "exigence_descriptive": "Celles prévues par l'article n° 8 du règlement de consultation",
+              "applicabilite": "par_lot",
+              "eliminatoire": true,
+              "reference": "Avis d'appel d'offres"
+            }
+          ]
+        },
+        "dossier_technique_qualification_env1": {
+          "documents_requis": [
+            {
+              "document": null,
+              "exigence_descriptive": null,
+              "applicabilite": "par_lot",
+              "eliminatoire": true,
+              "reference": null
+            }
+          ]
+        }
+      },
+      "enveloppe_2": {
+        "offre_financiere": {
+          "documents_requis": [
+            {
+              "document": null,
+              "exigence_descriptive": null,
+              "applicabilite": "par_lot",
+              "eliminatoire": true,
+              "reference": null
+            }
+          ]
+        }
+      },
+      "enveloppe_3": {
+        "offre_technique": {
+          "documents_requis": [
+            {
+              "document": null,
+              "exigence_descriptive": null,
+              "applicabilite": "par_lot",
+              "eliminatoire": true,
+              "reference": null
+            }
+          ]
+        },
+        "equipe_projet": {
+          "profils_exiges": [
+            {
+              "profil": null,
+              "nombre": null,
+              "formation": null,
+              "experience": null,
+              "certifications_obligatoires": []
+            }
+          ]
+        }
+      },
+      "documentation_technique_depot_physique": {
+        "requis": null,
+        "documents_concernes": [
+          {
+            "nom": null,
+            "exigence_descriptive": null,
+            "reference": null
+          }
+        ],
+        "lieu_depot": null,
+        "date_limite_depot": null
+      },
+      "visite_lieux": {
+        "obligatoire": null,
+        "date": null,
+        "lieu_rdv": null,
+        "sanction_non_participation": null,
+        "documents_requis": [
+          {
+            "document": null,
+            "exigence_descriptive": null,
+            "reference": null
+          }
+        ]
+      },
+      "criteres_jugement": {
+        "evaluation_technique": {
+          "requise": null,
+          "note_max": null,
+          "criteres": [
+            {
+              "intitule": null,
+              "note_max": null
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "risques_eliminatoires_explicites": [
+    {
+      "risque": null,
+      "reference_rc": null
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "informations_generales": {
+    "client": null,
+    "maitre_ouvrage_delegue": null,
+    "numero_ao": null,
+    "objet": null,
+    "mode_passation": null,
+    "type_ao": null,
+    "secteur_activite": null,
+    "alloti": null,
+    "nbre_lots": null,
+    "dates": {
+      "publication": {
+        "date": null,
+        "heure": null
+      },
+      "ouverture_plis": {
+        "date": null,
+        "heure": null
+      }
+    }
+  },
+  "modalites_depot": {
+    "mode_soumission": null,
+    "plateforme": null
+  },
+  "lots": [
+    {
+      "numero_lot": null,
+      "intitule_lot": null,
+      "objet_specifique": null,
+      "budget_previsionnel": null,
+      "delais": {
+        "delai_execution": null,
+        "delai_validite_offres": null
+      },
+      "conditions_financieres": {
+        "cautionnement_provisoire": {
+          "exige": null,
+          "montant": null,
+          "reference": null
+        },
+        "cautionnement_definitif": {
+          "exige": null,
+          "pourcentage": null,
+          "reference": null
+        }
+      },
+      "enveloppe_1": {
+        "dossier_administratif": {
+          "documents_requis": []
+        },
+        "dossier_technique_qualification_env1": {
+          "documents_requis": []
+        }
+      },
+      "enveloppe_2": {
+        "offre_financiere": {
+          "documents_requis": []
+        }
+      },
+      "enveloppe_3": {
+        "offre_technique": {
+          "documents_requis": []
+        },
+        "equipe_projet": {
+          "profils_exiges": []
+        }
+      },
+      "documentation_technique_depot_physique": {
+        "requis": null,
+        "documents_concernes": [],
+        "lieu_depot": null,
+        "date_limite_depot": null
+      },
+      "visite_lieux": {
+        "obligatoire": null,
+        "date": null,
+        "lieu_rdv": null,
+        "sanction_non_participation": null,
+        "documents_requis": []
+      },
+      "criteres_jugement": {
+        "evaluation_technique": {
+          "requise": null,
+          "note_max": null,
+          "criteres": []
+        }
+      }
+    }
+  ],
+  "risques_eliminatoires_explicites": []
+}

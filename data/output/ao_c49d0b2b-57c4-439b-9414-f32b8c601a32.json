@@ -1,0 +1,259 @@
+{
+  "informations_generales": {
+    "client": "OFFICE NATIONAL DE L'ÉLECTRICITÉ ET DE L'EAU POTABLE (ONEE) - Branche Eau",
+    "maitre_ouvrage_delegue": null,
+    "numero_ao": "49/DAM/S/2025",
+    "objet": "Mise à niveau et maintenance de la solution de centralisation et gestion des logs (SIEM)",
+    "mode_passation": "Appel d'offres ouvert sur offres de prix",
+    "type_ao": "Marché simple d'acquisition et marché cadre (maintenance)",
+    "secteur_activite": "Fournitures et Services (SIEM)",
+    "alloti": false,
+    "nbre_lots": 1,
+    "dates": {
+      "publication": {
+        "date": "24 DEC 2025",
+        "heure": null
+      },
+      "ouverture_plis": {
+        "date": "Mardi 20 Janvier 2026",
+        "heure": "11:30 (heure locale)"
+      }
+    }
+  },
+  "modalites_depot": {
+    "mode_soumission": "Physique (dépôt ou courrier recommandé). Réponse électronique non autorisée.",
+    "plateforme": "https://www.marchespublics.gov.ma (téléchargement)",
+    "reference": "RC, Article 17; Avis; RCDG, Article 8"
+  },
+  "lots": [
+    {
+      "numero_lot": null,
+      "intitule_lot": "Mise à niveau et maintenance de la solution de centralisation et gestion des logs (SIEM)",
+      "objet_specifique": "Mise à niveau de la solution de centralisation et gestion des logs (SIEM) par l'acquisition et un contrat de maintenance associé.",
+      "budget_previsionnel": "Acquisition: 5 400 000,00 DH TTC; Maintenance: 600 000,00 DH TTC/an",
+      "delais": {
+        "delai_execution": "Acquisition: 6 mois (livraison, tests, installations, formation). Maintenance: 1 an renouvelable, maximum 3 ans.",
+        "delai_validite_offres": "90 jours",
+        "reference": "CPS Acquisition, Article 7; CPS Maintenance, Article 7; RC, Article 19"
+      },
+      "conditions_financieres": {
+        "cautionnement_provisoire": {
+          "exige": true,
+          "montant": "60 000,00 MAD",
+          "reference": "Avis; CPS Acquisition, Article 20"
+        },
+        "cautionnement_definitif": {
+          "exige": true,
+          "pourcentage": "3 % (trois pour cent)",
+          "reference": "CPS Acquisition, Article 20; CPS Maintenance, Article 22"
+        }
+      },
+      "enveloppe_1": {
+        "dossier_administratif": {
+          "documents_requis": [
+            {
+              "document": "Déclaration sur l'honneur",
+              "exigence_descriptive": "Conforme au modèle joint, signée par la personne habilitée.",
+              "applicabilite": "par_lot",
+              "eliminatoire": "Oui (si inexactitude)",
+              "reference": "RC, Article 10.A.1; Annexe 2; RCDG, Article 29.A.1"
+            },
+            {
+              "document": "Cautionnement provisoire",
+              "exigence_descriptive": "Original du récépissé ou l'attestation de la caution personnelle et solidaire (selon modèle joint).",
+              "applicabilite": "par_lot",
+              "eliminatoire": "Oui (si non fourni ou non conforme)",
+              "reference": "RC, Article 10.A.2; Annexe 1; RCDG, Article 29.B.13"
+            },
+            {
+              "document": "CPS et Contrat de maintenance",
+              "exigence_descriptive": "Exemplaire paraphé, signé et cacheté (avec la mention manuscrite 'lu et accepté').",
+              "applicabilite": "par_lot",
+              "eliminatoire": null,
+              "reference": "RC, Article 10.B; RCDG, Article 10.B"
+            }
+          ]
+        },
+        "dossier_technique_qualification_env1": {
+          "documents_requis": [
+            {
+              "document": "Note sur moyens humains et techniques",
+              "exigence_descriptive": "Mentionnant l'expérience et la participation à des prestations antérieures.",
+              "applicabilite": "par_lot",
+              "eliminatoire": null,
+              "reference": "RC, Article 10.C"
+            },
+            {
+              "document": "Attestations de fin d'exécution ou copies certifiées conformes",
+              "exigence_descriptive": "Justifiant la réalisation d'au moins deux projets similaires (livraison et installation de solution SIEM) réalisés durant les cinq (05) dernières années (Date de réception provisoire postérieure au 01/12/2020).",
+              "applicabilite": "par_lot",
+              "eliminatoire": "Oui (si capacités techniques insuffisantes)",
+              "reference": "RC, Article 10.C; Article 21.2"
+            },
+            {
+              "document": "Attestation(s) de chiffre d'affaires",
+              "exigence_descriptive": "Justifiant un chiffre d'affaires annuel moyen d'au moins 7 Millions de DH HT durant les années 2022, 2023 et 2024 (selon la date de création).",
+              "applicabilite": "par_lot",
+              "eliminatoire": "Oui (si capacités financières insuffisantes)",
+              "reference": "RC, Article 10.D.3; Article 21.1"
+            },
+            {
+              "document": "Attestation de l'éditeur",
+              "exigence_descriptive": "Attestation délivrée par l'éditeur de la solution autorisant le concurrent à soumissionner.",
+              "applicabilite": "par_lot",
+              "eliminatoire": null,
+              "reference": "RC, Article 10.D.1"
+            },
+            {
+              "document": "Rapport Gartner 2024",
+              "exigence_descriptive": "Rapport Gartner 2024 pour les solutions SIEM.",
+              "applicabilite": "par_lot",
+              "eliminatoire": null,
+              "reference": "RC, Article 10.D.2"
+            }
+          ]
+        }
+      },
+      "enveloppe_2": {
+        "offre_financiere": {
+          "documents_requis": [
+            {
+              "document": "Acte d'engagement - Acquisition",
+              "exigence_descriptive": "Dûment rempli selon le modèle joint.",
+              "applicabilite": "par_lot",
+              "eliminatoire": "Oui (si non signé)",
+              "reference": "RC, Article 10.E.a; Annexe 3; RCDG, Article 29.D.18"
+            },
+            {
+              "document": "Acte d'engagement - Maintenance",
+              "exigence_descriptive": "Dûment rempli selon le modèle joint.",
+              "applicabilite": "par_lot",
+              "eliminatoire": "Oui (si non signé)",
+              "reference": "RC, Article 10.E.a; Annexe 3; RCDG, Article 29.D.18"
+            },
+            {
+              "document": "Bordereau des prix - Détail estimatif de l'acquisition",
+              "exigence_descriptive": "Selon le modèle joint au DAO.",
+              "applicabilite": "par_lot",
+              "eliminatoire": "Oui (si incomplet > 5% de l'estimation)",
+              "reference": "RC, Article 10.E.b; RCDG, Article 29.D.23"
+            },
+            {
+              "document": "Bordereau des prix - Détail estimatif du contrat de maintenance",
+              "exigence_descriptive": "Selon le modèle joint au DAO.",
+              "applicabilite": "par_lot",
+              "eliminatoire": "Oui (si incomplet > 5% de l'estimation)",
+              "reference": "RC, Article 10.E.c; RCDG, Article 29.D.23"
+            }
+          ]
+        }
+      },
+      "enveloppe_3": {
+        "offre_technique": {
+          "documents_requis": [
+            {
+              "document": "Brochures techniques",
+              "exigence_descriptive": "Des composants matériels proposés dans l'offre (pour l'acquisition).",
+              "applicabilite": "par_lot",
+              "eliminatoire": "Oui (si non conforme pour l'essentiel)",
+              "reference": "RC, Article 10.F.1; RCDG, Article 29.F.28"
+            },
+            {
+              "document": "CV de l'équipe proposée",
+              "exigence_descriptive": "Signé, daté, avec mention manuscrite de certification, détaillé.",
+              "applicabilite": "par_lot",
+              "eliminatoire": "Oui (si non conforme aux critères d'expérience/formation/certification)",
+              "reference": "RC, Article 10.F.2; Article 28"
+            },
+            {
+              "document": "Copies certifiées des diplômes et certificats",
+              "exigence_descriptive": "Ou toute pièce équivalente justifiant que le personnel fait partie du personnel permanent du soumissionnaire.",
+              "applicabilite": "par_lot",
+              "eliminatoire": "Oui (si non conforme aux critères d'expérience/formation/certification)",
+              "reference": "RC, Article 10.F.2; Article 28"
+            }
+          ]
+        },
+        "equipe_projet": {
+          "profils_exiges": [
+            {
+              "profil": "Administrateurs systèmes",
+              "nombre": 2,
+              "formation": "Minimum Bac+4 en informatique ou réseau ou télécom",
+              "experience": "Au moins 3 ans d'installation et/ou configuration de la solution SIEM",
+              "certifications_obligatoires": [
+                "Certifié solution proposée au niveau de l'offre"
+              ],
+              "reference": "RC, Article 28"
+            }
+          ]
+        }
+      },
+      "documentation_technique_depot_physique": {
+        "requis": false,
+        "documents_concernes": [],
+        "lieu_depot": null,
+        "date_limite_depot": null
+      },
+      "visite_lieux": {
+        "obligatoire": false,
+        "date": null,
+        "lieu_rdv": null,
+        "sanction_non_participation": null,
+        "documents_requis": [],
+        "reference": "RC, Article 14"
+      },
+      "criteres_jugement": {
+        "evaluation_technique": {
+          "requise": true,
+          "note_max": null,
+          "criteres": [
+            {
+              "intitule": "Admissibilité des dossiers administratifs, techniques et additifs (critères d'éligibilité définis à l'article 21)",
+              "note_max": null
+            },
+            {
+              "intitule": "Admissibilité des offres techniques (respect des profils et certifications exigés à l'article 28)",
+              "note_max": null
+            },
+            {
+              "intitule": "Classement des offres : Montant Global (Montant de fourniture + Montant annuel de la maintenance x 3 ans)",
+              "note_max": null,
+              "reference": "RC, Article 24, Option B"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "risques_eliminatoires_explicites": [
+    {
+      "risque": "Fourniture de services ou de biens provenant d'un pays exclu (décision du Conseil de Sécurité des Nations Unies).",
+      "reference_rc": "RC, Article 4.2.i / Article 29.i"
+    },
+    {
+      "risque": "Entreprises sanctionnées par la Banque Africaine de Développement (BAD).",
+      "reference_rc": "RC, Article 4.2.ii / Article 29.ii"
+    },
+    {
+      "risque": "Non-réalisation d'au moins deux projets similaires (livraison et installation de solution SIEM) postérieurement au 01/12/2020.",
+      "reference_rc": "RC, Article 21.2"
+    },
+    {
+      "risque": "Non-justification d'un chiffre d'affaires annuel moyen d'au moins 7 Millions de DH HT.",
+      "reference_rc": "RC, Article 21.1"
+    },
+    {
+      "risque": "Offre technique non-conforme pour l'essentiel, notamment si les profils proposés ne répondent pas aux exigences minimales (formation, expérience, certifications).",
+      "reference_rc": "RC, Article 28; RCDG, Article 29.F.28"
+    },
+    {
+      "risque": "Offre jugée excessive (supérieure à 20% de l'estimation) ou anormalement basse (inférieure à 35% de l'estimation) si non justifiée.",
+      "reference_rc": "RC, Article 26; RCDG, Article 29"
+    },
+    {
+      "risque": "Ne pas fournir une déclaration sur l'honneur inexacte ou produire de faux renseignements ou pièces falsifiées.",
+      "reference_rc": "RCDG, Article 29.A.1"
+    }
+  ]
+}

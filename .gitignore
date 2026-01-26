@@ -27,17 +27,17 @@ ENV/
 # ===========================
 # Data & Outputs (OCR/AI)
 # ===========================
-data/input/*
-data/output/*
-data/ocr/*
-data/archive/*
-data/temp/*
-data/upload/*
-!data/input/.gitkeep
-!data/output/.gitkeep
-!data/ocr/.gitkeep
-!data/archive/.gitkeep
-!data/temp/.gitkeep$
+agent/data/input/*
+agent/data/output/*
+agent/data/ocr/*
+agent/data/archive/*
+agent/data/temp/*
+agent/data/upload/*
+!agent/data/input/.gitkeep
+!agent/data/output/.gitkeep
+!agent/data/ocr/.gitkeep
+!agent/data/archive/.gitkeep
+!agent/data/temp/.gitkeep$
 
 # Backend input/output
 backend/input/*

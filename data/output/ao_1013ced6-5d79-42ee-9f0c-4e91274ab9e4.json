@@ -1,0 +1,411 @@
+{
+  "informations_generales": {
+    "client": "Ministère de l'Economie et des Finances",
+    "maitre_ouvrage_delegue": "Chef de la Division du Patrimoine et de la Logistique à la Direction des Affaires Administratives et Générales Ministère de l'Economie et des Finances",
+    "numero_ao": "92/2O25/MEF/ACIINF",
+    "objet": "L'infogérance des services de surveillance, de détection et de réponse aux incidents de sécurité des systèmes d'information du Ministère de l'Économie et des Finances.",
+    "mode_passation": "Appel d'offres ouvert international",
+    "type_ao": "Sur Offres de Prix",
+    "secteur_activite": "Services (Infogérance, sécurité des systèmes d'information)",
+    "alloti": false,
+    "nbre_lots": 1,
+    "dates": {
+      "publication": {
+        "date": null,
+        "heure": null
+      },
+      "ouverture_plis": {
+        "date": "27/01/2026",
+        "heure": "10 heures"
+      }
+    }
+  },
+  "modalites_depot": {
+    "mode_soumission": "Par voie électronique",
+    "plateforme": "Portail des marchés publics accessible à l'adresse Www_marchespublics goYma"
+  },
+  "lots": [
+    {
+      "numero_lot": null,
+      "intitule_lot": "Lot unique",
+      "objet_specifique": "L'infogérance des services de surveillance, de détection et de réponse aux incidents de sécurité des systèmes d'information du Ministère de l'Économie et des Finances.",
+      "budget_previsionnel": "7.198.800,00 DHS TTC",
+      "delais": {
+        "delai_execution": "Période d'une année allant de la date mentionnée dans l'ordre de service, renouvelé par tacite reconduction d'année en année sans que sa durée totale excède cinq (5) ans",
+        "delai_validite_offres": "60 jours à compter de la date d'ouverture des plis"
+      },
+      "conditions_financieres": {
+        "cautionnement_provisoire": {
+          "exige": true,
+          "montant": "120 000.00 DHS",
+          "reference": "Avis, Paragraphe 5; CPS, Article 14"
+        },
+        "cautionnement_definitif": {
+          "exige": true,
+          "pourcentage": "3%",
+          "reference": "CPS, Article 14"
+        }
+      },
+      "enveloppe_1": {
+        "dossier_administratif": {
+          "documents_requis": [
+            {
+              "document": "Pièces justifiant les pouvoirs conférés à la personne agissant au nom du concurrent",
+              "exigence_descriptive": "Varie selon la forme juridique du concurrent (personne physique, représentant, société, etc.)",
+              "applicabilite": "par_lot",
+              "eliminatoire": null,
+              "reference": "RC, Article 5, I, A, a)"
+            },
+            {
+              "document": "Déclaration sur l'honneur",
+              "exigence_descriptive": "Un exemplaire unique, conforme au modèle (ANNEXE II), comportant les mentions prévues à l'article 26 du décret n°2.22.431",
+              "applicabilite": "par_lot",
+              "eliminatoire": null,
+              "reference": "RC, Article 5, I, A, b)"
+            },
+            {
+              "document": "Original du récépissé du cautionnement provisoire ou l'attestation de la caution personnelle et solidaire en tenant lieu",
+              "exigence_descriptive": "Constitué de manière dématérialisée via le portail marocain des marchés publics",
+              "applicabilite": "par_lot",
+              "eliminatoire": true,
+              "reference": "RC, Article 5, I, A, c) et NB"
+            },
+            {
+              "document": "Convention constitutive du groupement",
+              "exigence_descriptive": "Original ou copie certifiée conforme à l'original (si groupement), indiquant notamment la nature, le mandataire, la durée, le ou les comptes bancaires, et le cas échéant, la répartition des prestations.",
+              "applicabilite": "par_lot",
+              "eliminatoire": null,
+              "reference": "RC, Article 5, I, d)"
+            },
+            {
+              "document": "Copie du texte l'habilitant à exercer les missions",
+              "exigence_descriptive": "En relation avec les prestations objet du présent appel d'offres (si Établissement public)",
+              "applicabilite": "par_lot",
+              "eliminatoire": null,
+              "reference": "RC, Article 5, I, e)"
+            },
+            {
+              "document": "Attestation d'immatriculation au registre local des coopératives",
+              "exigence_descriptive": "(Si coopérative ou union de coopérative)",
+              "applicabilite": "par_lot",
+              "eliminatoire": null,
+              "reference": "RC, Article 5, I, f)"
+            },
+            {
+              "document": "Attestation d'immatriculation au registre national de l'auto-entrepreneur ou sa copie certifiée conforme à l'original",
+              "exigence_descriptive": "Délivré depuis moins d'un an (si auto-entrepreneur)",
+              "applicabilite": "par_lot",
+              "eliminatoire": null,
+              "reference": "RC, Article 5, I, g)"
+            }
+          ]
+        },
+        "dossier_technique_qualification_env1": {
+          "documents_requis": [
+            {
+              "document": "Note indiquant les moyens humains et techniques",
+              "exigence_descriptive": "Mentionnant les travaux similaires auxquels il a participé, avec précision de la qualité de sa participation.",
+              "applicabilite": "par_lot",
+              "eliminatoire": null,
+              "reference": "RC, Article 5, 2, a)"
+            },
+            {
+              "document": "Attestations de référence (SOC)",
+              "exigence_descriptive": "Au moins trois attestations de référence réalisées dans le domaine des prestations SOC et dont le montant de l'une des attestations est au minimum 2 000 000.00 DH TTC par an pour une durée de supervision de 3 ans.",
+              "applicabilite": "par_lot",
+              "eliminatoire": true,
+              "reference": "RC, Article 5, 2, b) NB a)"
+            },
+            {
+              "document": "Attestations de référence (SIEM)",
+              "exigence_descriptive": "Au moins deux attestations réalisées dans la supervision ou de l'intégration de la solution SIEM proposée.",
+              "applicabilite": "par_lot",
+              "eliminatoire": true,
+              "reference": "RC, Article 5, 2, b) NB b)"
+            },
+            {
+              "document": "Cahier des prescriptions spéciales (CPS)",
+              "exigence_descriptive": "Paraphé sur toutes les pages, signé électroniquement portant la mention 'lu et accepté', inséré individuellement.",
+              "applicabilite": "par_lot",
+              "eliminatoire": null,
+              "reference": "RC, Article 5, 3"
+            },
+            {
+              "document": "Règlement de consultation (RC)",
+              "exigence_descriptive": "Paraphé sur toutes les pages, signé électroniquement portant la mention 'lu et accepté', inséré individuellement.",
+              "applicabilite": "par_lot",
+              "eliminatoire": null,
+              "reference": "RC, Article 5, 4"
+            }
+          ]
+        }
+      },
+      "enveloppe_2": {
+        "offre_financiere": {
+          "documents_requis": [
+            {
+              "document": "Acte d'engagement",
+              "exigence_descriptive": "Établi conformément au modèle (Annexe I), signé, incluant le relevé d'identité bancaire (RIB), montant total libellé en chiffres et en toutes lettres.",
+              "applicabilite": "par_lot",
+              "eliminatoire": null,
+              "reference": "RC, Article 5, 5, a) et NB"
+            },
+            {
+              "document": "Bordereau des prix détail estimatif",
+              "exigence_descriptive": "Conformément au modèle joint au CPS, prix unitaires et montant total libellés en chiffres.",
+              "applicabilite": "par_lot",
+              "eliminatoire": null,
+              "reference": "RC, Article 5, 5, b) et NB"
+            }
+          ]
+        }
+      },
+      "enveloppe_3": {
+        "offre_technique": {
+          "documents_requis": [
+            {
+              "document": "DOC 1: CVs, copies des diplômes et certifications de l'équipe",
+              "exigence_descriptive": "Doit inclure au moins les profils minimums requis (liste détaillée ci-dessous).",
+              "applicabilite": "par_lot",
+              "eliminatoire": true,
+              "reference": "RC, Article 5, 6, DOC 1"
+            },
+            {
+              "document": "DOC 2: Dossier exhaustif présentant l'ensemble des composantes du SOC",
+              "exigence_descriptive": "Doit inclure modèle SOC, processus/procédures, partenaires, note moyens technologiques (SIEM/outils), note HA/Continuité, note SLA, méthodologie transfert de compétences.",
+              "applicabilite": "par_lot",
+              "eliminatoire": null,
+              "reference": "RC, Article 5, 6, DOC 2"
+            },
+            {
+              "document": "DOC 3: Description détaillée de la démarche méthodologique",
+              "exigence_descriptive": "Couvrant séquences du projet, livrables attendus, estimation des charges de travail, et planning prévisionnel de déploiement.",
+              "applicabilite": "par_lot",
+              "eliminatoire": null,
+              "reference": "RC, Article 5, 6, DOC 3"
+            },
+            {
+              "document": "DOC 4: Tableau détaillé des références du prestataire",
+              "exigence_descriptive": "Servi selon le modèle de l'annexe IV explicitant les prestations d'infogérance du service SOC effectuées avec le SIEM proposé par le concurrent.",
+              "applicabilite": "par_lot",
+              "eliminatoire": true,
+              "reference": "RC, Article 5, 6, DOC 4"
+            },
+            {
+              "document": "DOC 5: Certification ISO 27001",
+              "exigence_descriptive": "En cours de validité, couvrant le périmètre fonctionnel du SOC proposé.",
+              "applicabilite": "par_lot",
+              "eliminatoire": true,
+              "reference": "RC, Article 5, 6, DOC 5"
+            },
+            {
+              "document": "DOC 5: Document attestant de la mise en œuvre de contrôles internes au sein du SOC",
+              "exigence_descriptive": "Certification ou rapport ISAE 3402 (Type I ou II) OU Rapport SOC 2 (Type II) OU Rapport SOC 3.",
+              "applicabilite": "par_lot",
+              "eliminatoire": null,
+              "reference": "RC, Article 5, 6, DOC 5"
+            },
+            {
+              "document": "DOC 5: Preuve d'adhésion à un réseau international reconnu (CISRT/SOC)",
+              "exigence_descriptive": "Réseau de coopération entre équipes de réponse aux incidents ou de centres de supervision de sécurité (SOC) couvrant le territoire marocain (ex: FIRST ou équivalent).",
+              "applicabilite": "par_lot",
+              "eliminatoire": null,
+              "reference": "RC, Article 5, 6, DOC 5"
+            },
+            {
+              "document": "DOC 5: Qualification PASSI de la DGSSI",
+              "exigence_descriptive": "Classes A et B, indispensable pour la réalisation de tests d'intrusion sur les systèmes d'information sensibles du Maître d'Ouvrage.",
+              "applicabilite": "par_lot",
+              "eliminatoire": true,
+              "reference": "RC, Article 5, 6, DOC 5"
+            },
+            {
+              "document": "DOC 5: Justificatif d'accréditation Forensic Investigator",
+              "exigence_descriptive": "Habilité à réaliser des investigations forensiques numériques (atout apprécié, non éliminatoire).",
+              "applicabilite": "par_lot",
+              "eliminatoire": false,
+              "reference": "RC, Article 5, 6, DOC 5"
+            }
+          ]
+        },
+        "equipe_projet": {
+          "profils_exiges": [
+            {
+              "profil": "Chef de projet (Profil 1)",
+              "nombre": 1,
+              "formation": "Bac +5 en management ou en ingénierie des SI",
+              "experience": "Minimum 8 ans dans la gestion de projets de sécurité de grande envergure",
+              "certifications_obligatoires": [
+                "PRINCE2 ou PMP",
+                "ISO 27001 LA et LI"
+              ]
+            },
+            {
+              "profil": "Expert en intégration SIEM (Profil 2)",
+              "nombre": 3,
+              "formation": "Bac +5 en informatique",
+              "experience": "Minimum 5 ans dans l'intégration des solutions SIEM",
+              "certifications_obligatoires": [
+                "Certifié sur la solution SIEM proposée dans l'offre"
+              ]
+            },
+            {
+              "profil": "Expert en organisation du SOC (Profil 3)",
+              "nombre": 1,
+              "formation": "Bac +5 en informatique",
+              "experience": "Minimum 5 ans dans la mise en place des services SOC",
+              "certifications_obligatoires": [
+                "CISSP",
+                "ISO 27005"
+              ]
+            },
+            {
+              "profil": "Directeur du SOC (Profil 4)",
+              "nombre": 1,
+              "formation": "Bac +5 en sécurité IT",
+              "experience": "Plus de 7 ans d'expérience dans la sécurité IT",
+              "certifications_obligatoires": [
+                "GCFA",
+                "GMON",
+                "Certifié dans le SIEM proposé"
+              ]
+            },
+            {
+              "profil": "Analyste SOC N1 (Profil 5)",
+              "nombre": 6,
+              "formation": "Bac +3 ou plus en informatique",
+              "experience": "Minimum 1 an en cyber sécurité",
+              "certifications_obligatoires": [
+                "CEH (Certified Ethical Hacker) ou équivalente"
+              ]
+            },
+            {
+              "profil": "Analyste SOC N2 (Profil 6)",
+              "nombre": 2,
+              "formation": "Bac +3 ou plus en informatique ou en sécurité",
+              "experience": "Minimum 3 ans en cyber sécurité",
+              "certifications_obligatoires": [
+                "ECIH (EC-Council Certified Incident Handler) ou équivalente",
+                "Certification sur le SIEM proposé"
+              ]
+            },
+            {
+              "profil": "Analyste SOC N3 (Profil 7)",
+              "nombre": 1,
+              "formation": "Bac +5 ou plus en sécurité IT",
+              "experience": "Minimum 5 ans en cyber sécurité",
+              "certifications_obligatoires": [
+                "Certifié sur la solution SIEM proposée",
+                "GCFA (GIAC Certified Forensic Analyst)",
+                "GMON (GIAC Continuous Monitoring Certification)"
+              ]
+            },
+            {
+              "profil": "Expert en Threat hunting et Threat intelligence (Profil 8)",
+              "nombre": 1,
+              "formation": "Bac +3 en sécurité ou en informatique",
+              "experience": "Minimum 2 ans en cyber sécurité",
+              "certifications_obligatoires": [
+                "Au moins l'une des suivantes : ECTHP, GCTI, ARCX Cyber threat intelligence"
+              ]
+            },
+            {
+              "profil": "Expert en tests d'intrusion (Profil 9)",
+              "nombre": 2,
+              "formation": "Bac +3 en informatique",
+              "experience": "Minimum 3 ans en cyber sécurité",
+              "certifications_obligatoires": [
+                "OSCP, ou toute certification équivalente dans le domaine des tests d'intrusion",
+                "Qualification PASSI de la DGSSI dans le domaine des tests d'intrusion"
+              ]
+            }
+          ]
+        }
+      },
+      "documentation_technique_depot_physique": {
+        "requis": true,
+        "documents_concernes": [
+          {
+            "nom": "Tableau de conformité",
+            "exigence_descriptive": "Contenant la réponse aux principales exigences du CPS, modèle fourni en annexe V du RC.",
+            "reference": "Avis, Paragraphe 6; RC, Article 11"
+          },
+          {
+            "nom": "Prospectus, notices et documentation technique",
+            "exigence_descriptive": "D'équipements matériels et logiciels de la solution proposée justifiant la conformité aux exigences demandées.",
+            "reference": "Avis, Paragraphe 6; RC, Article 11"
+          }
+        ],
+        "lieu_depot": "Bureau d'ordre de la Direction des Affaires Administratives et Générales, sise Entrée D, bâtiment extension du Ministère de l'Économie et des Finances quartier Administratif Rabat Chellah",
+        "date_limite_depot": "26/01/2026 à 16 heures (ou remis séance tenante au président de la commission d'ouverture des plis)",
+        "reference": "Avis, Paragraphe 6"
+      },
+      "visite_lieux": {
+        "obligatoire": false,
+        "date": null,
+        "lieu_rdv": null,
+        "sanction_non_participation": null,
+        "documents_requis": []
+      },
+      "criteres_jugement": {
+        "evaluation_technique": {
+          "requise": true,
+          "note_max": 270,
+          "seuil_admissibilite": "150 points",
+          "criteres": [
+            {
+              "intitule": "Moyens humains (Doc 1)",
+              "note_max": 180
+            },
+            {
+              "intitule": "Description des éléments du SOC proposé (Doc 2)",
+              "note_max": 20
+            },
+            {
+              "intitule": "Méthodologie et démarche (Doc 3)",
+              "note_max": 20
+            },
+            {
+              "intitule": "Expérience dans l'environnement proposé (Doc 4 - SIEM)",
+              "note_max": 20
+            },
+            {
+              "intitule": "Certifications et attestations du SOC (Doc 5)",
+              "note_max": 30
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "risques_eliminatoires_explicites": [
+    {
+      "risque": "La constitution du cautionnement provisoire hors portail des marchés publics.",
+      "reference_rc": "RC, Article 5, I, A, c) NB"
+    },
+    {
+      "risque": "Non-satisfaction des exigences minimales pour le Chef de projet (P1) (Bac+5, PMP/PRINCE2, ISO 27001 LA/LI).",
+      "reference_rc": "RC, Article 15, Phase 3 (Moyens humains/Chef de projet)"
+    },
+    {
+      "risque": "Non-satisfaction des exigences minimales pour les Experts en intégration SIEM (P2), Expert en Organisation du SOC (P3), Directeur du SOC (P4), Analystes SOC N1 (P5), Analystes SOC N2 (P6), Analyste SOC N3 (P7), Experts en Threat hunting (P8), Experts en tests d'intrusion (P9).",
+      "reference_rc": "RC, Article 15, Phase 3 (Moyens humains/profils 2 à 9)"
+    },
+    {
+      "risque": "Absence de l'une des attestations de référence (3 attestations SOC, 2 attestations SIEM).",
+      "reference_rc": "RC, Article 5, 2, b) NB a) et b)"
+    },
+    {
+      "risque": "Absence de Certification ISO 27001 couvrant le périmètre du SOC en cours de validité.",
+      "reference_rc": "RC, Article 15, Phase 3 (Certifications et attestations du SOC)"
+    },
+    {
+      "risque": "Absence de Qualification PASSI de classes A et B délivrée par la DGSSI.",
+      "reference_rc": "RC, Article 5, 6, DOC 5; RC, Article 15, Phase 3 (Certifications et attestations du SOC)"
+    },
+    {
+      "risque": "Avoir obtenu une note technique inférieure à 150 points.",
+      "reference_rc": "RC, Article 15, Phase 3 (Dernier paragraphe)"
+    }
+  ]
+}

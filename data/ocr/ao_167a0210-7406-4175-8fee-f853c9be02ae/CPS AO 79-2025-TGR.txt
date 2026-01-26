@@ -1,0 +1,2065 @@
+      Réf : DRSI/ DBL/SA 
+
+CAHIER DES PRESCRIPTIONS SPÉCIALES 
+
+APPEL D’OFFRES OUVERT INTERNATIONAL SUR OFFRES DE PRIX 
+
+(SÉANCE PUBLIQUE) 
+
+N°79/2025/TGR 
+
+RELATIF A 
+
+L’ACQUISITION, L’INSTALLATION ET LA MISE EN SERVICE D’EQUIPEMENTS 
+INFORMATIQUES (MATERIELS ET LOGICIELS) AU PROFIT DE LA TRESORERIE 
+GENERALE DU ROYAUME, AINSI QUE LES PRESTATIONS DE MAINTENANCE Y 
+AFFERENTE EN LOT UNIQUE.  
+
+Passé par appel d’offres ouvert international sur offres de prix en application de l’alinéa 1 paragraphe I-1 et 
+
+alinéa b) paragraphe 3 de l’article 19 et paragraphe 1 et alinéa b) paragraphe 3 de l’article 20 du Décret n° 
+
+2-22-431 du 15 Chaabane 1444 (8 mars 2023) relatif aux marchés publics. 
+
+1 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+INTRODUCTION 
+
+Le présent cahier de prescriptions spéciales (CPS) comporte deux parties : 
+
+Partie n° I : Clauses relatives au marché de l’acquisition, l’installation et la mise en service d’équipements 
+informatiques (matériels et logiciels) au profit de la Trésorerie Générale du Royaume. 
+
+Partie n° II : Clauses relatives au marché reconductible pour la maintenance d’équipements informatiques 
+(matériels et logiciels)  installés dans les locaux de la trésorerie générale du Royaume. 
+
+2 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Partie n° I : Clauses relatives au marché de l’acquisition, l’installation et la mise en service 
+d’équipements informatiques (matériels et logiciels) au profit de la Trésorerie Générale du 
+Royaume. 
+
+CHAPITRE I : CLAUSES ADMINISTRATIVES ET FINANCIERES GENERALES 
+
+ENTRE 
+
+La Trésorerie Générale  du  Royaume, représentée  par  le Chef de la Division du Budget et de la Logistique, 
+désigné ci-après par le terme « Maître d’ouvrage » 
+
+ET 
+1-Cas des personnes physiques agissant pour leur propre compte 
+
+Je soussigné :......... (prénom, nom et qualité), agissant en mon nom personnel et pour mon propre compte,  
+
+D'UNE PART 
+
+Adresse du domicile élu ........................................................................................................ 
+
+Affilié à (1)………………………………………….…. sous le numéro : ……………………………………….……… 
+
+Inscrit au registre du commerce de ...............................  (localité) sous le numéro ................. 
+
+Inscrit à la taxe professionnelle sous le numéro : …………………………………………….………………..… 
+
+Numéro de l’identifiant commun de l’entreprise : ………………………………................................... 
+
+Relevé d’identité bancaire …………………………………………………………………………………………………. 
+
+Ouvert au nom ………………………………………………à la ………………..………………………………………… 
+
+Désigné ci-après par le terme « Prestataire de services » ou « Titulaire » 
+
+2- Cas des auto-entrepreneurs 
+
+Je soussigné :......... (prénom, nom et qualité), agissant en mon nom personnel et pour mon propre compte,  
+
+Adresse du domicile élu ..........  
+
+Affilié à (1)……………………………. sous le numéro : ……………………………………………………………….. 
+
+Inscrit au registre national de l’auto-entrepreneur sous le numéro ...........................................  
+
+Inscrit à la taxe professionnelle sous le numéro : …………………………………………………….………….. 
+
+Numéro de l’identifiant commun de l’entreprise : ……………………………………………..…………........   
+
+Relevé d’identité bancaire …………………………………………………………………………………………………. 
+
+Ouvert au nom ………………………………………………à la ………………..………………………………………… 
+
+Désigné ci-après par le terme « Prestataire de services » ou « Titulaire » 
+
+3- Cas des sociétés  
+
+3 
+
+ 
+ 
+ 
+ 
+ 
+ 
+Je soussigné ........... (prénom, nom et qualité), agissant au nom et pour le compte de ............. 
+
+(raison sociale et forme juridique), au capital social de ………………………………………………..………. 
+
+Adresse du siège social de la société ...................................................................................... 
+
+Adresse du domicile élu ........................................................................................................ 
+
+affiliée à (1) ………………………………..sous le numéro ............................................................... 
+
+Inscrite au registre du commerce......................... (localité) sous le numéro ............................. 
+
+Inscrit à la taxe professionnelle sous le numéro : ……………………………………………….……………..… 
+
+Numéro de l’identifiant commun de l’entreprise : ……………………………….................................... 
+
+Relevé d’identité bancaire …………………………………………………………………………………………………. 
+
+Ouvert au nom ………………………………………………à la ………………..………………………………………… 
+
+Désigné ci-après par le terme « Prestataire de services » ou « Titulaire » 
+
+4- Cas des établissements publics : 
+
+Je soussigné ............ (prénom, nom et qualité), agissant au nom et pour le compte de ............ 
+
+(dénomination de l’établissement). 
+
+Adresse du siège social ………………......................................................................................... 
+
+Affiliée à  (1) ………………………………..sous le numéro .............................................................. 
+
+Inscrite au registre du commerce (2) .................. (localité) sous le numéro ............................. 
+
+Numéro de l’identifiant commun de l’entreprise : ………….……………………………………………………. 
+
+Inscrite à la taxe professionnelle sous le numéro : ………………………………….…………….…………… 
+
+Références du texte l’habilitant à exercer les missions objet du marché : ………………………..…… 
+
+Relevé d’identité bancaire …………………………………………………………………………………………………. 
+
+Ouvert au nom ………………………………………………à la ………………..………………………………………… 
+
+Désigné ci-après par le terme « Prestataire de services » ou « Titulaire » 
+
+5- Cas des coopératives ou union de coopératives 
+
+Je soussigné ............ (prénom, nom et qualité) agissant au nom et pour le compte de ............ (raison so-
+ciale et forme juridique de la coopérative ou union des coopératives), au capital de 
+..................................................................................  
+
+Adresse du siège social de la coopérative ou union des coopératives : ………………………....... 
+
+Adresse du domicile élu : …………………………………………………………………………………................... 
+
+4 
+
+ 
+ 
+ 
+Inscrite au registre local des coopératives, sous le numéro ...................................................... 
+
+Affiliée à la CNSS (1) sous le numéro .....................................................................................  
+
+Inscrit à la taxe professionnelle sous le numéro : ……………………………………………….……………… 
+
+Numéro de l’identifiant commun de l’entreprise : ……………………………….................................... 
+
+Relevé d’identité bancaire …………………………………………………………………………………………………. 
+
+Ouvert au nom ………………………………………………à la ………………..………………………………………… 
+
+Désigné ci-après par le terme « Prestataire de services » ou « Titulaire » 
+
+6- Partie réservée aux concurrents membres d’un groupement: 
+
+Nous soussignés :  
+
+  Membre n°1 : (Servir les renseignements le concernant)  
+  Membre n°2 : (Servir les renseignements le concernant)  
+  Membre n°n : (Servir les renseignements le concernant)  
+
+nous nous obligeons conjointement/solidairement (choisir la mention adéquate) et désignons 
+………………….. (prénom, nom et qualité) en tant que mandataire du groupement; 
+
+Désigné ci-après par le terme « Prestataire de services » ou « Titulaire » 
+
+IL A ETE ARRETE  ET CONVENU CE QUI SUIT  
+
+D’AUTRE PART 
+
+5 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ARTICLE 1. : 
+
+OBJET DU MARCHÉ 
+
+Le présent marché a pour objet l’acquisition, l’installation et la mise en service d’équipements 
+informatiques (matériels et logiciels) au profit de la Trésorerie Générale du Royaume. 
+
+ARTICLE 2. : 
+
+LIEUX D’EXÉCUTION 
+
+L'exécution des prestations se déroulera dans les locaux de la Trésorerie Générale du Royaume à Rabat Hay Riad et 
+Rabat Agdal. 
+
+ARTICLE 3. : 
+
+ MAITRE D’OUVRAGE 
+
+Le Maître d’Ouvrage du marché est le Chef de la Division du Budget et de la Logistique. 
+
+ARTICLE 4. : 
+
+MODE ET PROCÉDURE DE PASSATION DU MARCHÉ 
+Le  présent  marché  est  passé  par  Appel  d’Offres  ouvert  international  sur  offres  de  prix  en  application  de 
+l’alinéa 1 paragraphe I-1 et alinéa b) paragraphe 3 de l’article 19 et paragraphe 1 et alinéa b) paragraphe 3 
+de l’article 20 du Décret n° 2-22-431 du 15 Chaabane 1444 (8 mars 2023) relatif aux marchés publics. 
+
+ARTICLE 5. : 
+
+PIÈCES  INCORPOREES  AU MARCHÉ 
+
+Les pièces incorporées au marché sont : 
+1.  L’acte d’engagement ; 
+2.  Le Cahier des Prescriptions Spéciales ; 
+3.  Le bordereau des prix - détail estimatif ; 
+4.  L’offre technique ; 
+5.  Le Cahier des clauses administratives générales applicables aux marchés de travaux (CCAG-T) approuvé 
+
+par le Décret n° 2-14-394 du 06 Chaâbane 1437 (13 Mai 2016). 
+
+En cas de contradiction ou de différence entre les pièces incorporées au marché, ces pièces prévalent dans 
+l’ordre où elles sont énumérées ci-dessus. 
+
+ARTICLE 6. : 
+
+RÉFÉRENCES AUX TEXTES GÉNÉRAUX 
+
+Le Titulaire du marché est soumis aux textes suivants : 
+1.  Le  Dahir  n°  1-15-05  du  29  Rabii  II  1436  (19  février  2015)  portant  promulgation  de  la  loi  n°  112-13 
+
+relative au nantissement des marchés publics ; 
+
+2.  Le Décret n° 2-22-431 du 15 Chaabane 1444 (8 mars 2023) relatif aux marchés publics; 
+3.  Le  Décret  Royal  n°  330.66  du  10  Moharrem  1387  (21  Avril  1967)  portant  règlement  général  de  la 
+
+comptabilité publique tel qu’il a été complété ou modifié ; 
+
+4.  Le Décret 2-07-1235 du 5 Kaâda 1429 (4 novembre 2008) relatif au contrôle des dépenses de l’État; 
+5.  Le décret n° 2-16-344 du 17 Chaoual 1437 (22 juillet 2016) fixant les délais de paiement et les intérêts 
+
+moratoires relatifs aux commandes publiques tel qu’il a été complété ou modifié ; 
+
+6.  Le Décret n° 2.14.272 du 14 mai 2014 relatif aux avances en matière de marchés publics ; 
+7.  Le Cahier des Clauses Administratives Générales applicables aux marchés de travaux (CCAG-T) approuvé 
+
+par le Décret n° 2-14-394 du 06 Chaâbane 1437 (13 Mai 2016). 
+
+8.  Tous les textes législatifs et réglementaires rendus applicables à la date de la signature du marché. 
+
+Le Titulaire devra se procurer ces documents s’il ne les possède pas. Il ne pourra en aucun cas exciper de 
+l’ignorance de ceux-ci et se dérober aux obligations qui y sont contenues. 
+
+ARTICLE 7. : 
+
+VALIDITÉ  DU  MARCHÉ 
+
+Le présent marché ne sera valable et définitif qu’après son approbation par l’autorité compétente. 
+
+ARTICLE 8. : 
+
+DÉLAI  DE  NOTIFICATION  DE  L’APPROBATION DU MARCHÉ 
+
+En application de l’article 143 du décret n° 2-22-431 du 15 Chaabane 1444 (8 mars 2023), la notification de 
+l’approbation du marché doit intervenir dans un délai maximum de 60 jours à compter de la date fixée pour 
+l’ouverture des plis. 
+
+6 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Lorsque le délai de validité des offres est prorogé conformément aux dispositions de l’article 36 du décret n° 
+2-22-431, le délai d’approbation visé au premier alinéa ci-dessus est prorogé d’une période supplémentaire 
+qui ne peut dépasser la prorogation de validité des offres fixée par le maître d’ouvrage et acceptée par les 
+concurrents. 
+
+Sans préjudice des dispositions de l’article 36 précité, le maître d’ouvrage peut, le cas échéant, demander à 
+l’attributaire, de proroger la validité de son offre d’une durée supplémentaire ne dépassant pas trente jours. 
+A cet effet, il lui fixe une date limite pour faire connaître sa réponse. 
+
+Cette demande doit être adressée à l’attributaire avant l’expiration du délai de validité. 
+
+L’attributaire, dûment saisi, doit faire connaître sa réponse, par  tout moyen pouvant donner date certaine, 
+avant l’expiration de la date limite qui lui est impartie par le maître d’ouvrage. 
+
+Si l’attributaire accepte le nouveau délai proposé, il reste engagé vis-à-vis du maître d’ouvrage pendant ce 
+nouveau délai. 
+
+Si l’attributaire ne donne pas son accord à la demande de prorogation du délai de validité de son offre ou s’il 
+ne  répond  pas  dans  le  délai  qui  lui  est  imparti  par  le  maître  d’ouvrage,  mainlevée  lui  est  donnée  de  son 
+cautionnement  provisoire  au  plus  tard  48  heures  à  compter  de  la  date  de  réception  de  la  réponse  de 
+l’attributaire  ou  à  l’expiration  du  délai  qui  lui  est  imparti.  Dans  ce  cas,  il  est  procédé  à  l’annulation  de  la 
+procédure. 
+
+ARTICLE 9. : 
+
+DOMICILE  DU  TITULAIRE 
+
+A défaut par le titulaire de satisfaire aux obligations qui lui sont imposées par l'article 20 du CCAG-T, toutes 
+les notifications qui se rapportent au présent marché lui seront valablement faites à son siège de l’entreprise 
+dont l’adresse est indiquée dans le cahier des prescriptions spéciales. 
+
+ARTICLE 10. : 
+
+NANTISSEMENT 
+
+Dans l’éventualité d’une affectation en nantissement du marché, il sera fait application des dispositions de la 
+loi  n°112-13  du  29  Rabii  II  1436  (19  février  2015)  relative  au  nantissement  des  marchés  publics,  étant 
+précisé que : 
+
+a.  La  liquidation  des  sommes  dues  par  la  Trésorerie  Générale  du  Royaume  en  exécution  du  présent 
+marché,  sera  opérée  par  les  soins  du  Directeur  des  Ressources  et  du  Système  d’Information, 
+représenté par le chef de la Division du Budget et de la Logistique. 
+
+b.  Le chef de la Division du Budget et de la Logistique établit, suite à la demande du Titulaire du marché 
+ainsi  qu’au  bénéficiaire  du  nantissement  ou  subrogations,  sous  sa  responsabilité,  les  documents 
+indiqués  à  l'article  8  de  la  loi  n°112-13,  relative  au  nantissement  des  marchés  publics.  Le  Maître 
+d’Ouvrage  est  chargé  de  transmettre  directement  à  la  partie  bénéficiaire  du  nantissement  lesdits 
+documents avec communication d’une copie au Titulaire du marché et ce selon les modalités fixées à 
+l’article 8 de la loi n° 112-13 précitée. 
+
+c.  Les paiements prévus au marché seront effectués par le Trésorier Ministériel auprès du Ministère de 
+l’Économie  et  des  Finances,  seul  qualifié  pour  recevoir  les  éventuelles  subrogations  et  significations 
+des créanciers du Titulaire du marché. 
+
+En  application  des  dispositions  de  l’article  13  paragraphe  5  du  CCAG-T,  le  Maître  d’Ouvrage  délivrera  au 
+Titulaire,  sur  sa  demande  et  contre  récépissé,  un  exemplaire  spécial  du  marché  portant  la  mention 
+« exemplaire  unique »  dûment  signé,  et  indiquant  que  ladite  copie  est  délivrée  en  unique  exemplaire  et 
+destinée à former titre pour le nantissement du marché, conformément aux dispositions de l’article 4 de la loi 
+n° 112-13 précitée. 
+Ledit exemplaire unique est soumis aux formalités d’enregistrement. 
+
+ARTICLE 11. : 
+
+SOUS TRAITANCE 
+
+Les conditions de la sous-traitance sont celles prévues au niveau de l’article 151 du décret n°2-22-431 du 15 
+Chaabane 1444 (8 mars 2023) relatif aux marchés publics.  
+
+Le corps principal du présent appel d’offres est composé des prix n°1 à 2. 
+
+Les prestations qui ne peuvent faire l’objet de sous-traitance concernent des prix n°1 à 2. 
+
+7 
+
+ 
+ 
+ 
+ARTICLE 12. : 
+
+ASSURANCES ET RESPONSABILITÉS 
+
+Avant  tout  commencement  des  prestations,  le  Titulaire  doit  adresser  au  Maître  d’Ouvrage,  les  copies  des 
+attestations  des  polices  d’assurances  qu’il  doit  souscrire  et  qui  doivent  couvrir  les  risques  inhérents  à 
+l’exécution du marché et ce, conformément à l’article 25 du CCAG-T. 
+
+ARTICLE 13. : 
+
+FORMALITÉS  D’ENREGISTREMENT 
+
+Le  présent  marché  est  soumis  aux  formalités  d’enregistrement  conformément  aux  lois  et  règlements  en 
+vigueur. 
+
+ARTICLE 14. : 
+
+RÉSILIATION DU MARCHE 
+
+La résiliation du marché peut être prononcée dans les conditions et modalités prévues par le Décret n° 2-22-
+431 relatif aux marchés publics et celles prévues aux articles 69, 79 et 80 du CCAG-T. 
+La résiliation du marché ne fera pas obstacle à la mise en œuvre de l’action civile ou pénale qui pourrait être 
+intentée au Titulaire du marché en raison de ses fautes ou infractions. 
+En cas de nantissement du marché, le maître d’ouvrage est tenu d’informer le bénéficiaire du nantissement, 
+de  la  résiliation  du  marché,  conformément  à  l’article  9  de  la  loi  n°112-13  relative  au  nantissement  des 
+marchés publics. 
+
+ARTICLE 15. : 
+
+LUTTE CONTRE  LA FRAUDE  ET LA CORRUPTION 
+Les  dispositions  de  l’article  162  du  décret  n°2-22-431  du  15  Chaabane  1444  (8  mars  2023)  relatif  aux 
+marchés publics doivent être respectées. 
+
+ARTICLE 16. : 
+
+RÈGLEMENT DES  DIFFÉRENDS ET LITIGES 
+
+En cas de différends ou litiges entre le Maître d’Ouvrage et le Titulaire, il sera fait recours à la procédure 
+prévue par les articles 81, 82, 83 et 84 du CCAG-T. 
+En cas du nantissement du marché, le Maître d’Ouvrage est tenu d’informer le bénéficiaire du nantissement, 
+des litiges et contentieux survenant avec le Titulaire du marché, conformément à l’article 9 de la loi n° 112-
+13 relative au nantissement des marchés publics. 
+
+ARTICLE 17. : 
+
+PROPRIÉTÉ INDUSTRIELLE, COMMERCIALE OU INTELLECTUELLE  
+
+Le  prestataire  garantit  formellement  le  Maître  d’Ouvrage  contre  toutes  les  revendications  des  tiers 
+concernant  les  brevets  d’invention  relatifs  aux  procédés  et  moyens  utilisés,  marques  de  fabrique,  de 
+commerce et de service. 
+Il  appartient  au  prestataire  le  cas  échéant,  d’obtenir  les  cessions,  licence  d’exploitation  ou  autorisation 
+nécessaires et de supporter la charge des frais et redevances y afférentes. 
+
+ARTICLE 18. : 
+
+NATURE  DES  PRIX 
+
+Le présent marché est à prix unitaires.  
+Les  sommes  dues  au  Titulaire  du  marché  sont  calculées  par  application  des  prix  unitaires  portés  au 
+bordereau  des  prix  détail  estimatif,  joint  au  présent  cahier  des  prescriptions  spéciales,  aux  quantités 
+réellement exécutées conformément au marché. 
+Les prix du marché sont réputés comprendre toutes les dépenses résultant de l’exécution des prestations y 
+compris  le  bénéfice  et  tous  les  droits,  impôts,  taxes,  frais  généraux,  et  d'une  façon  générale  toutes  les 
+dépenses qui sont la conséquence nécessaire et directe l’exécution des prestations objet du marché. 
+
+ARTICLE 19. : 
+
+MODALITÉS  DE  RÈGLEMENT 
+
+L'Administration établira en temps opportun de l'exécution des prestations les décomptes provisoires.  
+
+Il est fait obligation de dépôt électronique des factures par le titulaire sur la plateforme de Gestion Intégrée 
+des dépenses « GID », conformément aux dispositions du décret n°2-16-344 du 22/07/2016 tel qu’il a été 
+modifié et complété. Les factures doivent décrire les fournitures livrées et indiquer les quantités livrées, le 
+montant total à payer ainsi que tous les éléments nécessaires à la détermination de ce montant. 
+
+Le règlement du marché sera effectué, conformément aux dispositions des articles 62 et 68 du C.C.A.G-T, 
+sur  la base  des décomptes en application  des prix  du bordereau des prix  –  détail estimatif aux quantités 
+réellement livrées, déduction faite de la retenue de garantie et l’application des pénalités de retard, le cas 
+échéant. 
+
+Le montant des décomptes est réglé au titulaire après constatation du service fait. 
+
+8 
+
+ 
+Le  Maître  d’ouvrage  se  libérera  des  sommes  dues  par  lui  en  faisant  donner  crédit  au  compte  bancaire 
+ouvert au nom du titulaire tel qu’il ressort de son acte d’engagement. 
+
+En  cas  de  nantissement,  toutes  modifications  affectant  les  modalités  de  règlement  feront  l’objet  d’un 
+avenant.  Ledit  avenant  sera  transmis  au  Trésorier  Ministériel  auprès  du  Ministère  de  l’Économie  et  des 
+Finances selon les formes et les délais prévus aux articles 5 et 6 de la loi n° 112-13 précitée. 
+
+ARTICLE 20. : 
+
+DÉLAI  D’EXÉCUTION 
+
+Le prestataire devra exécuter les prestations objet du marché dans un délai de Six (6) mois. 
+Le  délai  d’exécution  court  à  compter  de  la  date  de  l’ordre  de  service  prescrivant  le  commencement  de 
+l’exécution des prestations.  
+
+ARTICLE 21. : 
+
+PÉNALITÉS  DE  RETARD 
+
+A défaut d'avoir terminé l’exécution des prestations dans les délais prescrits, il sera appliqué au prestataire 
+une  pénalité  par  jour  calendaire  de  retard  de  1 ‰  (Un  pour  mille)  du  montant  initial  du  marché  majoré 
+éventuellement par les montants correspondants aux prestations supplémentaires ou d’augmentation dans la 
+masse des prestations conformément à l’article 65 du CCAG-T. 
+
+Cette  pénalité  sera  appliquée  de  plein  droit  et  sans  mise  en  demeure  sur  toutes  les  sommes  dues  au 
+prestataire.  
+
+L’application  de  ces  pénalités  ne  libère  en  rien  le  prestataire  de  l’ensemble  des  autres  obligations  et 
+responsabilités qu’il aura souscrites au titre du présent marché. 
+Toutefois, le montant cumulé de ces pénalités est plafonné à huit pour cent (8 %) du montant initial du 
+marché majoré éventuellement par les montants correspondant aux prestations supplémentaires ou 
+d’augmentation dans la masse des prestations. 
+Lorsque  le  plafond  des  pénalités  est  atteint,  l’autorité  compétente  est  en  droit  de  résilier  le  marché 
+conformément aux dispositions des articles 69, 79 et 80 du CCAG-T. 
+En cas de nantissement du marché, le Maître d’Ouvrage est tenu d’informer le bénéficiaire du nantissement, 
+des  pénalités  de  retard  appliquées  au  Titulaire  du  marché,  conformément  à  l’article  9  de  la  loi  n°  112-13 
+relative au nantissement des marchés publics. 
+
+ARTICLE 22. : 
+
+CAUTIONNEMENTS-RETENUE DE GARANTIE 
+
+Le cautionnement provisoire est fixé à Soixante mille dirhams (60.000,00 DH). 
+Le cautionnement définitif est fixé à trois pour cent (3 %) du montant initial du marché, arrondi au 
+dirham  supérieur  et  doit  être  constitué  dans  les  20 jours qui suivent  la  notification  de  l’approbation  du 
+marché. 
+Si le Titulaire ne réalise pas le cautionnement définitif dans un délai de 20 jours qui suivent la date de la 
+notification  de  l’approbation  du  marché,  le  montant  du  cautionnement  provisoire  fixé  ci-dessus  reste 
+acquis à l’État. 
+Le  cautionnement  définitif  sera  restitué  ou  la  caution  qui  le  remplace  est  libérée  à  la  suite  d’une 
+mainlevée délivrée par le Maître d’Ouvrage dès la signature du PV de la réception définitive du marché. 
+Les cautionnements provisoire et définitif peuvent être remplacés par des cautions personnelles et solidaires 
+s'engageant avec le prestataire à verser au Maître d’Ouvrage jusqu’à concurrence des garanties stipulées au 
+cahier  des  prescriptions  spéciales,  les  sommes  dont  il  viendrait  à  être  reconnu  débiteur  à  l'occasion  du 
+marché conclu. 
+Les  cautions  personnelles  et  solidaires  doivent  être  choisies  parmi  les  établissements  agréés  à  cet  effet 
+conformément à la législation en vigueur. 
+
+La retenue de garantie : 
+La retenue de garantie est fixée à dix pour cent (10 %) du montant de chaque acompte. Par dérogation à 
+l’article 64 du CCAG-T, la retenue de garantie cesse de croître lorsqu’elle atteint dix pour cent (10 %) du 
+montant du marché initial, augmenté le cas échéant, des montants des avenants.  
+La  retenue  de  garantie  peut  être  remplacée,  à  la  demande  du  prestataire,  par  une  caution  personnelle  et 
+solidaire constituée dans les conditions prévues par la réglementation en vigueur. 
+La  retenue  de  garantie  est  restituée  ou  la  caution  qui  la  remplace  est  libérée  à  la  suite  d’une  mainlevée 
+délivrée par le Maître d’Ouvrage dès la signature du PV de la réception définitive du marché.  
+
+9 
+
+ 
+ 
+ 
+ 
+ARTICLE 23. : 
+
+DÉLAI  ET ÉTENDUE DE GARANTIE 
+
+Le Titulaire garantit les équipements et les licences logiciels contre tout vice de conception ou de codage. Le 
+Titulaire livrera les équipements (matériels et logiciels) sur des supports neufs pourvus d'un certificat 
+d'origine. 
+Le Titulaire garantit les équipements (matériels et logiciels) pour une période de trois (3) ans à compter de 
+la date de réception provisoire desdits équipements. 
+Les équipements (matériels et logiciels) seront maintenus ou rétablis en bon état de fonctionnement sans 
+frais pour le Maître d’Ouvrage pendant toute la période de garantie : 
+
+1.  Prestations de maintenances des équipements : 
+
+a.  Maintenance préventive (visites semestrielles) : 
+
+La maintenance préventive, c'est à dire le contrôle périodique et le maintien du bon état technique de fonctionnement 
+des équipements et dispositifs sans exception ; 
+
+La maintenance préventive sera exécutée par le Titulaire selon les dates et heures convenues d'un commun accord avec 
+le Maître d’Ouvrage, et peuvent être programmées en fin de semaines et jours fériés ; 
+
+La maintenance préventive comprend les mises au point nécessaires et le remplacement des pièces hors d'usage ainsi 
+que  des  revues  techniques  et  des  vérifications  afin  de  déceler  les  possibles  dégradations  de  performances  et  de 
+proposer et planifier les actions de redressements adéquates. 
+
+b.  Maintenance corrective : 
+
+Ce service comprend : 
+
+ 
+
+ 
+
+ 
+
+Le rétablissement de la conformité des matériels aux spécifications annoncées dans la documentation technique 
+en intervenant sur ou en corrigeant et mettant à jour la documentation ; 
+L'exécution  de  toutes  les  réparations,  remplacements  et  mises  au  point  nécessaire  pour  assurer  le  bon 
+fonctionnement des machines et dispositifs ; 
+La maintenance corrective de premier niveau, à la demande du Maître d’Ouvrage, qui correspond à la détection 
+des  défauts  et  l'exécution  sur  site  des  opérations  suivantes  :  réparation,  mise  au  point  et  remplacement 
+standard des éléments reconnus défectueux ; 
+
+  Ceci doit se faire dans un délai de quatre (4) heures à compter de l'heure du 1er appel ; 
+  A défaut de pouvoir réaliser la maintenance de premier niveau sur site dans un délai maximum de vingt-quatre 
+(24)  heures  à  compter  de  l'heure  du  1er  appel,  le  Titulaire  s’engage  à  mettre  à  la  disposition  du  Maître 
+d’Ouvrage un équipement  de remplacement provisoire, au moins équivalent à celui défectueux, dans un délai 
+ne dépassant pas quarante-huit (48) heures à compter de l'heure du 1er appel ; 
+La  maintenance  de  second  niveau  qui  correspond  à  la  réparation  en  usine  ou  en  atelier  des  équipements 
+défectueux, doit être réalisée dans un délai ne dépassant pas cinq (5) jours à compter de l'heure du 1er appel ; 
+Les pièces dont l'échange serait nécessaire seront remplacées par des pièces neuves et équivalentes ; 
+Les modifications décidées par les services d'études du Titulaire en accord avec le Maître d’Ouvrage visant une 
+amélioration du niveau technologique et des performances des matériels et dispositifs installés. 
+
+ 
+ 
+
+ 
+
+2.  Revues techniques et Tunning : 
+Suite aux diverses prestations de maintenance citées précédemment, le Titulaire doit effectuer selon un planning arrêté 
+en commun accord avec le Maître d’Ouvrage, des revues techniques et tunning afin de réaliser les actions de correction 
+et de redressements adéquats sur la plateforme, cette action doit être soldée par un rapport de « REVUES 
+TECHNIQUES ET TUNING ». 
+
+Le Titulaire doit fournir des certificats de garantie des équipements (matériel et licences logiciel) installés 
+dont la date début de support commence le lendemain de la réception provisoire desdits équipements. 
+Pendant cette période de garantie, le Titulaire doit assurer conformément aux règles de l'art, et selon les 
+mêmes conditions du marché reconductible de maintenance, le bon état de fonctionnement des équipements 
+(matériels et logiciels) livrés et installés. 
+Le Maître d’Ouvrage pourra selon ses besoins procéder au transfert des licences acquises d’une machine à 
+une autre par simple demande écrite au Titulaire. Le Titulaire procédera alors à l’installation des licences 
+logicielles sur la machine nouvellement acquise, sans frais pour le Maître d’Ouvrage. 
+Le  Titulaire  garantit  le  transfert  de  compétence  au  cours  de  la  prestation  d’installation  et  de  mise  en 
+production. 
+
+10 
+
+ 
+ 
+ 
+ 
+ARTICLE 24. : 
+Les prix du marché sont fermes.  
+
+CARACTÈRE  DES  PRIX 
+
+Toutefois, si le taux de la taxe sur la valeur ajoutée est modifié postérieurement à la date limite de remise 
+des offres, le Maître d’Ouvrage répercute cette modification sur le prix du règlement. 
+
+ARTICLE 25. : 
+
+RÉCEPTIONS  PROVISOIRE  ET DÉFINITIVE 
+
+Le Maître d’Ouvrage prononcera la réception provisoire pour les prestations objet du marché conformément 
+aux dispositions de l’article 73 du CCAG-T. 
+
+La réception définitive est prononcée après l’expiration du délai de garantie fixé au niveau de l’article 23 du 
+marché et ce conformément aux dispositions de l’article 76 du CCAG-T. 
+
+Les réceptions provisoire et définitive sont sanctionnées, par des procès-verbaux de réception signés par les 
+membres de la commission de réception et par le Titulaire. 
+
+ARTICLE 26. : 
+
+PIÈCES MISES A LA DISPOSITION DU TITULAIRE 
+Conformément  à  l’article  13  du  CCAG-T,  le  Maître  d’Ouvrage  remet  gratuitement  au  Titulaire,  contre 
+décharge,  un  exemplaire  vérifié  et  certifié  conforme  de  l’acte  d’engagement,  du  cahier  des  prescriptions 
+spéciales et des pièces expressément désignées comme constitutives du marché. 
+
+ARTICLE 27. : 
+
+MESURES DE SÉCURITÉ 
+
+Le prestataire s’engage à respecter toutes les mesures de sécurité afférentes à l’exécution des prestations du 
+présent marché conformément aux dispositions de l’article 33 du CCAG-T. 
+
+ARTICLE 28. : 
+
+OBLIGATIONS DU PRESTATAIRE 
+
+Dans le cadre du présent marché, le Titulaire s’engagera à : 
+
+1.  Désigner  un  représentant  auprès  du  Maître  d’Ouvrage  muni  des  pouvoirs  nécessaires  pour 
+
+assurer tout le suivi de l’exécution du marché. 
+
+2.  Donner  suite  à  toute  demande  d’information  permettant  au  Maître  d’Ouvrage  d'assurer  le 
+
+contrôle des prestations. 
+
+3.  Obtenir pour, la réexportation de licences logicielles ou technologie mis à la disposition du Maître 
+d’Ouvrage  par  le  Titulaire,  l’autorisation  préalable  des  autorités  du  pays  d'origine  ou  de 
+conception de ces logiciels ou technologie. 
+
+ARTICLE 29. : 
+
+ CONDITIONS  DE   LIVRAISON ET D’INSTALLATION 
+L’exécution  des  prestations  dans  les  locaux  de  la  Trésorerie  Générale  du  Royaume  doit  s’effectuer 
+conformément à un planning de déploiement arrêté avec le Maître d’Ouvrage. 
+Le  Titulaire  est  tenu  d'aviser  le  Maître  d’Ouvrage  de  la  date  de  livraison  au  moins  cinq  (5)  jours  avant  le 
+commencement de la livraison.  
+
+ARTICLE 30. : 
+
+CONFIDENTIALITÉ DES RENSEIGNEMENTS 
+
+Le  Titulaire,  sauf  consentement  préalable  par  écrit  du  Maître  d’Ouvrage,  ne  communiquera  le  marché,  ni 
+aucune de ses clauses, ni aucune des spécifications ou informations fournies par le Maître d’Ouvrage ou en 
+son  nom  et  au  sujet  du  marché,  à  aucune  personne  autre  qu’une  personne  employée  par  le  Titulaire  à 
+l'exécution  du  marché.  Les  informations  transmises  à  une  telle  personne  le  seront  confidentiellement  et 
+seront limitées à ce qui est nécessaire à ladite exécution. 
+Tout  document,  autre  que  le  marché  lui-même,  demeurera  la  propriété  du  Maître  d’Ouvrage  et  tous  ses 
+exemplaires  seront  retournés  au  Maître  d’Ouvrage,  sur  sa  demande,  après  exécution  des  obligations 
+contractuelles. 
+
+ARTICLE 31. : 
+
+PRIX UNITAIRES PRINCIPAUX  
+
+Conformément à l’article 44 du décret n°2-22-431 du 15 Chaabane 1444 (8 mars 2023) relatif aux marchés 
+publics, les prix unitaires principaux sont: Néant. 
+
+ARTICLE 32. : 
+
+AVANCES 
+
+Conformément aux dispositions  du décret n° 2-14-272 du 14 Rajeb 1435 (14 Mai 2014), il sera octroyé au 
+titulaire du marché une avance dans les conditions fixées par ledit décret sur sa demande et après production 
+d’une  attestation  de  caution  personnelle  et  solidaire  du  même  montant  de  l’avance  délivrée  par  un 
+établissement financier autorisé pour ce faire par le ministre chargé des finances. 
+
+11 
+
+ 
+ 
+ 
+ 
+Le  montant  de  l’avance  est  fixé  à  10 %  du  montant  du  marché  TTC  conformément  aux  dispositions  de  ce 
+décret et dans les conditions qui y sont fixées. 
+
+La caution personnelle et solidaire doit être constituée par le titulaire dans les conditions qui sont fixées audit 
+décret et doit être déposée auprès du Maître d’Ouvrage. 
+
+Le  remboursement  de  l’avance  est  effectué  à  100 %  dès  que  le  montant  des  prestations  exécutées  par  le 
+titulaire du marché atteint 80 % du montant TTC des prestations qui lui sont confiées au titre dudit marché. 
+
+Le remboursement du montant de l’avance est effectué par déduction de 10 % de l’avance sur les acomptes 
+dus au titulaire du marché. 
+
+En cas de résiliation du marché quelle qu’en soit la cause, la liquidation du remboursement de l’avance est 
+immédiatement  effectuée  sur  les  sommes  dues  à  l’entreprise  ou  à  défaut  sur  la  caution  personnelle  et 
+solidaire. 
+
+En cas de nantissement du marché, les attestations des droits constatés doivent tenir compte du montant de 
+l’avance versée au titulaire du marché. 
+
+ARTICLE 33. : 
+
+ CONSISTANCE DE LA PRESTATION 
+
+1.  Solution de stockage: 
+
+La solution proposée par le Titulaire (matérielle et logicielle) doit s’intégrer à l’infrastructure du Maître d’ouvrage. Le 
+Titulaire s’engage à la fourniture, l’installation et la mise en service des deux baies de stockage Full Flash chacune au 
+niveau des deux Datacenters : Datacenter Rabat Hay Riad et Datacenter Rabat Agdal. 
+
+Les caractéristiques minimales (matériels et logiciels) pour chaque baie de stockage sont résumées comme suit : 
+
+Catégorie 
+
+Description 
+
+Marque 
+Format 
+
+Architecture 
+
+Contrôleurs 
+
+Taille du cache des contrôleurs (en total) 
+
+Interfaces supportées par la baie 
+
+Connectivité 
+
+Type d’accès à fournir 
+Niveaux de RAID supportés 
+
+Capacité Net disponible par baie de stockage 
+hors compression et déduplication 
+
+A préciser par le concurrent 
+Rackable 19", kit de montage à livrer 
+Architecture Native All Flash NVMe de bout en bout, 
+supportant la technologie NVMe uniquement 
+Architecture multi-contrôleurs unifiés (SAN et NAS) 
+La baie de stockage doit avoir une architecture Symmetric 
+Active/Active 
+Deux (2) contrôleurs unifiés (SAN + NAS) en actif-actif, 
+évolutifs. En cas d’extension par de nouveaux contrôleurs, 
+ceux-ci seront configurés en SAN et NAS. 
+Avec un minimum de 64 Cores de 2,6 GHz ou plus 
+256Go de mémoire cache totale au minimum, évolutive à 
+512Go sans ajout de nouveaux contrôleurs 
+- 16Gb / 32Gb / 64Gb FC 
+- 10/25 GBE optique 
+- 1 GbE / 10 GbE base-T 
+- 8 Ports Front-End Fibre Channel de 32 Gb/s pour connexion 
+hosts, échangeables à chaud 
+- 8 ports 25G SFP+ échangeables à chaud sans arrêt de 
+services 
+- 2 ports Ethernet pour l’administration (1 par contrôleur) 
+- Les SPF+ (25Gb) nécessaires doivent être fourni avec les 
+câbles et les modules de connexion convenables des deux 
+extrémités baies et switchs du Maitre d’ouvrage 
+iSCSI, FC, NFS, CIFS, vVols 
+Au minimum RAID 5 distribue, RAID 6 distribue 
+Une capacité net au minimum de 100TiB (TiBu) utilisables 
+après formatage en RAID 6, garantissant 300TiB (TiBe) 
+effectifs au minimum après compression et déduplication 
+avec l’engagement du constructeur, composée des disques 
+SSD Full NVMe et évolutive à 200TiB sans ajout de nouveau 
+
+12 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Caractéristiques physiques 
+
+Licences à fournir 
+
+Redondance  
+
+OS Supportés 
+
+Logiciel d’administration et de gestion 
+
+Outils de supervision 
+
+Evolutivité 
+
+Mises à jour 
+
+Garantie (Hardware et software) 
+
+enclosure. 
+
+  TiBe :  Tebibyte  effectifs  après  compression  et 
+
+déduplication 
+
+  TiBu :  Tebibyte  utilisables  hors  compression  et 
+
+déduplication 
+
+  Avec : 1TiB (Tebibyte) ≈ 1,0995x 1TB (terabyte) 
+
+Alimentation et ventilation redondante 
+Le soumissionnaire est tenu de préciser dans son offre la 
+consommation en électricité et en dissipation thermique 
+Thin provisionning 
+Snapshot 
+Clone 
+Qualité de service (QoS) 
+Fonction multi-tenant 
+Fonction de WORM 
+Compression et déduplication en ligne 
+Réplication Native Synchrone, Asynchrone et Mirror (SAN et 
+NAS) sans utilisation de solution intermédiaire 
+Fonction pour la mise en place d’un cluster actif-actif en SAN 
+et NAS. En cas de problème sur une baie, le basculement 
+vers la deuxième baie doit être automatique, sans 
+intervention manuelle et transparent pour les hosts 
+La baie doit être équipée d’une batterie de secours pour la 
+mémoire cache 
+Gestion des chemins d’accès redondants et élimination des 
+points de défaillance, redondance des contrôleurs, des 
+chemins et liens (FC, …) 
+IBM AIX, Windows Server, Linux, IBM PowerVM, VMware 
+vSphere, … 
+Interface Web de gestion du stockage avec tableaux de bord 
+pour surveiller l’activité des disques et des fonctionnalités de 
+stockage. 
+Cette interface doit permettre la surveillance proactive du 
+système au moyen d'alertes et de rapports. 
+Outil de supervision et d’analyse des performances des 
+différents composants de la baie 
+Fonction permettant la prédiction de la consommation de 
+capacité pour les mois à venir (capacity planning) 
+La baie proposée doit être extensible par ajout des tiroirs 
+d'extension disques SSD NVMe sur la même baie 
+Les mises à jour des firmwares doivent être à chaud sans 
+redémarrage des contrôleurs, ni interruption des opérations 
+des hosts 
+Garantie constructeur 3 ans. Le fournisseur est tenu de 
+fournir une attestation du constructeur au moment de la 
+livraison 
+Le constructeur de la baie doit avoir un bureau de 
+représentation et une équipe support au Maroc pour fournir 
+les pièces de rechange et assurer la maintenance des 
+équipements sur site (attestation constructeur) 
+
+2.  Installation, de mise en production : 
+
+Phase 1 : Moyens humains et composition de l’équipe projet : 
+
+Avant le commencement des prestations, le Titulaire doit mettre à la disposition du Maître d’Ouvrage une équipe projet 
+composée : 
+
+  D’un  Chef  de  projet  ayant  une  formation  académique  supérieure  ou  égale  à  Bac+5  et  une  expérience 
+
+professionnelle supérieure ou égale à 3 ans dans le domaine de gestion de projets. 
+
+13 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+  Au  minimum  deux  ressources  BAC+5,  certifiées  avec  une  expérience  minimale  de  5  ans  et  ayant  réalisé  au 
+
+moins un projet similaire durant les quatre dernières années ; 
+
+Phase 2 : Fourniture et installation des équipements : 
+
+Le Titulaire s’engage à fournir les produits et services suivants : 
+
+ 
+
+Fourniture  et  Installation  de  tout  équipement  nécessaire  au  fonctionnement  dans  les  bonnes  pratiques 
+(équipements de mise en rack, câblage, modules de connexion convenables SFP+ (25Gb) pour liaison des deux 
+extrémités SWITCHS et BAIES,…) ; 
+
+  Configuration des systèmes ; 
+ 
+
+L’attestation de licence et de support fournie par l’éditeur de la solution avec un Numéro d’enregistrement et de 
+support pour la période de garantie qui court à partir de la date de la réception provisoire ; 
+
+  Un compte pour accès au site de support de l’éditeur couvrant toute la période de garantie ; 
+ 
+
+La hotline téléphonique. 
+
+Phase 3 : Mise en œuvre de la solution 
+
+Le Titulaire doit assurer les prestations suivantes : 
+
+a.  Gestion de projet  
+
+Identifier les principales parties prenantes du Maître d’Ouvrage ; 
+
+  Présenter les objectifs et le périmètre détaillés de la mission ; 
+  Présenter l’équipe du Titulaire affectée à la mission ; 
+ 
+  Clarifier les rôles et responsabilités de chaque partie prenante Titulaire / Maître d’Ouvrage ; 
+  Convenir sur un mode de suivi et reporting de projet ; 
+  Décrire les documents de travail attendus dans le cadre de la mission ; 
+  Proposer un planning avec les grandes phases et dates limites ; 
+  Assurer un suivi du projet avec remontée des éventuels risques et blocages. 
+
+b.  Déploiement  
+
+  Déploiement,  mise  en  œuvre  et  intégration  des  deux  premiers  baie  de  stockage    avec  l’existant  sur  les  deux 
+
+sites de Rabat « Riad & Agdal » fonctionnant en mode actif-actif ; 
+
+  Tunning et le test de performance. 
+  Transfert de compétence aux équipes d’exploitation. 
+
+c.  Tests et recettes  
+
+  Tests des différentes fonctionnalités spécifiées :  
+                   . Tiering automatique ; 
+
+                       . Thin provisioning ; 
+                   . HA Actif-Actif ; 
+                   . Snapshot ; 
+                   . Clone ; 
+                   . Gestion du quota ; 
+                   . Réplication Native Synchrone, Asynchrone et Mirror (SAN et NAS) 
+                   . Protection des données (WORM) pour l’archivage ; 
+                   . Migration des données entre les LUNs ; 
+
+                         . Compression et déduplication. 
+
+  Test de remontée des alertes et journaux. 
+
+d.  Livrables : 
+
+Au cours de l’avancement du projet selon le planning défini, à l’issue de chacune des étapes du projet, le Titulaire est 
+tenu de produire et fournir au Maître d’Ouvrage les livrables convenus. La validation du Maître d’Ouvrage est requise 
+moyennant une réception formelle des livrables, avant le passage d’une étape de projet à la suivante. 
+
+Les fichiers constituant les livrables du projet seront dans des formats permettant leur exploitation et leur mise à jour 
+par  le  Maître  d’Ouvrage  (.odt,  .docx  &  .pdf).  Les  livrables  feront  l’objet  d’une  validation  de  la  part  du  Maître 
+d’Ouvrage dans des délais nécessaires et suffisants qui seront fixés d’un commun accord entre les deux parties. Dans 
+le cadre de la mise en œuvre de la solution, ci-après les documents à livrer à chaque phase : 
+
+État d’avancement 
+du projet 
+
+Pilotage du projet 
+
+Livrable 
+
+  Plan d’assurance Qualité ; 
+  Organisation de l’équipe projet ; 
+
+14 
+
+ 
+ 
+ 
+  Planning initial du projet et Suivi d’avancement du projet ; 
+  Compte-rendu de réunion, d’avancement et de pilotage. 
+  Dossiers des spécifications techniques détaillées ; 
+  Dossier  d’architecture  technique  y  compris  les  schémas  d’implémentation  et  le  plan 
+
+d’adressage 
+
+  Politique de sécurité des solutions. 
+  Manuels  d’installation,  de  paramétrage  et  de  configuration  de  chaque  composant 
+
+matériel et logiciel de l’infrastructure objet de cet appel d’offres ; 
+
+  Dossier d’exploitation de la solution détaillant les moyens d’exploitation de la solution 
+
+en mode production (guides d’utilisation, supervision, sauvegarde,) ; 
+
+  Plan et rapports des tests de reprise après incident. ; 
+  Dossier de recette (compte-rendu des différentes phases de tests avec fiches de tests 
+
+émargées). 
+
+  Planning des formations 
+  Supports de présentation/Formation 
+
+Ingénierie 
+
+Mise en Œuvre 
+
+Recette 
+
+Formation 
+
+Le Titulaire devra assurer, pendant toute la durée d'exécution du marché, une bonne coordination entre les différents 
+intervenants  pour  la  réalisation  des  objectifs.  Des  réunions  de  coordination  seront  tenues  à  la  diligence  du  Maître 
+d’Ouvrage ou du Titulaire. Ces réunions se tiendront au fur et à mesure de l'avancement des réalisations et à chaque 
+fois  qu'il  s'avère  nécessaire  de  définir  une  orientation  ou  de  décider  d'une  action.  Elles  feront  l'objet  de  comptes 
+rendus rédigés systématiquement par le Titulaire et soumis à l'approbation du Maître d’Ouvrage. 
+
+ARTICLE 34. : 
+
+ RETRAIT OU REMPLACEMENT DU PERSONNEL DU PRESTATAIRE 
+
+a)  Sauf  dans  le  cas  où  la  TGR  en  aurait  décidé  autrement,  aucun  changement  ne  sera  apporté  au 
+personnel du titulaire. Si, pour des raisons indépendantes de la volonté du titulaire, il s’avère né-
+cessaire de remplacer un des membres du personnel, le TITULAIRE fournira une personne d’une 
+qualification égale ou supérieure.  
+
+b)  Si la TGR n’est pas satisfaite de la performance d’un membre de l’équipe ou découvre qu’un des 
+membres du personnel s’est rendu passible d’un manquement sérieux ou est poursuivi pour crime 
+ou  délit,  ou  si  elle  a  des  raisons  suffisantes  pour  être  non  satisfaite  du  comportement  d’un  des 
+membres du personnel, le TITULAIRE devra alors, sur demande de la TGR, désigner dans un délai 
+de cinq (05) jours au maximum un remplaçant dont la qualification et l’expérience sont jugées ac-
+ceptables par celle-ci. 
+
+c)  Le personnel désigné par le titulaire, en remplacement conformément aux dispositions des clauses 
+(a) et (b) ci-dessus, sera soumis à approbation écrite préalable de la TGR. Le TITULAIRE prendra 
+à sa charge tous les frais de voyage et autres résultant de ce retrait et/ ou de ce remplacement. Il 
+ne pourra soumettre des demandes de paiements au titre des coûts supplémentaires résultant du 
+retrait ou remplacement du personnel. 
+
+Signature du Maître d’ouvrage 
+
+Signature du concurrent avec la mention 
+« lu et accepté ». 
+
+15 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Bordereau des prix-détail estimatif de l’appel d’offres ouvert international sur offres de prix 
+N°79/2025/TGR relatif à l’acquisition, l’installation et la mise en service d’équipements 
+informatiques (matériels et logiciels) au profit de la Trésorerie Générale du Royaume. 
+
+N° des prix 
+
+Désignation des fournitures 
+
+2 
+
+Baie de stockage  pour les deux 
+Datacenters de production de Rabat 
+à Hay Riad et Agdal. 
+
+Prix unitaire 
+Hors TVA en 
+chiffres 
+
+5 
+
+Prix total 
+
+6=4x5 
+
+Unité de 
+mesure ou 
+de compte 
+
+3 
+
+U 
+
+Quantité 
+
+4 
+
+2  
+
+1 
+
+1 
+
+2 
+
+Prestations d’Installation et de mise 
+en production 
+
+Ensemble 
+
+1 
+
+TOTAL HORS TVA 
+TVA (20 %) 
+
+TOTAL TTC 
+
+Fait à ………Le………………… 
+(Signature du concurrent) 
+
+16 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Partie n° II : Clauses relatives au marché reconductible pour la maintenance d’équipements informatiques 
+(matériels et logiciels)  installés dans les locaux de la trésorerie générale du Royaume. 
+
+ARTICLE 1. :  OBJET DE L’APPEL D’OFFRES 
+
+Le présent marché reconductible a pour objet la maintenance d’équipements informatiques 
+(matériels et logiciels)  installés dans les locaux de la trésorerie générale du Royaume dont 
+l’acquisition a fait l'objet du marché N°79A/2025/TGR. 
+
+ARTICLE 2. :  LIEUX D’EXÉCUTION 
+
+L'exécution des prestations se déroulera dans les locaux de la Trésorerie Générale du Royaume à Rabat Hay Riad et 
+Rabat Agdal. 
+
+ARTICLE 3. :  MAÎTRE D’OUVRAGE 
+
+Le Maître d’Ouvrage du marché est la Trésorerie Générale du Royaume représentée par le Chef de la Division 
+du Budget et de la Logistique. 
+
+ARTICLE 4. :  MODE ET PROCÉDURE DE PASSATION DU MARCHÉ 
+
+Le  présent  marché  est  passé  en  application  de  l’article  8,  de  l’alinéa  1  paragraphe  I-1  et  de  l’alinéa  a 
+paragraphe I-3 de l’article 19 et paragraphe 1 et alinéa b) paragraphe 3 de l’article 20 du Décret n° 2-22-
+431 du 15 Chaabane 1444 (8 mars 2023) relatif aux marchés publics. 
+
+ARTICLE 5. :  PIÈCES  INCORPOREES  AU MARCHÉ 
+
+Les pièces incorporées au marché sont : 
+
+1.  L’acte d’engagement ; 
+2.  Le Cahier des Prescriptions Spéciales ; 
+3.  L’offre technique ; 
+4.  Le bordereau des prix - détail estimatif ; 
+5.  Le Cahier des Clauses Administratives Générales applicable aux marchés de services portant sur les 
+prestations d’études  et de  maîtrise d’œuvre  passés pour le  compte de l’État (CCAG-EMO) approuvé 
+par le Décret n° 2-01-2332 du 22 Rabii I 1423 (4 juin 2002). 
+
+En cas de contradiction ou de différence entre les pièces incorporées au marché, ces pièces prévalent dans 
+l’ordre où elles sont énumérées ci-dessus. 
+
+ARTICLE 6. :  RÉFÉRENCES AUX TEXTES GÉNÉRAUX 
+
+Le Titulaire du marché est soumis aux textes suivants : 
+
+1.  Le Dahir n° 1-15-05 du 29 Rabii II 1436 (19 février 2015)  portant promulgation de la loi n° 112-13 
+
+relative au nantissement des marchés publics ; 
+
+2.  Le Décret n° 2-22-431 du 15 Chaabane 1444 (8 mars 2023) relatif aux marchés publics; 
+3.  Le  Décret  Royal  n°  330.66  du  10  Moharrem  1387  (21  avril  1967)  portant  règlement  général  de  la 
+
+comptabilité publique tel qu’il a été complété ou modifié ; 
+
+4.  Le Décret 2-07-1235 du 5 kaâda 1429 (4 novembre 2008) relatif au contrôle des dépenses de l’État ; 
+5.  Le  décret  n°  2-16-344  du  17  chaoual  1437  (22  juillet  2016)  fixant  les  délais  de  paiement  et  les 
+
+intérêts moratoires relatifs aux commandes publiques tel qu’il a été complété ou modifié ; 
+
+6.  Le Cahier des Clauses Administratives Générales applicable aux marchés de services portant sur les 
+prestations d’études  et de  maîtrise d’œuvre  passés pour le  compte de l’État (CCAG-EMO) approuvé 
+par le Décret n° 2-01-2332 du 22 rabii I 1423 (4 juin 2002). 
+
+7.  Tous les textes législatifs et réglementaires rendus applicables à la date de la signature du marché. 
+Le Titulaire devra se procurer ces documents s’il ne les possède pas. Il ne pourra en aucun cas exciper 
+de l’ignorance de ceux-ci et se dérober aux obligations qui y sont contenues. 
+
+ARTICLE 7. :  VALIDITÉ DU MARCHÉ 
+
+Le marché ne sera valable et définitif qu’après son approbation par l’autorité compétente.  
+
+ARTICLE 8. :  DÉLAI DE NOTIFICATION DE L’APPROBATION DU MARCHÉ 
+
+En application de l’article 143 du décret n° 2-22-431 du 15 Chaabane 1444 (8 mars 2023), la notification de 
+l’approbation du marché doit intervenir dans un délai maximum de 60 jours à compter de la date fixée pour 
+l’ouverture des plis. 
+
+17 
+
+ 
+Lorsque le délai de validité des offres est prorogé conformément aux dispositions de l’article 36 du décret n° 
+2-22-431, le délai d’approbation visé au premier alinéa ci-dessus est prorogé d’une période supplémentaire 
+qui ne peut dépasser la prorogation de validité des offres fixée par le maître d’ouvrage et acceptée par les 
+concurrents. 
+Sans préjudice des dispositions de l’article 36 précité, le maître d’ouvrage peut, le cas échéant, demander à 
+l’attributaire, de proroger la validité de son offre d’une durée supplémentaire ne dépassant pas trente jours. 
+A cet effet, il lui fixe une date limite pour faire connaître sa réponse. 
+Cette demande doit être adressée à l’attributaire avant l’expiration du délai de validité. 
+L’attributaire, dûment saisi, doit faire connaître sa réponse, par  tout moyen pouvant donner date certaine, 
+avant l’expiration de la date limite qui lui est impartie par le maître d’ouvrage. 
+Si l’attributaire accepte le nouveau délai proposé, il reste engagé vis-à-vis du maître d’ouvrage pendant ce 
+nouveau délai. 
+Si l’attributaire ne donne pas son accord à la demande de prorogation du délai de validité de son offre ou s’il 
+ne  répond  pas  dans  le  délai  qui  lui  est  imparti  par  le  maître  d’ouvrage,  mainlevée  lui  est  donnée  de  son 
+cautionnement  provisoire  au  plus  tard  48  heures  à  compter  de  la  date  de  réception  de  la  réponse  de 
+l’attributaire  ou  à  l’expiration  du  délai  qui  lui  est  imparti.  Dans  ce  cas,  il  est  procédé  à  l’annulation  de  la 
+procédure. 
+
+ARTICLE 9. :  ÉLECTION DE DOMICILE 
+
+Pour l’élection du domicile, il faut se conformer aux dispositions de l’article 17 du CCAG-EMO 
+
+ARTICLE 10. :  NANTISSEMENT 
+
+Dans l’éventualité d’une affectation en nantissement du marché, il sera fait application des dispositions de la 
+loi  n°112-13  du  29  Rabii  II  1436  (19  février  2015)  relative  au  nantissement  des  marchés  publics,  étant 
+précisé que : 
+a.  La liquidation des sommes dues par la Trésorerie Générale du Royaume en exécution du présent marché, 
+sera  opérée  par  les  soins  du  Directeur  des  Ressources  et  du  Système  d’Information,  représenté  par  le 
+chef de la Division du Budget et de la Logistique. 
+
+b.  Le Directeur des Ressources et du Système d’Information représenté par le chef de la Division du Budget 
+et  de  la  Logistique  établit,  suite  à  la  demande  du  Titulaire  du  marché  ainsi  qu’au  bénéficiaire  du 
+nantissement ou subrogations, sous sa responsabilité, les documents indiqués à l’article 8 de la loi n°112-
+13,  relative  au  nantissement  des  marchés  publics.  Le  Maître  d’Ouvrage  est  chargé  de  transmettre 
+directement à la partie bénéficiaire du nantissement lesdits documents avec communication d’une copie 
+au Titulaire du marché et ce selon les modalités fixées à l’article 8 de la loi n° 112-13 précitée. 
+
+c.  Les  paiements  prévus  au  marché  seront  effectués  par  le  Trésorier  Ministériel  auprès  du  Ministère  de 
+l’Économie et des Finances, seul qualifié pour recevoir les éventuelles subrogations et  significations des 
+créanciers du Titulaire du marché. 
+
+En application des dispositions de l’article 11 paragraphe 5 du CCAG-EMO, le Maître d’Ouvrage délivrera au 
+Titulaire,  sur  sa  demande  et  contre  récépissé,  un  exemplaire  spécial  du  marché  portant  la  mention 
+« exemplaire  unique »  dûment  signé,  et  indiquant  que  ladite  copie  est  délivrée  en  unique  exemplaire  et 
+destinée à former titre pour le nantissement du marché, conformément aux dispositions de l’article 4 de la loi 
+n° 112-13 précitée. 
+
+Ledit exemplaire unique est soumis aux formalités d’enregistrement. 
+
+La  dématérialisation  du  nantissement  aura  lieu  conformément  aux  dispositions  des  articles  46  et  60  de 
+l’arrêté du Ministre délégué auprès de la Ministre de l’Economie et des Finances, chargé du Budget n°1692-
+23 du 4 Hijja 1444 (23/06/2023) relatif à la dématérialisation des procédures, des documents et des pièces 
+relatifs aux marchés publics. 
+
+ARTICLE 11. :  SOUS-TRAITANCE 
+
+Les conditions de la sous-traitance sont celles prévues au niveau de l’article 151 du décret n°2-22-431 du 15 
+Chaabane 1444 (8 mars 2023) relatif aux marchés publics.  
+
+Le corps principal du présent appel d’offres est composé du prix n°1. 
+
+Les prestations qui ne peuvent faire l’objet de sous-traitance concernent le prix n°1. 
+
+18 
+
+ 
+ARTICLE 12. :  ASSURANCES 
+
+Le Titulaire doit adresser à l’Administration, avant tout commencement des prestations, les attestations des 
+polices d’assurance qu’il doit souscrire et qui doivent couvrir les risques inhérents à l’exécution du marché et 
+ce, conformément aux dispositions de l’article 20 du CCAG-EMO, tel qu’il a été modifié et complété. 
+
+ARTICLE 13. :  FORMALITÉS D’ENREGISTREMENT 
+
+Le  présent  marché  est  soumis  aux  formalités  d’enregistrement  conformément  aux  lois  et  règlements  en 
+vigueur. 
+
+ARTICLE 14. :  RÉSILIATION DU MARCHÉ 
+
+Le  marché peut être résilié  conformément  aux  dispositions du  CCAG-EMO  et du Décret n° 2-22-431  relatif 
+aux marchés publics. 
+
+ARTICLE 15. :  LUTTE CONTRE LA FRAUDE ET LA CORRUPTION 
+
+Les  dispositions  de  l’article  162  du  décret  n°2-22-431  du  15  Chaabane  1444  (8  mars  2023)  relatif  aux 
+marchés publics doivent être respectées.  
+
+ARTICLE 16. :  MESURES COERCITIVES ET RÈGLEMENT DES DIFFÉRENDS ET DES LITIGES 
+
+En  cas  de  litige  entre  le  Maître  d’Ouvrage  et  le Titulaire,  il  sera  fait  recours  à  la  procédure  prévue  par  les 
+articles 52, 53 et 54 du C.C.A.G-EMO. 
+Si  cette  procédure  ne  permet  par  le  règlement  du  litige,  celui-ci  sera  soumis  aux  tribunaux  compétents, 
+conformément à l’article 55 du C.C.A.G-EMO. 
+En cas de nantissement du marché, le Maître d’Ouvrage est tenu d’informer le bénéficiaire du nantissement, 
+des litiges et contentieux survenant avec le Titulaire du marché, conformément à l’article 9 de la loi n° 112-
+13 relative au nantissement des marchés publics. 
+
+ARTICLE 17. :  NATURE DES PRIX 
+
+Le présent marché est à prix unitaires. 
+Le concurrent est tenu de proposer un montant annuel de maintenance. 
+Les  sommes  dues  au  Titulaire  du  marché  sont  calculées  par  application  des  prix  unitaires  portés  au 
+bordereau  des  prix  détail  estimatif,  joint  au  présent  cahier  des  prescriptions  spéciales,  aux  quantités 
+réellement exécutées conformément au marché. 
+
+ARTICLE 18. :  MODALITÉS DE RÈGLEMENT 
+
+Le  règlement  des  prestations  réalisées  sera  effectué  sur  la  base  de  décomptes  établis  par  le  Maître 
+d’Ouvrage. 
+Le  montant  de  chaque  décompte  est  réglé  au  Titulaire  après  réception  par  le  Maître  d’Ouvrage  des 
+prestations objet du marché. 
+Seules sont réglées les prestations prescrites par le présent cahier des prescriptions spéciales ou par ordre 
+de service notifié par le Maître d’Ouvrage. 
+Le Maître d’Ouvrage se libérera des sommes dues par lui en faisant donner crédit au compte courant postal, 
+bancaire ou Trésor ouvert au nom du Titulaire tel qu’il ressort de son acte d’engagement. 
+En  cas  de  nantissement,  toutes  modifications  affectant  les  modalités  de  règlement  feront  l’objet  d’un 
+avenant.  Ledit  avenant  sera  transmis  au  Trésorier  Ministériel  auprès  du  Ministère  de  l’Économie  et  des 
+Finances selon les formes et les délais prévus aux articles 5 et 6 de la loi n° 112-13 précitée. 
+
+ARTICLE 19. :  REDEVANCE ET CONDITIONS DE PAIEMENT  
+
+  Le  paiement  des  prestations  de  la  maintenance  est  consenti,  moyennant  le  règlement  par  le  Maître 
+d’Ouvrage de la redevance annuelle portée sur le  bordereau des prix détail estimatif. La redevance  due 
+pour  une  fraction  d’un mois  est  décomptée  au  prorata temporis  sur  une  base  mensuelle  du  nombre  de 
+jours du mois considéré.  
+
+  Le paiement s’effectuera en application du prix unitaire aux quantités réellement exécutées. 
+
+  Les paiements des redevances interviendront à la fin de chaque semestre calendaire à compter de la date 
+
+fixée dans l’ordre de service prescrivant le commencement de l’exécution des prestations; 
+
+  Les décomptes sont semestriels et payables à terme échu; 
+
+  Les redevances indiquées dans le bordereau des prix - détail estimatif comprennent tous droits et taxes 
+applicables au marché reconductible selon la réglementation fiscale en vigueur à la signature du marché. 
+
+19 
+
+ 
+Toute variation de la TVA sera à la charge du Maître d’Ouvrage est répercutée sur le prix de règlement du 
+marché. 
+
+  Le Maître d’Ouvrage établit, à la fin de chaque année budgétaire un décompte définitif partiel à hauteur 
+du montant des prestations réalisées au titre de la période considérée et un décompte définitif et général 
+à la fin de la dernière période du marché reconductible, à hauteur du montant des prestations réalisées 
+au titre de la durée totale du marché reconductible. 
+
+ARTICLE 20. :  DÉLAI D’EXÉCUTION 
+
+Le prestataire devra pour la 1ère année, réaliser les prestations désignées en objet jusqu’au 31 décembre de 
+l’année en cours. 
+
+La durée du marché court à compter de la date prévue par l’ordre de service prescrivant le commencement 
+de la réalisation des prestations. 
+
+Le présent marché est reconduit tacitement d’année en année dans la limite d’une durée totale de trois (3) 
+années consécutives.  
+
+La non reconduction du marché reconductible est prise à l’initiative de l’une des deux parties au marché.  
+
+-  moyennant un préavis établit par le Maître d’ouvrage de (1) un mois adressé au titulaire ; 
+-  moyennant un préavis établit par le Titulaire de (6) six mois adressé au maître d’ouvrage ; 
+
+En cas de non reconduction, le marché est résilié. 
+
+ARTICLE 21. :  PÉNALITÉS POUR RETARD 
+
+A défaut par le Titulaire d’avoir commencé les prestations à la date déterminée conformément à l’ordre de 
+service précité, il lui sera appliqué une pénalité par jour de vingt pour mille (20 ‰) du montant du marché 
+reconductible modifié ou complété par les avenants intervenus. 
+En  plus,  en  cas  de  non-respect  par  le  Titulaire  des  engagements  contractuels  du  marché  reconductible  et 
+notamment les délais prévus aux articles 26 et 35 du présent marché, il lui sera appliqué une pénalité par 
+jour de retard d’intervention, de vingt pour mille (20 ‰) du montant initial du marché reconductible modifié 
+ou complété le cas échéant par les avenants intervenus. Toute fraction de journée sera considérée comme 
+une journée de retard. 
+Ces  pénalités  seront  appliquées  de  plein  droit  et  sans  mise  en  demeure  sur  toutes  les  sommes  dues  au 
+prestataire de services. 
+Le  montant  des  pénalités  est  plafonné  à  10 %  du  montant  initial  du  marché  éventuellement  modifié  ou 
+complété le cas échéant par les montants des avenants. 
+Lorsque  le  plafond  des  pénalités  est  atteint,  l’autorité  compétente  est  en  droit  de  résilier  le  marché  après 
+mise en demeure préalable et sans préjudice de l'application des mesures coercitives prévues par l’article 52 
+du CCAG-EMO. 
+En cas de nantissement du marché, le Maître d’Ouvrage est tenu d’informer le bénéficiaire du nantissement, 
+des  pénalités  de  retard  appliquées  au  Titulaire  du  marché,  conformément  à  l’article  9  de  la  loi  n°  112-13 
+relative au nantissement des marchés publics. 
+
+ARTICLE 22. :  CAUTIONNEMENTS – RETENUE DE GARANTIE 
+
+Cautionnement provisoire : 
+Par  dérogation  aux  stipulations  de  l’article  12  du  CCAG-EMO,  le  cautionnement  provisoire  n’est  pas  exigé 
+pour les prestations de maintenance. 
+
+Cautionnement définitif : 
+Il est fixé à trois pour cent (3 %) du montant initial du marché et doit être constitué dans les 30 jours qui 
+suivent la notification de l’approbation du marché. 
+Le cautionnement définitif sera restitué ou la caution qui le remplace est libérée à la suite d’une mainlevée 
+délivrée  par  le  Maître  d’Ouvrage  dans  un  délai  maximum  de  trois  mois  suivant  la  date  de  la  réception 
+définitive du marché.  
+La retenue de garantie : 
+Par dérogation à l’article 13 du CCAG-EMO, Le Titulaire est dispensé de la retenue de garantie. 
+
+ARTICLE 23. :  CARACTÈRE DES PRIX  
+
+Les prix du marché sont fermes et non révisables. 
+
+20 
+
+ 
+ 
+Le  prix  du  marché  comprend  le  bénéfice  et  tous  droits,  impôts,  taxes,  frais  généraux,  faux  frais  et  d’une 
+façon générale toutes les dépenses qui sont la conséquence nécessaire et directe de la prestation objet du 
+marché jusqu'au lieu d'exécution de ladite prestation. 
+Toutefois, si le taux de la taxe sur la valeur ajoutée est modifié postérieurement à la date limite de remise 
+des offres, le Maître d’Ouvrage répercute cette modification sur le prix du règlement.  
+
+ARTICLE 24. :  CONDITIONS DE RÉCEPTION  
+
+Réception définitive partielle : 
+
+À la fin de chaque semestre, le Maître d’Ouvrage procédera à la réception définitive partielle des prestations 
+réalisées,  si  le  Titulaire  a  bien  rempli  ses  engagements  contractuels  en  matière  de  maintenance,  objet  du 
+marché reconductible et qui sera constatée par la certification du service fait. 
+
+Réception définitive : 
+
+À la fin de la durée totale du marché, le Maître d’Ouvrage procédera à la réception définitive, si le Titulaire a 
+bien rempli ses engagements contractuels en matière de maintenance, objet du marché. Un procès-verbal de 
+réception définitive sera établi par le Maître d'Ouvrage. 
+
+ARTICLE 25. :  MESURES DE SÉCURITÉ 
+
+Le  prestataire de services s’engage à respecter toutes les  mesures de sécurité afférentes  à l’exécution  des 
+prestations du présent marché conformément aux dispositions de l’article 24 du CCAG-EMO. 
+
+ARTICLE 26. :  CONSISTANCE DES PRESTATIONS 
+
+Le  Titulaire  doit  s’engager  vis-à-vis  du  Maître  d’Ouvrage  à  assurer  les  prestations  de  maintenance  des  équipements 
+informatiques (matériels et logiciels) objet du marché d’acquisition, d’installation et de mise en service.  
+
+Le Titulaire met à la disposition du Maître d’Ouvrage les prestations de maintenance suivantes : 
+
+3.  Prestations de support logiciel : 
+Le Titulaire doit mettre à la disposition du Maître d’Ouvrage un accès aux nouvelles versions mineures et majeures de 
+tous les logiciels fournis dans le présent marché, soit avec les serveurs, soit pour la solution de virtualisation : 
+
+L’accès support auprès du constructeur et aux nouvelles versions mineures et majeures des contrôleurs ; 
+
+ 
+  Accès  au  site  support  international  de  l’éditeur  de  la  solution  NAS,  24h/24  et  7j/7,  pour  téléchargement  des 
+
+nouvelles versions mineures et majeures.   
+
+4.  Prestations de maintenances des équipements : 
+
+c.  Maintenance préventive (visites semestrielles) : 
+
+La maintenance préventive, c'est à dire le contrôle périodique et le maintien du bon état technique de fonctionnement 
+des équipements et dispositifs sans exception ; 
+
+La maintenance préventive sera exécutée par le Titulaire selon les dates et heures convenues d'un commun accord avec 
+le Maître d’Ouvrage, et peuvent être programmées en fin de semaines et jours fériés ; 
+
+La maintenance préventive comprend les mises au point nécessaires et le remplacement des pièces hors d'usage ainsi 
+que  des  revues  techniques  et  des  vérifications  afin  de  déceler  les  possibles  dégradations  de  performances  et  de 
+proposer et planifier les actions de redressements adéquates. 
+
+d.  Maintenance corrective : 
+
+Ce service comprend : 
+
+ 
+
+ 
+
+ 
+
+Le rétablissement de la conformité des matériels aux spécifications annoncées dans la documentation technique 
+en intervenant sur ou en corrigeant et mettant à jour la documentation ; 
+L'exécution  de  toutes  les  réparations,  remplacements  et  mises  au  point  nécessaire  pour  assurer  le  bon 
+fonctionnement des machines et dispositifs ; 
+La maintenance corrective de premier niveau, à la demande du Maître d’Ouvrage, qui correspond à la détection 
+des  défauts  et  l'exécution  sur  site  des  opérations  suivantes  :  réparation,  mise  au  point  et  remplacement 
+standard des éléments reconnus défectueux ; 
+
+  Ceci doit se faire dans un délai de quatre (4) heures à compter de l'heure du 1er appel ; 
+  A défaut de pouvoir réaliser la maintenance de premier niveau sur site dans un délai maximum de vingt-quatre 
+(24)  heures  à  compter  de  l'heure  du  1er  appel,  le  Titulaire  s’engage  à  mettre  à  la  disposition  du  Maître 
+
+21 
+
+ 
+ 
+d’Ouvrage un équipement  de remplacement provisoire, au moins équivalent à celui défectueux, dans un délai 
+ne dépassant pas quarante-huit (48) heures à compter de l'heure du 1er appel ; 
+La  maintenance  de  second  niveau  qui  correspond  à  la  réparation  en  usine  ou  en  atelier  des  équipements 
+défectueux, doit être réalisée dans un délai ne dépassant pas cinq (5) jours à compter de l'heure du 1er appel ; 
+Les pièces dont l'échange serait nécessaire seront remplacées par des pièces neuves et équivalentes ; 
+Les modifications décidées par les services d'études du Titulaire en accord avec le Maître d’Ouvrage visant une 
+amélioration du niveau technologique et des performances des matériels et dispositifs installés. 
+
+ 
+
+ 
+ 
+
+5.  Revues techniques et Tunning : 
+Suite aux diverses prestations de maintenance citées précédemment, le Titulaire doit effectuer selon un planning arrêté 
+en commun accord avec le Maître d’Ouvrage, des revues techniques et tunning afin de réaliser les actions de correction 
+et  de  redressements  adéquats  sur  la  plateforme,  cette  action  doit  être  soldée  par  un  rapport  de  « REVUES 
+TECHNIQUES ET TUNING ». 
+
+ARTICLE 27. :  CONTRÔLE DES PRESTATIONS 
+
+Nonobstant le contrôle et la surveillance normale des prestations par l’Administration, le Titulaire doit fournir 
+à  l'Administration  les  éléments  d’informations  sur  les  conditions  d’exécution  du  marché  sous  forme  de 
+rapports semestriels. 
+En  outre,  il  doit  informer  le  Maître  d’Ouvrage  de  tous  les  incidents  ou  problèmes  qui  interviennent  durant 
+l'accomplissement de sa tâche ainsi que des mesures prises pour y remédier. 
+
+ARTICLE 28. :  DISPONIBILITÉ DU SERVICE 
+
+Le service est assuré pendant une durée de huit (8) heures consécutives, interrompues par le déjeuner, dite 
+“période  principale  de  maintenance”  comprise  au  choix  du  Maître  d’Ouvrage  entre  8 heures  30  minutes  et 
+16 heures  trente  minutes,  du  Lundi  au  Vendredi.  L’horaire  ci-dessus  pourra  être  à  la  demande  du  Maître 
+d’Ouvrage,  remplacé  par  un  autre  horaire  d’égale  durée,  arrêté  d'un  commun  accord  par  les  deux  parties 
+quinze (15) jours avant le début du nouveau horaire. 
+Sous  réserve  d’un  préavis  de  quinze  jours,  le  Maître  d’Ouvrage  peut  modifier  les  horaires  de  maintenance 
+qu’il a choisis par des horaires équivalents compris dans la "période principale de maintenance". 
+Les  accords  nécessaires  interviendront  entre  le  Maître  d’Ouvrage  et  le  Titulaire  pour  que  les  équipements 
+soient  mis  à  la  disposition  du  personnel  de  ce  dernier  le  temps  nécessaire  au  contrôle  de  leur  bon  état 
+technique, et aux modifications pendant la période principale de maintenance. 
+
+ARTICLE 29. :  OBLIGATIONS DU MAITRE D’OUVRAGE 
+
+Le  Maître  d’Ouvrage  devra  signaler  au  Titulaire  toute  panne  survenue  dans  le  fonctionnement  des 
+équipements objet du marché. Il s’engage à ce qui suit : 
+1.  Le respect des règles d’emploi des équipements sans les déplacer ou les modifier sauf accord préalable 
+
+du Titulaire ; 
+
+2.  L'accès  des  équipements  au  profit  du  Titulaire  le  temps  nécessaire  pour  effectuer  les  prestations  de 
+
+maintenance et la mise à sa disposition des meilleures conditions de travail possibles ; 
+
+3.  L'exécution des opérations prévues dans les notices d’utilisations. 
+
+ARTICLE 30. :  RETRAIT OU REMPLACEMENT DU PERSONNEL DU PRESTATAIRE 
+
+a.  Sauf dans le cas où le Maître d’Ouvrage en aurait décidé autrement, aucun changement ne sera apporté 
+au  personnel  du  Titulaire.  Si,  pour  des  raisons  indépendantes  de  la  volonté  du  Titulaire,  il  s’avère 
+nécessaire  de  remplacer  un  des  membres  du  personnel,  le  Titulaire  fournira  une  personne  d’une 
+qualification égale ou supérieure.  
+
+b.  Si le Maître d’Ouvrage n’est pas satisfait de la performance d’un membre de l’équipe ou découvre qu’un 
+des membres du personnel s’est rendu passible d’un manquement sérieux ou est poursuivi pour crime ou 
+délit,  ou  s’il  a  des  raisons  suffisantes  pour  être  non  satisfait  du  comportement  d’un  des  membres  du 
+personnel, le Titulaire devra alors, sur demande motivée du Maître d’Ouvrage, désigner immédiatement 
+un remplaçant dont la qualification et l’expérience sont jugées acceptables par celui-ci. 
+
+c.  Le personnel désigné par le Titulaire, en remplacement conformément aux dispositions des clauses (a) et 
+(b) ci-dessus, sera soumis à approbation écrite préalable du Maître d’Ouvrage. Le Titulaire prendra à sa 
+charge tous les frais de voyage et autres résultant de ce retrait et/ ou de ce remplacement. Il ne pourra 
+soumettre  des  demandes  de  paiements  au  titre  des  coûts  supplémentaires  résultant  du  retrait  ou 
+remplacement du personnel. 
+
+22 
+
+ 
+ARTICLE 31. :  RÉSERVE DE PROPRIÉTÉ 
+
+Le matériel d'essai, l'outillage et les pièces détachées déposées chez le Maître d’Ouvrage pour l'exécution du 
+service de maintenance, restent la propriété du Titulaire. 
+
+ARTICLE 32. :  CONFIDENTIALITÉ DES RENSEIGNEMENTS 
+
+Le  Titulaire,  sauf  consentement  préalable  par  écrit  du  Maître  d’Ouvrage,  ne  communiquera  le  marché,  ni 
+aucune de ses clauses, ni aucune des spécifications ou informations fournies par le Maître d’Ouvrage ou en 
+son  nom  et  au  sujet  du  marché,  à  aucune  personne  autre  qu’une  personne  employée  par  le  Titulaire  à 
+l'exécution  du  marché.  Les  informations  transmises  à  une  telle  personne  le  seront  confidentiellement  et 
+seront limitées à ce qui est nécessaire à ladite exécution. 
+Tout  document,  autre  que  le  marché  lui-même,  demeurera  la  propriété  du  Maître  d’Ouvrage  et  tous  ses 
+exemplaires  seront  retournés  au  Maître  d’Ouvrage,  sur  sa  demande,  après  exécution  des  obligations 
+contractuelles. 
+
+ARTICLE 33. :  PROMOTION DE L’EMPLOI LOCAL 
+
+Le prestataire de services s’engage à recourir à la main d’œuvre locale pour l’exécution des prestations objet 
+du marché. 
+
+La main d’œuvre locale est la main d’œuvre issue de la commune lieu d’exécution ou, le cas échéant, de la 
+Préfecture ou de la Province ou de la Région. 
+
+Le  taux  de  recours  à  la  main  d’œuvre  locale  est  de  20%  de  l’effectif  requis  pour  la  réalisation  de  ces 
+prestations. 
+
+ARTICLE 34. :   PRIX UNITAIRES PRINCIPAUX 
+
+Conformément à l’article 44 du décret n°2-22-431 du 15 Chaabane 1444 (8 mars 2023) relatif aux marchés 
+publics, les prix unitaires principaux: Néant. 
+
+ARTICLE 35. :   DELAI  D’INTERVENTIONS 
+
+A. Délais d’intervention 
+
+Le délai d’intervention est le délai maximum entre la demande de service et l’arrivée d’un technicien sur le 
+site du Maître d’Ouvrage. 
+
+Ce délai ne doit pas dépasser Quatre (04) heures y compris le délai de route pour la ville de Rabat et Huit 
+(8) heures pour les autres villes. 
+
+B. Délai de réparation 
+
+Le délai de réparation est le délai maximum entre la prise en main par le titulaire du composant matériel 
+et/ou logiciel défectueux et la remise en état de bon fonctionnement dudit composant. 
+
+Ce délai ne doit pas dépasser les Huit (8) heures.  
+
+En cas d’impossibilité de remise en service dans les délais exigés, le titulaire s’engage à assurer la continuité 
+de service par le remplacement provisoire de l’équipement défectueux. 
+
+Quand la réparation nécessite le retour en atelier, le titulaire dispose d’un délai de vingt-quatre (24) heures 
+pour la récupération du matériel défectueux, sa réparation et sa remise en exploitation. 
+
+La solution provisoire doit être remplacée par une solution définitive dans un délai ne dépassant pas deux 
+(02) semaines à compter de sa mise en place. 
+
+Signature du Maître d’ouvrage 
+
+Signature du concurrent avec la mention 
+« lu et accepté ». 
+
+23 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+BORDEREAU DES PRIX-DETAIL ESTIMATIF RELATIF A  
+
+LA MAINTENANCE D’EQUIPEMENTS INFORMATIQUES (MATERIELS ET LOGICIELS)  INSTALLES 
+DANS LES LOCAUX DE LA TRESORERIE GENERALE DU ROYAUME DONT L’ACQUISITION A FAIT 
+L'OBJET DU MARCHE N°79A/2025/TGR. 
+
+N° des prix 
+
+Désignation des prestations 
+
+1 
+
+1 
+
+2 
+
+Maintenance et support des 
+Baies de stockage pour les deux 
+Datacenters de production de 
+Rabat à Hay Riad et Agdal. 
+
+Unité de 
+mesure ou 
+de compte 
+
+3 
+
+U 
+
+Quantité 
+
+PRIX UNITAIRE 
+ANNUEL HORS TVA 
+EN CHIFFRES 
+
+5 
+
+4 
+
+2  
+
+PRIX TOTAL 
+ANNUEL 
+HORS TVA 
+EN 
+CHIFFRES 
+6=4x5 
+
+TOTAL HORS TVA 
+TVA (20 %) 
+
+TOTAL TTC 
+
+Fait à ……………………….le……………………… 
+
+Signature et cachet du concurrent 
+
+24 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ANNEXE 1 
+
+TABLEAU DE CONFORMITE 
+
+Le  soumissionnaire  doit  présenter dans  le  tableau  ci-dessous,  la  marque, le modèle et  la  version  exacte  du  produit 
+proposé. Pour chacune des caractéristiques techniques exigées, il doit préciser celle du produit proposé ainsi que la 
+référence  à  la  page  des  prospectus,  notices  techniques,  autres  documents  (guide  d'utilisation  ou  manuel 
+d'administration) qui la prouvent. 
+
+N.B : Toute caractéristique ne figurant pas dans les prospectus, notices techniques, autres documents 
+(guide d'utilisation ou manuel d'administration) entrainera le rejet de l’offre. 
+
+Catégorie 
+
+Spécifications minimales 
+
+Offre & Références 
+aux prospectus 
+
+Marque 
+Format 
+
+Architecture 
+
+Contrôleurs 
+
+Taille du cache des 
+contrôleurs (en total) 
+
+Interfaces supportées 
+par la baie 
+
+Connectivité 
+
+Type d’accès à fournir 
+Niveaux de RAID 
+supportés 
+
+Capacité Net disponible 
+par baie de stockage 
+hors compression et 
+déduplication 
+
+Caractéristiques 
+physiques 
+
+A préciser par le concurrent 
+Rackable 19", kit de montage à livrer 
+Architecture Native All Flash NVMe de bout en bout, 
+supportant la technologie NVMe uniquement 
+Architecture multi-contrôleurs unifiés (SAN et NAS) 
+La baie de stockage doit avoir une architecture 
+Symmetric Active/Active 
+Deux (2) contrôleurs unifiés (SAN + NAS) en actif-
+actif, évolutifs. En cas d’extension par de nouveaux 
+contrôleurs, ceux-ci seront configurés en SAN et NAS. 
+Avec un minimum de 64 Cores de 2,6 GHz ou plus 
+256Go de mémoire cache totale au minimum, évolutive 
+à 512Go sans ajout de nouveaux contrôleurs 
+- 16Gb / 32Gb / 64Gb FC 
+- 10/25 GBE optique 
+- 1 GbE / 10 GbE base-T 
+- 8 Ports Front-End Fibre Channel de 32 Gb/s pour 
+connexion hosts, échangeables à chaud 
+- 8 ports 25G SFP+ échangeables à chaud sans arrêt 
+de services 
+- 2 ports Ethernet pour l’administration (1 par 
+contrôleur) 
+- Les SPF+ (25Gb) nécessaires doivent être fourni avec 
+les câbles et les modules de connexion convenables 
+des deux extrémités baies et switchs du Maitre 
+d’ouvrage 
+iSCSI, FC, NFS, CIFS, vVols 
+Au minimum RAID 5 distribue, RAID 6 distribue 
+
+Une capacité net au minimum de 100TiB (TiBu) 
+utilisables après formatage en RAID 6, garantissant 
+300TiB (TiBe) effectifs au minimum après 
+compression et déduplication avec l’engagement du 
+constructeur, composée des disques SSD Full NVMe et 
+évolutive à 200TiB sans ajout de nouveau enclosure. 
+
+  TiBe : Tebibyte effectifs après compression et 
+
+déduplication 
+
+  TiBu :  Tebibyte  utilisables  hors  compression 
+
+et déduplication 
+
+  Avec :  1TiB 
+(terabyte) 
+
+(Tebibyte)  ≈  1,0995x  1TB 
+
+Alimentation et ventilation redondante 
+Le soumissionnaire est tenu de préciser dans son offre 
+la consommation en électricité et en dissipation 
+thermique 
+
+25 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Catégorie 
+
+Spécifications minimales 
+
+Offre & Références 
+aux prospectus 
+
+Licences à fournir 
+
+Redondance  
+
+OS Supportés 
+
+Logiciel d’administration 
+et de gestion 
+
+Outils de supervision 
+
+Evolutivité 
+
+Mises à jour 
+
+Garantie (Hardware et 
+software) 
+
+Thin provisionning 
+Snapshot 
+Clone 
+Qualité de service (QoS) 
+Fonction multi-tenant 
+Fonction de WORM 
+Compression et déduplication en ligne 
+Réplication Native Synchrone, Asynchrone et Mirror 
+(SAN et NAS) sans utilisation de solution intermédiaire 
+Fonction pour la mise en place d’un cluster actif-actif 
+en SAN et NAS. En cas de problème sur une baie, le 
+basculement vers la deuxième baie doit être 
+automatique, sans intervention manuelle et 
+transparent pour les hosts 
+La baie doit être équipée d’une batterie de secours 
+pour la mémoire cache 
+Gestion des chemins d’accès redondants et élimination 
+des points de défaillance, redondance des contrôleurs, 
+des chemins et liens (FC, …) 
+IBM AIX, Windows Server, Linux, IBM PowerVM, 
+VMware vSphere, … 
+Interface Web de gestion du stockage avec tableaux 
+de bord pour surveiller l’activité des disques et des 
+fonctionnalités de stockage. 
+Cette interface doit permettre la surveillance proactive 
+du système au moyen d'alertes et de rapports. 
+Outil de supervision et d’analyse des performances des 
+différents composants de la baie 
+Fonction permettant la prédiction de la consommation 
+de capacité pour les mois à venir (capacity planning) 
+La baie proposée doit être extensible par ajout des 
+tiroirs d'extension disques SSD NVMe sur la même baie 
+Les mises à jour des firmwares doivent être à chaud 
+sans redémarrage des contrôleurs, ni interruption des 
+opérations des hosts 
+Garantie constructeur 3 ans. Le fournisseur est tenu de 
+fournir une attestation du constructeur au moment de 
+la livraison 
+Le constructeur de la baie doit avoir un bureau de 
+représentation et une équipe support au Maroc pour 
+fournir les pièces de rechange et assurer la 
+maintenance des équipements sur site (attestation 
+constructeur) 
+
+26 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+

@@ -1,0 +1,133 @@
+{
+  "informations_generales": {
+    "client": "CNSS",
+    "maitre_ouvrage_delegue": null,
+    "numero_ao": "158/2025",
+    "objet": "mise en place d’une plateforme DevSecOps",
+    "mode_passation": "appel d'offres ouvert international sur offres de prix",
+    "type_ao": "Ouvert International",
+    "secteur_activite": null,
+    "alloti": true,
+    "nbre_lots": 1,
+    "dates": {
+      "publication": {
+        "date": null,
+        "heure": null
+      },
+      "ouverture_plis": {
+        "date": "10 décembre 2025",
+        "heure": "10h00"
+      }
+    }
+  },
+  "modalites_depot": {
+    "mode_soumission": "par voie électronique",
+    "plateforme": "portail des marchés publics accessible à l'adresse www.marchespublics.gov.ma"
+  },
+  "lots": [
+    {
+      "numero_lot": 1,
+      "intitule_lot": "Lot unique",
+      "objet_specifique": "mise en place d’une plateforme DevSecOps",
+      "budget_previsionnel": "6.600.000,00 dhs TTC (estimation des coûts des prestations, hors maintenance annuelle de 600.000,00 dhs TTC)",
+      "delais": {
+        "delai_execution": null,
+        "delai_validite_offres": null
+      },
+      "conditions_financieres": {
+        "cautionnement_provisoire": {
+          "exige": true,
+          "montant": "130.000,00 dhs",
+          "reference": "Avis"
+        },
+        "cautionnement_definitif": {
+          "exige": null,
+          "pourcentage": null,
+          "reference": null
+        }
+      },
+      "enveloppe_1": {
+        "dossier_administratif": {
+          "documents_requis": [
+            {
+              "document": "Pièces justificatives",
+              "exigence_descriptive": "celles prévues par l'article n° 8 du règlement de consultation.",
+              "applicabilite": null,
+              "eliminatoire": null,
+              "reference": "Avis"
+            }
+          ]
+        },
+        "dossier_technique_qualification_env1": {
+          "documents_requis": [
+            {
+              "document": null,
+              "exigence_descriptive": null,
+              "applicabilite": null,
+              "eliminatoire": null,
+              "reference": null
+            }
+          ]
+        }
+      },
+      "enveloppe_2": {
+        "offre_financiere": {
+          "documents_requis": [
+            {
+              "document": null,
+              "exigence_descriptive": "Le contenu de la prestation doit être conforme aux dispositions des articles 30 à 34 du décret relatif aux marchés publics.",
+              "applicabilite": null,
+              "eliminatoire": null,
+              "reference": "Avis / Articles 30 à 34 du décret"
+            }
+          ]
+        }
+      },
+      "enveloppe_3": {
+        "offre_technique": {
+          "documents_requis": [
+            {
+              "document": null,
+              "exigence_descriptive": "Le contenu de la prestation doit être conforme aux dispositions des articles 30 à 34 du décret relatif aux marchés publics.",
+              "applicabilite": null,
+              "eliminatoire": null,
+              "reference": "Avis / Articles 30 à 34 du décret"
+            }
+          ]
+        },
+        "equipe_projet": {
+          "profils_exiges": [
+            {
+              "profil": null,
+              "nombre": null,
+              "formation": null,
+              "experience": null,
+              "certifications_obligatoires": []
+            }
+          ]
+        }
+      },
+      "documentation_technique_depot_physique": {
+        "requis": false,
+        "documents_concernes": [],
+        "lieu_depot": null,
+        "date_limite_depot": null
+      },
+      "visite_lieux": {
+        "obligatoire": null,
+        "date": null,
+        "lieu_rdv": null,
+        "sanction_non_participation": null,
+        "documents_requis": []
+      },
+      "criteres_jugement": {
+        "evaluation_technique": {
+          "requise": null,
+          "note_max": null,
+          "criteres": []
+        }
+      }
+    }
+  ],
+  "risques_eliminatoires_explicites": []
+}

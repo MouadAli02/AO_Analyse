@@ -1,0 +1,142 @@
+{
+  "informations_generales": {
+    "client": {
+      "nom": "CNSS",
+      "reference": "Avis, Entête"
+    },
+    "maitre_ouvrage_delegue": null,
+    "numero_ao": {
+      "valeur": "158/2025",
+      "reference": "Avis, Titre"
+    },
+    "objet": {
+      "valeur": "mise en place d’une plateforme DevSecOps",
+      "reference": "Avis, P1"
+    },
+    "mode_passation": {
+      "valeur": "Appel d'offres ouvert",
+      "reference": "Avis, Titre"
+    },
+    "type_ao": {
+      "valeur": "International sur offres de prix",
+      "reference": "Avis, Titre & P1"
+    },
+    "secteur_activite": null,
+    "alloti": {
+      "valeur": true,
+      "reference": "Avis, P1 (lot unique)"
+    },
+    "nbre_lots": {
+      "valeur": 1,
+      "reference": "Avis, P1 (lot unique)"
+    },
+    "dates": {
+      "publication": {
+        "date": null,
+        "heure": null
+      },
+      "ouverture_plis": {
+        "date": "10 décembre 2025",
+        "heure": "10h00",
+        "reference": "Avis, P1"
+      }
+    }
+  },
+  "modalites_depot": {
+    "mode_soumission": {
+      "valeur": "électronique",
+      "reference": "Avis, P6"
+    },
+    "plateforme": {
+      "valeur": "www.marchespublics.gov.ma",
+      "reference": "Avis, P3 & P6"
+    }
+  },
+  "lots": [
+    {
+      "numero_lot": {
+        "valeur": 1,
+        "reference": "Avis, P1 (lot unique)"
+      },
+      "intitule_lot": {
+        "valeur": "Lot unique",
+        "reference": "Avis, P1"
+      },
+      "objet_specifique": {
+        "valeur": "mise en place d’une plateforme DevSecOps",
+        "reference": "Avis, P1"
+      },
+      "budget_previsionnel": {
+        "montant": "6.600.000,00 dhs TTC",
+        "detail": "Plus Maintenance annuelle : 600.000,00 dhs TTC. Estimation établie par le maître d’ouvrage.",
+        "reference": "Avis, P4"
+      },
+      "delais": {
+        "delai_execution": null,
+        "delai_validite_offres": null
+      },
+      "conditions_financieres": {
+        "cautionnement_provisoire": {
+          "exige": true,
+          "montant": "130.000,00 dhs",
+          "reference": "Avis, P5"
+        },
+        "cautionnement_definitif": {
+          "exige": null,
+          "pourcentage": null,
+          "reference": null
+        }
+      },
+      "enveloppe_1": {
+        "dossier_administratif": {
+          "documents_requis": [
+            {
+              "document": "Pièces justificatives",
+              "exigence_descriptive": "Celles prévues par l'article n° 8 du règlement de consultation.",
+              "applicabilite": "par_lot",
+              "eliminatoire": null,
+              "reference": "Avis, P7"
+            }
+          ]
+        },
+        "dossier_technique_qualification_env1": {
+          "documents_requis": []
+        }
+      },
+      "enveloppe_2": {
+        "offre_financiere": {
+          "documents_requis": []
+        }
+      },
+      "enveloppe_3": {
+        "offre_technique": {
+          "documents_requis": []
+        },
+        "equipe_projet": {
+          "profils_exiges": []
+        }
+      },
+      "documentation_technique_depot_physique": {
+        "requis": false,
+        "documents_concernes": [],
+        "lieu_depot": null,
+        "date_limite_depot": null
+      },
+      "visite_lieux": {
+        "obligatoire": null,
+        "date": null,
+        "lieu_rdv": null,
+        "sanction_non_participation": null,
+        "documents_requis": []
+      },
+      "criteres_jugement": {
+        "evaluation_technique": {
+          "requise": null,
+          "note_max": null,
+          "criteres": []
+        }
+      }
+    }
+  ],
+  "risques_eliminatoires_explicites": []
+}

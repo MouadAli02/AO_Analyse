@@ -1,0 +1,1715 @@
+DRSI/ DBL/SA 
+
+REGLEMENT DE CONSULTATION  
+
+APPEL D’OFFRES OUVERT INTERNATIONAL SUR OFFRES DE PRIX 
+
+ (SEANCE PUBLIQUE) 
+
+N°76/2025/TGR  
+
+RELATIF A  
+
+LA REALISATION DES PRESTATIONS D’INFOGÉRANCE DE LA SUPERVISION  
+
+DES ÉVÈNEMENTS DE SÉCURITÉ DU SYSTÈME D’INFORMATION DE LA 
+TRESORERIE GENERALE DU ROYAUME 
+
+EN LOT UNIQUE. 
+
+En application de l’article 8, de l’alinéa 1 paragraphe I-1 et alinéa b) paragraphe I-3 de l’article 
+19 et paragraphe 1 et alinéa b) paragraphe 3 de l’article 20 du Décret n° 2-22-431 du 15 
+Chaabane 1444 (8 mars 2023) relatif aux marchés publics. 
+
+1 
+
+ 
+ 
+ 
+ 
+ 
+ 
+  
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ARTICLE.1.  OBJET DU REGLEMENT DE LA CONSULTATION 
+Le  présent  règlement  a  pour  objet :  la  réalisation  des  prestations  d’infogérance  de  la 
+supervision  des  évènements  de  la  sécurité  du  système  d’information  de  la 
+Trésorerie Générale du Royaume, en lot unique. 
+
+Il a été établi en  vertu des dispositions de  l’article  21 du Décret n° 2-22-431  du 15 Chaabane 
+1444 (8 mars 2023) relatif aux marchés publics. 
+Les prescriptions du présent règlement ne peuvent en aucune manière déroger ou modifier les 
+conditions  et  les  formes  prévues  par  le  décret  des  marchés  publics  précité.  Toute  disposition 
+contraire au décret des marchés publics précité est nulle et non avenue. 
+Seules, sont valables les précisions et prescriptions complémentaires conformes aux dispositions 
+de l’article 21 et des autres articles du décret n° 2-22-431 précité. 
+
+ARTICLE.2.  MAITRE D’OUVRAGE 
+Le Maître d’Ouvrage du marché qui sera passé suite au présent appel d’offres est le Chef de la 
+Division du Budget et de la Logistique. 
+
+ARTICLE.3.  MODE D’ATTRIBUTION 
+Le présent appel d’offres concerne un marché lancé en lot unique. 
+
+ARTICLE.4.  COMPOSITION DU DOSSIER D’APPEL D’OFFRES 
+Conformément aux dispositions de l’article 22 du décret n°2-22-431 précité, 
+
+a)  Copie de l'avis d'appel d'offres; 
+b)  Un exemplaire du cahier des prescriptions spéciales; 
+a)  Le modèle de l'acte d'engagement ; 
+b)  Le modèle du bordereau des prix – détail estimatif 
+c)  Le modèle de la déclaration sur l'honneur ; 
+d)  Le présent règlement de la consultation. 
+
+ARTICLE.5.  MODIFICATION DANS LE DOSSIER D’APPEL D’OFFRES 
+
+Conformément  aux  dispositions  de  l’article  22  du  décret  n°2-22-431  précité,  à  titre 
+exceptionnel,  des  modifications  peuvent  être  introduites  dans  le  dossier  d’appel  d’offres  sans 
+changer l'objet du marché. 
+Si  des  modifications  sont  introduites  dans  le  dossier  d’appel  d’offres,  conformément  aux 
+dispositions du paragraphe 7 de l’article 22 du décret des marchés publics précité, elles seront 
+communiquées à tous les concurrents ayant retiré ou ayant téléchargé ce dossier, et introduites 
+dans les dossiers mis à la disposition des autres concurrents.  
+Ces modifications peuvent intervenir à tout moment à l’intérieur du délai initial de publicité et 
+au plustard sept jours avant la date de la séance d’ouverture des plis. Passé ce délai, le maître 
+d’ouvrage doit, par avis rectificatif, reporter la date de la séance d’ouverture des plis. 
+Lorsque  ces  modifications  nécessitent  la  publication  d’un  avis  rectificatif,  celui-ci  est  publié 
+conformément  aux  dispositions  de  l’alinéa  1  du  paragraphe  I-2  de  l’article  23  du  décret  des 
+marchés  publics  précité.  Dans  ce  cas,  la  séance  d’ouverture  des  plis  ne  peut  être  tenue 
+qu’après  l’expiration  d’un  délai  minimum  de  de  10  (dix)  jours  à  compter  du  lendemain  de  la 
+date de parution de l’avis rectificatif dans le dernier support de publication sans que la date de 
+la nouvelle séance ne soit antérieure à celle prévue par l’avis de publicité initial. 
+
+ARTICLE.6.  RETRAIT DES DOSSIERS D’APPEL D’OFFRES 
+Le dossier d’appel d’offres est mis à la disposition des concurrents dès la première parution de 
+l’avis  d’appel  d’offres  dans  l’un  des  supports  de  publication  prévus  à  l’article  23  du  décret  des 
+marchés publics précité et jusqu’à la date limite de remise des offres. 
+Les  dossiers  d’appel  d’offres  sont  téléchargeables  à  partir  du  portail  marocain  des  marchés 
+publics https://www.marchespublics.gov.ma/pmmp. 
+
+2 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ET 
+
+ARTICLE.7.  DEMANDE  D’ECLAIRCISSEMENT  OU  DE  RENSEIGNEMENT 
+INFORMATION DES CONCURRENTS  
+Conformément  aux  dispositions  de  l’article  25  du  décret  des  marchés  publics  précité,  tout 
+concurrent peut demander, par lettre transmise par tout moyen pouvant donner date certaine, 
+de  lui  fournir  des  éclaircissements  ou  renseignements  concernant  l’appel  d’offres  ou  les 
+documents y afférents. Cette demande n’est recevable que si elle parvient au maître d’ouvrage 
+au moins (07) jours au moins avant la date prévue pour la séance d’ouverture des plis. 
+Ces  demandes  doivent  être  adressées  à  la  Trésorerie  Générale  du  Royaume  DRSI/DBL/SA, 
+Adresse :  Rue  Al  Andaloussia,  Hay  Riad  –  Rabat  –  Maroc.  Téléphone :  +212.(05)37.57.82.24, 
+Fax : +212.(05)37.57.22.07.  
+Selon  le  même  délai,  les  concurrents  peuvent  également  demander  tout  éclaircissement  ou 
+renseignement concernant le dossier de l’appel d’offres  par voie électronique  via le portail des 
+marchés  publics  et  ce,  conformément  à  l’arrêté  du  Ministre  délégué  auprès  de  la  Ministre  de 
+l’Économie et des Finances, chargé du budget  n°1692-23 du 4 hijja 1444 (23/06/2023) relatif à 
+la dématérialisation des procédures, des documents et des pièces relatifs aux marchés publics. 
+Le maître d’ouvrage doit répondre, dans les mêmes formes, à toute demande d’information ou 
+d’éclaircissement  reçue,  au  plus  tard  3  jours  avant  la  date  prévue  pour  la  séance  d’ouverture 
+des plis. 
+Tout  éclaircissement  ou  renseignement  fourni  par  le  maître  d’ouvrage  à  un  concurrent  à  la 
+demande  de  ce  dernier  doit  être  communiqué,  le  même  jour  et  dans  les  mêmes  formes,  aux 
+autres concurrents ayant retiré ou téléchargé le dossier d’appel d’offres  et aux  membres de la 
+commission  d’appel  d’offres.  Cet  éclaircissement  ou  renseignement  est  mis  à  la  disposition  de 
+tout concurrent potentiel dans le portail des marchés publics. 
+
+ARTICLE.8.  CONDITIONS REQUISES DES CONCURRENTS 
+
+Conformément aux dispositions de l’article 27 du décret 2-22-431 précité : 
+1-  seules peuvent participer au présent appel d’offres les personnes physiques 
+
+ou morales qui : 
+justifient des capacités juridiques, techniques et financière requises, 
+
+- 
+-  sont  en  situation  fiscale  régulière,  pour  avoir  souscrit  leurs  déclarations  et  réglé  les 
+sommes exigibles ou, à défaut de règlement, constitué des garanties jugées suffisantes 
+par  le  comptable  chargé  du  recouvrement,  et  ce  conformément  à  la  législation  en 
+vigueur en matière de recouvrement des créances publiques; 
+
+-  sont affiliées à la Caisse nationale de sécurité sociale ou à un autre régime particulier de 
+prévoyance sociale, et souscrivent de manière régulière leurs déclarations de salaires et 
+sont en situation régulière auprès de ces organismes ; 
+
+-  exercent l’une des activités en rapport avec l’objet du marché.  
+2-  ne sont admis à participer au présent appel d’offre : 
+- 
+-  Les  personnes  en  redressement  judiciaire,  sauf  autorisation  spéciale  délivrée  par 
+
+les personnes en liquidation juridique ; 
+
+- 
+
+- 
+- 
+
+l’autorité judiciaire compétente. 
+les personnes ayant fait l’objet d’une décision d’exclusion temporaire ou définitive  prise 
+conformément aux dispositions de l’article 152 du décret 2-22-431. 
+les personnes qui représentent plus d'un concurrent dans un même marché. 
+les prestataires de services ayant contribué à la préparation du dossier de l’appel d’offres 
+concerné. 
+
+-  Les  titulaires  dont  les  marchés  ont  fait  l’objet  de  résiliation  pour  une  faute  qui  leur 
+
+incombe au titre des marchés d’achèvement y afférents. 
+
+ARTICLE.9.  MONNAIE DE L’APPEL D’OFFRES 
+Les prix des offres doivent être formulés et exprimés en Dirham marocain.  
+Lorsque  les  concurrents  ne  sont  pas  installés  au  Maroc  les  montants  des  offres  doivent  être 
+exprimées soit en Euro ou en Dollar américain. 
+Pour l’évaluation et la comparaison des offres, les montants des offres exprimées en monnaies 
+étrangères doivent être convertis en dirhams. Cette conversion s’effectue  sur la base du cours 
+
+3 
+
+ 
+ 
+référence du dirham en vigueur, donné par BANK AL MAGHRIB, le premier jour ouvrable de la 
+semaine précédant celle du jour d’ouverture des plis. 
+
+ARTICLE.10. LANGUE D’ETABLISSEMENT DES PIECES  
+Les pièces contenues dans les dossiers et les offres présentées par les concurrents, doivent être 
+établies en langue française, à l’exception : 
+
+  des diplômes et certificats des membres de l’équipe  
+
+qui peuvent être rédigés en anglais. 
+
+ARTICLE.11. CONTENU DU DOSSIER DE L’OFFRE DU CONCURRENT 
+
+I- PIECES COMMUNES A TOUS LES CONCURRENTS : 
+
+Conformément  aux  dispositions  des  articles  28  et  30  du  décret  2-22-431  précité,  chaque 
+concurrent doit présenter un dossier administratif et un dossier technique.  
+
+A-  UN DOSSIER ADMINISTRATIF COMPRENANT : 
+
+1- Pour chaque concurrent au moment de la présentation des offres  
+
+a-  la  ou  les  pièces  justifiant  les  pouvoirs  conférés  à  la  personne  agissant  au  nom  du 
+
+concurrent. Ces pièces varient selon la forme juridique du concurrent :   
+
+- S’il  s’agit  d’un  auto-entrepreneur  ou  d’une  personne  physique  agissant  pour  son 
+
+propre compte, aucune pièce n’est exigée 
+
+- S’il s’agit d’un représentant du concurrent, celui-ci doit présenter selon le cas : 
+
+  une  copie  certifiée  conforme  de  la  procuration  légalisée,  lorsqu’il  agit  au  nom 
+
+d’une personne physique ; 
+
+  un extrait des statuts de la société et/ou copie certifiée conforme à l’original du 
+procès-verbal  de  l’organe  compétent  lui  conférant  le  pouvoir  d’agir  au  nom  de 
+cette société; 
+
+  l’acte  par  lequel  la  personne  habilitée  délègue  son  pouvoir  à  une  tierce 
+
+personne, le cas échéant. 
+
+ S’il  s’agit  d’une  coopérative  ou  d’une  union  de  coopératives,  la  ou  les  pièces 
+justifiant les pouvoirs conférés à la personne agissant au nom de la coopérative ou 
+de l’union de coopératives. 
+
+b-  la  déclaration  sur  l’honneur  qui  doit  comporter  les  mentions  prévues  à  l’article  29  du 
+
+décret 2-22-431, conformément au modèle ci-joint (annexe II) ; 
+
+c-  l’original  du  récépissé  du  cautionnement  provisoire  ou  l’attestation  de  la  caution 
+personnelle  et  solidaire  en  tenant  lieu.  Cette  pièce  doit  être  constituée  de 
+manière  dématérialisée  via  le  portail  des  marchés  et  ce  conformément  aux 
+dispositions  de  l’article  14  de  l’arrêté  du  Ministre  de  l’Économie  et  des 
+la 
+Finances  n°  n°1692-23  du  4  hijja  1444  (23/06/2023)  relatif  à 
+dématérialisation  des  procédures,  des  documents  et  des  pièces relatifs aux 
+marchés publics ; 
+
+d-  Pour  les  groupements:  En  plus  des  pièces  mentionnées  aux  alinéas  a),  b)  et  c)  ci-
+dessus, la convention constitutive du groupement prévu à l’article 150 du décret 2-22-
+431, ou sa copie certifiée conforme. 
+
+2- Pour  le  concurrent  auquel  il  est  envisagé  d’attribuer  le  marché,  dans  les 
+
+conditions fixées à l’article 43 du décret 2-22-431  
+a-  une attestation ou sa copie certifiée conforme à l’originale délivrée depuis moins d’un 
+an par le percepteur du  lieu d’imposition certifiant que  le concurrent est en situation 
+fiscale régulière ou à défaut de paiement qu’il a constitué les garanties tel que prévue 
+à l’article 27 du décret 2-22-431. Cette attestation  doit mentionner  l’activité au  titre 
+de laquelle le concurrent est imposé ;  
+
+b-  une attestation ou sa copie certifiée conforme à l’originale délivrée depuis moins d’un 
+an  par  la  Caisse  nationale  de  sécurité  sociale  ou  par  tout  autre  organisme  de 
+
+4 
+
+ 
+ 
+ 
+ 
+prévoyance  sociale  certifiant  que  le  concurrent  est  en  situation  régulière  envers 
+l’organisme concerné;  
+
+c-  Une copie du certificat d’immatriculation au registre de commerce (modèle 9) pour les 
+personnes  assujetties  à  l’obligation  d’immatriculation  au  registre  de  commerce  en 
+vertu de la législation en vigueur. 
+
+d-  L’équivalent  des  pièces  visées  aux  paragraphes  a,  b  et  c  ci-dessus,  délivrées  par  les 
+administrations  ou  les  organismes  compétents  de  leurs  pays  d’origine  ou  de 
+provenance, pour les concurrents non installés au Maroc. A défaut de la délivrance de 
+ces  documents  par  les  administrations  ou  les  organismes  compétents,  ils  sont 
+remplacés par une attestation délivrée par une autorité judiciaire ou administrative du 
+pays  d’origine  ou  de  provenance  certifiant  que  les  documents  précités  ne  sont  pas 
+produits.  
+
+La  date  de  production, au  maître  d’ouvrage,  des  pièces  prévues  aux  a)  et  b)  ci-dessus 
+sert de base pour l’appréciation de leur validité.  
+
+II-  LORSQUE  LE  CONCURRENT  EST  UN  ETABLISSEMENT  PUBLIC,  IL  DOIT 
+
+FOURNIR : 
+
+1-  Au moment de la présentation de l’offre : 
+
+Outre le dossier technique  et les pièces du dossier administratif prévues  aux  b) et c) de 
+l’alinéa 1du I-A du présent article, une copie du texte l’habilitant à exercer les missions en 
+relation avec les prestations objet du marché. 
+
+2-  S’il est envisagé de lui attribuer le marché : 
+
+a-  une attestation ou sa copie certifiée conforme à l’originale délivrée depuis moins d’un 
+an par le percepteur du lieu d’imposition certifiant qu’il est en situation fiscale régulière 
+ou à défaut de paiement qu’il a constitué les garanties tel que prévue à l’article 27 du 
+décret  2-22-431.  Cette  attestation  doit  mentionner    l’activité  au  titre  de  laquelle  le 
+concurrent  est  imposé.  Cette  attestation  n’est  exigée  que  des  établissements  publics 
+soumis à l’impôt. 
+
+b-  une attestation ou sa copie certifiée conforme à l’originale délivrée depuis moins d’un 
+an  par  la  Caisse  nationale  de  sécurité  sociale  ou  par  tout  autre  organisme  de 
+prévoyance  sociale  certifiant  que  le  concurrent  est  en  situation  régulière  envers 
+l’organisme concerné;  
+
+La  date  de  production, au  maître  d’ouvrage,  des  pièces  prévues  aux  a)  et  b)  ci-dessus 
+sert de base pour l’appréciation de leur validité.  
+
+III-  LORSQUE  LE  CONCURRENT  EST  UNE  COOPERATIVE  OU  UNE  UNION  DE 
+
+COOPERATIVES, IL DOIT FOURNIR : 
+
+1-  Au moment de la présentation de l’offre : 
+
+Outre le dossier technique et les pièces du dossier administratif prévues aux a), b) et c) 
+de  l’alinéa  1du  I-A  du  présent  article,  l’attestation  d’immatriculation  au  registre  local  des 
+coopératives. 
+
+2-  S’il est envisagé de lui attribuer le marché : 
+
+a-  une attestation ou sa copie certifiée conforme à l’originale délivrée depuis moins d’un 
+an par le percepteur du lieu d’imposition certifiant qu’il est en situation fiscale régulière 
+ou à défaut de paiement qu’il a constitué les garanties tel que prévue à l’article 27 du 
+décret  2-22-431.  Cette  attestation  doit  mentionner    l’activité  au  titre  de  laquelle  la 
+coopérative ou l’union de coopératives est imposée.  
+
+b-  une attestation ou sa copie certifiée conforme à l’originale délivrée depuis moins d’un 
+an par la Caisse nationale de sécurité sociale certifiant que la coopérative ou l’union de 
+coopératives  est  en  situation  régulière  envers  cet  organisme  conformément  aux 
+dispositions de l’article 27 ci-dessus.  
+
+5 
+
+ 
+ 
+La date de production, au maître d’ouvrage, des pièces prévues aux a) et b) ci-dessus, 
+sert de base pour l’appréciation de leur validité.  
+
+IV-  LORSQUE LE CONCURRENT EST UN AUTO-ENTREPRENEUR, IL DOIT FOURNIR : 
+
+1-  Au moment de la présentation de l’offre : 
+
+Outre le dossier technique  et les pièces du dossier administratif prévues  aux  b) et c) de 
+l’alinéa  1du  I-A  du  présent  article,  l’attestation  d’immatriculation  au  registre  national  de 
+l’auto-entrepreneur ou sa copie certifiée conforme à l’original, délivrée depuis moins d’une 
+année. 
+
+2-  S’il est envisagé de lui attribuer le marché : 
+
+-  une attestation ou sa copie certifiée conforme à l’originale délivrée depuis moins d’un an 
+par le percepteur du lieu d’imposition certifiant que le concurrent est en situation fiscale 
+régulière ou à défaut de paiement qu’il a constitué les garanties tel que prévu à l’article 
+27 du décret 2-22-431.  
+Cette  attestation  doit  mentionner    l’activité  au  titre  de  laquelle  l’auto-entrepreneur  est 
+imposé.  
+La  date  de  production,  au  maître  d’ouvrage,  de  cette  pièce  sert  de  base  pour 
+l’appréciation de leur validité.  
+
+B-  UN DOSSIER TECHNIQUE COMPRENANT : 
+
+a-  Une note indiquant les moyens humains et techniques du concurrent et mentionnant, 
+le  cas  échéant,  le  lieu,  la  date,  la  nature  et  l'importance  des  prestations  qu’il  a 
+exécutées ou à  l'exécution desquelles il a participées, avec précision de la qualité de 
+sa participation ; 
+
+b-  Les  attestations  ou  leurs  copies  certifiées  conformes  à  l’original  délivrées  par  les 
+maîtres  d’ouvrage,  publics  ou  privés,  ou  par  les  hommes  de  l’art  sous  la  direction 
+desquels  le  concurrent  a exécuté  ces  prestations  ou  par  les  titulaires  de  marchés  au 
+titre des prestations sous-traitées. Chaque attestation précise, notamment, la nature 
+des prestations, leur montant et l'année de réalisation, le nom et la qualité 
+du signataire et son appréciation; 
+
+C-  UNE OFFRE TECHNIQUE COMPRENANT : 
+
+Pièce 1 :  
+
+Les  curriculum  vitae  de  tous  les  membres  du  personnel  affectés  au  projet,  signés  par  le 
+concurrent (voir modèle en Annexe III à titre indicatif) en plus des copies des diplômes et des 
+copies des certificats de chacun des membres proposés.  
+L’équipe affectée au projet doit être constituée de huit membres minimum :  
+
+  Un Responsable SOC ; 
+  Au moins deux analystes N1 ; 
+  Au moins deux analystes N2 ; 
+  Au moins un analyste N3 ; 
+  Au moins un analyste en Threat Intelligence ; 
+  Au moins un analyste en Threat Hunting 
+
+qui doivent remplir les conditions requises ci-dessous : 
+
+Profil du Responsable SOC : 
+
+  Formation de base Bac+5 ou plus ; 
+  Justifiant  d’une  expérience  de  6  ans  au  minimum  dans  le  domaine  de  la  sécurité  des 
+
+systèmes d’information, dont 3 ans en tant que responsable SOC ; 
+
+  Certifié obligatoirement CISSP, CISM, CISA, ISO27001 LI/LA ou équivalents. 
+
+6 
+
+ 
+ 
+ 
+ 
+Profil de l’analyste niveau 1 : 
+
+  Formation de base Bac+3 ou plus ; 
+  Justifiant d’une expérience d’au moins 1 an au SOC ; 
+  Certifié obligatoirement ECIH (EC-Council Certified Incident Handler) ou équivalent. 
+
+Profil de l’analyste niveau 2 : 
+
+  Formation de base Bac+5 ou plus ; 
+  Justifiant d’une expérience de 3 ans au minimum en  technologies de  l’information, dont 
+
+au moins 2 ans au SOC ; 
+
+  Certifié obligatoirement « CHFI (Computer Hacking Forensic Investigator) ou équivalent » 
+
+et optionnellement « CEH (Certified Ethical Hacker) Master ou équivalent ».  
+
+Profil de l’analyste niveau 3 : 
+
+  Formation de base Bac+5 ou plus ; 
+  Justifiant d’une expérience de 5 ans au minimum en  technologies de  l’information, dont 
+
+au moins 3 ans au SOC ; 
+
+  Certifié  obligatoirement « GCFA  (GIAC  Certified  Forensic  Analyst),  CHFI  (Computer 
+Hacking  Forensic  Investigator)  ou  équivalent » et  optionnellement  « CEH  (Certified 
+Ethical  Hacker)  Master  ou  équivalent »  et  « GREM  (GIAC  Reverse  Engineering  Malware 
+Certification) ou équivalent ». 
+
+Profil de l’analyste en Threat Intelligence : 
+
+  Formation de base Bac+5 ou plus ; 
+  Justifiant d’une expérience de 5 ans au minimum en  technologies de  l’information, dont 
+
+au moins 2 ans dans le renseignement sur les cybermenaces ; 
+
+  Certifié  obligatoirement  EC-Council  CTIA  (Certified  Threat  Intelligence  Analyst)  ou 
+
+équivalent. 
+
+Profil de l’analyste en Threat Hunting : 
+  Formation de base Bac+5 ou plus ;  
+  Justifiant d’une expérience de 5 ans au minimum en  technologies de  l’information, dont 
+
+au moins 2 ans en SOC ou en threat hunting ; 
+
+  Certifié obligatoirement « CHFI (Computer Hacking Forensic Investigator) ou équivalent » 
+et  optionnellement  GREM  (GIAC  Reverse  Engineering  Malware  Certification)  ou 
+équivalent. 
+
+N.B. :  
+
+- Tous les profils de l’équipe proposés doivent être des membres permanents chez le 
+concurrent. 
+
+Une même ressource ne peut être proposée pour plusieurs profils. 
+
+En  cas  de  groupement  conjoint,  chaque  membre  doit  disposer  des  capacités  juridiques, 
+techniques et financières requises pour la réalisation de la ou des parties des prestations pour 
+lesquelles il s’engage. 
+
+En cas de groupement solidaire, les capacités financières et techniques sont évaluées sur la 
+base  d’une  mise  en  commun  des  moyens  humains,  techniques  et  financiers  de  l’ensemble  de 
+ses  membres  pour  s’assurer  qu’ils  répondent  de  manière  complémentaire  et  cumulative  aux 
+exigences prévues à cet effet dans le cadre de la procédure de passation du marché. 
+
+7 
+
+ 
+ 
+ 
+ 
+ 
+ 
+Pièce 2 :  
+
+1.  Une note détaillée précisant la démarche et les modalités d’exécution de la prestation. Elle 
+
+définira en outre : 
+
+-  L’organisation des prestations qui doit porter au minimum sur les points suivants : 
+
+  Qualité de l’offre ; 
+  Organisation et démarche de conduite de projet ; 
+  Plan de charges et chronogramme d’affectation des ressources et modalités de 
+
+suivi ; 
+
+  Présentation des modèles de livrables ; 
+
+-  La  Méthodologie  et  outils  utilisés  pour  mener  à  bien  la  mission  qui  doit  porter  au 
+
+minimum sur les points suivants :  
+
+  Appréciation globale de la méthodologie proposée ; 
+  Niveau de détail de la méthodologie / contexte, standards ; 
+  Outils techniques utilisés pour mener les travaux de la mission. 
+
+Pièce 3 :  
+
+Les  copies  légalisées  des  attestations  de  déclaration,  individuelles,  délivrées  par  la  CNSS 
+justifiant l’appartenance de chacun des membres de l’équipe au concurrent pendant les trois 
+(3) derniers mois sans interruptions ; 
+
+Pièce 4 :  
+
+Un engagement de réaliser les prestations demandées par une équipe entièrement localisée 
+au Maroc. 
+
+D-  OFFRE FINANCIERE : 
+Ce dossier doit comprendre :  
+
+-  L’acte d’engagement établi conformément au modèle ci-joint, en annexe I; 
+-  Le bordereau du prix –détail estimatif, établis conformément au modèle joint au CPS ; 
+
+E-  LE  CAHIER  DES  PRESCRIPTIONS  SPECIALES  PARAPHE  ET  SIGNE  PAR  LE 
+CONCURRENT  OU  PAR  LA  PERSONNE  HABILITEE  PAR  LUI  A  CET  EFFET  ET 
+PORTANT LA MENTION « LU ET ACCEPTE ». 
+
+F-  LE REGLEMENT DE CONSULTATION PARAPHE ET SIGNE PAR LE CONCURRENT 
+OU  PAR  LA  PERSONNE  HABILITEE  PAR  LUI  A  CET  EFFET  ET  PORTANT  LA 
+MENTION « LU ET ACCEPTE ». 
+
+ARTICLE.12. PRESENTATION DES PLIS DE L’OFFRE 
+1- pour chaque concurrent au moment de la présentation des offres : 
+
+Conformément aux dispositions de l’article 32 du décret n°2-22-431précité, le dossier présenté 
+par chaque concurrent est mis dans un pli fermé. 
+Ce pli contient trois enveloppes distinctes : 
+
+a-  La première enveloppe : 
+
+Comprend, outre les pièces du dossier administratif et technique, le cahier des prescriptions spéciales et 
+le règlement de consultation paraphés et signés et portant la mention « lu et accepté » par le concurrent 
+ou son représentant dûment habilité. Cette enveloppe doit être fermée et porter de façon apparente la 
+mention «Dossiers administratif et technique». 
+
+b-  La deuxième enveloppe :  
+
+Comprend l’offre technique du concurrent. Elle doit être fermée et porter de façon apparente, outre les 
+indications portées sur le pli, la mention « Offre technique». 
+
+c-  La troisième enveloppe :  
+
+Comprend l’offre financière du concurrent. Elle doit être fermée et porter de façon apparente, outre les 
+indications portées sur le pli, la mention « Offre financière ».  
+Les  concurrents  doivent  transmettre  leurs  dossiers  par  voie  électronique  au  Maître 
+d’Ouvrage,  selon  les  dispositions  des  articles  12,  13  et  14  de  l’arrêté  du  Ministre  délégué 
+auprès de la Ministre de l’Économie et des Finances, chargé du budget n°1692-23 du 4 hijja 
+1444  (23/06/2023)  relatif  à  la  dématérialisation  des  procédures,  des  documents  et  des 
+pièces relatifs aux marchés publics. 
+
+8 
+
+ 
+ 
+ 
+2-Pour le concurrent auquel il est envisagé d’attribuer le marché dans les conditions 
+fixées à à l’article 43 du décret 2-22-431 précité: 
+
+Le complément de dossier et les éléments de réponse du concurrent doivent être produits dans 
+un pli fermé. Ce pli doit être produit conformément aux dispositions de l’article 18 de l’arrêté du 
+Ministre délégué auprès de la Ministre de l’Économie et des Finances, chargé du budget n°1692-
+23 du 4 hijja 1444 (23/06/2023) relatif à la dématérialisation des procédures, des documents et 
+des pièces relatifs aux marchés publics. 
+
+ARTICLE.13. DEPOT DES PLIS DES CONCURRENTS 
+Les concurrents doivent transmettre leurs dossiers par voie électronique via le portail marocain 
+des marchés publics et ce conformément aux dispositions de l’arrêté du Ministre délégué auprès 
+de  la  Ministre  de  l’Économie  et  des  Finances,  chargé  du  budget  n°1692-23  du  4  hijja  1444 
+(23/06/2023) relatif à la dématérialisation des procédures, des documents et des pièces relatifs 
+aux marchés publics. 
+NB :  Chacune  des  pièces  constituant  la  réponse  du  concurrent,  est  insérée, 
+individuellement, dans l’enveloppe électronique la concernant. 
+Conformément  aux  conditions  d’utilisation  du  portail  des  marchés  publics,  chaque 
+pièce  est  signée,  électroniquement,  par  le  concurrent  ou  la  personne  dûment 
+habilitée à le représenter, à l’exception des pièces dématérialisées. 
+
+ARTICLE.14. RETRAIT DES PLIS  
+Le retrait des plis s’effectue également par voie électronique conformément aux dispositions de 
+l’arrêté  du  Ministre  délégué  auprès  de  la  Ministre  de  l’Économie  et  des  Finances,  chargé  du 
+budget  n°1692-23  du  4  hijja  1444  (23/06/2023)  relatif  à  la  dématérialisation  des  procédures, 
+des documents et des pièces relatifs aux marchés publics. 
+Les  concurrents  ayant retiré  leurs  plis  peuvent  présenter  de  nouveaux  plis  dans  les  conditions 
+prévues par l’article 14 de l’arrêté du Ministre délégué auprès de la Ministre de l’Économie et des 
+Finances,  chargé  du  budget  n°1692-23  du  4  hijja  1444  (23/06/2023)  précité  et  avant  la  date 
+limite de remise des plis. 
+
+ARTICLE.15. DELAI DE VALIDITE DES OFFRES  
+Les concurrents restent engagés par leurs offres pendant un délai de soixante jours (60 jours) 
+qui commence à courir, à compter de la date de la séance d’ouverture des plis. 
+Toutefois,  lorsque  la  commission  d’appel  d’offres  considère  qu’elle  n’est  pas  en  mesure 
+d’effectuer son choix pendant le délai de validité des offres prévu à l’alinéa précédent, le maître 
+d’ouvrage  saisit  les  concurrents  concernés,  avant  l’expiration  de  ce  délai,  par  lettre 
+recommandée avec accusé de réception, en vue de leur demander une prorogation du délai de 
+validité des offres d’une durée supplémentaire qu’il fixe. 
+A  cet  effet,  le  maître  d’ouvrage  fixe  aux  concurrents  concernés  une  date  limite  pour  faire 
+connaitre leurs réponses. Dans ce cas : 
+
+-  Les  concurrents  ayant  donné,  dans  les  mêmes  formes,  leur  accord  à  la  demande  de 
+prorogation, avant la date limite de réponse fixée par le Maître d’ouvrage, restent engagés 
+pendant le délai supplémentaire convenu ; 
+
+-  Les concurrents qui n’ont pas donné leur accord à la demande de prorogation ou qui n’ont 
+pas répondu dans le délai qui leur est imparti sont libérés de leurs engagements vis-à vis du 
+maître  d’ouvrage  et  mainlevée  leur  est  donnée  de  leur  cautionnement  provisoire,  au  plus 
+tard 48 heures à compter de la date limite de réponse fixée par le Maître d’ouvrage ; 
+
+-  Dans le cas où aucun des concurrents n’a donné son accord à la demande de prorogation ou 
+n’a répondu dans le délai qui lui est imparti, mainlevée lui est donnée de leur cautionnement 
+provisoire, au plus tard 48 heures à compter de la date limite de réponse fixée par le Maître 
+d’ouvrage. Dans ce cas, il est procédé à l’annulation de la procédure. 
+
+9 
+
+ 
+ 
+ 
+ 
+ 
+ARTICLE.16.  DEFINITION DES PRIX UNITAIRES PRINCIPAUX 
+Les prix principaux sont définis comme suit : Néant. 
+
+ARTICLE.17. CRITERES D’EVALUATION DES OFFRES 
+
+La procédure de jugement des offres comportera 3 phases comme suit : 
+
+1. Examen des dossiers administratif et technique. 
+
+2. Examen et Evaluation des offres techniques. 
+
+3. Evaluation des offres financières. 
+
+17.1 Phase 1 : Examen des dossiers administratif et technique : 
+
+Au vu des éléments contenus dans les dossiers administratif et technique, la commission d’appel 
+d’offres apprécie les capacités financières et techniques de chaque concurrent, en rapport avec 
+la  nature  et  l’importance  des  prestations  objet  du  présent  appel  d’offres,  conformément  aux 
+dispositions de l’article 39 du décret n° 2-22-431 précité. 
+
+Toutefois,  seuls  seront  admis  les  concurrents  qui  présentent  au  moins  cinq  attestations 
+de référence émanant de clients distincts, portant sur des prestations de même nature que 
+l’objet  du  présent  appel  d’offres  (l’infogérance  de  la  supervision  des  évènements  de 
+sécurité du système d’information). Ces attestations devront être délivrées par les maîtres 
+d’ouvrages publics ou privés ou par les hommes de l’art sous la direction desquels le concurrent 
+a exécuté lesdites prestations et qui ne soient pas des sociétés affiliées du concurrent.  
+Parmi  ces  cinq  attestations,  deux  attestations  doivent  avoir  chacune  un  montant 
+annuel minimum de 1.000.000,00 Dhs TTC. 
+
+17.2. Phase 2 : Examen et évaluation des offres techniques : 
+
+L'évaluation des offres techniques se fait conformément aux dispositions de l’article 41 du décret 
+n° 2-22-431  précité  et  concerne  les  seuls  concurrents  admis  à  l'issue  de  l'examen  de  leurs 
+dossiers administratifs et techniques.  
+
+A-  Examen des pièces de l’offre technique: 
+
+La  commission  examine  les  pièces  de  l’offre  technique.  Elle  écarte  toute  offre  technique  ne 
+comportant pas l’ensemble des documents cités à l’article 11-C du Règlement de consultation 
+
+B-  Evaluation des offres techniques: 
+
+Toute offre ne répondant pas à l’un des critères suivants sera écartée : 
+
+L’équipe affectée au projet doit être constituée de huit membres minimum :  
+
+  Un Responsable SOC ; 
+  Au moins deux analystes N1 ; 
+  Au moins deux analystes N2 ; 
+  Au moins un analyste N3 ; 
+  Au moins un analyste en Threat Intelligence ; 
+  Au moins un analyste en Threat Hunting 
+
+qui doivent remplir les conditions requises ci-dessous : 
+
+Profil du Responsable SOC : 
+
+  Formation de base Bac+5 ou plus ; 
+
+10 
+
+ 
+ 
+ 
+ 
+  Justifiant  d’une  expérience  de  6  ans  au  minimum  dans  le  domaine  de  la  sécurité  des 
+
+systèmes d’information, dont 3 ans en tant que responsable SOC ; 
+
+  Certifié obligatoirement CISSP, CISM, CISA, ISO27001 LI/LA ou équivalents. 
+
+Profil de l’analyste niveau 1 : 
+
+  Formation de base Bac+3 ou plus ; 
+  Justifiant d’une expérience d’au moins 1 an au SOC ; 
+  Certifié obligatoirement ECIH (EC-Council Certified Incident Handler) ou équivalent. 
+
+Profil de l’analyste niveau 2 : 
+
+  Formation de base Bac+5 ou plus ; 
+  Justifiant d’une expérience de 3 ans au minimum en  technologies de  l’information, dont 
+
+au moins 2 ans au SOC ; 
+
+  Certifié obligatoirement « CHFI (Computer Hacking Forensic Investigator) ou équivalent » 
+
+et optionnellement « CEH (Certified Ethical Hacker) Master ou équivalent ».  
+
+Profil de l’analyste niveau 3 : 
+
+  Formation de base Bac+5 ou plus ; 
+  Justifiant d’une expérience de 5 ans au minimum en  technologies de  l’information, dont 
+
+au moins 3 ans au SOC ; 
+
+  Certifié  obligatoirement « GCFA  (GIAC  Certified  Forensic  Analyst),  CHFI  (Computer 
+Hacking  Forensic  Investigator)  ou  équivalent » et  optionnellement  « CEH  (Certified 
+Ethical  Hacker)  Master  ou  équivalent »  et  « GREM  (GIAC  Reverse  Engineering  Malware 
+Certification) ou équivalent ». 
+
+Profil de l’analyste en Threat Intelligence : 
+
+  Formation de base Bac+5 ou plus ; 
+  Justifiant d’une expérience de 5 ans au minimum en  technologies de  l’information, dont 
+
+au moins 2 ans dans le renseignement sur les cybermenaces ; 
+
+  Certifié  obligatoirement  EC-Council  CTIA  (Certified  Threat  Intelligence  Analyst)  ou 
+
+équivalent. 
+
+Profil de l’analyste en Threat Hunting : 
+  Formation de base Bac+5 ou plus ;  
+  Justifiant d’une expérience de 5 ans au minimum en  technologies de  l’information, dont 
+
+au moins 2 ans en SOC ou en threat hunting ; 
+
+  Certifié obligatoirement « CHFI (Computer Hacking Forensic Investigator) ou équivalent » 
+et  optionnellement  GREM  (GIAC  Reverse  Engineering  Malware  Certification)  ou 
+équivalent. 
+
+N.B. : Une même ressource ne peut être proposée pour plusieurs profils. 
+
+2.  Chacun des membres de l’équipe doit être membre permanent chez le concurrent pendant les 
+
+trois (3) derniers mois sans interruptions ; 
+
+3.  L’engagement du concurrent que l’ensemble des membres de l’équipe est localisé au Maroc.  
+
+11 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+L'évaluation des offres techniques retenues sera faite selon les critères ci-après. 
+
+Une note technique sur 100 points sera attribuée à chaque concurrent. 
+
+CRITERES D’EVALUATION 
+
+BAREME 
+
+PIECES DE BASE 
+
+COMPETENCES DES INTERVENANTS 
+
+75 points 
+
+Pièces  1, 3  et 4  de 
+l’offre technique 
+
+RESPONSABLE SOC 
+
+Diplômes : 
+
+15 points 
+
+1.5 points 
+
+Bac+5 ou plus  .................................................................................  
+
+1.5 
+
+Inférieur à Bac+5  ............................................................................  
+
+Offre écartée 
+
+Expérience  professionnelle dans  le  domaine  de  la  sécurité  des 
+systèmes d’information : 
+
+3 points 
+
+≥10 ans  ..........................................................................................                                                            
+
+3 
+
+≥6 ans et <10 ans  ..........................................................................  
+
+1.5 
+
+<6 ans  ...........................................................................................  
+
+Offre écartée 
+
+Fonction en tant que Responsable d’un SOC : 
+
+≥5 ans  ...........................................................................................  
+
+≥3 ans et <5 ans  ............................................................................  
+
+3 points 
+
+3 
+
+1.5 
+
+<3 ans  ...........................................................................................  
+
+Offre écartée 
+
+Nombre de projets similaires : 
+
+2.5 points 
+
+Plus que 5 projets  ...........................................................................  
+
+5 projets  .........................................................................................  
+
+4 projets  .........................................................................................  
+
+3 projets  .........................................................................................  
+
+2.5 
+
+2 
+
+1.5 
+
+1 
+
+Inférieur à 3 projets  ........................................................................  
+
+Offre écartée 
+
+Certificats : 
+
+5 points 
+
+CISSP, CISM, CISA, ISO27001 LI/LA ou équivalents  ..........................  
+
+5 
+
+        Sinon  .....................................................................................   Offre écartée 
+
+ANALYSTE NIVEAU 1 (*) 
+
+Diplômes : 
+
+10 points 
+
+1.5 points 
+
+Bac+3 ou plus  .................................................................................  
+
+1.5 
+
+Inférieur à Bac+3  ............................................................................  
+
+Offre écartée 
+
+Expérience professionnelle en tant qu’analyste dans un SOC : 
+
+3.5 points 
+
+≥3 ans  ...........................................................................................                                                    
+
+3.5 
+
+≥1 an et <3 ans  ..............................................................................  
+
+2.0 
+
+<1 an  .............................................................................................  
+
+Offre écartée 
+
+Certificats : 
+
+5 points 
+
+ECIH ou équivalent  ..........................................................................  
+
+5 
+
+       Sinon  ......................................................................................   Offre écartée 
+
+12 
+
+ 
+ 
+  
+  
+  
+  
+  
+  
+  
+  
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+CRITERES D’EVALUATION 
+
+BAREME 
+
+PIECES DE BASE 
+
+ANALYSTE NIVEAU 2 (*) 
+
+Diplômes : 
+
+ Pièces 1, 3 et 4 de 
+l’offre technique 
+
+10 points 
+
+1.5 points 
+
+Bac+5 ou plus  .................................................................................  
+
+1.5 
+
+Inférieur à Bac+5  ............................................................................  
+
+Offre écartée 
+
+Expérience professionnelle en tant qu’analyste N2 dans un SOC : 
+
+2 points 
+
+≥4 ans  ...........................................................................................                                                           
+
+2 
+
+≥2 ans et <4 ans  ............................................................................  
+
+1 
+
+<2 ans  ...........................................................................................  
+
+Offre écartée 
+
+Certificats : 
+
+6.5 points 
+
+CHFI ou équivalent  ..........................................................................  
+
+4 
+
+       Sinon  ......................................................................................   Offre écartée 
+
+CEH Master ou équivalent  ................................................................  
+
+2.5 
+
+ANALYSTE NIVEAU 3 (*) 
+
+Diplômes : 
+
+15 points 
+
+1.5 points 
+
+Bac+5 ou plus  .................................................................................  
+
+1.5 
+
+Inférieur à Bac+5  ............................................................................  
+
+Offre écartée 
+
+Expérience professionnelle en tant qu’analyste N3 dans un SOC : 
+
+4.5 points 
+
+≥5 ans  ...........................................................................................                                                             
+
+4.5 
+
+≥3 ans et <5 ans  ............................................................................  
+
+3 
+
+<3 ans  ...........................................................................................   Offre écartée 
+
+Certificats :  
+
+9 points 
+
+GCFA, CHFI ou équivalent  ................................................................  
+
+5 
+
+       Sinon  ......................................................................................   Offre écartée 
+
+CEH Master ou équivalent  ................................................................  
+
+GREM ou équivalent  ........................................................................  
+
+ANALYSTE EN THREAT INTELLIGENCE (*) 
+
+Diplômes : 
+
+2.5 
+
+1.5 
+
+15 points 
+
+1.5 points 
+
+Bac+5 ou plus  .................................................................................  
+
+1.5 
+
+Inférieur à Bac+5  ............................................................................  
+
+Offre écartée 
+
+Expérience professionnelle dans le domaine du renseignement sur 
+les cybermenaces : 
+
+4.5 points 
+
+≥4 ans  ...........................................................................................                                                              
+
+4.5 
+
+≥2 ans et <4 ans  ............................................................................  
+
+3 
+
+<2 ans  ...........................................................................................   Offre écartée 
+
+Certificats :  
+
+9 points 
+
+EC-Council CTIA ou équivalent  .........................................................  
+
+9 
+
+       Sinon  ......................................................................................   Offre écartée 
+
+CRITERES D’EVALUATION 
+
+BAREME 
+
+PIECES DE BASE 
+
+13 
+
+ 
+ 
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+ANALYSTE EN THREAT HUNTING (*) 
+
+Diplômes : 
+
+ Pièces 1, 3 et 4 de 
+l’offre technique 
+
+15 points 
+
+1.5 points 
+
+Bac+5 ou plus  .................................................................................  
+
+1.5 
+
+Inférieur à Bac+5  ............................................................................  
+
+Offre écartée 
+
+Expérience  professionnelle en  tant  qu’analyste  SOC  ou  en  Threat 
+Hunting : 
+
+4.5 points 
+
+≥4 ans  ...........................................................................................                                                       
+
+4.5 
+
+≥2 ans et <4 ans  ............................................................................  
+
+3 
+
+<2 ans  ...........................................................................................   Offre écartée 
+
+Certificats :  
+
+9 points 
+
+CHFI ou équivalent  ..........................................................................  
+
+6 
+
+       Sinon  ......................................................................................   Offre écartée 
+
+GREM ou équivalent  ........................................................................  
+
+3 
+
+DEMARCHE ET METHODOLOGIE DE REALISATION 
+
+20 points 
+
+Pièce  2  de 
+technique 
+
+l’offre 
+
+note 
+
+Une 
+suivant : 
+excellent 100%, bon 75%, moyen 50%, très moyen 25%, insuffisant 10%. 
+% par rapport à la note de chaque critère. 
+
+attribuée 
+
+barème 
+
+selon 
+
+est 
+
+le 
+
+ORGANISATION DES PRESTATIONS 
+
+10 points 
+
+- Qualité de l’offre  ...............................................................................................  
+
+3.5 
+
+- Organisation et démarche de conduite de projet  .....................................  
+
+- Chronogramme d’affectation des ressources et modalités de suivi  .....  
+
+3 
+
+2 
+
+- Présentation des modèles de livrables  ........................................................  
+
+1.5 
+
+Absence de l’un des documents ci-dessus  ....................................................  
+
+Offre écartée 
+
+METHODOLOGIE ET OUTILS 
+
+10 points 
+
+- Appréciation globale de la méthodologie proposée  .................................  
+
+3.5 
+
+- Niveau de détail de la méthodologie / contexte  .......................................  
+
+- Standards utilisés pour mener les travaux de la mission  ........................  
+
+3 
+
+2 
+
+- Outils techniques utilisés pour la réalisation de la mission  ....................  
+
+1.5 
+
+Absence de l’un des documents ci-dessus  ....................................................  
+
+Offre écartée 
+
+TOTAL GENERAL 
+
+100 points 
+
+(*) Pour les analystes : la note à comptabiliser est la moyenne obtenue pour les analystes de chaque 
+catégorie formant l’équipe. 
+
+Une note sera donnée à chacun de ces critères et une note finale sur  100  points sera attribuée  à 
+chaque concurrent retenu. À l'issue de l'évaluation technique, toute offre, ayant obtenue un total de 
+moins de 75 points, sera écartée. 
+
+14 
+
+ 
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+ 
+ 
+  
+  
+ 
+ 
+17.3 Phase 3 : Evaluation des offres financières : 
+
+Les offres seront examinées conformément aux dispositions des articles 42, 43 et 44 du Décret n°2-
+22-431  précité.  Parmi  les  concurrents  retenus  à  l’issue  de  l’examen  des  dossiers  administratif  et 
+technique,  la  commission  proposera  au  maître  d’ouvrage  d’attribuer  l’appel  d’offres  au  concurrent 
+ayant l’offre économiquement la plus avantageuse qui est celle la mieux disante par rapport au prix 
+de référence. 
+NB : 
+
+•  Le prix de référence est :   
+
+P= 
+
+Estimation du Maître d’ouvrage+(somme des offres financières/Nombre des offres financières) 
+2 
+
+•  L’offre la mieux disante est : 
+
+  l’offre la plus proche du prix de référence par défaut ; 
+  l’offre la plus proche par excès si aucune offre n’est inférieure à ce prix. 
+
+ARTICLE.18.  PREFERENCE NATIONALE 
+Conformément aux dispositions de l’article 147 du décret n°2-22-431 précité, une préférence est 
+accordée,  lors  de  l’évaluation  des  offres  financières,  aux  offres  présentées  par  les  concurrents 
+installés au Maroc. 
+A  cet  effet,  le  montant  de  l’offre  financière  présentée  par  le  concurrent  non  installé  au  Maroc 
+est : 
+
+-  Minoré d’un pourcentage fixé à 15% lorsque le montant de cette offre est le plus proche 
+par défaut du prix de référence et qu’il existe des offres présentées par des concurrents 
+installés au Maroc inférieures à ce prix de référence ; 
+
+-  Majoré d’un pourcentage fixé à 15% lorsque le montant de cette offre est le plus proche 
+par  excès  du  prix  de  référence,  en  cas  d’absence  d’offres  inférieures  à  ce  prix  de 
+référence ; 
+
+-  Majoré d’un pourcentage fixé à 15% lorsque le montant de cette offre est le plus proche 
+par défaut du prix de référence, dans le cas où les offres présentées par les concurrents 
+installés au Maroc sont supérieurs à ce prix de référence 
+
+Les dispositions du présent article ne s’appliquent pas au groupement, lorsque un ou plusieurs 
+de ses membres sont installés au Maroc, à condition que la part qu’il détient ou qu’ils détiennent 
+dans le groupement, telle qu’indiquée sur l’acte d’engagement, est égale ou supérieure à 30%. 
+
+ARTICLE.19. RESULTAT DEFINITIF DE L’APPEL D’OFFRES  
+Se conformer aux dispositions de l’article 47 du Décret n° 2-22-431 précité. 
+
+15 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ANNEXE I: MODELE D’ACTE D’ENGAGEMENT 
+
+A- Partie réservée à l’Administration : 
+
+Appel  d’offres  ouvert  international  sur  offres  de  prix  n°76/2025/TGR  du  23/12/2025    à  10 
+heures 
+
+Objet du marché : la  réalisation des prestations d’infogérance de la supervision des 
+évènements  de la  sécurité  du  système  d’information  de  la  Trésorerie  Générale  du 
+Royaume, en lot unique. 
+
+Passé en application de l’alinéa 1 paragraphe I-1 et  alinéa b) paragraphe I-3 de l’article  19 et 
+
+paragraphe 1 et alinéa b) paragraphe 3 de l’article 20 du Décret n° 2-22-431 du 15 Chaabane 
+
+1444 (8 mars 2023) relatif aux marchés publics. 
+
+B- Partie réservée au concurrent agissant à titre individuel: 
+
+a)  POUR LES PERSONNES PHYSIQUES 
+
+a-1-Cas des personnes physiques agissant pour leur propre compte 
+Je soussigné :......... (prénom, nom et qualité), agissant en mon nom personnel et pour mon 
+propre compte,  
+Adresse du domicile élu ........................................................................................................ 
+Affilié à (1)………………………………………….…. sous le numéro : ……………………………………….……… 
+Inscrit au registre du commerce de ...............................  (localité) sous le numéro ................. 
+Inscrit à la taxe professionnelle sous le numéro : …………………………………………….…………………… 
+Numéro de l’identifiant commun de l’entreprise : ………………………………................................... 
+En vertu des pouvoirs qui me sont conférés ; 
+a-2- Cas des auto-entrepreneurs 
+Je soussigné :......... (prénom, nom et qualité), agissant en mon nom personnel et pour mon 
+propre compte,  
+Adresse du domicile élu ..........  
+Affilié à (1)……………………………. sous le numéro : ………………………………………………………………… 
+Inscrit au registre national de l’auto-entrepreneur sous le numéro ...........................................  
+Inscrit à la taxe professionnelle sous le numéro : …………………………………………………….…………… 
+Numéro de l’identifiant commun de l’entreprise : ……………………………………………..…………........   
+En vertu des pouvoirs qui me sont conférés ; 
+b) POUR LES PERSONNES MORALES 
+
+b-1- Cas des sociétés  
+Je soussigné ............ (prénom, nom et qualité), agissant au nom et pour le compte de ............. 
+(raison sociale et forme juridique), au capital social de …………………………………………………………. 
+Adresse du siège social de la société ....................................................................................... 
+Adresse du domicile élu ......................................................................................................... 
+affiliée à (1) ………………………………..sous le numéro ................................................................ 
+Inscrite au registre du commerce......................... (localité) sous le numéro ............................. 
+Inscrit à la taxe professionnelle sous le numéro : ……………………………………………….………………… 
+Numéro de l’identifiant commun de l’entreprise : ……………………………….................................... 
+En vertu des pouvoirs qui me sont conférés ; 
+b-2- Cas des établissements publics : 
+Je soussigné ............ (prénom, nom et qualité), agissant au nom et pour le compte de ............. 
+(dénomination de l’établissement). 
+Adresse du siège social ………………......................................................................................... 
+Affiliée à  (1) ………………………………..sous le numéro ............................................................... 
+Inscrite au registre du commerce (2) ................... (localité) sous le numéro ............................. 
+Numéro de l’identifiant commun de l’entreprise : ………….………………………………………………………. 
+Inscrite à la taxe professionnelle sous le numéro : ………………………………….…………….……………… 
+Références du texte l’habilitant à exercer les missions objet du marché : ………………………..……… 
+En vertu des pouvoirs qui me sont conférés ; 
+b-3- Cas des coopératives ou union de coopératives 
+
+16 
+
+Je  soussigné  ............  (prénom,  nom  et  qualité)  agissant  au  nom  et  pour  le  compte  de 
+...............................  (raison  sociale  et  forme  juridique  de  la  coopérative  ou  union  des 
+coopératives), au capital de ................................................................................................  
+Adresse du siège social de la coopérative ou union des coopératives : ……………………….............. 
+Adresse du domicile élu : …………………………………………………………………………………................... 
+Inscrite au registre local des coopératives, sous le numéro ...................................................... 
+Affiliée à la CNSS (1) sous le numéro .....................................................................................  
+Inscrit à la taxe professionnelle sous le numéro : ……………………………………………….………………… 
+Numéro de l’identifiant commun de l’entreprise : ……………………………….................................... 
+En vertu des pouvoirs qui me sont conférés ; 
+C- Partie réservée aux concurrents membres d’un groupement: 
+
+Nous soussignés : (3) 
+
+-  Membre n°1 : ………………………………………………………………………………………………………….. 
+-  Membre n°2 : ………………………………………………………………………………………………………….. 
+-  Membre n°n : ………………………………………………………………………………………………………….. 
+En  vertu  des  pouvoirs  qui  nous  sont  conférés,  nous  nous  obligeons 
+conjointement/solidairement 
+la  mention  adéquate)  et  désignons 
+………………….. (prénom, noms et qualité) en tant que mandataire du groupement; 
+D- Partie commune à tous les concurrents: 
+
+(choisir 
+
+Après avoir pris connaissance du dossier d'appel d'offres concernant les prestations précisées en 
+objet de la partie A ci-dessus ; 
+
+Après avoir apprécié à mon (notre) point de vue et sous ma (notre) responsabilité la nature et 
+les difficultés que comportent ces prestations : 
+
+1) Remets (remettons), revêtu de ma (nos) signature (s) un bordereau de prix- détail estimatif 
+établi conformément aux modèles figurant au dossier d'appel d'offres ; 
+
+2)  m'engage  (nous  nous  engageons)  à  exécuter  lesdites  prestations  conformément  au  cahier 
+des prescriptions spéciales et moyennant les prix que j'ai (nous avons) établi moi-même (nous-
+mêmes), lesquels font ressortir : 
+
+-  Montant annuel hors T.V.A. : .......................................................(en lettres et en chiffres) 
+
+-  Taux de la T.V.A. : ................................................................................ (en pourcentage) 
+
+-  Montant de la T.V.A. :................................................................. (en lettres et en chiffres) 
+
+-  Montant annuel T.V.A comprise : ............................................... (en lettres et en chiffres). 
+
+Lorsque le marché est conclu avec un groupement : 
+
+-  Part revenant au membre n°1 : :................................................. (en lettres et en chiffres) 
+
+-  Part revenant au membre n°2 : :................................................. (en lettres et en chiffres) 
+
+-  Part revenant au membre n°n : :................................................. (en lettres et en chiffres) 
+
+Se  libère  l'Etat  des  sommes  dues  par  lui  en  faisant  donner  crédit  au  compte  ..................…. 
+(postal,  bancaire  ou  à  la  TGR)  (4)  ouvert  au  nom  de  ……………………………………………..(titulaire 
+du  marché)  à  ................................  (localité),  sous  relevé  d'identification  bancaire  (RIB) 
+numéro ........................................................(5) 
+
+Fait à ................ le .......................... 
+
+(Signature et cachet du concurrent) 
+
+(1) Indiquer la CNSS ou tout autre régime particulier de prévoyance sociale 
+(2) Lorsque l’établissement public est assujetti à cette obligation 
+(3) Indiquer les mêmes informations prévues au a) ou b) ci-dessus, selon le cas. 
+(4) Supprimer les mentions inutiles 
+(5) Le relevé d’identité bancaire RIB contient 24 positions. 
+
+17 
+
+ 
+ANNEXE II: MODELE DE DECLARATION SUR L’HONNEUR (1) 
+
+Mode  de  passation :  Appel  d’offres  ouvert  international  sur  offres  de  prix  n°76/2025/TGR  du 
+23/12/2025 à 10 heures. 
+
+Objet du marché : la réalisation des prestations d’infogérance de la supervision des 
+évènements  de la  sécurité  du  système  d’information  de  la  Trésorerie  Générale  du 
+Royaume, en lot unique. 
+
+A-  POUR LES PERSONNES PHYSIQUES 
+1)  Cas des personnes physiques agissant pour leur propre compte 
+
+Je soussigné :......... (prénom, nom et qualité), agissant en mon nom personnel et pour mon 
+propre compte,  
+Numéro de téléphone : …………………………………………..…………………………………….………..………… 
+Numéro du fax : ………………………………………………………………………………………………………..…….. 
+Adresse électronique : ………………………………………………………………………………………………………. 
+Adresse du domicile élu ........................................................................................................ 
+Affilié à (2)………………………………………….…. sous le numéro : ……………………………………….……… 
+Inscrit au registre du commerce de ...............................  (localité) sous le numéro ................. 
+Inscrit à la taxe professionnelle sous le numéro : …………………………………………….…………………… 
+Numéro de l’identifiant commun de l’entreprise : ………………………………................................... 
+Relevé d’identité bancaire …………………………… (postal, bancaire ou à la TGR) (2) numéro (3) : 
+………………………………………………………………………………………………………………………………………… 
+En vertu des pouvoirs qui me sont conférés ; 
+
+2)   Cas des auto-entrepreneurs 
+
+Je soussigné :......... (prénom, nom et qualité), agissant en mon nom personnel et pour mon 
+propre compte,  
+Numéro de téléphone : …………………………………………..…………………………………….………..………… 
+Numéro du fax : ………………………………………………………………………………………………………..…….. 
+Adresse électronique : ………………………………………………………………………………………………………. 
+Adresse du domicile élu .......................................................................................................  
+Affilié à (1)……………………………. sous le numéro : ………………………………………………….…………… 
+Inscrit au registre national de l’auto-entrepreneur sous le numéro ...........................................  
+Numéro de l’identifiant commun de l’entreprise : …………………………………………………………........   
+Relevé d’identité bancaire …………………………… (postal, bancaire ou à la TGR) (3) numéro (4) : 
+………………………………………………………………………………………………………………………………………… 
+En vertu des pouvoirs qui me sont conférés ; 
+
+B-  POUR LES PERSONNES MORALES 
+1)  Cas des sociétés  
+
+Je soussigné ............ (prénom, nom et qualité), agissant au nom et pour le compte de ............. 
+……………. (raison sociale et forme juridique), au capital social de ………………………………………….. 
+Numéro de téléphone : …………………………………………..…………………………………….………..………… 
+Numéro du fax : ………………………………………………………………………………………………………..…….. 
+Adresse électronique : ………………………………………………………………………………………………………. 
+Adresse du siège social de la société ....................................................................................... 
+Adresse du domicile élu ......................................................................................................... 
+affiliée à (1) ………………………………..sous le numéro ................................................................ 
+Inscrite au registre du commerce......................... (localité) sous le numéro ............................. 
+Inscrit à la taxe professionnelle sous le numéro : ……………………………………………….………………… 
+Numéro de l’identifiant commun de l’entreprise : ……………………………….................................... 
+Relevé d’identité bancaire …………………………… (postal, bancaire ou à la TGR) (3) numéro (4) : 
+………………………………………………………………………………………………………………………………………… 
+En vertu des pouvoirs qui me sont conférés ; 
+
+18 
+
+ 
+ 
+ 
+2)  Cas des établissements publics : 
+
+Je  soussigné  ............  (prénom,  nom  et  qualité),  agissant  au  nom  et  pour  le  compte  de 
+.............. (dénomination de l’établissement). 
+Numéro de téléphone : …………………………………………..…………………………………….………..………… 
+Numéro du fax : ………………………………………………………………………………………………………..…….. 
+Adresse électronique : ………………………………………………………………………………………………………. 
+Adresse du siège social ………………......................................................................................... 
+Affiliée à  (1) ………………………………..sous le 
+numéro ................................................................ 
+Inscrite au registre du commerce (5) ......................... (localité) sous le numéro ....................... 
+Numéro de l’identifiant commun de l’entreprise : ………….………………………………………………………. 
+Inscrite à la taxe professionnelle sous le numéro : ………………………………….…………….……………… 
+Références du texte l’habilitant à exercer les missions objet du marché : ………………………..……… 
+Relevé d’identité bancaire …………………………… (postal, bancaire ou à la TGR) (3) numéro (4) : 
+………………………………………………………………………………………………………………………………………… 
+En vertu des pouvoirs qui me sont conférés ; 
+
+3)   Cas des coopératives ou union de coopératives 
+
+Je  soussigné  ............  (prénom,  nom  et  qualité)  agissant  au  nom  et  pour  le  compte  de 
+...............................  (raison  sociale  et  forme  juridique  de  la  coopérative  ou  union  des 
+coopératives), au capital social de .......................................................................................  
+Numéro de téléphone : …………………………………………..…………………………………….………..………… 
+Numéro du fax : ………………………………………………………………………………………………………..…….. 
+Adresse électronique : ………………………………………………………………………………………………………. 
+Adresse du siège social de la coopérative ou union des coopératives : ……………………….............. 
+Adresse du domicile élu : …………………………………………………………………………………................... 
+Inscrite au registre local des coopératives, sous le numéro ...................................................... 
+Affiliée à la CNSS (1) sous le numéro .....................................................................................  
+Inscrit à la taxe professionnelle sous le numéro : ……………………………………………….………………… 
+Numéro de l’identifiant commun de l’entreprise : ……………………………….................................... 
+Relevé d’identité bancaire …………………………… (postal, bancaire ou à la TGR) (3) numéro (4) : 
+………………………………………………………………………………………………………………………………………… 
+En vertu des pouvoirs qui me sont conférés ; 
+
+Déclare sur l'honneur : 
+
+1- que je remplie les conditions prévues à l'article 27 du décret relatif aux marchés publics  
+2- m'engager  à  couvrir,  dans  les  conditions  fixées  dans  le  cahier  des  charges,  par  une  police 
+
+d'assurance, les risques découlant de mon activité professionnelle ; 
+
+3- m'engage, si j'envisage de recourir à la sous-traitance : 
+
+-  à veiller à ce que celle-ci ne dépasse pas cinquante pour cent 50% du montant du 
+marché et qu’elle ne porte pas sur le lot ou le corps d’état principal du marché ; 
+-  à  m'assurer  que  les  sous-traitants  auxquels  je  recours  remplissent  les  conditions 
+
+prévues par l'article 27 du décret n°2-22-431 du 8 Mars 2023. 
+
+4- atteste  que  je  dispose  des  autorisations  requises pour  l’exécution des  prestations  telles que 
+
+prévues par la législation et la réglementation en vigueur ; 
+
+5- atteste que je ne suis pas en liquidation judiciaire ou redressement judiciaire ; 
+6- étant  en  redressement  judiciaire,  j’atteste  que  je  suis  autorisé  par  l’autorité  judiciaire 
+
+compétente à participer aux appels d’offres (6) ; 
+
+7- je m'engage à ne pas recourir par moi-même ou par personne interposée à des pratiques de 
+fraude ou de corruption des personnes qui interviennent, à quelque titre que ce soit, dans les 
+procédures de passation, de gestion et d'exécution du marché ; 
+
+8- je  m’engage  à  ne  pas  faire,  par  moi-même  ou  par  personne  interposée,  de  promesses,  de 
+dons  ou  de  présents,  en  vue  d’influer  sur  la  procédure  de  conclusion  du  marché  et  de  son 
+exécution ;  
+
+19 
+
+ 
+ 
+j’atteste que je n’ai pas participé à la préparation du dossier de l’appel d’offres considéré ; 
+
+9- j’atteste que je ne suis pas en situation de conflit  d’intérêt ; 
+10- 
+Je certifie l’exactitude des renseignements contenus dans la présente déclaration sur l’honneur 
+et dans les pièces fournies dans mon dossier de candidature, sous peine de l’application des 
+mesures coercitives prévues à l’article 152 du décret n° 2.22.431 du 8 Mars 2023. 
+
+Fait à ..............., le ………….......... 
+
+Signature et cachet du concurrent 
+
+(1) En  cas  de  groupement,  chacun  des  membres  doit  présenter  sa  propre  déclaration  sur 
+
+l’honneur 
+
+(2) Indiquer la CNSS ou tout autre régime particulier de prévoyance sociale 
+(3) Supprimer les mentions inutiles  
+(4) Le relevé d’identité bancaire RIB contient 24 positions. 
+(5) Lorsque l’établissement public est assujetti à cette obligation 
+(6) A  supprimer,  ce  paragraphe  dans  le  cas  où  le  concurrent  n’est  pas  en  situation  de 
+
+redressement judiciaire. 
+
+20 
+
+ 
+ 
+ 
+ 
+ 
+ANNEXE III 
+
+MODELE DE CURRICULUM VITAE 
+
+Nom et Prénom : 
+
+Date et lieu de naissance : 
+
+Profil : 
+
+Emploi actuel : 
+
+Ancienneté dans le présent emploi : 
+
+Nationalité : 
+
+Fonction proposée au sein de l’équipe : 
+
+Principales certifications/qualifications : 
+
+Indiquer les certifications et les qualifications de l’expert se rapportant aux prestations du présent appel 
+d’offres. 
+
+Formation : 
+
+Indiquer  brièvement  les  établissements  universitaires  et  autres  institutions  d’enseignement  spécialisé, 
+avec nom de l’établissement, dates et diplômes obtenus. 
+
+Expérience professionnelle : 
+
+Indiquer les différents emplois tenus par l’expert depuis la fin des études, en précisant les dates, le nom 
+des employeurs successifs, le titre de la fonction tenue et le lieu d’emploi.  
+
+Pour chaque mission réalisée, en rapport avec des prestations similaires à celles objet du présent appel 
+d’offres, indiquer les éléments suivants : 
+
+  - une description de la mission,  
+
+  - les charges en jours/homme allouées à la mission 
+
+  - les dates d’intervention 
+
+  - l’organisme client pour le compte duquel elle a été réalisée  
+
+  - les responsabilités assumées par l’expert,  
+
+- les méthodologies/outils/technologies utilisés,  
+
+- les livrables produits 
+
+Langues : 
+
+Indiquer le niveau de compétence dans chaque langue pour parler, lire et écrire par les appréciations « 
+bon », « moyen » ou « faible ». 
+
+    Signature du concurrent 
+
+21 
+
+ 
+ 
+ 
+ 
+ 
+ 
+  
+ 
+ 
+ 
+              
+ 
+ 
+ 
+

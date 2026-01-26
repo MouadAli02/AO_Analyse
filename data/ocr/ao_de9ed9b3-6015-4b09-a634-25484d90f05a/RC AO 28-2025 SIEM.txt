@@ -1,0 +1,1550 @@
+A.0
+n
+28/2025/MAPMDREF / DSI
+Royaume du Maroc
+*****
+Direction des Systèmes dInformation
+APPEL D'OFFRES OUVERT INTERNATIONAL SUR OFFRE DE PRIX
+Relatif à
+Acquisition et déploiement d'une solution de gestion des événements de sécurité
+(SIEM) au
+du Ministère de 1 Agriculture, de la Pêche Maritime, du
+Développement Rural et des Eaux et Forêts
+Département de 1Agriculture
+à Rabat
+Règlement de la consultation
+Date et heure douverture des plis en séance publique
+le 17/11/2025 à IOH
+Passé en
+Paragraphe 3 alinéa b) du décret n8 2-22-431 du 15 chaabane 1444 (8 mars 2023) relatif aux marchés publics
+profit
+
+A.0
+n
+28/2025/MAPMDREF / DSI
+ARTICLE 1 : OBJET DU RÈGLEMENT DE LA CONSULTATION
+Le présent règlement de consultation concerne Yappel doffres ouvert international sur offres de
+ayant pour objet
+Acquisition et déploiement d'une
+solution
+de
+gestion des événements
+de
+sécurité (SIEM) au profit du Ministère de lAgriculture, de la Pêche Maritime, du Développement
+Rural et des Eaux et Forêts
+Département de lAgriculture
+à Rabat.
+Il a été établit en
+application de Yalinéa 1 du paragraphe I et Yalinéa b) du paragraphe 3 de larticle
+19, et du paragraphe 1 et l'alinéa b) du paragraphe 3 de larticle 20 du Décret n
+2-22-431 du 15
+chaabane 1444 (8 mars 2023) relatif aux marchés publics.
+Les prescriptions du présent règlement de consultation ne peuvent en aucune manière déroger ou
+modifier les conditions et les formes prévues par le décret n-
+2-22-431
+précité. Toute disposition
+contraire au décret n
+2-22-431 précité est nulle et non avenue. Seules sont valables les
+précisions et
+prescriptions complémentaires conformes aux dispositions de Yarticle 21 et des autres articles du
+décret n
+2-22-431 précité.
+ARTICLE 2 : MAITRE D'OUVRAGE
+Le maître douvrage du marché
+sera
+passé suite au présent appel doffres est Madame Loubna
+EL MANSOURI, la directrice des systèmes d'information du Ministère de Y Agriculture, de la Pêche
+Maritime, du Développement Rural et des Eaux et Forêts
+Département de Y Agriculture, désignée
+ci-après par le terme
+Maître douvrage
+ARTICLE 3
+ALLOTISSEMENT
+Les prestations objet du présent appel doffres seront jugées en un seul lot:
+ARTICLE 4 : CONTENU DU DOSSIER D'APPEL D'OFFRES
+Conformément aux dispositions de Yarticle 22 du décret 2-22-431 du 15 chaabane 1444 (8 mars 2023)
+relatif aux marchés publics, le dossier dappel doffres comprend
+a.
+Une copie de lavis &appel doffres
+b
+Un
+exemplaire du cahier des prescriptions spéciales
+C.
+Le modèle de lacte dengagement prévu à larticle 30 du décret n
+2-22-431précité (Annexe
+n
+d.
+Le modèle du bordereau des
+et du détail estimatif
+e
+f.
+Le présent règlement de consultation prévu à Yarticle 21 du décret n
+2-22-431
+ARTICLE 5 : MODIFICATIONS DU CONTENU DU DOSSIER D' APPEL D'OFFRES
+prix
+qui
+prix
+
+A.0
+n
+28/2025 /MAPMDREF / DSI
+Lorsque le maître douvrage introduit des modifications à titre exceptionnel conformément aux
+dispositions de larticle 22 du décret n
+décret 2-22-431 du 15 chaabane 1444 (8 mars 2023) relatif aux
+marchés publics, des modifications dans le dossier dappel d offres sans changer Yobjet du marché
+Dans ce cas, ces modifications sont communiquées à tous les concurrents ayant retiré ou
+téléchargé
+ledit  dossier ,
+et introduites dans les dossiers mis
+à la disposition des autres
+concurrents
+Ces
+modifications peuvent intervenir à tout moment à Yintérieur du délai initial de publicité et au plus
+tard sept jours avant la date de la séance douverture des
+Passé ce délai, le maître douvrage doit, par avis rectificatif , reporter la date de la séance douverture
+des plis. Lorsque les  modifications introduites
+dans le dossier
+dappel doffres   nécessitent la
+publication dun
+avis rectificatif, celui-ci
+est
+conformément aux dispositions du premier
+alinéa du deuxième paragraphe de Yarticle 23 du décret
+Dans ce cas, la séance douverture
+des plis ne peut être tenue qu'après l'expiration d'un délai minimum de dix jours. Ce délai court à
+partir  du lendemain
+de la
+date de parution de Yavis  rectificatif   dans le dernier support de
+publication; sans que la date de la nouvelle séance ne soit antérieure à celle prévue par Yavis de
+publicité initial.
+ARTICLE 6
+RETRAIT DES DOSSIERS D'APPEL D'OFFRES
+Conformément aux dispositions de Yarticle 135 du décret n*2-22-431, le retrait des plis
+des
+offres des concurrents
+s
+effectue par voie
+électronique dans le portail des marchés publics
+(wwwmarchespublics gov ma) .
+ARTICLE
+7 :
+DEMANDES
+D'ÉCLAIRCISSEMENT
+OU
+DE
+RENSEIGNEMENT
+ET
+INFORMATION DES CONCURRENTS
+Conformément à Yarticle 25 décret n92-22-431, tout concurrent peut demander à la directrice des
+systèmes dinformation; par lettre transmise par tout moyen pouvant donner date certaine, de lui
+fournir des éclaircissements
+ou
+renseignements concernant Yappel doffres
+ou les documents y
+afférents. Cette demande n'est recevable que si elle parvient au maître douvrage au moins
+septjours
+avant la date prévue pour la séance douverture des
+douvrage doit répondre, dans
+les mêmes formes, à toute demande dinformation ou d' éclaircissement reçue, au plus tard trois
+jours avant la date prévue
+la séance douverture des plis.
+Tout éclaircissement ou renseignement fourni par le maître douvrage à un concurrent à la demande
+de ce dernier doit être communiqué, le même jour et dans les mêmes formes , aux autres concurrents
+ayant retiré ou téléchargé le dossier dappel doffres et
+aux membres de la commission d:
+'appel
+doffres. Cet éclaircissement
+renseignement est mis à la disposition de tout concurrent potentiel
+dans le portail des marchés publics. L'identité ou la dénomination du ou des concurrents ayant
+plis.
+publié
+précité.
+plis.
+pour
+ou
+
+A.0
+n
+28/2025 /MAPMDREF / DSI
+formulé la demande prévue
+au
+premier alinéa du présent article
+ne
+doit,
+en
+aucun
+cas, être
+divulguée.
+ARTICLE 8 : CONDITIONS REQUISES DES CONCURRENTS
+Conformément aux dispositions de Yarticle 27 du décret 2-22-431du 08
+mars 2023 relatif aux
+marchés
+publics
+1.
+Peuvent valablement participer au présent appel doffres et être attributaire du marché, les
+personnes physiques ou morales
+Justifient des capacités juridiques, techniques et financières requises
+Sont en situation fiscale
+régulière, pour avoir souscrit leurs déclarations et réglé les
+sommes
+exigibles ou, à défaut de
+règlement; constitué des garanties jugées suffisantes
+par le comptable chargé du recouvrement; et ce conformément à la législation en
+vigueur en matière de recouvrement des créances
+publiques
+Sont affiliées à la caisse nationale de sécurité sociale ou à un autre régime
+particulier
+de prévoyance sociale,
+et souscrivent de
+salaires et sont en situation
+régulière auprès de ces organismes
+Exercent lune des activités en rapport avec Yobjet du marché.
+2
+Ne sont pas admises à participer au
+présent appel doffres
+Les personnes physiques ou morales
+sont en
+liquidation judiciaire ;
+Les   personnes   physiques
+ou
+morales
+sont
+en
+redressement   judiciaire,  sauf
+autorisation
+spéciale délivrée par Yautorité judiciaire compétente
+Les personnes physiques ou morales ayant fait lobjet dune exclusion temporaire ou
+définitive prononcée dans les conditions fixées par Yarticle 152 du décret précité
+Les personnes physiques ou morales
+représentent plus dun concurrent dans le
+présent appel d offres
+Les   prestataires
+de service ayant contribués à la préparation
+du dossier dappel
+doffres concerné
+Les titulaires dont les marchés ont fait Iobjet de résiliation pour une faute
+leur
+incombe au titre des marchés d achèvement y afférent:.
+ARTICLE 9 : LISTE DES PIÈCES JUSTIFIANTS LES CAPACITÉS ET LES QUALITÉS DES
+CONCURRENTS
+I
+Chaque concurrent est tenu de présenter un dossier administratif et un dossier
+technique =
+3
+qui
+qui
+qui
+qui
+qui
+
+A.0
+n
+28/2025/MAPMDREF / DSI
+Conformément aux dispositions de larticle 28 du décret du décret 2-22-431du 08 mars 2023 relatif
+aux marchés
+publics, les pièces à fournir par les concurrents sont
+A LEDOSSIER ADMINISTRATIE
+1.
+Pourchaque concurrent au moment de la présentation des offres
+Le dossier administratif doit comprendre au moment de la présentation de son offre
+a)
+la ou les
+ pièces justifiant les pouvoirs conférés à la personne agissant au nom du concurrent:
+Ces pièces varient selon la forme juridique du concurrent
+s'ilsagit dun auto-entrepreneur ou dune personne physique agissant pour son propre
+compte, aucune pièce n'est exigée
+s'ils'agit dun
+représentant du concurrent; celui-ci doit présenter , selon le cas
+une
+copie certifiée conforme de la procuration; lorsqu'il agit au
+nom dune
+personne physique
+un extrait des statuts de la société et/ou copie certifiée conforme à Yoriginal
+du procès-verbal de lorgane compétent lui conférant le pouvoir dagir au
+nom de cette société
+la ou les pièces justifiant les pouvoirs conférés à la personne agissant au nom
+du concurrent.
+s'il sagit dune coopérative ou dune union de coopératives , la ou les pièces justifiant
+les pouvoirs conférés à la personne agissant au nom de la coopérative ou de lunion de
+coopératives.
+b)
+La déclaration sur lhonneur
+c)
+L'original
+du   récépissé
+du   cautionnement   provisoire
+ou
+Iattestation
+de
+la   caution
+personnelle et solidaire en tenant lieu, le cas échéant.
+Le cautionnement provisoire doit être produit sous format dématérialisé conformément
+aux
+dispositions de larrêté du Ministère de 1Economie et des Finances n'1982-21 du 14
+décembre 2021 relatif à la dématérialisation des procédures de passation
+des marchés
+publics et des garanties pécuniaires , selon le mode opératoire de la dématérialisation du
+cautionnement
+provisoire comme indiqué dans le lien suivant
+WWW
+marchespublics gov maLpmmp
+IMGLpdf
+mode_operatoire p
+mp_entreprise 12 12 2022pdf
+d)
+La convention constitutive du groupement prévue à Yarticle 150 du présent décret ou sa
+copie certifiée conforme, lorsque le concurrent est un groupement:.
+https:
+
+A.0
+n
+28/2025 /MAPMDREF / DSI
+2
+Varticle 43 dudécret précité
+a)
+Une attestation ou sa
+copie certifiée conforme à Yoriginale délivrée depuis moins dun an
+par le percepteur du lieu dimposition certifiant que le concurrent est en situation fiscale
+régulière ou à défaut de paiement qu'il a constitué les garanties tel que prévu à larticle 27
+décret précité. Cette attestation doit mentionner Yactivité au titre de laquelle le concurrent
+est
+imposé
+b)
+Une attestation ou sa copie certifiée conforme à Yoriginale délivrée depuis moins dun an
+par la caisse nationale de sécurité sociale ou par tout autre organisme de prévoyance sociale
+certifiant que le concurrent est en situation régulière envers Yorganisme concerné
+c)
+Une copie du certificat dimmatriculation au registre de commerce (modèle 9) pour
+personnes assujetties à lobligation dimmatriculation au
+de commerce en vertu de
+la législation en vigueur
+d)   L'équivalent des attestations visées aux paragraphes a) , b) et c) ci-dessus, délivrées par les
+administrations ou les organismes compétents de leurs pays dorigine ou de provenance,
+pour les concurrents non installés au Maroc.
+e)
+A
+défaut de délivrance de
+ces
+documents  par les administrations
+ou   les
+organismes
+compétents, ils sont remplacés par une attestation délivrée par une autorité judiciaire ou
+administrative du pays dorigine ou de provenance certifiant que les documents précités ne
+sont pas
+produits.
+La date de production; au maître douvrage, des pièces prévues aux a) et b) ci-dessus sert de
+base pour Yappréciation de
+validité.
+B LEDOSSIER TECHNIQUE :
+Pour les concurrents installés au Maroc, ce dossier doit contenir
+1.
+Une note indiquant les moyens humains et
+techniques du concurrent et mentionnant, le cas
+il
+a
+exécutées ou
+à
+lexécution desquelles il a participé, avec précision de la qualité de sa participation.
+2
+Les attestations ou leurs
+certifiées conformes à loriginale délivrées par les maitres
+douvrage  publics
+ou
+privés
+ou par les
+hommes
+sous la direction desquels le
+concurrent a exécuté ces prestations ou par les titulaires de marché au titre des prestations
+sous-traitées.
+Chaque attestation précise, notamment; la nature des prestations , leur montant et Yannée de
+réalisation; le nom et la qualité du signataire et son appréciation:
+5
+les
+registre
+leur
+qu'
+copies
+
+A.0
+n
+28/2025/MAPMDREF / DSI
+IL. Lorsque le concurrent est un établissement public, il doit fournir
+1
+au moment de la
+présentation de Yoffre, outre le dossier
+technique et les pièces du dossier
+administratif prévues
+aux [ et II alinéa 1 et 2 du
+A
+du présent article, une copie du texte
+Ihabilitant à exercer les missions en relation avec les prestations objet du marché.
+2
+s'ilest envisagé de lui attribuer le marché
+a) une attestation ou sa copie certifiée conforme à Yoriginale délivrée depuis moins dun
+an par le percepteur du lieu dimposition certifiant qu'il est en situation fiscale régulière
+ou à défaut de
+paiement
+'il a constitué les garanties tel que prévu par Yarticle 27 du
+décret
+Cette attestation doit mentionner Yactivité au titre de laquelle le concurrent est
+imposé.
+à
+b) une attestation ou sa copie certifiée conforme à loriginale délivrée depuis moins dun
+an
+par la caisse nationale de sécurité sociale
+ou tout autre
+organisme de prévoyance
+sociale certifiant que le concurrent est en situation
+régulière envers lorganisme concerné
+La date de production, au maître
+douvrage, des pièces prévues aux a) et b) ci-dessus sert de
+base pour Yappréciation de leur validité
+IIL   Lorsque le concurrent est une
+coopérative
+ou une union de coopératives, il doit fournir :
+1
+Au moment de la présentation de Yoffre, outre le dossier
+technique et les pièces du dossier
+administratif , prévues aux a), b) et c) de Yalinéa 1 du A du I) du
+présent article, Yattestation
+dimmatriculation au registre local des coopératives.
+2
+Et lorsqu'il est envisagé de lui attribuer le marché
+a) une attestation ou sa
+copie certifiée conforme à Yoriginale délivrée depuis moins dun
+an
+par le percepteur du lieu dimposition certifiant que le concurrent est
+en situation
+fiscale régulière ou à défaut de paiement qu'il a constitué les garanties tel que prévu à
+Cette attestation doit mentionner Yactivité au titre de laquelle la
+coopérative
+ou lunion de coopératives est imposée
+b) une attestation ou sa
+certifiée conforme à Yoriginale délivrée depuis moins dun
+an par la caisse nationale de sécurité sociale certifiant que la
+coopérative ou lunion de
+coopératives
+est
+en
+situation
+régulière
+envers
+cet
+organisme   conformément
+aux
+dispositions de larticle 27 du décret.
+La date de production; au maître douvrage, des pièces prévues aux a) et b) ci-dessus, sert de
+base pour Yappréciation de leur validité.
+qu'
+copie
+
+A.0
+n
+28/2025 /MAPMDREF / DSI
+IV. Lorsque le concurrent est un auto-entrepreneur, il doit fournir
+1
+Au moment de la présentation de Yoffre, outre le dossier technique et les pièces du dossier
+administratif , prévues aux b) et c) de Yalinéa 1) du A
+du I) du présent article, Yattestation
+dimmatriculation au registre national de Yauto - entrepreneur ou sa copie certifiée conforme
+à
+Yoriginale, délivrée depuis moins dun an
+2
+Et
+lorsqu'il
+est
+envisagé de lui attribuer le marché,
+une attestation
+ou
+sa
+certifiée
+conforme à loriginale délivrée depuis moins dun an par le percepteur du lieu dimposition
+certifiant que le concurrent est en situation fiscale régulière ou à défaut de paiement qu'il a
+constitué les garanties tel que prévu à Yarticle 27 du decret.
+Cette attestation doit mentionner Yactivité au titre de laquelle Yauto-entrepreneur est imposé.
+La date de production; au maître douvrage, de cette pièce sert de base pour Yappréciation de
+sa
+validité.
+Article 10
+Offre technique
+Pour réaliser les prestations objet du présent CPS, le titulaire s' engage à
+un chef de projet
+et 2 experts en intégration SIEM répondant aux spécifications consignées dans le tableau suivant
+Chef de projet
+Expert 1
+Expert 2
+Minimum
+Bac+5
+en
+Minimum
+Bac
++5
+en
+Minimum
+Bac
++5
+en
+Qualification
+informatique
+ou
+sécurité
+informatique ou sécurité des
+informatique
+ou
+sécurité
+des SI
+SI
+des SI
+Minimum
+5
+ans
+Minimum
+5
+ans
+Minimum
+5
+ans
+Expérience
+dexpérience
+dans
+la
+dexpérience en sécurité des
+dexpérience
+en
+sécurité
+gestion de projets
+SI
+SI
+Minimum une certification
+Minimum
+une
+certification
+Minimum
+une certification
+Certifications
+de
+type
+PMP ,
+ITIL
+ou
+éditeur sur la solution SIEM
+éditeur sur la solution SIEM
+CobiT
+proposée
+proposée
+Les concurrents doivent présenter une offre
+technique faisant ressortir Y'attestation de partenariat
+avec
+Yéditeur de la solution SIEM portant le numéro et Iobjet de Yappel doffres , les qualifications ,
+Iexpérience et les certifications susmentionnées pour le chef de projet et les deux experts. A cet effet;
+ils doivent fournir les documents ci-après
+Attestation de partenariat avec Yéditeur de la solution SIEM portant le numéro et lobjet de
+Yappel doffres
+Une liste nominative désignant le chef de projet et les deux experts
+Yoriginal scanné
+ou
+copie certifiée conforme du diplôme justifiant la qualification requise
+par le CPS pour le chef de projet =
+Le curriculum vitae détaillé, daté et portant signature par le chef de projet et signature et
+cachet du concurrent
+Certification(s) scannée(s) ou copie(s) certifiée(s) conforme(s) dont dispose le chef de projet
+telles que désignées
+le CPS ;
+copie
+désigner
+des
+dans
+
+A.0
+n
+28/2025/MAPMDREF / DSI
+Yoriginal scanné ou copie certifiée conforme du diplôme justifiant la qualification requise
+par le CPS pour chacun des experts proposés ;
+Le curriculum vitae détaillé, daté et portant signature par chacun des experts proposés et
+signature et cachet du concurrent ;
+Certifications
+scannées
+ou
+copies certifiées conformes
+dont
+dispose chacun
+des experts
+proposés telles que désignées dans le CPS.
+Tout concurrent ayant présenté une offre
+technique incomplète
+ou ne
+répondant pas aux exigences
+du cahier des prescriptions spéciales sera écarté
+ARTICLE 11 : OFFRE FINANCIÈRE
+Chaque concurrent doit présenter une offre financière, en conformité avec les stipulations de larticle
+30 du décret 2-22-431du 08 mars 2023 relatif aux marchés publics, comprenant
+L'acte
+dengagement par lequel le concurrent sengage à réaliser les prestations objet du
+marché conformément aux conditions prévues aux cahiers des
+charges et moyennant un
+qu'il
+propose
+Il est établi
+en
+un
+seul
+exemplaire:
+Cet acte
+dengagement; signé par le
+concurrent ou son
+représentant dûment habilité, doit comporter Yensemble des indications
+requises y compris le relevé didentité bancaire (RIB) .
+montant total de lacte dengagement doit être libellé en chiffres et en toutes lettres. En cas de
+discordance entre le montant libellé en chiffres et celui libellé en toutes lettres, il faut s' en tenir au
+montant écrit en toutes lettres.
+Lorsque Yacte dengagement est souscrit par un groupement tel
+'il est défini à larticle 150 du
+décret n
+2-22-431du 08 mars 2023 relatif aux marchés publics, il doit être signé soit par chacun des
+membres du groupement, soit seulement par le mandataire; si celui-ci justifie des habilitations sous
+forme de procurations pour représenter les
+membres
+du groupement lors de la procédure de
+passation du marché. L'acte &engagement du groupement concerné doit également préciser le
+montant
+correspondant à la part revenant à chacun des membres dudit groupement:.
+Le bordereau des prix-détail estimatif signé et cacheté et dont les
+unitaires doivent être
+libellés en chiffres.
+En cas de discordance entre le montant total de Yacte &engagement et celui du bordereau des
+détail estimatif, le montant de ce dernier document est tenu pour bon pour établir le montant réel
+de Iacte dengagement:.
+NB
+le prestataire doit préciser la marque au niveau du bordereau des
+pour chaque article.
+ARTICLE 12 : PRÉSENTATION ET EXAMEN DES PROSPECTUS
+prix
+Le
+prix
+prix -
+prix
+
+n
+28/2025 /MAPMDREF / DSI
+Conformément aux dispositions de larticle 37 et 40 du décret n
+2-22-431 précité, le concurrent doit
+fournir , sous
+délimination de son offre, des prospectus relatifs à chacun des articles objet du
+présent appel doffres qu'il se propose de fournir. Ils sont obligatoires pour tout le matériel et
+logicielle qu'il prévoit de livrer.
+Ils devront être déposés dans les délais indiqués dans Yavis dappel doffres contre délivrance par
+le maître
+douvrage dun accusé de réception.
+Ces prospectus doivent être déposés au plus tard le jour ouvrable précédant la date douverture des
+plis ou remis séance tenante
+au
+président de la commission douverture des plis dans le bureau
+n
+9231, 2ème
+à la direction des systèmes dinformation, sise Avenue
+Mohamed V, Place
+Abdellah Chefchaouni, Quartier administratif Chellah
+RABAT contre délivrance par le maître
+douvrage dun accusé de réception.
+Ces prospectus doivent faire figurer clairement la marque, le modèle et les
+caractéristiques
+répondant à celles exigées par le CPS.
+Les prospectus doivent être présentés dans une
+enveloppe fermée et séparée, portant de
+apparente la mention
+Prospectus
+>, ainsi que
+Le nom et ladresse du concurrent ;
+L'objet du marché
+La date et lheure de la séance douverture des plis ;
+précité. Tout prospectus manquant
+ou
+jugé non conforme induira le rejet de Yoffre globale du
+concurrent.
+NB
+Il
+est
+souhaitable
+que
+le
+concurrent
+fournisse
+dans
+Yenveloppe   fermée
+un
+support
+électronique / magnétique contenant les prospectus de son offre:
+ARTICLE 13 : CONTENU DES DOSSIERS DES OFFRES DES CONCURRENTS
+Conformément aux dispositions de Yarticle 32du décret 2-22-431du 08 mars 2023 relatif aux marchés
+publics, les dossiers présentés par les concurrents doivent comporter
+Le Cahier de Prescriptions Spéciales signé et paraphé par le concurrent
+Un dossier administratif (cf. article 9 ci-dessus)
+Un dossier
+technique (cf. article 9 ci-dessus)
+L'offre technique (cf. article 10 ci-dessus) .
+L'offre financière (cf. article 11 ci-dessus).
+ARTICLE 14 : PRÉSENTATION DES_DOSSIERS DES OFFRES DES CONCURRENTS
+peine
+étage
+façon
+
+A.0
+n
+28/2025 /MAPMDREF / DSI
+Conformément aux dispositions de Yarticle 32du décret 2-22-431du 08 mars 2023 relatif aux marchés
+publics, le dossier présenté par chaque concurrent est mis dans un pli
+contient trois
+enveloppes
+distinctes , comprenant pour chacune
+a.
+Une première enveloppe contient; outre les pièces des dossiers administratif et technique, le
+cahier des prescriptions spéciales et le règlement de consultation paraphés et signés et
+portant la mention
+lu et accepté > par le concurrent ou son
+représentant dûment habilité.
+b
+Une deuxième
+enveloppe contient loffre financière
+C.
+Une troisième
+Conformément aux dispositions de Yarticle 135 du décret n
+2-22-431du 08 mars 2023, le dépôt des
+plis s effectue par voie électronique dans le portail des marchés publics dans le respect des modalités
+et conditions fixées par Yarrêté du ministre délégué auprès de la ministre de Yéconomie et des
+finances , chargé du budget n
+1692-23 du 4 hija 1444 (23 juin 2023) relatif à la dématérialisation des
+procédures, des documents et des pièces relatives aux marchés publics.
+ARTICLE 15
+DÉPOT DES PLIS DES CONCURRENTS
+Conformément aux dispositions de Yarticle 135 du décret N' 2-22-431du 08 mars 2023 précité, les
+plis
+sont
+à
+transmettre
+par
+voie
+électronique
+via
+le
+portail
+des
+marchés
+publics
+marchespublics.gov .ma.
+ARTICLE 16
+RETRAIT DES PLIS
+Conformément aux
+dispositions de Yarticle 135 du décret n
+2-22-431du 08 mars 2023 précité, tout
+déposé ou reçu peut être retiré antérieurement au jour et Yheure fixés pour Youverture des plis.
+ARTICLE 17
+OUVERTURE ET EXAMEN DES OFFRES ET APPRÉCIATION DES CAPACITÉS
+DES PRESTATAIRES
+L'ouverture des plis et lévaluation des offres des concurrents par voie
+électronique
+sont
+effectuées
+conformément aux dispositions des articles 39 à 44 du décret n
+2-22-431du 08 mars 2023 précité, à
+Yexception des paragraphes 2 et 4 et de Yalinéa b) du paragraphe 13 de Yarticle 39 et du paragraphe
+3 de larticle 42
+ARTICLE 18
+EVALUATION ET COMPARAISON DES OFFRES
+Le jugement se déroulera en 3 phases
+Phase 1: Examen des dossiers administratifset techniques
+La commission de jugement ouvrira les plis des dossiers administratifs ,
+techniques. Elle procédera
+à
+Yanalyse de ces dossiers conformément aux dispositions de Yarticle 39 du décret n
+2-22-431du
+08 mars 2023
+précité.
+Cette phase tend à s' assurer à la conformité des dossiers administratifs et
+techniques des concurrents
+par rapport aux stipulations du présent règlement de consultation:
+10
+qui
+http:,
+pli
+
+A.0
+n
+28/2025 /MAPMDREF / DSI
+Phase 2
+Examen des_prospectus
+La commission de jugement procédera à Youverture et examen des prospectus des concurrents
+admissibles lors de la
+1
+Les prospectus seront obligatoirement évalués conformément à Yarticle 40 décret nP 2-22-431 du 08
+mars 2023 relatif aux marchés
+publics avant Youverture des offres financières
+Phase 3
+Examen des_offres
+techniques
+Les
+offres
+techniques
+des
+concurrents
+retenus
+à
+Yissue
+des   phase
+1
+et
+2
+sont
+examinées
+conformément aux dispositions de Yarticle 41 du décret n
+2-22-431 du 15 chaâbane 1444 (8 mars
+2023) relatif aux marchés publics. Toute offre technique non conforme aux critères exigés par le
+règlement de consultation sera écartée:.
+Les offres techniques seront soumises à
+une évaluation
+technique
+sur la base des éléments fournis
+technique
+et sont évaluées selon les critères consignés dans le tableau suivant
+Thème
+Note
+Documents
+correspondants
+Critères dévaluation du chef de projets
+40 points
+CV , diplômes et
+certificats
+Nature du diplôme (Seul le plus haut diplôme sera
+en
+compte)
+(10 points)
+Doctorat en informatique ou sécurité des SI
+10
+BAC + 5 en informatique ou sécurité des SI
+8
+< BAC+5
+0
+Expérience (en gestion de projets)
+(15 points)
+>= 7 ans
+15
+[5-7[ ans
+12
+<5 ans
+0
+Nombre de Certifications (PMP_ITIL_COBIT)
+(15 points)
+2 ou plus
+15
+12
+La note globale sera la somme des différentes composantes.
+un
+critère,
+aucune
+option
+ne
+convient, la
+note 0
+est
+attribuée pour ce critère
+Critères dévaluation de Yexpert 1
+(30 points)
+CV, diplômes et
+certificats
+Nature du diplôme
+(10 points)
+Doctorat en
+informatique ou sécurité des SI
+10
+BAC+5 en
+informatique
+ou sécurité des SI
+8
+< BAC+5
+0
+Expérience (en sécurité des SI)
+(10 points)
+>= 7 ans
+10
+[5-7[ ans
+8
+<5 ans
+Certifications
+(10 points)
+11
+phase
+pris
+
+A.0
+n
+28/2025 /MAPMDREF / DSI
+Certification éditeur sur la solution SIEM proposée
+10
+Absence du certificat exigé
+Critères dévaluation de lexpert 2
+(30 points)
+CV et diplômes
+Nature du diplôme
+(10 points)
+Doctorat en
+informatique ou sécurité des SI
+10
+BAC+5 en informatique ou sécurité des SI
+8
+<
+BAC+5
+0
+Expérience (en sécurité
+(10 points)
+>= 7 ans
+10
+[5-7[ ans
+8
+<5 ans
+0
+Certifications
+(10 points)
+Certification éditeur sur la solution SIEM proposée
+10
+Absence du certificat exigé
+0
+Pour chaque expert, la note attribuée sera la somme des notes
+attribuées pour tous les critères.
+Si pour
+un
+critère,
+aucune
+ne
+convient, la note 0
+est
+attribuée pour ce critère
+TOTAL GENERAL
+100 points
+Motifs d'élimination des offres_techniques
+Absence de pièces exigées à Yarticle 10 ci-dessus
+Présentation
+des
+curriculums
+vitae
+ne
+portant   pas
+les   signatures
+des
+différents
+intervenants ou ne
+portant pas la signature et le cachet du concurrent ;
+Absence de attestation de partenariat
+avec
+Yéditeur de la solution SIEM portant le
+numéro et lobjet de Yappel d offres
+Si le concurrent ne
+produit pas Yoriginal du diplôme (scanné) ou une copie non certifiée
+et non conforme à
+Yoriginal du diplôme de Yun des membres de Yéquipe proposée
+Si le concurrent ne
+produit pas Yoriginale de la certification (scannée) ou une copie non
+certifiée et non conforme à
+Yoriginale de la certification de Yun des membres de Yéquipe
+proposée
+Obtention de la note 0 au niveau de Yun des critères de notation pour Yun des membres
+évalués
+Obtention d une note
+technique totale inférieure à 70/100.
+Phase 4
+Examen des offres financières
+Seules les offres ayant été retenues à lissue des phases 1, 2
+et 3 seront
+prises
+en
+compte pour
+L'examen des offres financières des concurrents sera effectué par la commission d'appel doffres
+conformément aux dispositions des articles 42,43 et 44 du décret n
+2-22-431 du 08 mars 2023 relatif
+aux
+marchés publics.
+12
+des
+option
+
+A.0
+Suite à cet examen, la commission propose au maître
+douvrage de retenir Yoffre financière la mieux -
+disante par rapport au
+de référence
+ARTICLE 19
+DÉLAI DE VALIDITÉ DES OFFRES
+Conformément à larticle 36 du décret n
+2-22-431 du 08 mars 2023, les concurrents restent engagés
+par leurs offres pendant un délai de soixante jours
+commence à courir, à compter de la date de
+la séance douverture des
+Toutefois, lorsque la commission dappel doffres considère
+elle
+n'est pas en
+mesure
+deffectuer son choix
+pendant le délai de validité des offres
+précédent, le maître douvrage saisit les concurrents concernés, avant Yexpiration de ce délai, par
+lettre recommandée avec accusé de réception; en vue de leur demander une
+prorogation du délai de
+validité des offres dune durée
+supplémentaire qu'il fixe:
+A cet
+effet; le maître douvrage fixe aux concurrents concernés une date limite pour faire connaître
+leurs réponses. Dans ce cas
+a)  les
+concurrents
+ayant   donné,
+dans
+les
+mêmes   formes ,
+leur
+accord
+à
+la
+demande
+de
+prorogation, avant la date limite de réponse fixée par le maître douvrage, restent engagés
+pendant le délai supplémentaire convenu
+b) les concurrents
+nont pas donné leur accord à la demande de prorogation ou
+n'ont
+pas répondu dans le délai
+leur est imparti sont libérés de leurs engagements vis-à-vis du
+maître douvrage et mainlevée leur est donnée de leur cautionnement provisoire, au plus tard
+quarante-huit heures à compter de la date limite de réponse fixée par le maître &ouvrage
+c) dans le cas où aucun des concurrents n'a donné son accord à la demande de
+prorogation
+ou
+n'a répondu dans le délai
+lui est imparti, mainlevée lui est donnée de son cautionnement
+provisoire, au plus tard quarante-huit heures à compter de la date limite de réponse fixée par
+le maître douvrage. Dans ce cas, il est procédé à Yannulation de la procédure.
+ARTICLE 20
+MONNAIE DE FORMULATION DES OFFRES
+Le
+Dirham   Marocain
+est la
+monnaie
+dans   laquelle doivent
+être
+exprimés   les
+des   offres
+présentées par les candidats.
+Lorsque les concurrents
+ne
+sont pas installés
+au
+Maroc, les
+montants des offres doivent être
+exprimées soit en Euro ou en Dollar américain
+Pour lévaluation et la comparaison
+des offres, les
+montants des offres
+exprimées
+en monnaies
+étrangères doivent être convertis
+en
+dirhams. Cette conversion $ effectue
+sur la base du cours
+référence du dirham en vigueur, donné par BANK AL MAGHRIB, le premier jour ouvrable de la
+semaine
+précédant celle du jour douverture des plis.
+ARTICLE 21
+LANGUE D'ÉTABLISSEMENT DES PIÈCES ET DES OFFRES
+13
+prix
+qui
+plis.
+prévu
+qui
+qui
+qui
+qui
+prix
+
+A.0
+28/2025 /MAPMDREF / DSI
+Conformément aux dispositions de Yarticle 21 du Décret n92-22-431 précité, la langue dont laquelle
+doivent établis les pièces contenues dans les dossiers et les offres présentées par les concurrents est
+la langue française
+Les prospectus, par contre, peuvent être déposés en langue française ou anglaise accompagnée de
+la traduction des passages nécessaires en
+langue française.
+ARTICLE 22
+RÉSULTAT DÉFINITIF DE L'APPEL D'OFFRES
+Conformément aux dispositions des articles 46 et 47 du décret n
+92-22-431 du 08 mars 2023 précité
+1-Un extrait du procès-verbal est publié au portail des marchés publics et affiché dans les locaux
+de la Direction des systèmes dinformation dans les vingt-quatre (24) heures
+suivent la date
+d'achèvement des travaux de la commission; et ce pendant une
+période de quinze (15) jours au
+moins
+2- Le maître douvrage informe, par lettre recommandée avec accusé de réception ou par tout
+n'excédant pas le troisième jour suivant la date dachèvement des travaux de la commission
+dappel doffres.
+Dans le même délai, il informe, par lettre recommandée avec accusé de réception, les concurrents
+éliminés ,
+leur indiquant les motifs de rejet de leurs offres. Cette lettre est accompagnée des
+contenues dans leurs dossiers_
+Aucun concurrent ne peut prétendre à une indemnité si ses offres ne sont pas
+acceptées ou s'il n'est
+pas donné suite à lappel doffres.
+ARTICLE 23
+DÉMATÉRIALISATION DES PROCÉDURES DE PASSATION
+Le présent
+doffres obéit aux dispositions de Yarrêté du ministre délégué auprès de la ministre
+budget
+1692-23 du 4 hija 1444 (23 juin
+relatif à la
+dématérialisation des procédures, des documents et des pièces relatives aux marchés publics.
+ARTICLE 24 : PRÉFÉRENCE EN FAVEUR DE L'ENTREPRISE NATIONALE
+Conformément aux dispositions de Yarticle 147 du décret n92-22-431 précité, une préférence est
+accordée, lors de Yévaluation des offres financières ,
+aux offres
+présentées par les concurrents
+installés au Maroc.
+A cet
+Minoré d un pourcentage fixé à quinze pour cent (15%), lorsque le montant de cette offre est
+le plus proche par défaut du
+de référence et qu'il existe des offres présentées par des
+concurrents installés au Maroc inférieures à ce
+de référence
+14
+qui
+en
+pièces
+appel
+2023)
+prix
+prix
+
+A.0
+28/2025 /MAPMDREF / DSI
+Majoré d un pourcentage fixé à quinze pour cent (15%) , lorsque le montant de cette offre est
+le plus proche par excès du
+de référence, en cas dabsence doffres inférieures à ce
+de référence
+Majoré d un pourcentage fixé à quinze pour cent (15%) , lorsque le montant de cette offre est
+le plus proche par défaut du
+de référence dans le cas où les offres présentées par les
+concurrents installés au Maroc sont
+supérieures à ce
+de référence.
+ou
+plusieurs  de
+ses
+membres sont installés au Maroc, à condition que la part qu'il détient ou qu'ils détiennent dans le
+pour
+cent.
+15
+prix
+prix
+prix
+prix
+
+A.0
+28/2025 /MAPMDREF / DSI
+Annexes
+Modèle dacte dengagement
+Modèle de déclaration sur lhonneur
+16
+
+A.0
+28/2025/MAPMDREF / DSI
+MODÈLE DACTE DENGAGEMENI
+A. Partie réservée à ladministration
+Appel
+doffres
+ouvert
+international
+sur
+offres
+des
+no
+28/2025 ,
+MAPMDREF
+DSI
+du 17/11/2025 à 1OH.
+Objet_du_marché
+Acquisition et déploiement dune solution de gestion des événements de
+sécurité (SIEM) au profit du Ministère de Y Agriculture, de la Pêche Maritime, du Développement
+Rural et des Eaux et Forêts
+Département de Y Agriculture
+à Rabat.
+Passé en
+du
+paragraphe 1 etlalinéa b) du paragraphe 3 de larticle 20 du Décret n
+2-22-431 du 15 chaabane
+1444 (8 mars 2023) relatif aux marchés publics.
+B.
+Partie réservée au concurrent
+agissant à titre individuel :
+a
+Pour les_personnes physiques
+Je soussigné.
+(prénom, nom
+et qualité)  agissant en
+mon
+nom
+personnel et
+pour mon propre compte,
+Adresse du domicile élu:
+Affilié à
+sous le numéro:
+Identifiant fiscal
+Inscrit au
+du commerce de.
+(localité) sous le numéro
+Inscrite à la taxe
+professionnelle
+sous le numéro:
+Numéro de Yidentifiant commun de Yentreprise:
+En vertu des pouvoirs
+me sont conférés
+b)
+les personnes morales :
+Je soussigné.
+(prénom, nom et qualité) agissant au
+nom et pour le compte
+de.
+(raison sociale et forme juridique) , au capital social de.
+Adresse du siège social de la société:
+Adresse du domicile élu:
+Identifiant fiscal : Identifiant fiscal
+Affiliée à
+sous le numéro:
+Inscrite au registre du commerce_
+(localité) sous le numéro:
+Inscrite à la taxe professionnelle sous le numéro:
+Numéro de Yidentifiant commun de Yentreprise:
+En vertu des pouvoirs
+me sont conférés
+C
+Partie réservée aux concurrents membres d'un groupement
+Nous soussignés : (1)
+17
+prix
+registre
+qui
+Pour
+qui
+
+A.0
+28/2025 /MAPMDREF / DSI
+Membre n
+1:
+Membre n
+2:
+Membre n
+En
+vertu
+des
+pouvoirs
+nous
+sont
+conférés ,
+nous
+nous
+obligeons
+conjointement / solidairement
+(choisir
+la
+mention
+adéquate)
+et
+désignons.
+(prénoms,
+noms
+et
+qualité)
+en
+tant
+que
+mandataire
+du
+groupement
+D
+Partie commune à tous les_concurrents
+Après avoir
+connaissance du dossier d'appel d'offres , concernant les prestations précisées en
+objet de la partie A ci-dessus. Après avoir apprécié à mon (notre)
+de vue et sous ma (notre)
+responsabilité la nature et les difficultés que comportent ces prestations
+1) remets (remettons) , revêtu de ma (nos) signature (s)
+bordereau de prix, détail estimatif
+établi (s) conformément aux modèles figurant au dossier (dappel d'offres
+2) m
+1'engage (nous nous engageons) à exécuter lesdites prestations conformément au cahier
+des prescriptions spéciales et moyennant les
+que jai (nous avons) établi moi-même (nous-
+mêmes) , lesquels font ressortir
+Montant hors TVA:
+(en lettres et en chiffres)
+Taux de la TVA:
+(en pourcentage)
+Montant de la TVA:
+(en lettres et en chiffres)
+Montant TVA comprise:
+(en lettres et en chiffres)
+Si le marché est conclu avec un groupement
+Part revenant au membre n
+1:
+(en lettres et en
+chiffres)
+Part revenant au membre nS
+2:
+(en lettres et en chiffres)
+Part revenant au membre n?
+(en lettres et en
+chiffres)
+L'Etat se libère des sommes dues par lui en faisant donner crédit au compte:
+(postal,
+bancaire
+ou
+à
+la
+TGR)
+ouvert
+au
+nom
+de
+(titulaire
+du
+marché)
+à
+(localité) sous le relevé d'identification bancaire numéro
+(2).
+Fait à_
+le.
+Signature et cachet du concurrent
+18
+qui
+pris
+point
+un
+prix
+
+A.0
+n
+28/2025/MAPMDREF / DSI
+MODÈLE DE DÉCLARATION SUR LHONNEUR (1)
+Appel doffres ouvert international sur offres de
+no
+28/2025/ MAPMDREF
+DSI du 17/11/2025
+Mode de passation
+En
+application de Yalinéa 1 du paragraphe I et Yalinéa b) du paragraphe 3 de
+larticle 19, et du paragraphe 1 et lalinéa b) du paragraphe 3 de larticle 20 du Décret n
+2-22-431 du
+15 chaabane 1444 (8 mars 2023) relatif aux marchés
+publics.
+Objet du marché
+Acquisition et déploiement d'une solution de gestion des événements de sécurité
+(SIEM) au
+du Ministère de YAgriculture, de la Pêche Maritime, du Développement Rural et
+des Eaux et Forêts
+Département de lAgriculture
+à Rabat.
+Cas des personnes physiques agissant pour leur propre compte
+Je soussigné
+(Nom; Prénom et qualité) Agissant en mon
+nom
+personnel et pour mon propre compte,
+Numéro de tel.
+Numéro du fax
+Adresse
+électronique.
+Adresse du domicile élu
+Affilié à la CNSS sous le n
+Inscrit au registre de commerce de
+(localité) sous le n
+Inscrite à la taxe
+professionnelle sous le numéro
+Numéro de lidentifiant commun de Yentreprise
+Relevé didentité bancaire
+(postal, bancaire ou à la TGR) ( numéro )
+En vertu des pouvoirs
+me sont conférés
+2
+Cas de l'auto-entrepreneur:
+Je soussigné.
+(nomet
+prénom)  agissant en mon nom personnel et pour mon
+propre compte.
+Numéro de téléphone
+Numéro du fax
+Adresse électronique
+Adresse du domicile élu
+Inscrit au
+registre national de Yauto-entrepreneur sous le numéro
+Numéro de lidentifiantcommun de lentreprise
+Relevé didentité bancaire
+(postal, bancaire ou à la TGR) (5) numéro(6)
+En vertu des pouvoirs
+me sont conférés ;
+B. PQUR LES PERSONNES MORALES
+1.
+Cas des sociétés
+Je soussigné.
+'(nom, prénom et qualité) , agissant au
+nom
+et pour le compte
+de.
+(raison sociale et forme juridique) , au
+capital social de
+Numéro téléphone
+Numéro du fax
+Adresse électronique
+19
+prix
+profit
+qui
+qui
+
+A.0
+n
+28/2025 /MAPMDREF / DSI
+Adresse du
+social de la société
+Adresse du domicile élu
+Affiliée à la CNSS, sous le numéro :(7)
+Inscrite au registre du commerce_
+sous le numéro
+Inscrite à la taxe
+professionnelle
+sous le numéro
+Relevé didentité bancaire.
+(postal, bancaire ou à la TGR) (8) numéro(9)
+En vertu des pouvoirs
+me sont conférés
+2.
+Cas des établissements publics
+Je soussigné.
+(nom, prénom et qualité) agissant au
+nom et pour le compte
+de.
+(dénomination de l'établissement) .
+Numéro téléphone
+Numéro du fax
+Adresse électronique
+Adresse du siège
+Affiliée à (10)
+sous le numéro
+Inscrit au
+registre du commerce de (11)
+(localité) sous le numéro
+Numéro de Yidentifiant commun de Yentreprise
+Inscrite à la taxe professionnelle sous le numéro
+Références du texte lhabilitant à exercer les missions objet du marché
+Relevé didentité bancaire.
+(postal, bancaire ou à la TGR) (12) numéro(13)
+En vertu des pouvoirs
+me sont conférés
+3
+Cas des coopératives ou union des coopératives
+Je soussigné.
+(nom; prénom et qualité) agissant au
+nom et pour le
+compte de.
+(raison sociale et forme juridique de la coopérative ou
+union des coopératives)  au capital social de.
+Numéro de téléphone
+Numéro du fax
+Adresse électronique
+Adresse du
+social de la coopérative ou union des coopératives
+Adresse du domicile élu
+Inscrite au registre local des coopératives, sous le numéro
+Affiliée à la CNSS sous le numéro(5)
+Inscrite à la taxe professionnelle sous le numéro
+Relevé didentité bancaire.
+(postal, bancaire ou à la TGR) (14) numéro (15)
+En vertu des pouvoirs
+me sont conférés
+Déclare sur lhonneur
+1-que je
+remplis les conditions prévues à larticle 27 du décret relatif aux marchés publics ;
+2 -
+m'engager à couvrir, dans les conditions fixées dans le cahier des charges, par
+une
+police
+d'assurance, les risques découlant de mon activité professionnelle
+3-
+m'engage, si j'envisage de recourir à la sous-traitance:
+à veiller à
+ce
+que celle-ci ne
+dépasse pas cinquante pour cent (50%) du montant du marché et
+elle ne porte pas sur le lot ou le corps détat principal du marché_
+à
+m'assurer que les sous-traitants auxquels je recours
+remplissent les conditions prévues à
+Yarticle 27 du décret n
+2-22-431 du 8 mars 2023 .
+4-atteste que je dispose des autorisations requises pour Yexécution des prestations telles que
+prévues par la législation et la réglementation en vigueur
+5-atteste que je ne suis pas en liquidation judiciaire ou redressement judiciaire
+20
+siège
+qui
+qui
+siège
+qui
+
+A.0
+n
+28/2025 /MAPMDREF / DSI
+6-étant en redressement judiciaire, j'atteste que je suis autorisé par l'autorité judiciaire compétente
+à participer aux
+appels doffres
+m'engage à ne pas recourir par moi-même ou par personne interposée à des pratiques de
+fraude ou de corruption des personnes
+interviennent; à quelque titre que ce soit, dans les
+procédures de passation; de gestion et dexécution du marché
+8-je m'engage à ne pas faire, par moi-même ou par personne interposée; de promesses, de dons ou
+de présents , en vue dinfluer sur la procédure de conclusion du marché et de son exécution
+9-j'atteste que je ne suis pas en situation de conflit dintérêts
+10- j'atteste que je n'ai pas participé à la préparation du dossier de Yappel doffres considéré.
+Je certifie Yexactitude des renseignements contenus dans la présente déclaration sur lhonneur et
+dans les pièces fournies dans mon dossier de candidature, sous
+de Yapplication des mesures
+coercitives
+prévues à larticle 152 du décret n
+2-22-431 du 8 mars 2023 .
+Fait à
+(Signature et cachet du concurrent)
+(1) Pour les concurrents non installés au Maroc
+préciser la référence aux documents équivalents
+lorsque ces documents ne sont pas délivrés par leur pays dorigine ou de provenance:
+(2) A supprimer le cas échéant.
+en cas de groupement; chacun des membres doit présenter sa propre déclaration sur lhonneur.
+21
+7-je
+qui
+peine
+
+Royaumo &u Maroc
+Département de l Agriculture
+*****
+Direction des Systèmes dInformation
+APPEL D'OFFRES OUVERT INTERNATIONAL SUR OFFRE DE PRIX
+Relatif à
+Acquisition et déploiement d'une solution de gestion des événements de sécurité
+(SIEM) au profit du Ministère de 1Agriculture, de la Pêche Maritime, du
+Développement Rural et des Eaux et Forêts
+Département de lAgriculture
+à Rabat
+Règlement de la consultation
+le 17/112025 à IOH
+Établi par nous
+Fait à Rabat, le
+Le concurrent
+Fait à
+le
+Passé en application des dispositions de Yarticle 19 paragraphes 1).1 et 1).3 alinéa b) et article 20 paragraphe 1 et
+paragraphe 3 alinéa b) du décret n
+2-22-431 du 15 chaabane 1444 (8 mars 2023) relatif aux marchés publics
+mmatien
+Mansouri

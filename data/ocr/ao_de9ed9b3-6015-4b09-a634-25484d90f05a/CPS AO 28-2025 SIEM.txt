@@ -1,0 +1,1868 @@
+A.0
+n
+28/2025 /MAPMDREF / DSI
+Département de / Agriculture
+*****
+Direction des Systèmes dInformation
+APPEL D'OFFRES OUVERT INTERNATIONAL SUR OFFRES DE PRIX
+No 28/2025/MAPMDREF/DSI
+Relatif à :
+Acquisition et déploiement d'une solution de gestion des événements de sécurité
+Développement Rural et des Eaux et Forêts
+Département de l Agriculture
+à Rabat
+Cahier des prescriptions spéciales
+Date et heure douverture des plis en séance publique
+le 17/11/2025 à 1OH
+Passé en
+2-22-431 du 15 chaabane 1444 (8 mars 2023) relatif aux marchés publics
+profit
+
+A.0
+n
+28/2025 /MAPMDREF / DSI
+Liste des abréviations
+ABREVIATION
+SIGNIFICATION
+AD
+Active_Directory
+ASD
+Australian Signals Directorate (cybersecurity authority)
+BSI IT-Grundschutz
+German Federal Office_for Information Security IT Baseline Protection
+CCF
+Common Control Framework
+CISSP
+Certified Information Systems Security_ Professional
+CTI
+Cyber Threat Intelligence
+DNS
+Domain Name System
+DoDI 8500.2
+Department of Defense Instruction on Information Assurance
+FIM
+File Integrity Monitoring
+FISMA
+Federal Information Security Management Act (USA
+GLBA
+Gramm-Leach-Bliley Act (0S financial data protection law)
+GPG-13
+Good Practice Guide 13 (UK Government
+Security
+GDPR €
+General Data Protection Regulation
+Compliance
+HTMLS
+HyperText Markup Language version 5
+ISO
+International Organization for Standardization
+ISO 27001
+International Standard_for Information Security Management
+MITRE
+MITRE Corporation (connue_pour MITRE ATT&CK Framework)
+NERC-CIP
+North American Electric Reliability Corporation
+Critical Infrastructure_Pro]
+PCI-DSS
+Payment Card Industry_Data Security_Standard
+PMP
+Project Management Professional
+SIEM
+Security Information and Event Management
+SOAR
+Security_Orchestration; Automation; and Response
+SNMP
+Simple Network Management Protocol
+SOX
+Sarbanes-Oxley_Act
+UEBA
+User and Entity Behavior Analytics
+201 CMR 17
+Massachusetts Data Security_Regulation
+
+A.0
+28/2025 /MAPMDREF / DSI
+MARCHÉ N' xx/2025/MAPMDREF/DSI
+Marché passé en
+application de Yalinéa 1 du paragraphe I et Yalinéa b) du paragraphe 3 de larticle
+19, et du
+paragraphe 1 et lalinéa b) du paragraphe 3 de larticle 20 du Décret n
+2-22-431 du 15
+chaabane 1444 (8 mars 2023) relatif aux marchés publics.
+CONCLU_ENTRE LES_SQUSSIGNES
+Madame
+Loubna
+EL MANSOURI, la
+directrice
+des
+Ministère
+de
+1 Agriculture, de la Pêche Maritime, du Développement Rural et des Eaux et Forêts
+Département
+Maître douvrage
+Dune part
+Et
+A. CASD'UNE PERSONNE MORALE
+(prénom,
+nom
+et
+qualité
+au
+sein
+de   Yentreprise   coopérative
+ou
+union
+de
+coopératives)
+Agissant au
+nom et pour le compte de
+raison sociale et forme juridique de la société,
+coopérative ou union de coopératives )
+Au capital de
+Adresse du siège social de la société / coopérative 
+union de coopératives.
+Adresse du domicile élu
+Affiliée à la CNS.S/ Autre organisme de prévoyance sociale sous le nS
+(2) et Inscrite au
+registre du commerce / Registre local des coopératives de
+(Localité) sous le No
+(2)
+N' de la taxe professionnel
+(2
+Numéro de lidentifiant fiscal
+(2
+N' du compte courant (postal, bancaire ou à la TGR)
+(RIB) ,
+En vertu des
+pouvoirs
+lui sont conférés
+Désigné ci-après par le terme
+titulaire
+Dautre part
+Il a été convenu et arrêté ce
+suit
+B
+CAS DES_PERSONNES_PHYSIQUES ET AUTOENTREPRENEUR
+M
+(prénom, nom et
+qualité)
+Numéro de téléphone
+numéro du fax.
+Adresse
+électronique:.
+Agissant en mon nom personnel et pour mon propre
+compte,
+Adresse du domicile élu
+qui
+qui
+
+A.0
+n
+28/2025 /MAPMDREF / DSI
+Affilié à la CNSS sous le n
+Inscrit au registre du commerce de.
+(localité) sous le n
+~(2)-n
+de patente.
+(2)
+Inscrit au
+registre national de Yautoentrepreneur sous le n
+(2)
+Numéro de lidentifiant fiscal
+N' du compte courant postal-bancaire ou à la TGR.
+(RIB)
+Désigné ci-après par le terme
+titulaire >
+Dautre part
+Il a été convenu et arrêté ce
+suit :
+membres du groupement constitué aux termes de la convention_
+(les références de la
+convention) soussigné
+Membre 1 : M
+qualité
+Agissant
+au
+nom
+et
+pour   le compte
+de
+en
+vertu
+des
+pouvoirs
+lui sont conférés.
+Au capital social
+Patente n
+Registre de commerce de
+Sous le n
+Affilié à la CNSS sous n
+Faisant élection de domicile au
+Compte bancaire (RIB 24 positions) -
+ouvert
+auprès de
+Membre 2
+(Servir les renseignements le concernant)
+Membre n :
+Nous nous obligeons (conjointement ou solidairement; selon la nature du groupement)
+ayant M.
+(prénom; nom et qualité) en tant que
+mandataire du groupement et coordonnateur de la réalisation des fournitures, ayant un compte
+bancaire commun (RIB 24 positions)
+ouvert
+auprès de.
+Désigné ci-après par le terme
+titulaire >
+Dautre part
+Il a été convenu et arrêté ce
+suit :
+3
+qui
+Les
+qui
+qui
+
+A.0
+n
+28/2025/MAPMDREF / DSI
+ARTICLE 1 : OBJET DE L'APPEL D'OFFRES
+Le
+présent appel doffres a pour objet
+Acquisition et déploiement d'une solution de gestion des
+Développement Rural et des Eaux et Forêts
+Département de l Agriculture
+à Rabat.
+Lieu dexécution
+La livraison
+des prestations objets du présent appel doffres
+sera
+effectuée
+à la
+Direction des
+Rural et des Eaux et Forêts
+Département de / Agriculture
+à Rabat.
+ARTICLE 2 : CONSISTANCE DE L'APPEL D'OFFRES
+Le
+présent
+doffres , composé dun_seul lot, porte sur Yacquisition et le déploiement dune
+solution
+de gestion des
+événements
+de
+Cette
+solution
+devra
+être
+déployée
+conformément
+aux
+exigences de délai et de conditions stipulées dans le présent CPS, avec des
+caractéristiques techniques minimales détaillées au niveau de Yarticle 26 du présent cahier des
+prescriptions spéciales.
+La mise
+en
+place de
+ce SIEM vise à collecter , surveiller , corréler
+et analyser
+en
+temps réel les
+événements
+issus
+de
+sources
+variées ,
+comme
+les
+équipements
+de
+sécurité,
+les
+systèmes
+dexploitation; les
+applications
+et autres composants logiciels. Cette solution de nouvelle génération
+permettra aux administrateurs système de la direction des systèmes dinformation du département
+de
+disposer
+dune
+vue
+densemble
+des
+événements
+de
+sécurité,
+didentifier
+rapidement les menaces et de réagir efficacement en cas dincidents ou de fuites de données.
+Il est à signaler que l'installation et le déploiement de la solution est à la charge du prestataire:
+ARTICLE 3
+MODE DE PASSATION
+Le
+présent appel doffres
+sur
+offres de prix, en
+application des dispositions de Yarticle 19 paragraphes 1).1 et 1).3 alinéa b) et article 20 paragraphe
+1 et
+paragraphe 3 alinéa b) du décret n
+2-22-431 du 15 chaabane 1444 (8 mars 2023), relatif aux
+marchés publics.
+ARTICLE 4 : PIECES CONSTITUTIVES DU MARCHÉ
+Les documents constitutifs du marché comprennent
+L'acte d'engagement ;
+Le
+présent
+cahier
+des   prescriptions   spéciales   complété   par Yoffre   technique
+de
+Iattributaire
+Le bordereau des
+détail estimatif ;
+appel
+passe
+prix
+
+A.0
+28/2025 /MAPMDREF / DSI
+Le cahier
+des clauses administratives
+générales applicable
+aux
+marchés de travaux
+exécutés pour le compte de Iétat CCAG.T approuvé par le décret N' 2.14.394 du 6
+chaabane 1437 (13 mai 2016).
+En cas de discordance ou de contradiction entre les documents constitutifs du marché, autres que
+celles se
+rapportant à loffre financière telle
+décrite par larticle 30 du décret
+n92-22-431
+et en tenant
+compte des stipulations de Yarticle 2 du CCAGT, ceux-ci prévalent dans lordre où ils
+sont énumérés ci-dessus.
+ARTICLE 5
+RÉFÉRENCE AUX TEXTES ET DOCUMENTS GÉNÉRAUX
+Les parties contractantes du marché sont soumises aux dispositions des textes suivants
+Décret n
+2.22.431 du 15 chaabane 1444 (8 mars 2023) relatif aux marchés
+publics
+Décret n'
+2-14-394 du 6 chaabane 1437 (13/05/2016) approuvant le cahier des clauses
+administratives
+générales applicables
+aux marchés de Travaux
+comptabilité publique tel qu'il a été modifié et complété
+Le Décret n
+2.07.1235 du 5 kaada 1429 (4 novembre  2008) relatif au Contrôle des
+Dépenses de 1Etat
+Dahir n
+1-15-05 du 29 rabii 11 1436 (19 février 2015) portant promulgation de la loi
+n9112-13 relative au nantissement des marchés
+publics
+Décret n
+2-16-344 du 17 chaoual 1437 (22 juillet 2016) fixant les délais de paiement et
+aux intérêts moratoires relatifs aux commandes publiques
+Décret n
+2-19-184 du 19 chaabane 1440 (25 avril 2019) modifiant et
+complétant le décret
+n
+2-16-344 du 17 chaoual 1437 (22juillet 2016) fixant les délais de paiement et les intérêts
+moratoires relatifs aux commandes publiques
+Décret n 2.14.272 du 14 mai 2014 relatif aux avances en matière de marchés
+publics
+Arrêté du ministre délégué auprès de la ministre de Yéconomie et des finances , chargé
+du budget n
+1692-23 du 4 hija 1444 (23 juin 2023) relatif à la dématérialisation des
+procédures, des documents et des pièces relatives aux marchés publics
+La loi n
+05-20 relative à la
+sécurité promulguée par le Dahir n
+1-20-69 du 4 hija
+1441 (25 juillet 2020)
+Le Dahir n
+1-03-194 du 14 rajeb 1424 (11 septembre
+portant promulgation de la loi
+n'65-99 relative au code du travail
+Arrêté du ministre délégué auprès de la ministre de Iéconomie et des finances , chargé
+du
+budget
+n
+1689-23 du 14 hija 1444 (3 juillet 2023)
+pour Yapplication de Iarticle
+publics.
+5
+précité
+que
+cyber
+2003)
+pris
+
+A.0
+n
+28/2025 /MAPMDREF / DSI
+Le titulaire devra se procurer ces documents s'ils ne les
+possèdent pas. Il ne pourra en
+aucun
+cas
+exciper de lignorance de ceux-ci et se dérober aux obligations
+Y sont
+contenues
+ARTICLE 6 : VALIDITÉ ET DATE DE NOTIFICATION DE L'APPROBATION DU MARCHÉ
+Le marché ne
+sera valable et définitif qu' après son
+approbation par Yautorité compétente et ce
+conformément aux dispositions de larticle 142 du Décret n
+2-22-431 du 08 Mars 2023 relatif aux
+marchés
+publics.
+L'approbation du marché doit intervenir avant tout commencement dexécution des prestations
+objet du marché.
+L'approbation du marché doit être notifiée à lattributaire dans un délai maximum de soixante (60)
+jours à compter de la date douverture des plis.
+Les conditions de prorogation de ce délai sont fixées par les dispositions de Yarticle 143 du décret
+ARTICLE 7 : ELECTION DU DOMICILE DU TITULAIRE
+Le titulaire est tenu délire domicile au Maroc,
+il doit
+indiquer dans Yacte dengagement;
+conformément à larticle 20 du CCAG.T.
+A défaut par le titulaire de satisfaire aux obligations
+lui sont imposées par Yarticle 20 du
+CCAG-T, toutes les notifications
+se
+rapportent à ce marché seraient valablement faites aux
+bureaux de son siège social dont ladresse est indiquée dans le marché découlant du présent
+CPS.
+ARTICLE 8
+NANTISSEMENT
+Dans léventualité dune affectation en nantissement, il sera fait
+application des dispositions de la
+loi n
+112-13 relative au nantissement des marchés
+publics promulguée par le Dahir n
+1-15-05 du
+29 rabii II (19 février 2015) , étant précisé que
+La liquidation des sommes dues par le maître douvrage en exécution du marché sera
+par les soins de la directrice des systèmes dinformation ou la personne
+la
+remplace
+peuvent être requis du maître douvrage, par le titulaire du marché ou le bénéficiaire du
+nantissement ou de la subrogation; et sont établis sous sa
+responsabilité
+qui
+précité.
+qu7
+qui
+qui
+opérée
+qui
+
+A.0
+n
+28/2025 /MAPMDREF / DSI
+Lesdits documents sont transmis directement à la partie bénéficiaire du nantissement
+avec communication dune copie au titulaire du marché, dans les conditions prévues par
+Yarticle 8 de la loi n
+112-13 ;
+Les   paiements
+au
+marché
+seront effectués par le Trésorier   Ministériel
+de
+YAgriculture, seul qualifié pour recevoir les significations des créanciers du titulaire du
+marché
+Le maître douvrage remet
+au
+titulaire du marché une
+copie du marché portant la
+mention
+EXEMPLAIRE UNIQUE
+dûment signée et indiquant que ladite
+est
+délivrée en
+exemplaire unique destinée à
+titre pour le nantissement du marché.
+ARTICLE 9 : SOUS-TRAITANCE
+Les prestations objet du présent marché peuvent être sous-traitées conformément aux dispositions
+dépasser 50% du montant du marché ni porter
+sur le corps détat principal
+sont le poste N'1 et le poste N'4 et peut porter seulement sur les
+autres
+postes.
+Lorsque le titulaire envisage de recourir
+à la sous-traitance, il
+est
+tenu
+de faire appel à
+des
+prestataires installés au Maroc, notamment les très petites, petites et moyennes entreprises y compris
+les   jeunes   entreprises   innovantes,
+les   coopératives,
+les
+unions
+de  coopératives
+et les
+auto -
+entrepreneurs.
+Le titulaire du marché est tenu de
+présenter
+au maitre
+douvrage les documents justifiant le paiement
+par ses soins des sommes dues aux sous-traitants au fur et à mesure de Yexécution des prestations
+sous-traitées .
+ARTICLE 10
+NATURE DES PRIX
+Conformément à Yarticle 14 du décret des marchés publics, le présent marché est à
+mixte
+Les sommes dues au titulaire du marché sont calculées par
+application des
+reportés au
+bordereau des
+détail estimatif, joint au présent cahier des prescriptions spéciales, aux
+quantités réellement exécutées conformément au marché.
+ARTICLE 11 : CARACTÈRE DES PRIX
+Conformément à larticle 15 du décret des marchés publics, le présent marché est passé à
+fermes
+et non révisables.
+Les
+du marché sont réputés comprendre toutes les dépenses résultant de la livraison des
+fournitures y compris tous les droits , impôts, taxes , frais généraux, faux frais et assurer au titulaire
+une
+marge pour
+bénéfice
+et
+risques
+et dune
+générale
+toutes   les dépenses
+sont
+la
+prévus
+copie
+former
+qui
+prix
+prix
+prix
+prix
+prix
+façon
+qui
+
+A.0
+n
+28/2025 /MAPMDREF / DSI
+conséquence nécessaire et directe de la prestation objet du marché jusqu' au lieu dexécution de ladite
+prestation
+ARTICLE 12
+CAUTIONNEMENT PROVISOIRE ET DÉFINITIF
+Le montant du cautionnement provisoire ou de la caution personnelle et solidaire en tenant
+est fixé à Cent mille (100 000,00) dirhams. Il est constitué dans les conditions prévues par la
+réglementation en
+vigueur.
+Le cautionnement provisoire est restitué au titulaire du marché ou à défaut confisqué selon les
+dispositions du CCAG Travaux, et les dispositions du décret 2-22-431.
+Le montant du cautionnement définitif ou de la caution personnelle et solidaire en tenant lieu
+est fixé à trois pour cent (3%) du montant initial du marché arrondi au dirham supérieur .
+Il devra être constitué
+dans les vingt (20) jours suivant la notification de Yapprobation du
+marché. Il sera restitué dans les conditions prévues à larticle 19 du CCAGT.
+Le cautionnement définitif reste affecté à la garantie des engagements contractuels du titulaire
+jusqu'à la réception définitive de la totalité des prestations objet du marché.
+Conformément aux
+dispositions de Yarticle 15 de Yarrêté du ministre délégué auprès de la
+ministre de léconomie et des finances ,
+du
+budget n
+1692-23 du 4 hija 1444. (23 juin 2023)
+relatif à la dématérialisation des procédures , des documents et des pièces relatives au marchés
+publics, la constitution des garanties pécuniaires seffectuent par voie
+électronique selon les
+conditions du portail des marchés publics.
+ARTICLE 13 : GARANTIE
+Le titulaire garantit que tous les équipements et solutions , spécifiées dans Yarticle 26 du présent
+marché, livrés et installés dans le cadre du présent marché sont neufs, de fabrication récente et
+n'ont jamais été utilisés. Il garantit en outre que lesdits équipements n'ont aucune défectuosité
+due à un vice de fabrication, à une
+malfaçon, à un défaut
+mécanique
+ou à une mauvaise
+qualité
+des  matériaux utilisés et qu'ils répondent aux spécifications et
+aux normes de
+qualité de
+rendement et de performance prescrites par le présent marché.
+Le maître
+douvrage notifie rapidement au titulaire par écrit toute réclamation faisant jouer cette
+garantie.
+A
+la réception de cette notification, le titulaire devra remédier
+aux
+défectuosités
+constatées dans le délai
+lui est prescrit. A défaut de quoi le maître douvrage peut appliquer
+les mesures prévues dans larticle 79 du CCAGT.
+8
+lieu
+charge
+qui
+
+A.0
+n
+28/2025 /MAPMDREF / DSI
+Le titulaire s'engage à réparer à
+ses
+frais, pendant la durée de garantie, les équipements et
+solutions livrés et installés dans le cadre du présent marché reconnus défectueux ou présentant
+un
+dysfonctionnement:.
+Le titulaire s engage en outre à
+remplacer immédiatement et provisoirement; pendant la durée
+de garantie, tout équipement devant être rapatrié dans ses locaux pour une réparation dont le
+délai dépasse 3 jours. L'équipement de remplacement doit être en parfait état de fonctionnement
+et avoir des
+caractéristiques égales
+ou
+supérieures
+à
+celui remplacé.
+Le maître douvrage
+continuera
+à utiliser
+Yéquipement de remplacement jusqu'à sa réparation et sa réception: Dès
+cette réception; léquipement de remplacement est retourné au titulaire.
+Dans le cas où le délai
+de
+réparation
+dépasse
+un
+mois ,
+le
+titulaire
+s' engage
+à
+remplacer
+définitivement
+et
+immédiatement
+léquipement soumis à réparation par un autre neuf dont les
+caractéristiques
+sont au moins égales à celui
+remplacé.
+Les imperfections ou les malfaçons constatées par le maître douvrage durant le dernier mois
+du délai de garantie doivent être réparées par le titulaire dans un délai fixé par ordre de service:
+Toutefois, le délai fixé à cet effet ne doit pas dépasser deux mois après Yexpiration du délai de
+garantie
+Le titulaire s'engage pendant la durée de cette garantie à réparer et remplacer à ses frais dans
+les plus brefs délais les anomalies soulevées par le maître
+douvrage et de communiquer à celui-
+ci les informations relatives aux incidents (suivi des tickets , rapport de description de la cause
+de lincident et des équipements mises en place) .
+A la fin du délai de garantie les cautions constituées sont libérées dans les conditions prévues
+par les dispositions du présent marché.
+tenu
+également de répondre
+aux
+demandes
+dintervention du maître douvrage pour résoudre les problèmes et les anomalies éventuelles.
+A
+cet
+effet; le titulaire est tenu de disposer dun système denregistrement et de gestion des
+réclamations permettant
+au maître douvrage de déclarer ces demandes, et ce pour toute la
+durée de la garantie de trente-six (36) mois
+Ces réclamations concerneront Yensemble des équipements et solutions spécifiées dans Yarticle
+26 du présent marché, y compris le paramétrage et les configurations effectuées dans le cadre
+de ce projet.
+frais pour le maître
+douvrage, toutes les
+actions nécessaires pour que les équipements et
+
+A.0
+28/2025/MAPMDREF / DSI
+solutions livrés et installés continuent à fonctionner
+correctement
+et soient conformes
+aux
+normes de
+performance et de productivité prévues par le marché.
+Les  exigences
+détaillées relatives à
+la garantie prévues pour les équipements et solutions
+spécifiées dans Yarticle 26 du présent marché, pour une durée de trente-six (36) mois, couvrent
+les aspects cités ci-après.
+Vérification des alarmes majeures remontées (Tableau de Bord) ;
+S'assurer
+de
+la
+bonne
+exécution
+des
+sauvegardes
+et
+archivages
+de
+la
+configuration ;
+Prise en
+charge des demandes d assistance support et gestion des escalades vers
+Téditeur
+Mise
+à
+jour   régulière
+et
+drivers   pour garantir   la
+compatibilité et les performances
+Optimisation des configurations pour répondre aux évolutions des besoins de la
+solution
+Contrôle des connexions réseau et validation des performances globales
+Diagnostic et résolution des incidents logiciels dans des délais
+Transfert
+de
+compétence   complémentaire
+si
+nécessaire
+pour
+intégrer
+les
+évolutions des solutions
+Paramètrage de toutes les nouvelles sources dévénement de sécurité au niveau
+de la solution SIEM.
+ARTICLE 14 : DÉLAIS ET RETENUE DE GARANTIE
+La garantie prend effet à compter de la date de réception provisoire. Le délai de garantie est fixé
+à trente-six
+(36) mois.
+Une retenue de dix pour cent (10%) du montant des sommes dues au titulaire en règlement du
+des prestations objet du marché sera prélevée sur chaque acompte à titre de garantie. Cette
+retenue cesse de croître
+lorsqu' elle aura atteint sept pour cent (7%) du montant initial du marché
+augmenté, le cas échéant, des montants des avenants .
+La retenue de garantie peut être remplacée, au
+du titulaire, par une caution bancaire dans
+les conditions prévues par la réglementation en vigueur.
+La retenue de garantie ou la caution bancaire
+la
+remplace est maintenue jusqu' à Yexpiration
+du délai de garantie éventuellement prolongé.
+Le paiement de la retenue de garantie est effectué ou bien la caution
+la
+remplace est libérée à la
+suite dune mainlevée délivrée par le maître douvrage, dès la signature du PV de la réception
+définitive du marché si le titulaire à rempli à cette
+vis-à-vis du maître douvrage, toutes ses
+obligations de garantie.
+10
+rapides
+prix
+gré
+qui
+qui
+date,
+
+A.0
+n
+28/2025 /MAPMDREF / DSI
+ARTICLE 15
+ASSURANCES
+RESPONSABILITÉ
+Le prestataire doit adresser
+au maître
+douvrage  avant tout commencement de réalisation des
+prestations , les originaux des polices d assurance quil doit souscrire et
+doivent couvrir tous les
+risques inhérents à la réalisation du marché et ce conformément aux dispositions de Yarticle 25 du
+CCAG-T.
+ARTICLE 16
+PROPRIETÉ INDUSTRIELLE, COMMERCIALE OU INTELLECTUELLE
+Le prestataire garantit formellement le maître douvrage contre toutes les revendications des tiers
+concernant les brevets dinvention relatifs aux procédés et moyens utilisés , marques de
+fabrique; de
+commerce et de service.
+Il
+appartient
+au
+prestataire,
+le
+cas
+échéant,
+ou
+autorisations nécessaires et de supporter la charge des frais et redevances y afférentes:
+ARTICLE 17
+LIVRAISON ET DÉLAI D'EXÉCUTION DES PRESTATIONS
+1
+Délai dexécution des prestations
+Les équipements et solutions relatifs à la solution de gestion des événements de sécurité (SIEM)
+objets du présent marché doivent être livrés , installés , configurés et mis en service en totalité
+dans un délai de trois (03) mois, à compter de la date fixée sur Yordre de service prescrivant le
+commencement de lexécution des prestations objet du present marché.
+2.
+Modalité et conditions de livraison
+Toute livraison doit être effectuée en présence des représentants dûment habilités du maître
+douvrage et du titulaire:
+travail de Yadministration, selon un programme préétabli par le titulaire et accepté par le
+maître douvrage
+Avant
+toute livraison
+des  équipements
+et solutions, le titulaire du marché
+doit faire
+parvenir un
+préavis dau moins une semaine au maître douvrage.
+Les équipements et solutions seront livrés dans un
+emballage adéquat; garantissant
+une
+protection suffisante contre les avaries et dommages pouvant survenir pendant le transport
+vers le lieu de livraison et en cours des opérations de manutention sur Yaire de
+stockage:
+Les frais d
+'emballage 
+etd
+'expédition sontà la charge du titulaire: Tousles frais
+résultent
+de la détérioration de léquipement imputable à un défaut d
+'emballage,
+aux conditions de
+transport; de déchargement ou de livraison sont également à la charge du titulaire:
+11
+qui
+qui
+
+A.0
+28/2025 /MAPMDREF / DSI
+Le déchargement des colis à la livraison sera fait par les moyens et aux frais du titulaire.
+Les   dimensions
+et le
+des  colis tiendront compte des
+moyens
+de
+manutention
+disponibles.
+Les équipements livrés demeurent sous la responsabilité du dépositaire pendant le temps
+s' écoule entre son
+dépôt et sa réception.
+Les équipements livrés par le titulaire doivent être accompagnées dun bon de livraison
+établi en quatre d
+'exemplaires. Ce bon doit indiquer
+La date de livraison ;
+La référence au marché ;
+L'identification du titulaire
+L'identification des équipements livrés (n
+du marché, n
+de Yarticle, désignation
+et
+caractéristique des équipements, quantités livrées) .
+ARTICLE 18
+MODALITÉS DE RÈGLEMENT
+Le titulaire ne pourra demander le paiement;
+après la réception provisoire de la totalité des
+prestations-
+Le paiement du marché
+sera issu du
+présent appel d'offres sera effectué sur la base dune
+facture  déposée par
+voie
+électronique
+et établie par le titulaire
+et
+ce
+conformément
+aux
+dispositions du décret
+n
+2-16-344 du 17 chaoual 1437 (22/07/2016) fixant les délais de
+paiements et les intérêts moratoires relatifs aux commandes publiques tel qu'il a été modifié et
+complété.
+Le règlement des équipements sera effectué sur la base dun seul décompte établi à la réception
+provisoire
+application
+des
+du
+bordereau
+des
+détail   estimatif
+aux
+quantités
+réellement exécutées et
+régulièrement vérifiées par le maître douvrage, déduction faite de la
+retenue de garantie et de Yapplication des pénalités de retard, le cas échéant:
+Sur ordre du maître douvrage, les sommes dues au titulaire seront versées au compte courant
+(bancaire; postal ou à la trésorerie générale du Royaume) ouvert au nom de celui-ci.
+ARTICLE 19 : RÉCEPTION PROVISOIRE
+La réception provisoire
+sera
+prononcée dès que toutes les vérifications et les essais de tous les
+équipements et solutions concernés par le
+présent marché auront été déclarés satisfaisants par le
+maître douvrage.
+La décision de réception provisoire est
+sous réserve des vices cachés. Le transfert de propriété
+des   équipements
+et solutions
+est réalisé par la réception provisoire.
+Elle
+sera
+prononcée
+par
+Yétablissement dun procès-verbal signé par les représentants du maitre douvrage et le titulaire
+12
+poids
+qui
+qu'
+qui
+en
+prix
+prix
+prise
+
+A.0
+n
+28/2025/MAPMDREF / DSI
+après la livraison des équipements et de leurs documentations techniques définis par Yarticle 26 du
+présent CPS.
+A lissue de la réception provisoire, le titulaire est tenu de fournir au maitre douvrage les justificatifs
+des durées de garanties constructeur , au nom du Ministère de 1 Agriculture, du la Pêche Maritime,
+du Développement Rural et des Eaux et Forêt
+Département de 1Agriculture, pour chacun des
+équipements et solutions livrés tel que stipulé par le présent CPS.
+ARTICLE 20
+RÉCEPTION DÉFINITIVE
+La réception définitive sera prononcée après expiration du délai de garantie à condition que les
+équipements et solutions livrés n'aient fait lobjet daucune réserve à ce sujet ou que les réserves
+formulées ont été levées .
+Si le titulaire na pas rempli à la date de la réception définitive les obligations prévues à larticle 76
+du CCAGT, il est fait
+application des mesures prévues par Yarticle 79 du CCAGT.
+La réception définitive marquera la fin de Yexécution du marché et sera marquée par Y'établissement
+dun
+procès-verbal signé par les représentants du maitre douvrage et le titulaire:
+Le cautionnement définitif est restitué et le paiement de la retenue de garantie est effectué, ou bien
+les cautions
+les
+remplacent sont libérées à la suite dune mainlevée délivrée par le maitre
+douvrage, dès la signature du procès-verbal de la réception définitive du marché.
+ARTICLE 21
+PÉNALITÉ POUR RETARD
+défaut d'avoir terminé les prestations objets du présent marché dans le délai prescrit, il sera
+appliqué au titulaire une
+pénalité par jour calendaire de retard de 1% (un pour mille) du montant
+du
+marché
+éventuellement
+majoré
+par
+les
+montants
+correspondants
+aux
+prestations
+supplémentaires et à laugmentation dans la masse des prestations , tel qu'il est prévu à larticle 65
+du CCAGT.
+Cette pénalité sera appliquée de plein droit et sans mise en demeure sur toutes les sommes dues au
+titulaire.
+L'application de ces pénalités ne libère en rien le titulaire de Yensemble des autres obligations et
+responsabilités qu'il aura souscrites au titre du présent marché.
+Toutefois, le montant cumulé de ces
+pénalités est plafonné à 8% du montant initial du marché majoré
+par les montants correspondants aux prestations supplémentaires et à laugmentation dans la masse
+des prestations.
+13
+qui
+
+A.0
+28/2025 /MAPMDREF / DSI
+Lorsque le plafond des pénalités est atteint, Yautorité compétente est en droit de résilier le marché
+après
+mise
+en
+demeure
+préalable
+et
+sans
+préjudice
+de
+des
+mesures
+coercitives
+conformément aux dispositions de larticle 79 du CCAG
+applicable
+aux marchés de travaux
+ARTICLE 22
+DOCUMENTATIONS TECHNIQUES
+Le titulaire est tenu de fournir toute la documentation en
+langue française nécessaire à l'exploitation
+et
+à
+la   configuration
+des   équipements
+et
+solutions
+objets
+du
+marché.
+Il s'agit du document
+dinstallation
+et de
+configuration, du document de test, dintégration et de recette, du dossier
+dutilisation, de
+'exploitation et d administration.
+Ces documents doivent être fournis en deux versions (version papier et version
+électronique
+sur clé
+USB) avant la réception provisoire du marché.
+ARTICLE 23
+LUTTE CONTRE LA FRAUDE ET LA CORRUPTION
+Le prestataire
+ne
+doit pas
+recourir par lui-même
+ou par personne  interposée
+à des actes de
+corruption, à des manœuvres frauduleuses, à des pratiques collusoires, à quelque titre que ce soit,
+Le prestataire ne doit pas faire, par lui-même ou par personne interposée, des promesses , des dons
+des présents en vue dinfluer sur les différentes
+procédures de conclusion dun marché et lors
+des étapes de son exécution.
+ARTICLE 24 : RÉSILIATION DU MARCHÉ
+La résiliation du marché peut être prononcée conformément aux dispositions prévues par le décret
+n92.22.431 relatif aux marchés
+publics et celles prévues par le CCAG-T applicable aux marchés de
+travaux.
+La résiliation du marché ne fait obstacle ni à la mise en œuvre de laction civile ou
+pénale
+pourrait
+être intentée à Yencontre du prestataire en raison de ses fautes ou infractions ni à son exclusion de
+toute participation aux marchés lancés par Yadministration, sans limitation de durée.
+ARTICLE 25 : RÈGLEMENT DES DIFFÉRENDS ET LITIGES
+En cas de difficultés survenues entre le titulaire et le maître
+douvrage
+au cours de
+Yexécution du
+marché, il serait fait recours aux dispositions prévues par les articles 81,82, 83 et 84 du CCAG-I.
+En cas de désaccord, les
+litiges entre le maître douvrage et le titulaire sont soumis aux tribunaux
+compétents.
+ARTICLE 26
+DESCRIPTION ET SPÉCIFICATIONS TECHNIQUES DEMANDÉES
+261- PERIMEIRE
+14
+ou
+qui
+
+n
+28/2025 /MAPMDREF / DSI
+La solution SIEM doit répondre aux exigences suivantes
+Une solution
+complète
+en mode hardware avec un bundle scénario UEBA, SOAR pour un
+nombre illimité des utilisateurs et FIM pour un nombre illimité des actifs
+Licence 6000 Event per Seconde extensible à 15 000.
+NB
+Le périmètre du SIEM inclut les événements de sécurité des deux sites centraux, des antivirus
+et pare-feux des directions régionales de Yagriculture (DRA) et des directions provinciales de
+Yagriculture (DPA) ainsi que des établissements de formation rattachés
+au
+département de
+Yagriculture.
+26 2- SPÉCIFICATIONS IECHNIQUES DEMANDÉES
+26.21
+Spécifications techniques de la Solution SIEM
+Spécification minimale demandée
+Réponse du
+Commentai
+concurrent
+re
+Exigence globale de la solution SIEM
+Généralités
+La solution proposée doit pouvoir être déployée 100% on-premise
+Toutes ses fonctionnalités doivent être on-permise (sur site) .
+La solution SIEM doit être livrée avec une licence perpétuelle minimale
+de 6000 EPS.
+En
+cas de
+dépassement; la solution doit pouvoir gérer
+jusqu'à
+15.000 EPS sans ajout de licence
+supplémentaire ni de frais
+supplémentaires:
+La solution ne doit
+supprimer, ni mettre dans un cash ni dans un buffer
+les évènements dans le cas du
+dépassement de la licence 6000 EPS et doit
+gérer un nombre illimité d équipement/ d adresse IP
+La solution SIEM doit inclure nativement
+un SOAR depuis la même
+interface du SIEM. La solution proposée doit automatiser la réponse aux
+menaces ,
+elle
+doit
+permettre
+également
+d'ajouter
+des
+actions
+personnalisables automatisée:
+La
+solution   proposée
+doit
+inclure
+des   fonctionnalités
+de
+contrôle
+dintégrité des fichiers   existant
+sur   les
+serveurs
+du maitre
+être fait de manière native et avec
+un nombre
+dagent illimité.
+Les capacités d'analyse du comportement des utilisateurs et des entités
+(UEBA) de la solution proposée doivent
+être
+prêtes
+à
+Temploi
+sans
+fonctionnalité ,
+module   complémentaire.
+L'UEBA
+doit   supporter
+un
+nombre illimité dutilisateurs.
+La solution doit
+disposer dune IA générative installée on-premise pour
+et
+prendre des
+actions
+au
+besoin.
+Les LLM
+doivent être on-premise
+et
+ne
+nécessitent aucune connexion vers le cloud
+15
+critiques
+devra
+
+A.0
+28/2025 /MAPMDREF / DSI
+La
+solution
+doit   disposer
+dun
+module
+permet
+de
+traduire
+automatiquement les règles de détection Sigma sous format compris par
+le
+SIEM
+sans
+T'interventation
+dun
+humain
+ou
+lutilisation
+d'un
+traducteur de règles.
+Ce module doit utiliser du Machine
+learning et
+UEBA
+permet d'augmenter le score de risque d'un utilisateur ou d'un
+actif en se basant sur les détections réalisées
+La solution devra être fournie avec une licence bundle de UEBA, SOAR
+pour un nombre illimité des utilisateurs et FIM pour un nombre illimité
+des actifs.
+ne
+pas être limitée par le nombre
+des
+collecteurs ou agents.
+La solution doit inclure une fonctionnalité de True
+identity nativement;
+a la
+possibilité de collecter les identifiants des utilisateurs , tel que
+le
+login et ladresse
+e-mail,
+constituent
+une
+denrichir tous les
+pour offrir à lanalyste une réelle visibilité sur les
+utilisateurs. (Fournir le lien et le détail de cette fonctionnalité) 
+La plateforme NextGen SIEM doit inclure ces modules de manière native
+et out of the box sans tiers et sans licence ou frais
+supplémentaire
+SIEM
+SOAR
+(Including Case Management and Incident
+Response)
+Email
+Anti-Phishing Module (sandbox email)
+UEBA Scénario based
+Network Forensics Module
+Files Integrity Monitoring
+Registry Integrity Monitoring
+Process
+Monitoring
+True Big Data Indexing and Analytics Platform
+Threat Intelligence
+True identity
+Tous les modules doivent être fournis nativement à partir dune seule
+solution SIEM sans recours aux solutions tierces
+(Veuillez inclure des
+détails et des liens de documentation pour chaque module proposé)
+La solution SIEM proposée
+être fournie avec les outils suivants
+Outil Timeline Utilisateur
+Outil Node link Graph
+Outil de gestion des Tickets
+Outil de priorité basée sur les risques
+La solution doit prendre en
+un minimum de + de 1000 intégrations
+de vendors / technologies prêtes
+sans customisation des parseurs et sans
+frais
+Pour offrir la meilleure expérience < depuis le jour 1),la solution doit
+proposer au minimum le nombre de package ci-dessous
+de 1000 use cases
+prédéfinis (règles danalyse)
+Fournir la liste
+complète
+16
+qui
+qui_
+devra
+qui
+qui
+logs
+devra
+charge
+
+A.0
+n
+28/2025 /MAPMDREF / DSI
+de 1250 rapports prédéfinis
+Au moins 3 types de Classifications
+Au moins 30 sous-classifications
++30.000 Common Events (Sub Classification)
++700.000+ Message Processing Engine Rules (Parsing Rules)
+Architecture
+Outils
+Retention
+Larchitecture à proposer doit être semi-distribuée
+Yajout de nouveaux collecteurs ou la mise en place de nouvel agent ne
+doit pas engendrer de frais supplémentaires et doit être gratuite
+Le concurrent doit offrir une solution
+stocke toutes les données
+localement sur les serveurs du maitre d' ouvrage
+La solution doit offrir un outil Node link
+graph
+permet de visualiser
+les relations entre les serveurs, les patterns et les anomalies présentes au
+niveau des
+L'outil doit être sous format graphique et permettre une visualisation
+du trafic réseau entre les hôtes sources et destinations ainsi que les
+informations dauthentification entre
+utilisateur et un serveur ou
+application: (fournir une capture du graph)
+La solution doit prendre en charge la capacité d'analyser un domaine
+Windows pour automatiser la découverte et la collecte d'événements à
+dhôtes Windows.
+La solution proposée doit inclure des alertes
+peuvent être facilement
+configurées si une source arrête d'envoyer des données de journal ou si
+la source de journal devient silencieuse.
+La solution doit prendre en
+la période de rétention de 2
+mois en
+et 12 mois hors
+darchivage
+Collecte[RegroupementNormalisation
+La
+technologie de collecte doit prendre en charge la collecte depuis
+Netflow
+Jflow
+Sflow
+nativement et
+gratuitement sans licence de
+flux spécifique ni licence supplémentaire ni ajout dun boitier collecteur
+de flux
+Le collecteur de solution proposé doit prendre en charge Téquilibrage et
+le partage de
+automatiques avec les data processeurs
+La solution proposée pour Tintégrité des fichiers
+FIM > , doit inclure la
+en
+des plates-formes Windows et unix.
+La solution proposée doit prendre en charge la collecte du Netflow ,
+Sflow et Jflow gratuitement sans appliances supplémentaires ni licence
+supplémentaire:
+Mise en corrélation
+Analyse & threat intelligence
+La solution doit fournir la capacité de surveiller le réseau utilisateur et
+ses activités d'applications pour créer des lignes de base
+et ensuite
+utiliser ces
+lignes de base pour identifier le comportement anormal des
+utilisateurs
+La solution doit supporter au minimum 1000 règles de corrélation out-
+of-the-box (fournir la liste complète des règles)
+Les uses case doivent inclure dès le ler jour , au minimum
+Le module de corrélation MITRE
+Network Threat Detection and Correlation
+User Threat Correlation
+Emerging Active Threats and UEBA
+17
+qui
+qui
+un
+partir
+qui
+charge
+ligne
+ligne
+charge
+prise
+charge
+
+A.0
+n
+28/2025 /MAPMDREF / DSI
+La solution proposée doit avoir la capacité de créer automatiquement
+des
+listes
+blanches
+de   comportements
+observés
+(c'est-à-dire
+sans
+intervention manuelle)
+La solution doit fournir du UEBA scénario based, nativement out of the
+box sans coût additionnel.  L'UEBA doit supporter un nombre illimité
+dutilisateurs_
+La solution SIEM devra initier automatiquement un workflow
+sera
+capable d'ouvrir et dattribuer des tickets localement ou sur une solution
+externe tout en conservant une piste d'audit
+complète pour le processus
+de traitement de l'incident
+La solution doit
+générer des notifications en réponse à
+une
+attaque de
+sécurité: Alerte sur Dashboard E-mail SYSLOG, SNMP
+La solution doit être fournie avec une licence basée sur la réputation (IP
+des botnet; adresse email de phishing_url suspect)
+Anti
+Phishing Email Intelligence
+La  solution   proposée
+doit  être
+dotée
+d'une
+intelligence
+Phishing
+Email
+intégrée dans le SIEM (sans licence ni frais supplémentaire) afin
+de réduire lexposition des actifs et des ressources internes aux
+risques.
+(Fournir le
+et le détail de cette fonctionnalité)
+Le
+Phishing
+Email
+Intelligence   proposé
+doit
+envoyer
+les
+e-mails
+suspects, y compris leurs pièces jointes, à une Sandbox (inclut dans le
+SIEM)_pour des analyses et une vérification de la réputation
+Lintelligence
+Emails   phishing
+doit
+être
+en
+mesure
+d'envoyer
+une
+réponse au
+serveur de
+messagerie Exchange
+sur site ou dans le cloud
+pour empêcher l'e-mail de se propager au reste des
+employés:
+Gestion des Incidents
+Case Management
+La solution de gestion de tickets intégrée proposée doit permettre de
+partager n'importe
+cas avec d'autres collaborateurs ,
+peuvent
+également   ajouter des  preuves
+et
+des
+annotations pour accélérer la
+détection des menaces
+et la
+réponse.
+Toutes les activités doivent être
+suivies dans le cadre de
+Ihistorique du cas, fournissant un statut en
+temps réel et une piste d'audit inviolable
+La solution doit inclure le suivi des incidents via une plate-forme de
+réponse
+aux
+incidents
+de sécurité  entièrement   intégrée
+de
+concevoir des flux de travail et des actions exécutives en réponse aux
+menaces et aux incidents déclenchés_par la solution:
+Le
+Playbook
+doit
+permettre
+à
+lanalyste
+de
+créer
+sa
+propre
+procédure / playbook
+de réponse
+aux
+incidents
+et
+de le suivre
+via
+linterface utilisateur Web.
+La solution doit calculer les valeurs MTTD (Mean Time To Detect) et
+MTTR (Mean Time To respond) et les présenter au niveau du tableau de
+bord des analystes.
+La solution proposée doit offrir des playbook intégrés à la plateforme
+sans coût additionnel.
+Sauvegarde et récupération
+Traitements des
+La solution SIEM doit fournir une méthode simple pour sauvegarder et
+restaurer les données de configuration du système automatiquement et
+manuellement
+La solution doit prévoir un mécanisme de reprise des
+en
+cas de
+rupture de connexion avec un collecteur
+La solution doit permettre aux administrateurs d'extraire les journaux
+dans son format brut pour une période définit:
+18
+qui
+lien
+quel
+qui
+capable
+logs
+logs
+
+A.0
+n
+28/2025 /MAPMDREF / DSI
+Intégration du système & Performance de traitement
+Le
+SIEM   proposé
+doit   supporter
+les
+technologies
+existantes_
+Le
+prestataire
+est tenu
+de donner
+une liste exhaustive
+des solutions
+et
+technologies
+de
+sécurité
+(avec
+les
+versions)
+sont
+supporté
+Vulnerability Management; Firewall, Proxy Web, Relais Mail, Endpoint
+Detection and Response, Network Detection and Response
+Sandbox,
+IPSLIDS, Antivirus Equipements réseaux Serveurs.
+Le Taux de compression doit aller jusqu'à 10 fois dans la
+couche de
+collecte.
+La solution doit se
+sur
+une
+plateforme BigData nativement (sans
+ajout dune BDD externe) pour l'indexation des
+sans
+compression
+pour garantir une rapidité de recherche, de génération des rapports et
+de threat
+hunting
+La
+base
+de
+données
+de
+la
+solution
+doit
+inclure
+nativement
+une
+plateforme dindexation Big Data (sans ajout dune BDD externe) utilisée
+en tant que
+de données principale et doit stocker 100 % des
+traités (pour vérifier la véracité des données) .
+Administration & Rapport de conformité
+Dashboard
+La gestion de la solution devra
+être assurée depuis une console web
+sécurisée (HTTPS) et/ou console utilisateur (au minimum 3 utilisateurs
+à la fois)
+Le
+module
+de   reporting
+doit   inclure
+nativement
+les   packages
+de
+conformité ci-dessous
+*GLBA Compliance Module *FISMA Compliance Module *GPG-13
+Compliance Module
+PCI-DSS Compliance Module *BSI IT-Grundschutz Module
+201 CMR
+17 Module
+HIPAA Module
+ISO 27001
+NERC-CIP Module
+ASD Module
+SOX
+Module
+HiTech Module
+Dodi 8500.2 Module
+NRC Module
+NEI Module
+CCF Module
+GDPR Compliance Module
+ISO Compliance Module
+Le Dashboard de la solution doit être basé sur HTML5 affichant des
+données en temps réel et doit prendre en charge la fonction de timeline
+(La fonctionnalité de timeline décompose les événements d'attaque par
+ordre chronologique)
+SOAR
+La solution proposée doit automatiser la réponse aux menaces
+et doit
+permettre d'ajouter des customs actions automatisée: Le SOAR proposé
+doit être intégré dans la même plate-forme que le SIEM
+La correction automatisée de la solution proposée doit fournir un flux de
+travail d'approbation hiérarchique intégré, afin que les actions puissent
+être prises automatiquement ou via une chaîne dapprobation
+La solution proposée
+doit prendre les
+(sans s'y
+limiter)
+*Désactiver le compte utilisateur AD *Mettre en quarantaine une machine
+infectée
+Ajouter une adresse IP à la liste de blocage du pare-feu
+Appliquer le
+service pour démarrer
+Forcer le service à s'arrêter
+Forcer la désactivation du service
+19
+qui
+baser
+logs
+base
+logs
+
+A.0
+28/2025 /MAPMDREF / DSI
+Ajouter un élément à une liste de surveillance
+Désactiver le compte
+d'utilisateur local
+Supprimer lélément de la liste de surveillance
+Extraire le fichier pcap et
+ouvrir la pièce jointe divulguée* Exécuter la commande à distance
+Supprimer le fichier
+Effectuer un
+de la mémoire*Obliger l'utilisateur à se déconnecter
+d'une machine
+26.2.2 _ Spécifications techniques des serveurs
+Le prestataire doit fournir dans le cadre du présent marché deux serveurs pour le déploiement de la
+solution SIEM. Ces deux serveurs doivent être obligatoirement du même constructeur que le SIEM
+et
+respectant au minimum les
+spécifications   ci-dessous
+a.
+Processeur
+RAM
+256 GB
+Controlleur
+PERC H755 RAID Controller with 8GB Cache
+Disque 1:
+2 x 480 GB M.2 SSD
+RAIDI
+Disque 2:
+10 x 3.8 TB SSD SATA 6Gb/ s
+RAID6
+Network interface
+4 x 10 Gb/ s Base-T OCP NICs
+2 x 1 Gb/ s Base-T LOM NICs
+Processeur
+2 x Intel Xeon Gold 6426Y 2.5G, 16C/32T, 16GT/s, 3OM Cache ou équivalent
+RAM : 256 GB
+Controlleur
+PERC H755 RAID Controller with 8GB Cache
+Disque 1 :
+2 x 480 GB M.2 SSD
+RAIDI
+Disque 2 :
+22 x 1.92 TB SSD SATA 6Gb / s
+RAID6
+Network interface
+4 x 10 Gb/ s Base-T OCP NICs
+Le prestataire devra proposer la démarche suivante pour le déploiement et la mise en oeuvre de
+la solution de gestion des événements de sécurité (SIEM) proposée
+1
+Analyse de lexistant
+2
+installation et déploiement de la solution ;
+3
+Paramètrage de toutes les sources d'événement de sécurité au niveau de la solution;
+4
+20
+vidage
+
+A.0
+n
+28/2025 /MAPMDREF / DSI
+5
+Transfert de compétence de 2 jours au profit de 4 administrateurs sur Yexploitation et
+ladministration de la solution
+N.B :
+Les licences du système dexploitation serveur de Microsoft et de Yantivirus pour serveurs
+hébergeant la solution objet du présent appel doffres
+seront  fournies
+par le maître
+douvrage.
+Le maitre douvrage exige un déploiement réalisé par Yéditeur dune durée minimale de 28
+jours, accompagné dun déploiement intégrateur pour la finalisation des travaux
+et la
+coordination des actions.
+ARTICLE 27
+AVANCE
+Conformément
+au décret n
+02.14.272 du 14 mai 2014 relatif aux
+avances
+en matière de marchés
+publics, le montant de Yavance est fixé à 10% du montant du marché toute taxe comprise (TTC).
+Toutefois, Yavance ne peut être octroyée au titulaire du marché pour la part du marché qui fait lobjet
+de sous-traitance
+personnelle
+et solidaire sengageant avec lui à rembourser la totalité
+du montant des avances
+consenties par le maitre douvrage.
+La caution personnelle et solidaire doit être choisie parmi les
+établissements agréés à cet effet conformément à la législation en vigueur.
+Le remboursement du montant de lavance fixé à 10% du montant du marché toutes taxes comprises
+est effectué en intégralité au ler
+paiement par déduction sur les acomptes dus au titulaire du marché.
+Le remboursement du montant total de Yavance doit, en tout état de cause, être effectué lorsque le
+montant des prestations exécutées par le titulaire du marché atteint 80% du montant toutes taxes
+comprises des prestations
+lui sont confiées au titre dudit marché.
+ARTICLE 28
+DROITS DE TIMBRE ET D'ENREGISTREMENT
+Les droits de timbre et denregistrement de Yoriginal du marché sont à la
+du titulaire.
+Ce dernier s acquittera de ces droits selon les dispositions de Y Article 7 du CCAGT.
+ARTICLE 29
+CONSTITUTION DES MOYENS HUMAINS
+Le prestataire sengage à affecter au projet une équipe
+technique pluridisciplinaire de haut niveau,
+disposant de certifications et ayant une expérience confirmée.
+Le prestataire s' engage à
+désigner
+un chef de projet et 2 experts en intégration SIEM répondant
+aux
+spécifications consignées dans le tableau suivant
+21
+qui
+charge
+
+A.0
+n
+28/2025/MAPMDREF / DSI
+Chef de projet
+Expert 1
+Expert 2
+Minimum
+Bac+5
+en
+Minimum
+Bac
++5
+en
+Minimum
+Bac
++5
+en
+Qualification
+informatique
+ou
+sécurité
+informatique ou sécurité
+informatique
+ou
+sécurité
+des SI
+SI
+des SI
+Minimum
+ans
+Minimum
+ans
+Minimum
+5
+ans
+Expérience
+dexpérience
+dans
+la
+dexpérience en sécurité des
+dexpérience
+en
+sécurité
+gestion de projets
+SI
+des SI
+Minimum une certification
+Minimum
+une
+certification
+Minimum
+une
+certification
+Certifications
+de
+type
+PMP ,
+ITIL
+ou
+éditeur sur la solution SIEM
+éditeur sur la solution SIEM
+CobiT
+proposée
+proposée
+Les membres de
+léquipe projet ne peuvent être remplacés par de nouveaux membres
+après
+accord écrit du maitre
+douvrage. Si pour des raisons indépendantes de la volonté du titulaire, il
+s'avère nécessaire de
+remplacer
+un des membres du personnel, le titulaire fournira dans un délai de
+huit (8) jours au
+maximum une personne de
+qualification égale ou supérieure
+sera soumis
+à
+Yapprobation du maître douvrage.
+Si le maître douvrage n'est pas satisfait de la performance dun membre de Yéquipe du titulaire ou
+découvre qu'un des membres de léquipe s' est rendu coupable d un manquement sérieux, le titulaire
+sur demande du maître douvrage, fournir dans un délai de huit (8) jours au maximum, un
+remplaçant   dont les   qualifications
+et
+Yexpérience
+seront
+soumises
+à
+Yapprobation
+du  maître
+douvrage.
+22
+des
+qu'
+qui
+devra,
+
+A.0
+n
+28/2025/MAPMDREF / DSI
+Annexe : Bordereau des
+Détail Estimatif
+23
+prix
+
+É
+g
+2
+<
+1
+1
+8
+<
+5
+1
+2
+2
+]
+7 +
+g
+5
+1
+g
+1
+1
+1
+1
+1
+5
+1
+1
+1
+]
+1
+4
+7
+6
+g
+N
+1
+5
+'
+5
+1
+I
+'
+8
+2
+8
+2
+7
+
+Département de / Agriculture
+*****
+Direction des Systèmes dInformation
+APPEL D'OFFRES OUVERT INTERNATIONAL SUR OFFRE DE PRIX
+Relatif à :
+Acquisition et déploiement d'une solution de gestion des événements de sécurité
+(SIEM) au
+du Ministère de lAgriculture, de la Pêche Maritime, du
+Développement Rural et des Eaux et Forêts
+Département de lAgriculture
+à Rabat
+Cahier_des_prescriptions spéciales
+Date et heure douverture des_plis en séance publique
+Établi par nous
+nlormation
+Signe@laubna El Mansouri
+Fait à Rabat, le
+Le concurrent
+Fait à
+le
+Passé en
+Paragraphe 3 alinéa b) du décret n? 2-22-431 du 15 chaabane 1444 (8 mars 2023) relatif aux marchés publics
+25
+profit

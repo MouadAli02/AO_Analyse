@@ -1,0 +1,101 @@
+{
+  "informations_generales": {
+    "client": "CNSS",
+    "maitre_ouvrage_delegue": null,
+    "numero_ao": "158/2025",
+    "objet": "la mise en place d’une plateforme DevSecOps",
+    "mode_passation": "Appel d'offres ouvert",
+    "type_ao": "international sur offres de prix",
+    "secteur_activite": null,
+    "alloti": false,
+    "nbre_lots": 1,
+    "dates": {
+      "publication": {
+        "date": null,
+        "heure": null
+      },
+      "ouverture_plis": {
+        "date": "10 décembre 2025",
+        "heure": "10h00"
+      }
+    }
+  },
+  "modalites_depot": {
+    "mode_soumission": "par voie électronique",
+    "plateforme": "www.marchespublics.gov.ma"
+  },
+  "lots": [
+    {
+      "numero_lot": null,
+      "intitule_lot": null,
+      "objet_specifique": "la mise en place d’une plateforme DevSecOps",
+      "budget_previsionnel": "6.600.000,00 dhs TTC",
+      "delais": {
+        "delai_execution": null,
+        "delai_validite_offres": null
+      },
+      "conditions_financieres": {
+        "cautionnement_provisoire": {
+          "exige": true,
+          "montant": "130.000,00 dhs",
+          "reference": "Avis"
+        },
+        "cautionnement_definitif": {
+          "exige": null,
+          "pourcentage": null,
+          "reference": null
+        }
+      },
+      "enveloppe_1": {
+        "dossier_administratif": {
+          "documents_requis": [
+            {
+              "document": "Pièces justificatives",
+              "exigence_descriptive": "celles prévues par l'article n° 8 du règlement de consultation.",
+              "applicabilite": "par_lot",
+              "eliminatoire": null,
+              "reference": "Avis (dernier paragraphe)"
+            }
+          ]
+        },
+        "dossier_technique_qualification_env1": {
+          "documents_requis": []
+        }
+      },
+      "enveloppe_2": {
+        "offre_financiere": {
+          "documents_requis": []
+        }
+      },
+      "enveloppe_3": {
+        "offre_technique": {
+          "documents_requis": []
+        },
+        "equipe_projet": {
+          "profils_exiges": []
+        }
+      },
+      "documentation_technique_depot_physique": {
+        "requis": false,
+        "documents_concernes": [],
+        "lieu_depot": null,
+        "date_limite_depot": null
+      },
+      "visite_lieux": {
+        "obligatoire": null,
+        "date": null,
+        "lieu_rdv": null,
+        "sanction_non_participation": null,
+        "documents_requis": []
+      },
+      "criteres_jugement": {
+        "evaluation_technique": {
+          "requise": null,
+          "note_max": null,
+          "criteres": []
+        }
+      }
+    }
+  ],
+  "risques_eliminatoires_explicites": []
+}

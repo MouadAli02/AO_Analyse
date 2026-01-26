@@ -1,0 +1,249 @@
+{
+  "informations_generales": {
+    "client": "OFFICE NATIONAL DE L'ÉLECTRICITÉ ET DE L'EAU POTABLE (ONEE) Branche Eau",
+    "maitre_ouvrage_delegue": null,
+    "numero_ao": "49/DAM/S/2025",
+    "objet": "Mise à niveau et maintenance de la solution de centralisation et gestion des logs (SIEM)",
+    "mode_passation": "Appel d'offres ouvert sur offres de prix",
+    "type_ao": "Marché simple d'acquisition et un marché cadre relatif au contrat de maintenance",
+    "secteur_activite": "EAU (BRANCHE EAU)",
+    "alloti": "à lot unique",
+    "nbre_lots": null,
+    "dates": {
+      "publication": {
+        "date": "24 DEC 2025",
+        "heure": null
+      },
+      "ouverture_plis": {
+        "date": "Mardi 20 Janvier 2026",
+        "heure": "11:30 (heure locale)"
+      }
+    }
+  },
+  "modalites_depot": {
+    "mode_soumission": "Dépôt physique (contre récépissé, courrier recommandé ou remis au président en début de séance publique)",
+    "plateforme": "https://www.marchespublics.gov.ma"
+  },
+  "lots": [
+    {
+      "numero_lot": null,
+      "intitule_lot": "MISE À NIVEAU ET MAINTENANCE DE LA SOLUTION DE CENTRALISATION ET GESTION DES LOGS (SIEM)",
+      "objet_specifique": "Mise à niveau de la solution de centralisation et gestion des logs (SIEM) [Acquisition] et Contrat de Maintenance associé [Marché Cadre].",
+      "budget_previsionnel": "Acquisition: 5 400 000,00 DH TTC; Maintenance: 600 000,00 DH TTC/an",
+      "delais": {
+        "delai_execution": "Acquisition: 6 mois (livraison, tests, installations et formation) (CPS Acquisition Article 7) ; Maintenance: 1 an renouvelable sans dépasser 3 ans (CPS Maintenance Article 7)",
+        "delai_validite_offres": "90 jours",
+        "reference": "RC Article 19, p. 8"
+      },
+      "conditions_financieres": {
+        "cautionnement_provisoire": {
+          "exige": true,
+          "montant": "60 000,00 MAD",
+          "reference": "Avis, p. 1; CPS Acquisition Article 20, p. 8"
+        },
+        "cautionnement_definitif": {
+          "exige": true,
+          "pourcentage": "3 %",
+          "reference": "CPS Acquisition Article 20, p. 8; CPS Maintenance Article 22, p. 7"
+        }
+      },
+      "enveloppe_1": {
+        "dossier_administratif": {
+          "documents_requis": [
+            {
+              "document": "Déclaration sur l'honneur",
+              "exigence_descriptive": "En un exemplaire unique, conforme au modèle joint, signée par la personne habilitée.",
+              "applicabilite": "par_lot",
+              "eliminatoire": null,
+              "reference": "RC Article 10 A.1, p. 5"
+            },
+            {
+              "document": "Récépissé du cautionnement provisoire ou attestation de caution personnelle et solidaire",
+              "exigence_descriptive": "L'original, conforme au modèle joint.",
+              "applicabilite": "par_lot",
+              "eliminatoire": null,
+              "reference": "RC Article 10 A.2, p. 5"
+            },
+            {
+              "document": "Convention constitutive du groupement",
+              "exigence_descriptive": "Copie légalisée, accompagnée d'une note (si groupement).",
+              "applicabilite": "par_lot",
+              "eliminatoire": null,
+              "reference": "RC Article 10 A.3, p. 5"
+            },
+            {
+              "document": "Exemplaire du cahier des prescriptions spéciales (CPS) de l'acquisition et Contrat de maintenance",
+              "exigence_descriptive": "Paraphés, signés et cachetés par le concurrent.",
+              "applicabilite": "par_lot",
+              "eliminatoire": null,
+              "reference": "RC Article 10 B, p. 6; RC Article 16, p. 7"
+            }
+          ]
+        },
+        "dossier_technique_qualification_env1": {
+          "documents_requis": [
+            {
+              "document": "Note Moyens Humains et Techniques",
+              "exigence_descriptive": "Indiquant les moyens humains et techniques, et mentionnant éventuellement le lieu, la date, la nature et l'importance des prestations exécutées.",
+              "applicabilite": "par_lot",
+              "eliminatoire": null,
+              "reference": "RC Article 10 C, p. 6"
+            },
+            {
+              "document": "Attestations de fin d'exécution / copies certifiées conformes (Références techniques)",
+              "exigence_descriptive": "Justifiant la réalisation d'au moins deux projets similaires (livraison et installation de solution SIEM) durant les cinq (05) dernières années (Date de réception provisoire ou achèvement postérieure au 01/12/2020).",
+              "applicabilite": "par_lot",
+              "eliminatoire": true,
+              "reference": "RC Article 10 C, p. 6; RC Article 21.2, p. 10"
+            },
+            {
+              "document": "Attestation délivrée par l'éditeur de la solution",
+              "exigence_descriptive": "Autorisant le concurrent à soumissionner au présent appel d'offres.",
+              "applicabilite": "par_lot",
+              "eliminatoire": null,
+              "reference": "RC Article 10 D.1, p. 6"
+            },
+            {
+              "document": "Rapport Gartner 2024 pour les solutions SIEM",
+              "exigence_descriptive": null,
+              "applicabilite": "par_lot",
+              "eliminatoire": null,
+              "reference": "RC Article 10 D.2, p. 6"
+            },
+            {
+              "document": "Attestations de chiffre d'affaires",
+              "exigence_descriptive": "Justifiant un chiffre d'affaires annuel moyen d'au moins 7 Millions de DH HT, calculé sur les années 2022, 2023 et 2024 (selon date de création de l'entreprise).",
+              "applicabilite": "par_lot",
+              "eliminatoire": true,
+              "reference": "RC Article 10 D.3, p. 6; RC Article 21.1, p. 10"
+            }
+          ]
+        }
+      },
+      "enveloppe_2": {
+        "offre_financiere": {
+          "documents_requis": [
+            {
+              "document": "Acte d'engagement d'acquisition",
+              "exigence_descriptive": "Dûment rempli selon le modèle joint.",
+              "applicabilite": "par_lot",
+              "eliminatoire": null,
+              "reference": "RC Article 10 E.a, p. 7; ANNEXE 3"
+            },
+            {
+              "document": "Acte d'engagement du contrat de maintenance",
+              "exigence_descriptive": "Dûment rempli selon le modèle joint.",
+              "applicabilite": "par_lot",
+              "eliminatoire": null,
+              "reference": "RC Article 10 E.a, p. 7; ANNEXE 3"
+            },
+            {
+              "document": "Bordereau des prix - détail estimatif de l'acquisition",
+              "exigence_descriptive": null,
+              "applicabilite": "par_lot",
+              "eliminatoire": null,
+              "reference": "RC Article 10 E.b, p. 7"
+            },
+            {
+              "document": "Bordereau des prix - détail estimatif du contrat de maintenance",
+              "exigence_descriptive": null,
+              "applicabilite": "par_lot",
+              "eliminatoire": null,
+              "reference": "RC Article 10 E.c, p. 7"
+            }
+          ]
+        }
+      },
+      "enveloppe_3": {
+        "offre_technique": {
+          "documents_requis": [
+            {
+              "document": "Brochures techniques des composants matériels",
+              "exigence_descriptive": "Proposés dans l'offre (pour l'acquisition).",
+              "applicabilite": "par_lot",
+              "eliminatoire": null,
+              "reference": "RC Article 10 F.1, p. 7"
+            },
+            {
+              "document": "CV de l'équipe proposée",
+              "exigence_descriptive": "Signé, daté, détaillé, portant la mention manuscrite requise et justifiant l'expérience professionnelle.",
+              "applicabilite": "par_lot",
+              "eliminatoire": null,
+              "reference": "RC Article 10 F.2, p. 7"
+            },
+            {
+              "document": "Copies certifiées conformes aux originaux des diplômes et certificats",
+              "exigence_descriptive": "Des ressources proposées, ou toute pièce équivalente justifiant qu'ils font partie du personnel permanent.",
+              "applicabilite": "par_lot",
+              "eliminatoire": null,
+              "reference": "RC Article 10 F.2, p. 7"
+            }
+          ]
+        },
+        "equipe_projet": {
+          "profils_exiges": [
+            {
+              "profil": "Administrateurs systèmes",
+              "nombre": 2,
+              "formation": "Minimum Bac+4 en informatique ou réseau ou télécom",
+              "experience": "4 ans en installation et/ou configuration de la solution SIEM et Deux projets d'installation et/ou configuration de la solution SIEM",
+              "certifications_obligatoires": [
+                "Certifié solution proposée au niveau de l'offre"
+              ]
+            }
+          ]
+        }
+      },
+      "documentation_technique_depot_physique": {
+        "requis": false,
+        "documents_concernes": [],
+        "lieu_depot": null,
+        "date_limite_depot": null
+      },
+      "visite_lieux": {
+        "obligatoire": false,
+        "date": null,
+        "lieu_rdv": null,
+        "sanction_non_participation": null,
+        "documents_requis": []
+      },
+      "criteres_jugement": {
+        "evaluation_technique": {
+          "requise": true,
+          "note_max": null,
+          "criteres": []
+        }
+      }
+    }
+  ],
+  "risques_eliminatoires_explicites": [
+    {
+      "risque": "Services d'entreprises d'un pays exclu ou de biens produits dans un pays exclu conformément à la décision du Conseil de Sécurité des Nations unies prise en vertu du Chapitre VII de la Charte des Nations unies.",
+      "reference_rc": "RC Article 29 i), p. 11"
+    },
+    {
+      "risque": "Entreprises sanctionnées par la Banque Africaine de Développement (BAD) conformément à ses Politiques anticorruption.",
+      "reference_rc": "RC Article 29 ii), p. 11"
+    },
+    {
+      "risque": "Biens fabriqués sur, ou services fournis depuis, le territoire d'États qui ne sont pas des États membres pour des contrats dont la valeur excède un million d'Unités de compte (1 000 000 UC) pour des biens, six millions d'Unités de compte (6 000 000 UC) pour des travaux et trois cent mille Unités de compte (300 000 UC) pour des services de consultant.",
+      "reference_rc": "RC Article 29 iii), p. 11"
+    },
+    {
+      "risque": "Capacités techniques et financières jugées insuffisantes (e.g. CA annuel moyen inférieur à 7 Millions de DH HT ou moins de deux références SIEM similaires réalisées).",
+      "reference_rc": "RC DG Article 29 C.15, p. 17; RC Article 21.1/21.2, p. 9-10"
+    },
+    {
+      "risque": "Offre technique non-conforme pour l'essentiel aux spécifications, notamment l'équipe technique qui doit être constituée des profils exigés à l'Article 28 (formation, expérience, certification).",
+      "reference_rc": "RC DG Article 29 F.28, p. 18; RC Article 28, p. 11"
+    },
+    {
+      "risque": "Offre jugée excessive (montant supérieur de plus de 20% par rapport à l'estimation du coût des prestations).",
+      "reference_rc": "RC DG Article 29 D.24, p. 17; RC DG Article 26, p. 14"
+    },
+    {
+      "risque": "Ne pas justifier l'offre anormalement basse (montant inférieur de plus de 35% par rapport à l'estimation du coût des prestations).",
+      "reference_rc": "RC DG Article 29 G.33, p. 18; RC DG Article 26, p. 14"
+    }
+  ]
+}

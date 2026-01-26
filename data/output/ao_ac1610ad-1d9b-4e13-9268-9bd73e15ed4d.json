@@ -1,0 +1,223 @@
+{
+  "informations_generales": {
+    "client": "Trésorerie Générale du Royaume",
+    "maitre_ouvrage_delegue": "Chef de la Division du Budget et de la Logistique",
+    "numero_ao": "76/2025/TGR",
+    "objet": "réalisation des prestations d’infogérance de la supervision des évènements de la sécurité du système d’information de la Trésorerie Générale du Royaume, en lot unique",
+    "mode_passation": "Appel d’Offres ouvert international sur offres de prix",
+    "type_ao": "International",
+    "secteur_activite": "Sécurité des systèmes d'information",
+    "alloti": false,
+    "nbre_lots": 1,
+    "dates": {
+      "publication": {
+        "date": null,
+        "heure": null
+      },
+      "ouverture_plis": {
+        "date": "2025-12-23",
+        "heure": "10:00:00"
+      }
+    }
+  },
+  "modalites_depot": {
+    "mode_soumission": "électronique",
+    "plateforme": "www.marchespublics.gov.ma"
+  },
+  "lots": [
+    {
+      "numero_lot": 1,
+      "intitule_lot": "Lot unique",
+      "objet_specifique": "réalisation des prestations d’infogérance de la supervision des évènements de la sécurité du système d’information de la Trésorerie Générale du Royaume",
+      "budget_previsionnel": 2172360.0,
+      "delais": {
+        "delai_execution": "3 ans reconductibles",
+        "delai_validite_offres": 60
+      },
+      "conditions_financieres": {
+        "cautionnement_provisoire": {
+          "exige": true,
+          "montant": 40000.0,
+          "reference": "Avis d'appel d'offres"
+        },
+        "cautionnement_definitif": {
+          "exige": true,
+          "pourcentage": 3,
+          "reference": "CPS Article 25"
+        }
+      },
+      "enveloppe_1": {
+        "dossier_administratif": {
+          "documents_requis": [
+            {
+              "document": "Déclaration sur l'honneur",
+              "exigence_descriptive": "Conforme au modèle fourni",
+              "applicabilite": "commune",
+              "eliminatoire": true,
+              "reference": "RC Article 11"
+            },
+            {
+              "document": "Cautionnement provisoire",
+              "exigence_descriptive": "40 000,00 DH",
+              "applicabilite": "commune",
+              "eliminatoire": true,
+              "reference": "Avis d'appel d'offres"
+            }
+          ]
+        },
+        "dossier_technique_qualification_env1": {
+          "documents_requis": [
+            {
+              "document": "Attestations de référence",
+              "exigence_descriptive": "5 attestations de clients distincts pour des prestations similaires, dont 2 d'un montant annuel minimum de 1.000.000,00 Dhs TTC",
+              "applicabilite": "par_lot",
+              "eliminatoire": true,
+              "reference": "RC Article 17.1"
+            },
+            {
+              "document": "Note moyens humains/techniques",
+              "exigence_descriptive": "Description des moyens et références passées",
+              "applicabilite": "par_lot",
+              "eliminatoire": true,
+              "reference": "RC Article 11-B"
+            }
+          ]
+        }
+      },
+      "enveloppe_2": {
+        "offre_financiere": {
+          "documents_requis": [
+            {
+              "document": "Bordereau des prix",
+              "exigence_descriptive": "Conforme au modèle fourni",
+              "applicabilite": "par_lot",
+              "eliminatoire": true,
+              "reference": "RC Article 11-D"
+            }
+          ]
+        }
+      },
+      "enveloppe_3": {
+        "offre_technique": {
+          "documents_requis": [
+            {
+              "document": "CV et diplômes équipe projet",
+              "exigence_descriptive": "Pour les 8 membres minimum de l'équipe SOC",
+              "applicabilite": "par_lot",
+              "eliminatoire": true,
+              "reference": "RC Article 11-C Pièce 1"
+            },
+            {
+              "document": "Note méthodologique",
+              "exigence_descriptive": "Détail de la démarche et modalités d'exécution",
+              "applicabilite": "par_lot",
+              "eliminatoire": true,
+              "reference": "RC Article 11-C Pièce 2"
+            }
+          ]
+        },
+        "equipe_projet": {
+          "profils_exiges": [
+            {
+              "profil": "Responsable SOC",
+              "nombre": 1,
+              "formation": "Bac+5 ou plus",
+              "experience": "6 ans minimum dont 3 ans en tant que responsable SOC",
+              "certifications_obligatoires": [
+                "CISSP",
+                "CISM",
+                "CISA",
+                "ISO27001 LI/LA"
+              ]
+            },
+            {
+              "profil": "Analyste N1",
+              "nombre": 2,
+              "formation": "Bac+3 ou plus",
+              "experience": "1 an minimum au SOC",
+              "certifications_obligatoires": [
+                "ECIH"
+              ]
+            },
+            {
+              "profil": "Analyste N2",
+              "nombre": 2,
+              "formation": "Bac+5 ou plus",
+              "experience": "3 ans minimum dont 2 ans au SOC",
+              "certifications_obligatoires": [
+                "CHFI"
+              ]
+            },
+            {
+              "profil": "Analyste N3",
+              "nombre": 1,
+              "formation": "Bac+5 ou plus",
+              "experience": "5 ans minimum dont 3 ans au SOC",
+              "certifications_obligatoires": [
+                "GCFA",
+                "CHFI"
+              ]
+            },
+            {
+              "profil": "Analyste Threat Intelligence",
+              "nombre": 1,
+              "formation": "Bac+5 ou plus",
+              "experience": "5 ans minimum dont 2 ans en renseignement cyber",
+              "certifications_obligatoires": [
+                "EC-Council CTIA"
+              ]
+            },
+            {
+              "profil": "Analyste Threat Hunting",
+              "nombre": 1,
+              "formation": "Bac+5 ou plus",
+              "experience": "5 ans minimum dont 2 ans en SOC ou threat hunting",
+              "certifications_obligatoires": [
+                "CHFI"
+              ]
+            }
+          ]
+        }
+      },
+      "documentation_technique_depot_physique": {
+        "requis": false,
+        "documents_concernes": [],
+        "lieu_depot": null,
+        "date_limite_depot": null
+      },
+      "visite_lieux": {
+        "obligatoire": false,
+        "date": null,
+        "lieu_rdv": null,
+        "sanction_non_participation": null,
+        "documents_requis": []
+      },
+      "criteres_jugement": {
+        "evaluation_technique": {
+          "requise": true,
+          "note_max": 100,
+          "criteres": [
+            {
+              "intitule": "Compétences des intervenants",
+              "note_max": 75
+            },
+            {
+              "intitule": "Démarche et méthodologie",
+              "note_max": 25
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "risques_eliminatoires_explicites": [
+    {
+      "risque": "Note technique inférieure à 75 points",
+      "reference_rc": "RC Article 17.2"
+    },
+    {
+      "risque": "Absence d'une des certifications obligatoires pour un profil exigé",
+      "reference_rc": "CPS Article 43"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "informations_generales": {
+    "client": null,
+    "maitre_ouvrage_delegue": null,
+    "numero_ao": null,
+    "objet": null,
+    "mode_passation": null,
+    "type_ao": null,
+    "secteur_activite": null,
+    "alloti": null,
+    "nbre_lots": null,
+    "dates": {
+      "publication": {
+        "date": null,
+        "heure": null
+      },
+      "ouverture_plis": {
+        "date": null,
+        "heure": null
+      }
+    }
+  },
+  "modalites_depot": {
+    "mode_soumission": null,
+    "plateforme": null
+  },
+  "lots": [],
+  "risques_eliminatoires_explicites": []
+}
