@@ -5,7 +5,7 @@ from dotenv import load_dotenv
 # Charge les variables d'environnement depuis le .env à la racine du projet
 load_dotenv(dotenv_path=Path(__file__).resolve().parents[2] / ".env", override=True)
 
-BASE_DIR = Path(__file__).resolve().parents[2]
+BASE_DIR = Path(__file__).resolve().parents[3]
 
 def get_path_env(var_name, default):
 	value = os.getenv(var_name)
