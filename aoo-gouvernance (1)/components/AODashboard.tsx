@@ -60,7 +60,8 @@ export const AODashboard: React.FC<AODashboardProps> = ({ aos, onSelect, onDelet
     }, 10000); // 10 seconds
     return () => clearInterval(interval);
   }, [onRefresh]);
-  const [filterStatus, setFilterStatus] = useState<StatutAO | 'all'>('all');
+  // Pour sélection multiple : tableau de StatutAO ou 'all'
+  const [filterStatus, setFilterStatus] = useState<(StatutAO | 'all')[]>(['all']);
   const [showAdvancedFilters, setShowAdvancedFilters] = useState(false);
   const [dateRange, setDateRange] = useState<{ start: string; end: string }>({ start: '', end: '' });
   const [searchTerm, setSearchTerm] = useState('');  const [isAddModalOpen, setIsAddModalOpen] = useState(false);
@@ -165,9 +166,9 @@ export const AODashboard: React.FC<AODashboardProps> = ({ aos, onSelect, onDelet
       if (ao.status !== 'completed') {
         return false;
       }
-      // 1. Filter by Status métier
+      // 1. Filter by Status métier (multi)
       const statusMetier = ao.suivi_interne?.status_metier;
-      if (filterStatus !== 'all' && statusMetier !== filterStatus) {
+      if (!filterStatus.includes('all') && (!statusMetier || !filterStatus.includes(statusMetier))) {
         return false;
       }
       // 2. Filter by Search Term (Client or Object or Number)
@@ -338,13 +339,30 @@ export const AODashboard: React.FC<AODashboardProps> = ({ aos, onSelect, onDelet
          <div className="flex flex-col gap-4 mb-6">
            <div className="flex items-center justify-between overflow-x-auto pb-2 gap-4">
               <div className="flex items-center gap-2">
+                {/* Sélection multiple : chaque bouton toggle l'état */}
                 {statusTabs.map(tab => (
                   <button
                     key={tab.id}
-                    onClick={() => setFilterStatus(tab.id as any)}
+                    onClick={() => {
+                      setFilterStatus(prev => {
+                        // Si "all" est cliqué, on sélectionne uniquement "all"
+                        if (tab.id === 'all') return ['all'];
+                        // Si "all" est sélectionné, on le retire
+                        let next = prev.filter(s => s !== 'all');
+                        // Toggle le statut
+                        if (next.includes(tab.id as any)) {
+                          next = next.filter(s => s !== tab.id);
+                        } else {
+                          next = [...next, tab.id as any];
+                        }
+                        // Si plus rien n'est sélectionné, on revient à "all"
+                        if (next.length === 0) return ['all'];
+                        return next;
+                      });
+                    }}
                     className={`px-4 py-2 rounded-full text-sm font-medium whitespace-nowrap transition-colors border ${
-                      filterStatus === tab.id 
-                        ? 'bg-gray-900 text-white border-gray-900' 
+                      filterStatus.includes(tab.id as any)
+                        ? 'bg-gray-900 text-white border-gray-900'
                         : 'bg-white text-gray-600 border-gray-200 hover:bg-gray-50'
                     }`}
                   >
